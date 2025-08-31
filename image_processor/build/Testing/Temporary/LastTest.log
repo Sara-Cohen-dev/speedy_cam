@@ -1,0 +1,57 @@
+Start testing: Aug 28 22:23 IDT
+----------------------------------------------------------
+1/2 Testing: test_image_processor
+1/2 Test: test_image_processor
+Command: "/mnt/c/Users/User/Desktop/Mobileye/version_2/image_processor/build/test_image_processor"
+Directory: /mnt/c/Users/User/Desktop/Mobileye/version_2/image_processor/build
+"test_image_processor" start time: Aug 28 22:23 IDT
+Output:
+----------------------------------------------------------
+[doctest] doctest version is "2.4.12"
+[doctest] run with "--help" for options
+===============================================================================
+/mnt/c/Users/User/Desktop/Mobileye/version_2/image_processor/tests/test_image_processor.cpp:90:
+TEST CASE:  ROI correct size and bounds
+
+/mnt/c/Users/User/Desktop/Mobileye/version_2/image_processor/tests/test_image_processor.cpp:90: ERROR: test case THREW exception: RAW_BAYER must have channels == 1
+
+===============================================================================
+/mnt/c/Users/User/Desktop/Mobileye/version_2/image_processor/tests/test_image_processor.cpp:108:
+TEST CASE:  Buffer and ROI consistency
+
+/mnt/c/Users/User/Desktop/Mobileye/version_2/image_processor/tests/test_image_processor.cpp:108: ERROR: test case THREW exception: RAW_BAYER must have channels == 1
+
+===============================================================================
+[doctest] test cases:  9 |  7 passed | 2 failed | 0 skipped
+[doctest] assertions: 34 | 34 passed | 0 failed |
+[doctest] Status: FAILURE!
+<end of output>
+Test time =   0.05 sec
+----------------------------------------------------------
+Test Failed.
+"test_image_processor" end time: Aug 28 22:23 IDT
+"test_image_processor" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/2 Testing: test_raw_format
+2/2 Test: test_raw_format
+Command: "/mnt/c/Users/User/Desktop/Mobileye/version_2/image_processor/build/test_raw_format"
+Directory: /mnt/c/Users/User/Desktop/Mobileye/version_2/image_processor/build
+"test_raw_format" start time: Aug 28 22:23 IDT
+Output:
+----------------------------------------------------------
+[doctest] doctest version is "2.4.12"
+[doctest] run with "--help" for options
+===============================================================================
+[doctest] test cases:    3 |    3 passed | 0 failed | 0 skipped
+[doctest] assertions: 1087 | 1087 passed | 0 failed |
+[doctest] Status: SUCCESS!
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"test_raw_format" end time: Aug 28 22:23 IDT
+"test_raw_format" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Aug 28 22:23 IDT
