@@ -1,4 +1,0 @@
-test_image_processor 0 0
-test_raw_format 2 0.0101196
----
-test_image_processor
