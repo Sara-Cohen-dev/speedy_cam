@@ -1,2 +1,0 @@
-/usr/bin/ar qc libimage_processor.a CMakeFiles/image_processor.dir/src/ImageProcessor.cpp.o
-/usr/bin/ranlib libimage_processor.a
