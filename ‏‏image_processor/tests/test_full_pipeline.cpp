@@ -13,15 +13,14 @@ TEST_CASE("Full RAW->DeBayer->ROI->Save image pipeline") {
         for (int x = 0; x < width; ++x)
             rawData[y * width + x] = ((y % 2 == 0 && x % 2 == 0) || (y % 2 == 1 && x % 2 == 1)) ? 0 : 255;
 
-    ImageBuffer input { rawData.data(), width, height, 1, ImageFormat::RAW_BAYER };
+    ImageBuffer input { rawData.data(), width, height, 1 };
     
     // קודם DeBayer על כל התמונה
-    ImageProcessor processor; // בלי ROI
+    ImageProcessor processor(ImageFormat::RAW_BAYER); // בלי ROI
     ImageBuffer debayered = processor.process(input); // RAW -> BGR
 
-    debayered.format = ImageFormat::RGB_DEBAYER;     
     ROI roi = {0, 0, width / 2, height};
-    ImageProcessor roiProcessor(roi);
+    ImageProcessor roiProcessor(ImageFormat::RGB_DEBAYER,roi);
     ImageBuffer output = roiProcessor.process(debayered);
 
     cv::Mat outMat(output.height, output.width, CV_8UC3, output.data);

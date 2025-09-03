@@ -9,10 +9,10 @@
 TEST_CASE("Luminance Extraction (5MP Bayer image with ROI)") {
     const int width = 2592, height = 1944;
     std::vector<unsigned char> bayer(width * height, 127);
-    ImageBuffer input{bayer.data(), width, height, 1, ImageFormat::LUMINANCE_EXTRACTION};
+    ImageBuffer input{bayer.data(), width, height, 1};
     ROI roi{796, 1000, 472, 944};
 
-    ImageProcessor proc(roi); // ROI passed via constructor
+    ImageProcessor proc(ImageFormat::LUMINANCE_EXTRACTION,roi); // ROI passed via constructor
 
     auto start = std::chrono::high_resolution_clock::now();
     auto out = proc.process(input); // process without extra parameters
@@ -29,9 +29,9 @@ TEST_CASE("Luminance Extraction (5MP Bayer image with ROI)") {
 TEST_CASE("Luminance Extraction (1000x1000, no ROI)") {
     const int width = 1000, height = 1000;
     std::vector<unsigned char> bayer(width * height, 127);
-    ImageBuffer input{bayer.data(), width, height, 1, ImageFormat::LUMINANCE_EXTRACTION};
+    ImageBuffer input{bayer.data(), width, height, 1};
 
-    ImageProcessor proc; // no ROI
+    ImageProcessor proc(ImageFormat::LUMINANCE_EXTRACTION); // no ROI
     auto start = std::chrono::high_resolution_clock::now();
     auto out = proc.process(input);
     auto end = std::chrono::high_resolution_clock::now();
@@ -47,11 +47,11 @@ TEST_CASE("Luminance Extraction (1000x1000, no ROI)") {
 TEST_CASE("Luminance Extraction (1000x1000, ROI covering all)") {
     const int width = 1000, height = 1000;
     std::vector<unsigned char> bayer(width * height, 127);
-    ImageBuffer input{bayer.data(), width, height, 1, ImageFormat::LUMINANCE_EXTRACTION};
+    ImageBuffer input{bayer.data(), width, height, 1};
 
     ROI roi{0, 0, 1000, 1000}; 
 
-    ImageProcessor proc(roi);
+    ImageProcessor proc(ImageFormat::LUMINANCE_EXTRACTION, roi);
 
     auto start = std::chrono::high_resolution_clock::now();
     auto out = proc.process(input);
@@ -68,9 +68,9 @@ TEST_CASE("Luminance Extraction (1000x1000, ROI covering all)") {
 TEST_CASE("Luminance Extraction (5MP Bayer image, no ROI)") {
     const int width = 2592, height = 1944;
     std::vector<unsigned char> bayer(width * height, 127);
-    ImageBuffer input{bayer.data(), width, height, 1, ImageFormat::LUMINANCE_EXTRACTION};
+    ImageBuffer input{bayer.data(), width, height, 1};
 
-    ImageProcessor proc; // no ROI
+    ImageProcessor proc(ImageFormat::LUMINANCE_EXTRACTION); // no ROI
 
     auto start = std::chrono::high_resolution_clock::now();
     auto out = proc.process(input);
@@ -86,9 +86,9 @@ TEST_CASE("Luminance Extraction (5MP Bayer image, no ROI)") {
 
 TEST_CASE("Luminance Extraction: Bayer BGGR to L channel") {
     unsigned char bayer[4] = {10, 20, 30, 40};
-    ImageBuffer input{bayer, 2, 2, 1, ImageFormat::LUMINANCE_EXTRACTION};
+    ImageBuffer input{bayer, 2, 2, 1};
 
-    ImageProcessor proc; // no ROI
+    ImageProcessor proc(ImageFormat::LUMINANCE_EXTRACTION); // no ROI
 
     auto start = std::chrono::high_resolution_clock::now();
     auto out = proc.process(input);
@@ -100,5 +100,39 @@ TEST_CASE("Luminance Extraction: Bayer BGGR to L channel") {
     CHECK(out.width == 2);
     CHECK(out.height == 2);
     CHECK(out.channels == 1);
-    CHECK(out.format == ImageFormat::LUMINANCE_EXTRACTION);
 }
+
+TEST_CASE("Luminance Extraction - 100 frames average processing time (with and without ROI)") {
+    const int width = 1000;
+    const int height = 1000;
+    const int numFrames = 100;
+
+    std::vector<unsigned char> bayer(width * height, 127);
+    ImageBuffer input{bayer.data(), width, height, 1};
+
+    ROI roi{200, 200, 600, 600};
+
+   
+    ImageProcessor procWithROI(ImageFormat::LUMINANCE_EXTRACTION, roi);
+    long long totalTimeROI = 0;
+    for (int i = 0; i < numFrames; ++i) {
+        auto start = std::chrono::high_resolution_clock::now();
+        ImageBuffer out = procWithROI.process(input);
+        auto end = std::chrono::high_resolution_clock::now();
+        totalTimeROI += std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
+    }
+    double avgTimeROI = static_cast<double>(totalTimeROI) / numFrames;
+    std::cout << "Average Luminance Extraction processing time with ROI: " << avgTimeROI << " ms" << std::endl;
+
+    ImageProcessor procNoROI(ImageFormat::LUMINANCE_EXTRACTION);
+    long long totalTimeNoROI = 0;
+    for (int i = 0; i < numFrames; ++i) {
+        auto start = std::chrono::high_resolution_clock::now();
+        ImageBuffer out = procNoROI.process(input);
+        auto end = std::chrono::high_resolution_clock::now();
+        totalTimeNoROI += std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
+    }
+    double avgTimeNoROI = static_cast<double>(totalTimeNoROI) / numFrames;
+    std::cout << "Average Luminance Extraction processing time without ROI: " << avgTimeNoROI << " ms" << std::endl;
+}
+

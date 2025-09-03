@@ -9,8 +9,8 @@
 TEST_CASE("Single Channel 5MP image without ROI") {
     int width = 2592, height = 1944, channels = 1;
     std::vector<unsigned char> data(width * height * channels, 127);
-    ImageBuffer img{data.data(), width, height, channels, ImageFormat::SINGLE_CHANNEL};
-    ImageProcessor processor; // no ROI
+    ImageBuffer img{data.data(), width, height, channels};
+    ImageProcessor processor(ImageFormat::SINGLE_CHANNEL); // no ROI
 
     auto start = std::chrono::high_resolution_clock::now();
     ImageBuffer out = processor.process(img);
@@ -29,9 +29,9 @@ TEST_CASE("Single Channel 5MP image without ROI") {
 TEST_CASE("Single Channel 5MP image with ROI") {
     int width = 2592, height = 1944, channels = 1;
     std::vector<unsigned char> data(width * height * channels, 127);
-    ImageBuffer img{data.data(), width, height, channels, ImageFormat::SINGLE_CHANNEL};
+    ImageBuffer img{data.data(), width, height, channels};
     ROI roi{796, 900, 472, 900};
-    ImageProcessor processor(roi);
+    ImageProcessor processor(ImageFormat::SINGLE_CHANNEL, roi);
 
     auto start = std::chrono::high_resolution_clock::now();
     ImageBuffer out = processor.process(img);
@@ -53,9 +53,9 @@ TEST_CASE("Single Channel small image with ROI - correct crop") {
     unsigned char* data = new unsigned char[width * height * channels];
     for (int i = 0; i < width * height * channels; ++i) data[i] = static_cast<unsigned char>(i % 256);
 
-    ImageBuffer img{data, width, height, channels, ImageFormat::SINGLE_CHANNEL};
+    ImageBuffer img{data, width, height, channels};
     ROI roi{4, 4, 3, 3};
-    ImageProcessor processor(roi);
+    ImageProcessor processor(ImageFormat::SINGLE_CHANNEL, roi);
     ImageBuffer out = processor.process(img);
 
     CHECK(out.width == roi.width);
@@ -84,8 +84,8 @@ TEST_CASE("Single Channel small image without ROI - passthrough (adapted)") {
     unsigned char* data = new unsigned char[width * height * channels];
     for (int i = 0; i < width * height * channels; ++i) data[i] = static_cast<unsigned char>(i % 256);
 
-    ImageBuffer img{data, width, height, channels, ImageFormat::SINGLE_CHANNEL};
-    ImageProcessor processor; // no ROI
+    ImageBuffer img{data, width, height, channels};
+    ImageProcessor processor(ImageFormat::SINGLE_CHANNEL); // no ROI
     ImageBuffer out = processor.process(img);
 
     CHECK(out.width == width);
@@ -110,8 +110,8 @@ TEST_CASE("Single Channel small image without ROI - passthrough (adapted)") {
 // EDGE CASES
 TEST_CASE("Single Channel 1x1 image") {
     unsigned char data[1] = {123};
-    ImageBuffer img{data, 1, 1, 1, ImageFormat::SINGLE_CHANNEL};
-    ImageProcessor processor;
+    ImageBuffer img{data, 1, 1, 1};
+    ImageProcessor processor(ImageFormat::SINGLE_CHANNEL);
     ImageBuffer out = processor.process(img);
 
     CHECK(out.width == 1);
@@ -123,15 +123,15 @@ TEST_CASE("Single Channel 1x1 image") {
 }
 
 TEST_CASE("Single Channel null data throws") {
-    ImageBuffer img{nullptr, 2, 2, 1, ImageFormat::SINGLE_CHANNEL};
-    ImageProcessor processor;
+    ImageBuffer img{nullptr, 2, 2, 1};
+    ImageProcessor processor(ImageFormat::SINGLE_CHANNEL);
     CHECK_THROWS_AS(processor.process(img), std::runtime_error);
 }
 
 TEST_CASE("Single Channel extraction - non-BGGR pattern (robustness)") {
     unsigned char data[4] = {1, 2, 3, 4};
-    ImageBuffer img{data, 2, 2, 1, ImageFormat::SINGLE_CHANNEL};
-    ImageProcessor processor;
+    ImageBuffer img{data, 2, 2, 1};
+    ImageProcessor processor(ImageFormat::SINGLE_CHANNEL);
     ImageBuffer out = processor.process(img);
 
     CHECK(out.data[0] == 0);
@@ -144,8 +144,8 @@ TEST_CASE("Single Channel extraction - non-BGGR pattern (robustness)") {
 
 TEST_CASE("Single Channel extraction - all zeros") {
     unsigned char data[4] = {0, 0, 0, 0};
-    ImageBuffer img{data, 2, 2, 1, ImageFormat::SINGLE_CHANNEL};
-    ImageProcessor processor;
+    ImageBuffer img{data, 2, 2, 1};
+    ImageProcessor processor(ImageFormat::SINGLE_CHANNEL);
     ImageBuffer out = processor.process(img);
 
     for (int i = 0; i < 4; ++i) CHECK(out.data[i] == 0);
@@ -155,8 +155,8 @@ TEST_CASE("Single Channel extraction - all zeros") {
 
 TEST_CASE("Single Channel extraction - max value input") {
     unsigned char data[4] = {255, 255, 255, 255};
-    ImageBuffer img{data, 2, 2, 1, ImageFormat::SINGLE_CHANNEL};
-    ImageProcessor processor;
+    ImageBuffer img{data, 2, 2, 1};
+    ImageProcessor processor(ImageFormat::SINGLE_CHANNEL);
     ImageBuffer out = processor.process(img);
 
     CHECK(out.data[0] == 0);
@@ -166,3 +166,41 @@ TEST_CASE("Single Channel extraction - max value input") {
 
     delete[] out.data;
 }
+
+TEST_CASE("Single Channel - 100 frames average processing time (with and without ROI)") {
+    const int width = 512;
+    const int height = 512;
+    const int channels = 1;
+    const int numFrames = 100;
+
+    std::vector<unsigned char> data(width * height * channels, 128);
+    ImageBuffer input{data.data(), width, height, channels};
+
+    
+    ROI roi{128, 128, 256, 256};
+
+    ImageProcessor procWithROI(ImageFormat::SINGLE_CHANNEL, roi);
+    long long totalTimeROI = 0;
+    for (int i = 0; i < numFrames; ++i) {
+        auto start = std::chrono::high_resolution_clock::now();
+        ImageBuffer out = procWithROI.process(input);
+        auto end = std::chrono::high_resolution_clock::now();
+        totalTimeROI += std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
+        delete[] out.data; 
+    }
+    double avgTimeROI = static_cast<double>(totalTimeROI) / numFrames;
+    std::cout << "Average SINGLE_CHANNEL processing time with ROI: " << avgTimeROI << " ms" << std::endl;
+
+    ImageProcessor procNoROI(ImageFormat::SINGLE_CHANNEL);
+    long long totalTimeNoROI = 0;
+    for (int i = 0; i < numFrames; ++i) {
+        auto start = std::chrono::high_resolution_clock::now();
+        ImageBuffer out = procNoROI.process(input);
+        auto end = std::chrono::high_resolution_clock::now();
+        totalTimeNoROI += std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
+        delete[] out.data; 
+    }
+    double avgTimeNoROI = static_cast<double>(totalTimeNoROI) / numFrames;
+    std::cout << "Average SINGLE_CHANNEL processing time without ROI: " << avgTimeNoROI << " ms" << std::endl;
+}
+

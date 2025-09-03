@@ -10,11 +10,11 @@ TEST_CASE("RAW with ROI - output is correct cropped region") {
     unsigned char* data = new unsigned char[width * height * channels];
     for (int i = 0; i < width * height * channels; ++i) data[i] = static_cast<unsigned char>(i % 256);
 
-    ImageBuffer img{data, width, height, channels, ImageFormat::RAW_BAYER};
+    ImageBuffer img{data, width, height, channels};
     
     // Define ROI (left, width, top, height)
     ROI roi{4, 8, 3, 7};
-    ImageProcessor processor(roi); // ROI passed via constructor
+    ImageProcessor processor(ImageFormat::RAW_BAYER,roi); // ROI passed via constructor
 
     ImageBuffer out = processor.process(img);
 
@@ -40,9 +40,9 @@ TEST_CASE("RAW passthrough - output equals input when no ROI and no processing")
     unsigned char* data = new unsigned char[width * height * channels];
     for (int i = 0; i < width * height * channels; ++i) data[i] = static_cast<unsigned char>(i % 256);
 
-    ImageBuffer img{data, width, height, channels, ImageFormat::RAW_BAYER};
+    ImageBuffer img{data, width, height, channels};
 
-    ImageProcessor processor; // no ROI
+    ImageProcessor processor(ImageFormat::RAW_BAYER); // no ROI
     ImageBuffer out = processor.process(img);
 
     CHECK(out.width == width);
@@ -61,8 +61,8 @@ TEST_CASE("RAW input with channels != 1 throws") {
     int width = 8, height = 8, channels = 3;
     unsigned char* data = new unsigned char[width * height * channels];
 
-    ImageBuffer img{data, width, height, channels, ImageFormat::RAW_BAYER};
-    ImageProcessor processor; // no ROI
+    ImageBuffer img{data, width, height, channels};
+    ImageProcessor processor(ImageFormat::RAW_BAYER); // no ROI
 
     CHECK_THROWS_AS(processor.process(img), std::runtime_error);
 
@@ -75,10 +75,10 @@ TEST_CASE("RAW 5MP image, ROI vs no ROI performance") {
     std::vector<unsigned char> data(size);
     for (size_t i = 0; i < size; ++i) data[i] = static_cast<unsigned char>(i % 256);
 
-    ImageBuffer img{data.data(), width, height, channels, ImageFormat::RAW_BAYER};
+    ImageBuffer img{data.data(), width, height, channels,};
 
     // No ROI
-    ImageProcessor proc_no_roi;
+    ImageProcessor proc_no_roi(ImageFormat::RAW_BAYER);
     auto t1 = std::chrono::high_resolution_clock::now();
     ImageBuffer out1 = proc_no_roi.process(img);
     auto t2 = std::chrono::high_resolution_clock::now();
@@ -86,7 +86,7 @@ TEST_CASE("RAW 5MP image, ROI vs no ROI performance") {
 
     // With ROI (center crop 1000x1000)
     ROI roi{(width-1000)/2, (height-1000)/2, 1000, 1000};
-    ImageProcessor proc_with_roi(roi);
+    ImageProcessor proc_with_roi(ImageFormat::RAW_BAYER,roi);
 
     auto t3 = std::chrono::high_resolution_clock::now();
     ImageBuffer out2 = proc_with_roi.process(img);
@@ -100,4 +100,42 @@ TEST_CASE("RAW 5MP image, ROI vs no ROI performance") {
     CHECK(out1.height == height);
     CHECK(out2.width == 1000);
     CHECK(out2.height == 1000);
+}
+
+TEST_CASE("RAW Bayer - 100 frames average processing time (with and without ROI)") {
+    const int width = 512;
+    const int height = 512;
+    const int channels = 1;
+    const int numFrames = 100;
+
+    std::vector<unsigned char> data(width * height * channels, 128);
+    ImageBuffer input{data.data(), width, height, channels};
+
+    // ROI
+    ROI roi{128, 128, 256, 256};
+
+    ImageProcessor procWithROI(ImageFormat::RAW_BAYER, roi);
+    long long totalTimeROI = 0;
+    for (int i = 0; i < numFrames; ++i) {
+        auto start = std::chrono::high_resolution_clock::now();
+        ImageBuffer out = procWithROI.process(input);
+        auto end = std::chrono::high_resolution_clock::now();
+        totalTimeROI += std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
+        delete[] out.data; 
+    }
+    double avgTimeROI = static_cast<double>(totalTimeROI) / numFrames;
+    std::cout << "Average RAW_BAYER processing time with ROI: " << avgTimeROI << " ms" << std::endl;
+
+
+    ImageProcessor procNoROI(ImageFormat::RAW_BAYER);
+    long long totalTimeNoROI = 0;
+    for (int i = 0; i < numFrames; ++i) {
+        auto start = std::chrono::high_resolution_clock::now();
+        ImageBuffer out = procNoROI.process(input);
+        auto end = std::chrono::high_resolution_clock::now();
+        totalTimeNoROI += std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
+        delete[] out.data; 
+    }
+    double avgTimeNoROI = static_cast<double>(totalTimeNoROI) / numFrames;
+    std::cout << "Average RAW_BAYER processing time without ROI: " << avgTimeNoROI << " ms" << std::endl;
 }

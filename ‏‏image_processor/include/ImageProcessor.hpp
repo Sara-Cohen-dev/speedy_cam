@@ -30,7 +30,6 @@ struct ImageBuffer {
     int width;
     int height;
     int channels;
-    ImageFormat format;
 };
 
 struct ROI {    
@@ -44,8 +43,8 @@ class ImageProcessor {
 
 public:
 
-    ImageProcessor( const std::optional<ROI>& roi = std::nullopt)
-        : roi_(roi) {}
+    ImageProcessor( ImageFormat format, const std::optional<ROI>& roi = std::nullopt)
+        : format_(format), roi_(roi) {}
 
      // Overloads
     ImageBuffer process(const ImageBuffer& input) {
@@ -59,26 +58,31 @@ public:
     ImageBuffer process(const ImageBuffer& input, DeBayerAlgorithm algo) {
         return processInternal(input, ColorFormat::BGR, algo);
     }
+
+    void setFormat(ImageFormat format) {
+        format_ = format;
+    }
       
     
 private:
 
+    ImageFormat format_;
     std::optional<ROI> roi_;
     cv::Mat mat_; 
 
     ImageBuffer processInternal(const ImageBuffer& input, ColorFormat colorFormat = ColorFormat::BGR, DeBayerAlgorithm algo = DeBayerAlgorithm::Fast);
 
     // apply ROI to the input Mat
-    cv::Mat applyROI(const cv::Mat& mat);
+    cv::Mat applyROI();
     //convert from Mat to ImageBuffer
-    ImageBuffer matToBuffer(const cv::Mat& mat, ImageFormat fmt = ImageFormat::RAW_BAYER);
+    ImageBuffer matToBuffer(cv::Mat mat);
 
     // processing functions
-    ImageBuffer processRAW(const cv::Mat& mat);
-    ImageBuffer processDeBayer(const cv::Mat& mat, DeBayerAlgorithm algo);
-    ImageBuffer processSingleChannel(const cv::Mat& mat);
-    ImageBuffer processColorConversion(const cv::Mat& mat, ColorFormat format);
-    ImageBuffer processLuminance(const cv::Mat& mat);
-    ImageBuffer processWhiteBalance(const cv::Mat& mat);
+    ImageBuffer processRAW();
+    ImageBuffer processDeBayer(DeBayerAlgorithm algo);
+    ImageBuffer processSingleChannel();
+    ImageBuffer processColorConversion(ColorFormat format);
+    ImageBuffer processLuminance();
+    ImageBuffer processWhiteBalance();
 
 };
