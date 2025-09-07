@@ -73,7 +73,7 @@ int ov5647_set_cropping(ov5647_mode_t mode)
 }
 
 
-static int ov5647_is_valid_resolution(width, height)
+static int ov5647_is_valid_resolution(uint16_t width, uint16_t height)
 {
     for (int i = 0; i < 6; i++)
     {
