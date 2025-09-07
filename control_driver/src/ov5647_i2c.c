@@ -5,17 +5,17 @@
 #include <sys/ioctl.h>
 #include <linux/i2c-dev.h>
 #include <stdio.h>
-#include "i2c_ov5647.h"
-//include <asm-generic/fcntl.h>
+#include "ov5647_i2c.h"
+
 
 static int fd = -1;
 
- int i2c_open_dev(const char *devnode, uint8_t addr)
+ int ov5647_i2c_open()
 {
-    if (addr < 0x03 || addr > 0x77)
+    if (OV5647_ADDR < 0x03 || OV5647_ADDR > 0x77)
         return -EINVAL;
 
-    int local_fd = open(devnode, O_RDWR /*| O_CLOEXEC*/); // open the file to read and to write
+    int local_fd = open(I2C_DEV_NODE, O_RDWR ); 
 
     if (local_fd < 0)
     {
@@ -24,7 +24,7 @@ static int fd = -1;
          return -err;
     }
 
-    if (ioctl(local_fd, I2C_SLAVE, addr) < 0)
+    if (ioctl(local_fd, I2C_SLAVE, OV5647_ADDR) < 0)
     {
         int err=errno;
         perror("I2C_SLAVE");
@@ -36,18 +36,18 @@ static int fd = -1;
     return 0;
 }
 
- int i2c_close_dev()
+ int ov5647_i2c_close()
 {
     if (fd >= 0)
     {
-        int r = close(fd);
+        int rc = close(fd);
         fd = -1;
-        if (r < 0)
+        if (rc < 0)
             return -errno;
     }
     return 0;
 }
- int cam_i2c_write_reg(uint16_t reg, uint8_t val)
+ int ov5647_i2c_write_reg(uint16_t reg, uint8_t val)
 {
     if (fd < 0)
         return -ENODEV; //error connect to the device
@@ -67,7 +67,7 @@ static int fd = -1;
     return 0;
 }
 
- int cam_i2c_read_reg(uint16_t reg, uint8_t *val)
+ int ov5647_i2c_read_reg(uint16_t reg, uint8_t *val)
 {
     if (fd < 0)
         return -ENODEV; 
