@@ -1,168 +1,245 @@
 #include "ImageProcessor.hpp"
 #include <opencv2/xphoto.hpp>
 #include <stdexcept>
+#include <cstring>
+#include <cstdint>
+#include <vector>
+#include <iostream>
+#include <algorithm>
 
 // Overloads
-ImageBuffer ImageProcessor::process(const ImageBuffer& input) {
+OutputBuffer ImageProcessor::process(const InputBuffer& input) {
     return processInternal(input, ColorFormat::BGR, DeBayerAlgorithm::Fast);
 }
 
-ImageBuffer ImageProcessor::process(const ImageBuffer& input, ColorFormat format) {
+OutputBuffer ImageProcessor::process(const InputBuffer& input, ColorFormat format) {
+    CV_Assert(format_ == ImageFormat::COLOR_CONVERSION);
     return processInternal(input, format, DeBayerAlgorithm::Fast);
 }
 
-ImageBuffer ImageProcessor::process(const ImageBuffer& input, DeBayerAlgorithm algo) {
+OutputBuffer ImageProcessor::process(const InputBuffer& input, DeBayerAlgorithm algo) {
+    CV_Assert(format_ == ImageFormat::RGB_DEBAYER);
     return processInternal(input, ColorFormat::BGR, algo);
 }
 
-ImageBuffer ImageProcessor::processInternal(const ImageBuffer& input, ColorFormat colorFormat, DeBayerAlgorithm debayerAlgorithm) {
-    // Input validation
-    if (!input.data || input.width <= 0 || input.height <= 0 || input.channels <= 0) {
+OutputBuffer ImageProcessor::process(const InputBuffer& input, ColorChannel channel) {
+    CV_Assert(format_ == ImageFormat::SINGLE_CHANNEL);
+    return processInternal(input, ColorFormat::BGR, DeBayerAlgorithm::Fast, channel);
+}
+
+// Main processing function
+OutputBuffer ImageProcessor::processInternal(const InputBuffer& input,
+                                             ColorFormat colorFormat,
+                                             DeBayerAlgorithm debayerAlgorithm,
+                                             ColorChannel channel) {
+
+    if (input.data.empty() || input.width <= 0 || input.height <= 0) {
         throw std::runtime_error("Invalid input buffer!");
     }
 
-    // first convert to internal Mat
-    mat_ = cv::Mat(
-        input.height,
-        input.width,
-        (input.channels == 1 ? CV_8UC1 : CV_8UC3),
-        input.data);
+    // Convert RAW 10-bit -> 16-bit
+    auto pixels16 = unpack10to16(input.data.data(), input.data.size(), input.width, input.height, true);
 
-    // apply ROI (crop) 
-    mat_=applyROI();
-    mat_ = mat_.isContinuous() ? mat_ : mat_.clone();
+    //  Create Mat
+    cv::Mat mat(input.height, input.width, CV_16UC1);
+    std::memcpy(mat.data, pixels16.data(), input.width * input.height * sizeof(uint16_t));
+    mat_ = mat;
 
+    //  Apply ROI
+    mat_ = applyROI();
+    if(mat_.type() != CV_16UC1) {
+    cv::Mat temp;
+    mat_.convertTo(temp, CV_16UC1);
+    mat_ = temp;
+    }
+
+    mat_ = (mat_.isContinuous() ? mat_ : mat_.clone());
+    
+    //  Process based on format
+    OutputBuffer out;
     switch (format_) {
-        case ImageFormat::RAW_BAYER: return processRAW();
-        case ImageFormat::RGB_DEBAYER: return processDeBayer(debayerAlgorithm);
-        case ImageFormat::SINGLE_CHANNEL: return processSingleChannel();
-        case ImageFormat::COLOR_CONVERSION: return processColorConversion(colorFormat);
-        case ImageFormat::LUMINANCE_EXTRACTION: return processLuminance();
-        case ImageFormat::WHITE_BALANCE: return processWhiteBalance();
+        case ImageFormat::RAW_BAYER:            
+            return processRAW(); 
+        case ImageFormat::RGB_DEBAYER:          
+            return processDeBayer(debayerAlgorithm); 
+        case ImageFormat::SINGLE_CHANNEL:       
+            return processSingleChannel(channel); 
+        case ImageFormat::COLOR_CONVERSION:     
+            return processColorConversion(colorFormat); 
+        case ImageFormat::LUMINANCE_EXTRACTION: 
+            return processLuminance(); 
+        case ImageFormat::WHITE_BALANCE:        
+            return processWhiteBalance(); 
     }
+
+    throw std::runtime_error("Unsupported format!");
 }
 
-// ROI handling -throw std::runtime_error
+// Apply ROI
 cv::Mat ImageProcessor::applyROI() {
-        if (!roi_) {
-            return mat_; // no ROI defined
-        }
-
-        ROI r = *roi_;
-
-        // validate ROI boundaries
-        if (r.left < 0 || r.top < 0 ||
-            r.left + r.width > mat_.cols ||
-            r.top + r.height > mat_.rows) {
-            throw std::runtime_error("ROI out of bounds!");
-        }
-
-        // Define a rectangle (ROI) starting at (left, top) with specified width and height
-        cv::Rect rect(r.left, r.top, r.width, r.height);
-        return mat_(rect);
+    if (!roi_) return mat_;
+    ROI r = *roi_;
+    if (r.left < 0 || r.top < 0 ||
+        r.left + r.width > mat_.cols ||
+        r.top + r.height > mat_.rows) {
+        throw std::runtime_error("ROI out of bounds!");
+    }
+    cv::Rect rect(r.left, r.top, r.width, r.height);
+    return mat_(rect);
 }
 
-ImageBuffer ImageProcessor::matToBuffer(cv::Mat mat) {
-    ImageBuffer out;
-    out.width = mat.cols;
-    out.height = mat.rows;
-    out.channels = mat.channels();
-    size_t rowSize = out.width * out.channels;
-    size_t dataSize = rowSize * out.height;
-    out.data = new unsigned char[dataSize];
-    for (int y = 0; y < out.height; ++y) {
-        const unsigned char* srcPtr = mat.ptr<unsigned char>(y);
-        std::memcpy(out.data + y * rowSize, srcPtr, rowSize);
+// 10-bit -> 16-bit unpack
+std::vector<uint16_t> ImageProcessor::unpack10to16(
+    const uint8_t* in,
+    size_t lenBytes,
+    int width,
+    int height,
+    bool scaleToFull16bit)
+{
+    size_t pixelCount = width * height;
+    std::vector<uint16_t> out(pixelCount, 0);
+
+    auto scale10to16 = [](uint16_t val) -> uint16_t {
+        return static_cast<uint16_t>((static_cast<uint32_t>(val) * 65535u + 511) / 1023u);
+    };
+
+    size_t inPos = 0;
+    size_t outPos = 0;
+
+    while (outPos < pixelCount && inPos < lenBytes) {
+        uint32_t buf = 0;
+        int bytesLeft = std::min<size_t>(4, lenBytes - inPos);
+        for (int i = 0; i < bytesLeft; ++i) {
+            buf |= static_cast<uint32_t>(in[inPos + i]) << (8 * i);
+        }
+
+        for (int shift = 0; shift + 10 <= bytesLeft * 8 && outPos < pixelCount; shift += 10) {
+            uint16_t pix = static_cast<uint16_t>((buf >> shift) & 0x3FF);
+            if (scaleToFull16bit) pix = scale10to16(pix);
+            out[outPos++] = pix;
+        }
+
+        inPos += bytesLeft;
     }
+
     return out;
 }
 
-//throw std::runtime_error
-ImageBuffer ImageProcessor::processRAW() {
-        // RAW_BAYER must have channels == 1
-    if (mat_.channels() != 1) {
-        throw std::runtime_error("RAW_BAYER must have channels == 1");
-    }
+// Mat → Buffer
+OutputBuffer ImageProcessor::matToBuffer(const cv::Mat& mat) {
+    CV_Assert(mat.isContinuous());
+
+    OutputBuffer out;
+    out.width    = mat.cols;
+    out.height   = mat.rows;
+    out.channels = mat.channels();
+
+    out.data.resize(mat.total() * out.channels);
+    std::memcpy(out.data.data(), mat.data, out.data.size() * sizeof(uint16_t));
+    return out;
+}
+
+// Process RAW image
+OutputBuffer ImageProcessor::processRAW() {
     return matToBuffer(mat_);
 }
 
-ImageBuffer ImageProcessor::processDeBayer(DeBayerAlgorithm deBayerAlgorithm) {
-    cv::Mat rgb;
-    switch (deBayerAlgorithm) {
-        case DeBayerAlgorithm::Fast:
-            cv::cvtColor(mat_, rgb, cv::COLOR_BayerBG2BGR);
-            break;
-        case DeBayerAlgorithm::Advanced:
-            cv::demosaicing(mat_, rgb, cv::COLOR_BayerBGGR2BGR);
-            break;
-    }
+// DeBayer
+OutputBuffer ImageProcessor::processDeBayer(DeBayerAlgorithm algo) {
+    CV_Assert(mat_.channels() == 1);
+    cv::Mat rgb(mat_.size(), CV_16UC3);
+
+    if (algo == DeBayerAlgorithm::Fast)
+        cv::demosaicing(mat_, rgb, cv::COLOR_BayerBG2BGR);
+    else
+        cv::demosaicing(mat_, rgb, cv::COLOR_BayerBG2BGR_EA);
 
     return matToBuffer(rgb);
 }
 
-ImageBuffer ImageProcessor::processSingleChannel() {
+// Single channel extraction
+OutputBuffer ImageProcessor::processSingleChannel(ColorChannel channel) {
     CV_Assert(mat_.channels() == 1);
-    cv::Mat green = cv::Mat::zeros(mat_.size(), CV_8UC1);
+
+    cv::Mat outMat(mat_.rows, mat_.cols, CV_16UC1, cv::Scalar(0));
 
     for (int y = 0; y < mat_.rows; ++y) {
-        int startX = (y % 2 == 0) ? 1 : 0;
-        const uchar* srcRow = mat_.ptr<uchar>(y);
-        uchar* dstRow = green.ptr<uchar>(y);
-        for (int x = startX; x < mat_.cols; x += 2) {
-            dstRow[x] = srcRow[x]; 
+        const uint16_t* src = mat_.ptr<uint16_t>(y);
+        uint16_t* dst       = outMat.ptr<uint16_t>(y);
+
+        for (int x = 0; x < mat_.cols; ++x) {
+            bool pickPixel = false;
+
+            switch(channel) {
+                case ColorChannel::RED:   pickPixel = (y % 2 == 1 && x % 2 == 1); break;
+                case ColorChannel::GREEN: pickPixel = (y % 2 == 0 && x % 2 == 1) || (y % 2 == 1 && x % 2 == 0); break;
+                case ColorChannel::BLUE:  pickPixel = (y % 2 == 0 && x % 2 == 0); break;
+            }
+
+            dst[x] = 0;             
+            if(pickPixel)
+              dst[x] = src[x];
+
         }
-    }
-
-    return matToBuffer(green);
-}
-
-
-int toCvCode(ColorFormat fmt) {
-    switch (fmt) {
-        case ColorFormat::BGR:  return -1; // no conversion
-        case ColorFormat::YUV:  return cv::COLOR_BGR2YUV;
-        case ColorFormat::Luv:  return cv::COLOR_BGR2Luv;
-        case ColorFormat::Lab:  return cv::COLOR_BGR2Lab;
-        case ColorFormat::Gray: return cv::COLOR_BGR2GRAY;
-    }
-    return -1;
-}
-
-ImageBuffer ImageProcessor::processColorConversion(ColorFormat format) {
-    cv::Mat bgr;
-    cv::cvtColor(mat_, bgr, cv::COLOR_BayerBG2BGR);
-    
-
-    int code = toCvCode(format);
-    cv::Mat outMat;
-    if (code == -1){
-      outMat = bgr;
-    }
-    else {
-        cv::cvtColor(bgr, outMat, code);
     }
 
     return matToBuffer(outMat);
 }
 
-ImageBuffer ImageProcessor::processLuminance() {
-    cv::Mat bgr;
-    cv::cvtColor(mat_, bgr, cv::COLOR_BayerBG2BGR);
+// Color conversion
+OutputBuffer ImageProcessor::processColorConversion(ColorFormat fmt) {
+    cv::Mat temp16;
+
+    switch(fmt) {
+        case ColorFormat::YUV: {
+            cv::Mat tempBGR;
+            cv::demosaicing(mat_, tempBGR, cv::COLOR_BayerBG2BGR);
+            cv::cvtColor(tempBGR, temp16, cv::COLOR_BGR2YUV);
+            break;
+        }
+        case ColorFormat::Gray:
+            temp16.create(mat_.size(), CV_16UC1);  
+            cv::demosaicing(mat_, temp16, cv::COLOR_BayerBG2GRAY);
+            break;
+        case ColorFormat::BGR:
+        default:
+            temp16.create(mat_.size(), CV_16UC3);
+            cv::demosaicing(mat_, temp16, cv::COLOR_BayerBG2BGR);
+            break;
+    }
+
+    return matToBuffer(temp16);
+}
+
+// Luminance extraction
+OutputBuffer ImageProcessor::processLuminance() {
+    cv::Mat bgr(mat_.size(), CV_16UC3);
+    cv::demosaicing(mat_, bgr, cv::COLOR_BayerBG2BGR);
     cv::Mat lab;
-    cv::cvtColor(bgr, lab, cv::COLOR_BGR2Lab);
-    std::vector<cv::Mat> lab_channels;
-    cv::split(lab, lab_channels);
-    return matToBuffer(lab_channels[0]);
+    bgr.convertTo(lab, CV_32F);
+    cv::cvtColor(lab, lab, cv::COLOR_BGR2Lab);
+    std::vector<cv::Mat> lab_ch;
+    cv::split(lab, lab_ch);
+    cv::Mat lum16;
+    lab_ch[0].convertTo(lum16, CV_16UC1);
+    return matToBuffer(lum16);
 }
 
-ImageBuffer ImageProcessor::processWhiteBalance() {
-    // Convert Bayer to BGR
-    cv::Mat bgr;
-    cv::cvtColor(mat_, bgr, cv::COLOR_BayerBG2BGR);
-    // Apply simple white balance using OpenCV xphoto
-    cv::Mat wb;
+// White balance
+OutputBuffer ImageProcessor::processWhiteBalance() {
+    CV_Assert(mat_.channels() == 1);
+    cv::Mat bgr(mat_.size(), CV_16UC3);
+    cv::demosaicing(mat_, bgr, cv::COLOR_BayerBG2BGR);
+
+    cv::Mat bgr32f;
+    bgr.convertTo(bgr32f, CV_32F);
+
+    cv::Mat wb32f;
     cv::Ptr<cv::xphoto::SimpleWB> wbAlg = cv::xphoto::createSimpleWB();
-    wbAlg->balanceWhite(bgr, wb);
-    return matToBuffer(wb);
-}
+    wbAlg->balanceWhite(bgr32f, wb32f);
 
+    cv::Mat wb16u;
+    wb32f.convertTo(wb16u, CV_16U);
+
+    return matToBuffer(wb16u);
+}

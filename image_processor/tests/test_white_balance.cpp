@@ -1,154 +1,164 @@
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 #include "doctest.h"
-#include "../include/ImageProcessor.hpp"
+#include "ImageProcessor.hpp"
+#include "ImageTypes.hpp"  
+#include "testUtils.hpp"  
 #include <vector>
 #include <chrono>
 #include <iostream>
+#include <optional>
 
+// 5MP image with ROI
 TEST_CASE("White Balance - 5MP Bayer image (2592x1944) with ROI") {
     const int width = 2592, height = 1944;
-    std::vector<unsigned char> bayer(width * height, 127);
-    ImageBuffer input{bayer.data(), width, height, 1};
+    auto bayer = create10bitBayerPattern(width, height, 512);
+    InputBuffer input{bayer, width, height, 1};
 
-    ROI roi{796, 472, 1000, 1000}; // left, top, width, height
+    ROI roi{796, 472, 1000, 1000};
     ImageProcessor proc(ImageFormat::WHITE_BALANCE, roi);
 
     auto start = std::chrono::high_resolution_clock::now();
-    auto out = proc.process(input);
+    OutputBuffer out = proc.process(input);
     auto end = std::chrono::high_resolution_clock::now();
 
-    auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
-    std::cout << "White Balance (5MP, ROI) processing time: " << ms << " ms" << std::endl;
+    std::cout << "White Balance (5MP, ROI) processing time: "
+              << std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count()
+              << " ms\n";
 
-    CHECK(out.width == 1000);
-    CHECK(out.height == 1000);
+    CHECK(out.width == roi.width);
+    CHECK(out.height == roi.height);
     CHECK(out.channels == 3);
 }
 
+// 5MP image no ROI
 TEST_CASE("White Balance - 5MP Bayer image (2592x1944) no ROI") {
     const int width = 2592, height = 1944;
-    std::vector<unsigned char> bayer(width * height, 127);
-    ImageBuffer input{bayer.data(), width, height, 1};
-
-    ImageProcessor proc(ImageFormat::WHITE_BALANCE); // no ROI
-
-    auto start = std::chrono::high_resolution_clock::now();
-    auto out = proc.process(input);
-    auto end = std::chrono::high_resolution_clock::now();
-
-    auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
-    std::cout << "White Balance (5MP, no ROI) processing time: " << ms << " ms" << std::endl;
-
-    CHECK(out.width == width);
-    CHECK(out.height == height);
-    CHECK(out.channels == 3);
-}
-
-TEST_CASE("White Balance - 1000x1000 Bayer image (no ROI)") {
-    const int width = 1000, height = 1000;
-    std::vector<unsigned char> bayer(width * height, 127);
-    ImageBuffer input{bayer.data(), width, height, 1};
+    auto bayer = create10bitBayerPattern(width, height, 512);
+    InputBuffer input{bayer, width, height, 1};
 
     ImageProcessor proc(ImageFormat::WHITE_BALANCE);
 
     auto start = std::chrono::high_resolution_clock::now();
-    auto out = proc.process(input);
+    OutputBuffer out = proc.process(input);
     auto end = std::chrono::high_resolution_clock::now();
 
-    auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
-    std::cout << "White Balance (1000x1000, no ROI) processing time: " << ms << " ms" << std::endl;
+    std::cout << "White Balance (5MP, no ROI) processing time: "
+              << std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count()
+              << " ms\n";
 
     CHECK(out.width == width);
     CHECK(out.height == height);
     CHECK(out.channels == 3);
 }
 
+// 1000x1000 image no ROI
+TEST_CASE("White Balance - 1000x1000 Bayer image (no ROI)") {
+    const int width = 1000, height = 1000;
+    auto bayer = create10bitBayerPattern(width, height, 512);
+    InputBuffer input{bayer, width, height, 1};
+
+    ImageProcessor proc(ImageFormat::WHITE_BALANCE);
+
+    auto start = std::chrono::high_resolution_clock::now();
+    OutputBuffer out = proc.process(input);
+    auto end = std::chrono::high_resolution_clock::now();
+
+    std::cout << "White Balance (1000x1000, no ROI) processing time: "
+              << std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count()
+              << " ms\n";
+
+    CHECK(out.width == width);
+    CHECK(out.height == height);
+    CHECK(out.channels == 3);
+}
+
+// 1000x1000 image ROI=all
 TEST_CASE("White Balance - 1000x1000 Bayer image (ROI=all)") {
     const int width = 1000, height = 1000;
-    std::vector<unsigned char> bayer(width * height, 127);
-    ImageBuffer input{bayer.data(), width, height, 1};
+    auto bayer = create10bitBayerPattern(width, height, 512);
+    InputBuffer input{bayer, width, height, 1};
 
-    ROI roi{0, 0, width, height}; // full image
+    ROI roi{0, 0, width, height};
     ImageProcessor proc(ImageFormat::WHITE_BALANCE, roi);
 
     auto start = std::chrono::high_resolution_clock::now();
-    auto out = proc.process(input);
+    OutputBuffer out = proc.process(input);
     auto end = std::chrono::high_resolution_clock::now();
 
-    auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
-    std::cout << "White Balance (1000x1000, ROI=all) processing time: " << ms << " ms" << std::endl;
+    std::cout << "White Balance (1000x1000, ROI=all) processing time: "
+              << std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count()
+              << " ms\n";
 
-    CHECK(out.width == width);
-    CHECK(out.height == height);
+    CHECK(out.width == roi.width);
+    CHECK(out.height == roi.height);
     CHECK(out.channels == 3);
 }
 
-TEST_CASE("White Balance - 10 frames average processing time (with and without ROI)") {
-    const int width = 2592;
-    const int height = 1944;
-    const int channels = 1;
+// Average processing over 10 frames (with and without ROI)
+TEST_CASE("White Balance - 10 frames average processing time") {
+    const int width = 2592, height = 1944, channels = 1;
     const int numFrames = 10;
 
-    std::vector<unsigned char> data(width * height * channels, 128);
-    ImageBuffer input{data.data(), width, height, channels};
+    auto bayer = create10bitBayerPattern(width, height, 512);
+    InputBuffer input{bayer, width, height, channels};
 
     ROI roi{796, 1000, 472, 944};
 
     ImageProcessor procWithROI(ImageFormat::WHITE_BALANCE, roi);
     long long totalTimeROI = 0;
-    for (int i = 0; i < numFrames; ++i) {
+    for(int i=0; i<numFrames; ++i) {
         auto start = std::chrono::high_resolution_clock::now();
-        ImageBuffer out = procWithROI.process(input);
+        OutputBuffer out = procWithROI.process(input);
         auto end = std::chrono::high_resolution_clock::now();
-        totalTimeROI += std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
-        delete[] out.data; 
+        totalTimeROI += std::chrono::duration_cast<std::chrono::milliseconds>(end-start).count();
+
+        CHECK(out.width == roi.width);
+        CHECK(out.height == roi.height);
     }
-    double avgTimeROI = static_cast<double>(totalTimeROI) / numFrames;
-    std::cout << "Average White Balance processing time with ROI: " << avgTimeROI << " ms" << std::endl;
+    std::cout << "Average White Balance processing time with ROI: "
+              << totalTimeROI / static_cast<double>(numFrames) << " ms\n";
 
     ImageProcessor procNoROI(ImageFormat::WHITE_BALANCE);
     long long totalTimeNoROI = 0;
-    for (int i = 0; i < numFrames; ++i) {
+    for(int i=0; i<numFrames; ++i) {
         auto start = std::chrono::high_resolution_clock::now();
-        ImageBuffer out = procNoROI.process(input);
+        OutputBuffer out = procNoROI.process(input);
         auto end = std::chrono::high_resolution_clock::now();
-        totalTimeNoROI += std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
-        delete[] out.data; 
+        totalTimeNoROI += std::chrono::duration_cast<std::chrono::milliseconds>(end-start).count();
+
+        CHECK(out.width == width);
+        CHECK(out.height == height);
     }
-    double avgTimeNoROI = static_cast<double>(totalTimeNoROI) / numFrames;
-    std::cout << "Average White Balance processing time without ROI: " << avgTimeNoROI << " ms" << std::endl;
+    std::cout << "Average White Balance processing time without ROI: "
+              << totalTimeNoROI / static_cast<double>(numFrames) << " ms\n";
 }
 
-TEST_CASE("White Balance – avg time over 10 varying frames (with & without ROI)") {
+// Average over 10 varying frames (with & without ROI)
+TEST_CASE("White Balance – avg time over 10 varying frames") {
     const int W = 2592, H = 1944, N = 10;
-    std::vector<std::vector<unsigned char>> frames(N, std::vector<unsigned char>(W * H));
-    for (int i = 0; i < N; ++i) {
-        auto& buf = frames[i];
-        for (int y = 0; y < H; ++y) {
-            for (int x = 0; x < W; ++x) {
-                buf[y*W + x] = static_cast<unsigned char>((x + i*7) & 0xFF);
-            }
-        }
-    }
-    ROI roi{796, 1000, 472, 944};
-    auto bench = [&](std::optional<ROI> r) {
+    std::vector<std::vector<uint8_t>> frames(N);
+    for(int i=0; i<N; ++i)
+        frames[i] = create10bitBayerPattern(W, H, static_cast<uint16_t>((i*7)&0x3FF));
+
+    ROI roi{796,1000,472,944};
+    auto bench = [&](std::optional<ROI> r){
         ImageProcessor p(ImageFormat::WHITE_BALANCE, r);
         using clock = std::chrono::high_resolution_clock;
-        long long us = 0;
-        for (int i = 0; i < N; ++i) {
-            ImageBuffer in{frames[i].data(), W, H, 1};
+        long long totalMs = 0;
+        for(int i=0; i<N; ++i){
+            InputBuffer in{frames[i], W, H, 1};
             auto t0 = clock::now();
-            auto out = p.process(in);
+            OutputBuffer out = p.process(in);
             auto t1 = clock::now();
-            us += std::chrono::duration_cast<std::chrono::milliseconds>(t1 - t0).count();
-            delete[] out.data;
+            totalMs += std::chrono::duration_cast<std::chrono::milliseconds>(t1-t0).count();
+
+            CHECK(out.width == (r ? r->width : W));   
+            CHECK(out.height == (r ? r->height : H));
         }
-        return (us / static_cast<double>(N)); // average in ms
+        return totalMs / static_cast<double>(N);
     };
     double msROI = bench(roi);
     double msNoROI = bench(std::nullopt);
-    std::cout << "Average with ROI: " << msROI << " ms\n";
-    std::cout << "Average without ROI: " << msNoROI << " ms\n";
-    CHECK(msROI >= 0.0);
-    CHECK(msNoROI >= 0.0);
+    std::cout << "Average White Balance with ROI: " << msROI << " ms\n";
+    std::cout << "Average White Balance without ROI: " << msNoROI << " ms\n";
 }

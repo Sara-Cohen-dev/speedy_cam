@@ -1,43 +1,108 @@
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 #include "doctest.h"
 #include "ImageProcessor.hpp"
+#include "ImageTypes.hpp"    
+#include "testUtils.hpp"
 #include <opencv2/opencv.hpp>
 #include <vector>
 
-TEST_CASE("Full RAW->DeBayer->ROI->Save image pipeline") {
+TEST_CASE("Full 10-bit RAW -> DeBayer -> ROI -> Save image pipeline") {
     int width = 64, height = 128;
-    std::vector<unsigned char> rawData(width * height);
 
-    // Fill RAW Bayer pattern (BGGR)
-    for (int y = 0; y < height; ++y)
-        for (int x = 0; x < width; ++x)
-            rawData[y * width + x] = ((y % 2 == 0 && x % 2 == 0) || (y % 2 == 1 && x % 2 == 1)) ? 0 : 255;
+    // Create a 10-bit Bayer buffer (packed)
+    auto rawData = create10bitBayerBuffer(width, height);
 
-    ImageBuffer input { rawData.data(), width, height, 1 };
-    
-    // קודם DeBayer על כל התמונה
-    ImageProcessor processor(ImageFormat::RAW_BAYER); // בלי ROI
-    ImageBuffer debayered = processor.process(input); // RAW -> BGR
+    // Wrap raw buffer in InputBuffer struct
+    InputBuffer input { rawData, width, height, 1 };
 
+    // Step 1: DeBayer the full image (no ROI)
+    ImageProcessor processor(ImageFormat::RGB_DEBAYER); // expects RAW input
+    OutputBuffer debayered = processor.process(input);  // RAW -> BGR (16-bit)
+
+    // Step 2: Apply ROI
     ROI roi = {0, 0, width / 2, height};
-    ImageProcessor roiProcessor(ImageFormat::RGB_DEBAYER,roi);
-    ImageBuffer output = roiProcessor.process(debayered);
+    ImageProcessor roiProcessor(ImageFormat::RGB_DEBAYER, roi);
+    OutputBuffer output = roiProcessor.process(input);  // DeBayer with ROI
 
-    cv::Mat outMat(output.height, output.width, CV_8UC3, output.data);
-    cv::imwrite("test_output_roi_debayer.png", outMat); // Save for inspection
+    // Convert to OpenCV Mat (16-bit aware)
+    cv::Mat outMat(output.height, output.width, CV_16UC3, output.data.data());
 
+    // Optionally save for inspection
+    cv::imwrite("test_output_roi_debayer.png", outMat);
 
+    // Checks
     CHECK(output.width == width / 2);
     CHECK(output.height == height);
     CHECK(output.channels == 3);
 
+    // Ensure at least one pixel has non-equal R/G/B channels
     bool found_color_pixel = false;
     for (int y = 0; y < outMat.rows && !found_color_pixel; ++y)
-        for (int x = 0; x < outMat.cols && !found_color_pixel; ++x)
-            if (outMat.at<cv::Vec3b>(y, x)[0] != outMat.at<cv::Vec3b>(y, x)[1] ||
-                outMat.at<cv::Vec3b>(y, x)[1] != outMat.at<cv::Vec3b>(y, x)[2])
+        for (int x = 0; x < outMat.cols && !found_color_pixel; ++x) {
+            cv::Vec3w pix = outMat.at<cv::Vec3w>(y, x);
+            if (pix[0] != pix[1] || pix[1] != pix[2])
                 found_color_pixel = true;
+        }
 
     CHECK(found_color_pixel);
-    CHECK(output.data != nullptr);
 }
+
+
+// #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
+// #include "doctest.h"
+// #include "ImageProcessor.hpp"
+// #include "ImageTypes.hpp"    
+// #include "testUtils.hpp"
+// #include <opencv2/opencv.hpp>
+// #include <vector>
+
+// TEST_CASE("10-bit RAW -> DeBayer with ROI -> Save image pipeline") {
+//     int width = 64, height = 128;
+
+//     // Create a 10-bit Bayer buffer (packed)
+//     auto rawData = create10bitBayerBuffer(width, height);
+
+//     // Wrap raw buffer in InputBuffer struct
+//     InputBuffer input { rawData, width, height, 1 };
+
+//     // Apply ROI directly during DeBayer
+//     ROI roi = {0, 0, width / 2, height};
+//     ImageProcessor processor(ImageFormat::RGB_DEBAYER, roi);
+//     OutputBuffer output = processor.process(input);  // RAW -> BGR (16-bit) with ROI
+
+//     // Convert to OpenCV Mat (16-bit aware)
+//     cv::Mat outMat(output.height, output.width, CV_16UC3, output.data.data());
+
+//     // Optionally save for inspection
+//     cv::imwrite("test_output_roi_debayer.png", outMat);
+
+//     // Basic checks
+//     CHECK(output.width == width / 2);
+//     CHECK(output.height == height);
+//     CHECK(output.channels == 3);
+
+//     // Ensure at least one pixel has non-equal R/G/B channels
+//     bool found_color_pixel = false;
+//     for (int y = 0; y < outMat.rows && !found_color_pixel; ++y)
+//         for (int x = 0; x < outMat.cols && !found_color_pixel; ++x) {
+//             cv::Vec3w pix = outMat.at<cv::Vec3w>(y, x);
+//             if (pix[0] != pix[1] || pix[1] != pix[2])
+//                 found_color_pixel = true;
+//         }
+//     CHECK(found_color_pixel);
+
+//     // DeBayer full image for comparison
+//     ImageProcessor fullProc(ImageFormat::RGB_DEBAYER);
+//     OutputBuffer fullOut = fullProc.process(input);
+//     cv::Mat fullMat(fullOut.height, fullOut.width, CV_16UC3, fullOut.data.data());
+
+//     // Check that the ROI in the full image matches the output
+//     for (int y = 0; y < roi.height; ++y) {
+//         for (int x = 0; x < roi.width; ++x) {
+//             cv::Vec3w roiPix = outMat.at<cv::Vec3w>(y, x);
+//             cv::Vec3w fullPix = fullMat.at<cv::Vec3w>(roi.top + y, roi.left + x);
+//             CHECK(roiPix == fullPix);
+//         }
+//     }
+// }
+
