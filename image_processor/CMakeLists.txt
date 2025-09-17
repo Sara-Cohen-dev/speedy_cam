@@ -18,7 +18,7 @@ set(LIBRARY_OUTPUT_PATH ${CMAKE_SOURCE_DIR}/lib)
 set(EXECUTABLE_OUTPUT_PATH ${CMAKE_SOURCE_DIR}/bin)
 
 #target library
-add_library(image_processor STATIC src/ImageProcessor.cpp)
+add_library(image_processor SHARED src/ImageProcessor.cpp)
 target_link_libraries(image_processor PRIVATE ${OpenCV_LIBS})
 target_link_options(image_processor PRIVATE
     "-Wl,-rpath-link,${CMAKE_SYSROOT}/usr/lib/aarch64-linux-gnu"
