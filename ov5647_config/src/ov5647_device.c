@@ -19,6 +19,7 @@ static int open_dev(const char *dev_path)
         perror("device not found");
         return err;
     }
+    
     int fd = open(dev_path, O_RDWR);
     if (fd < 0)
      {
@@ -30,7 +31,7 @@ static int open_dev(const char *dev_path)
 }
 
 
-static int close_dev(const char * dev_path, int fd)
+static int close_dev(int fd)
 {
     int ret = close(fd);
     if (ret < 0)
@@ -42,28 +43,31 @@ static int close_dev(const char * dev_path, int fd)
     return 0;
 }
 
-int ov5647_open_v4l_subdev0()
+int ov5647_open_subdev()
 {
-
-    int local_fd=open_dev(SUBDEV0/*, O_RDWR*/);
+    if(fd_subdev0!=-1)
+        return 0;
+    int local_fd=open_dev(SUBDEV0);
     if (local_fd < 0)
         return local_fd;
     fd_subdev0 = local_fd;
     return 0;
 }
 
-int ov5647_close_v4l_subdev0()
+int ov5647_close_subdev()
 {
-    int ret = close_dev(SUBDEV0, fd_subdev0);
+    
+    int ret = close_dev(fd_subdev0);
     if (ret < 0)
         return ret;
     fd_subdev0 = -1;
     return 0;
 }
 
-int ov5647_open_v4l_video()
+int ov5647_open_video()
 {
-
+     if(fd_video0 !=-1)
+        return 0;
     int local_fd=open_dev(VIDEO_DEV/*, O_RDWR*/);
     if (local_fd < 0)
         return local_fd;
@@ -72,16 +76,16 @@ int ov5647_open_v4l_video()
 }
 
 
-int ov5647_close_v4l_video()
+int ov5647_close_video()
 {
-    int ret = close_dev(VIDEO_DEV, fd_video0);
+    int ret = close_dev( fd_video0);
     if (ret < 0)
         return ret;
     fd_video0 = -1;
     return 0;
 }
 
-int ov5647_get_fd()
+int ov5647_get_fd_subdev()
 {
     return fd_subdev0;
 }

@@ -18,11 +18,17 @@ static void assert_ok(int rc, const char* step) {
     }
 }
 
+// int test_open_close_dev()
+// {
+//     assert_ok(ov5647_close_subdev(), "close subdev");
+//     assert_ok(ov5647_open_subdev(), "open subdev");
 
+//     return 0;
+// }
 int test_set_get_all_modes(void)
 {
-    assert_ok(ov5647_open_v4l_subdev0(), "open subdev");
-    assert_ok(ov5647_open_v4l_video(), "open video");
+    assert_ok(ov5647_open_subdev(), "open subdev");
+    assert_ok(ov5647_open_video(), "open video");
 
      const ov5647_mode_t all[] = {
         OV5647_MODE_BINING2_SUBSAMPLE_640x480,
@@ -51,8 +57,8 @@ int test_set_get_all_modes(void)
         }
     }
 
-    assert_ok(ov5647_close_v4l_subdev0(), "close subdev");
-    assert_ok( ov5647_close_v4l_video(), "close video");
+    assert_ok(ov5647_close_subdev(), "close subdev");
+    assert_ok( ov5647_close_video(), "close video");
 
     puts("All set/get mode round-trip tests passed.");
     return 0;
@@ -60,7 +66,7 @@ int test_set_get_all_modes(void)
 
 
 int test_tp_roundtrip(void) {
-    assert_ok(ov5647_open_v4l_subdev0(), "open");
+    assert_ok(ov5647_open_subdev(), "open");
 
     ov5647_test_pattern_t vec[] = {
         OV5647_TP_DISABLED, OV5647_TP_COLOR_BARS,
@@ -77,7 +83,7 @@ int test_tp_roundtrip(void) {
         }
     }
 
-    assert_ok(ov5647_close_v4l_subdev0(), "close");
+    assert_ok(ov5647_close_subdev(), "close");
     return 0;
 }
 

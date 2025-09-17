@@ -1,3 +1,11 @@
+/**
+ * OV5647 configuration API implementation.
+ * Usage:
+ *   1. Call ov5647_open_subdev() before configuration functions.
+ *   2. Call ov5647_open_video() before streaming functions.
+ *   3. Use ov5647_close_subdev() and ov5647_close_video() when done.
+ */
+
 #include <fcntl.h>
 #include <errno.h>
 #include <stdint.h>
@@ -21,6 +29,7 @@ typedef struct
 
 } ov5647_mode;
 
+// Supported camera modes
 static const ov5647_mode modes[] = {
     [OV5647_MODE_FULL_2592x1944] = {2592, 1944},
     [OV5647_MODE_CENTER_CROP_1920x1080] = {1920, 1080},
@@ -29,6 +38,7 @@ static const ov5647_mode modes[] = {
 
 };
 
+// Default format for subdev
 static struct v4l2_subdev_format v4l2_subdev_fmt = {
     .pad = 0,
     .which = V4L2_SUBDEV_FORMAT_ACTIVE,
@@ -41,17 +51,27 @@ static struct v4l2_subdev_format v4l2_subdev_fmt = {
 
     }};
 
-static struct v4l2_format v4l2_fmt = {
-    .type = V4L2_BUF_TYPE_VIDEO_CAPTURE,
-    .fmt.pix.width = DEFAULT_WIDTH,
-    .fmt.pix.height = DEFAULT_HEIGHT,
-    .fmt.pix.pixelformat = v4l2_fourcc('G', 'B', '1', '0'),
-    .fmt.pix.field = V4L2_FIELD_NONE,
-};
 
-static ov5647_mode_t find_mode_by_size(ov5647_mode mode)
+    /**
+ * Helper: Check if mode is valid.
+ */
+static int is_valid_mode(ov5647_mode_t mode) {
+    return mode >= 0 && mode < ARRAY_SIZE(modes);
+}
+
+/**
+ * Helper: Check if test pattern is valid.
+ */
+static int is_valid_tp(ov5647_test_pattern_t tp) {
+    return tp >= 0 && tp < TP_COUNT;
+}
+
+/**
+ * Helper: Find mode enum by size.
+ */
+static ov5647_mode_t find_mode_enum_by_size(ov5647_mode mode)
 {
-    for (int i = 0; i < ARRAY_SIZE(modes); i++)
+    for (size_t i = 0; i < ARRAY_SIZE(modes); i++)
     {
         if (modes[i].width == mode.width && modes[i].height == mode.height)
             return (ov5647_mode_t)i;
@@ -61,27 +81,26 @@ static ov5647_mode_t find_mode_by_size(ov5647_mode mode)
 
 int ov5647_set_mode_resolution(ov5647_mode_t mode)
 {
-    int fd_sub_dev = ov5647_get_fd();
-    int fd_video = ov5647_get_fd_video();
-    if (fd_sub_dev < 0 || fd_video < 0)
+     if (!is_valid_mode(mode))
+        return -EINVAL;
+
+    int fd_sub_dev = ov5647_get_fd_subdev();
+ 
+    if (fd_sub_dev < 0 )
         return -ENODEV;
 
     struct v4l2_subdev_format local_subdev_fmt = v4l2_subdev_fmt;
-    struct v4l2_format local_v4l2_fmt = v4l2_fmt;
 
     local_subdev_fmt.format.width = modes[mode].width;
     local_subdev_fmt.format.height = modes[mode].height;
 
-    local_v4l2_fmt.fmt.pix.width = modes[mode].width;
-    local_v4l2_fmt.fmt.pix.height = modes[mode].height;
-
     int ret = ioctl(fd_sub_dev, VIDIOC_SUBDEV_S_FMT, &local_subdev_fmt);
-    int ret2 = ioctl(fd_video, VIDIOC_S_FMT, &local_v4l2_fmt);
+    
 
-    if (ret < 0 || ret2 < 0)
+    if (ret < 0)
     {
         int e = -errno;
-        perror("ioctl: VIDIOC_SUBDEV_S_FMT || VIDIOC_S_FMT");
+        perror("ioctl: VIDIOC_SUBDEV_S_FMT");
         return e;
     }
 
@@ -89,8 +108,12 @@ int ov5647_set_mode_resolution(ov5647_mode_t mode)
 }
 
 int ov5647_set_test_pattern(ov5647_test_pattern_t tp)
+
 {
-    int fd = ov5647_get_fd();
+    if(!is_valid_tp(tp))
+        return -EINVAL;
+
+    int fd = ov5647_get_fd_subdev();
     if (fd < 0)
         return -ENODEV;
 
@@ -118,25 +141,26 @@ int ov5647_get_mode_resolution(ov5647_mode_t *mode)
     if (!mode)
         return -EINVAL;
 
-    int fd_sub_dev = ov5647_get_fd();
-    int fd_video = ov5647_get_fd_video();
-    if (fd_sub_dev < 0 || fd_video < 0)
+    int fd_sub_dev = ov5647_get_fd_subdev();
+  
+    if (fd_sub_dev < 0)
         return -ENODEV;
 
     struct v4l2_subdev_format local_subdev_fmt = v4l2_subdev_fmt;
-    struct v4l2_format local_v4l2_fmt = v4l2_fmt;
+    
 
     int ret = ioctl(fd_sub_dev, VIDIOC_SUBDEV_G_FMT, &local_subdev_fmt);
-    int ret2 = ioctl(fd_video, VIDIOC_G_FMT, &local_v4l2_fmt);
+    
 
-    if (ret < 0 || ret2 < 0)
+    if (ret < 0 )
     {
         int e = -errno;
-        perror("ioctl: VIDIOC_SUBDEV_G_FMT || VIDIOC_G_FMT");
+        perror("ioctl: VIDIOC_SUBDEV_G_FMT");
         return e;
     }
+   
     ov5647_mode current_mode = {local_subdev_fmt.format.width, local_subdev_fmt.format.height};
-    *mode = find_mode_by_size(current_mode);
+    *mode = find_mode_enum_by_size(current_mode);
 
     return 0;
 }
@@ -146,7 +170,7 @@ int ov5647_get_test_pattern(ov5647_test_pattern_t *tp)
     if (!tp)
         return -EINVAL;
 
-    int fd = ov5647_get_fd();
+    int fd = ov5647_get_fd_subdev();
     if (fd < 0)
         return -ENODEV;
 
