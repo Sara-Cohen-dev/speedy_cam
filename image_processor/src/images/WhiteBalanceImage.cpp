@@ -3,13 +3,13 @@
 #include <algorithm>
 #include <cstdint>
 
-ImageBuffer WhiteBalanceImage::process() {
-    if (buffer_.data.empty()) {
+Buffer WhiteBalanceImage::process(Buffer buffer) {
+    if (buffer.data.empty()) {
         throw std::runtime_error("WhiteBalanceImage: Empty buffer");
     }
 
     // Normalizing pixel values to full 16-bit range
-    std::vector<uint16_t> balanced = buffer_.data;
+    std::vector<uint16_t> balanced = buffer.data;
     auto [minIt, maxIt] = std::minmax_element(balanced.begin(), balanced.end());
     uint16_t minVal = *minIt;
     uint16_t maxVal = *maxIt;
@@ -22,7 +22,7 @@ ImageBuffer WhiteBalanceImage::process() {
         }
     }
 
-    ImageBuffer out = buffer_;
+    Buffer out = buffer;
     out.data = std::move(balanced);
     return out;
 }

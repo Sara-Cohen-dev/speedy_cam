@@ -5,9 +5,8 @@
 
 class WhiteBalanceImage : public Image {
 public:
-    explicit WhiteBalanceImage(const Buffer& inputBuffer)
-        : Image(inputBuffer) {}
+    explicit WhiteBalanceImage() {}
 
     // Override the base process method
-    Buffer process() override;
+    Buffer process(Buffer buffer) override;
 };

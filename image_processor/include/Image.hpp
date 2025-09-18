@@ -3,15 +3,10 @@
 
 class Image {
 public:
-    using Buffer = ImageBuffer<uint16_t>;  
 
-    explicit Image(const Buffer& inputBuffer)
-        : buffer_(inputBuffer) {}
+    explicit Image() {}
 
     virtual ~Image() = default;
 
-    virtual Buffer process() = 0;
-
-protected:
-    Buffer buffer_;
+    virtual Buffer process(Buffer buffer) = 0;
 };
