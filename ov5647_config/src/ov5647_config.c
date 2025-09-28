@@ -51,18 +51,19 @@ static struct v4l2_subdev_format v4l2_subdev_fmt = {
 
     }};
 
-
-    /**
+/**
  * Helper: Check if mode is valid.
  */
-static int is_valid_mode(ov5647_mode_t mode) {
+static int is_valid_mode(ov5647_mode_t mode)
+{
     return mode >= 0 && mode < ARRAY_SIZE(modes);
 }
 
 /**
  * Helper: Check if test pattern is valid.
  */
-static int is_valid_tp(ov5647_test_pattern_t tp) {
+static int is_valid_tp(ov5647_test_pattern_t tp)
+{
     return tp >= 0 && tp < TP_COUNT;
 }
 
@@ -81,12 +82,12 @@ static ov5647_mode_t find_mode_enum_by_size(ov5647_mode mode)
 
 int ov5647_set_mode_resolution(ov5647_mode_t mode)
 {
-     if (!is_valid_mode(mode))
+    if (!is_valid_mode(mode))
         return -EINVAL;
 
     int fd_sub_dev = ov5647_get_fd_subdev();
- 
-    if (fd_sub_dev < 0 )
+
+    if (fd_sub_dev < 0)
         return -ENODEV;
 
     struct v4l2_subdev_format local_subdev_fmt = v4l2_subdev_fmt;
@@ -95,12 +96,11 @@ int ov5647_set_mode_resolution(ov5647_mode_t mode)
     local_subdev_fmt.format.height = modes[mode].height;
 
     int ret = ioctl(fd_sub_dev, VIDIOC_SUBDEV_S_FMT, &local_subdev_fmt);
-    
 
     if (ret < 0)
     {
         int e = -errno;
-        perror("ioctl: VIDIOC_SUBDEV_S_FMT");
+        perror("func:ov5647_set_mode_resolution, err:ioctl-VIDIOC_SUBDEV_S_FMT ");
         return e;
     }
 
@@ -110,7 +110,7 @@ int ov5647_set_mode_resolution(ov5647_mode_t mode)
 int ov5647_set_test_pattern(ov5647_test_pattern_t tp)
 
 {
-    if(!is_valid_tp(tp))
+    if (!is_valid_tp(tp))
         return -EINVAL;
 
     int fd = ov5647_get_fd_subdev();
@@ -130,7 +130,7 @@ int ov5647_set_test_pattern(ov5647_test_pattern_t tp)
     if (ret < 0)
     {
         int e = -errno;
-        perror("ioctl: VIDIOC_S_EXT_CTRLS");
+        perror(" func:set_test_pattern ,err:ioctl-VIDIOC_S_EXT_CTRLS");
         return e;
     }
     return 0;
@@ -142,23 +142,21 @@ int ov5647_get_mode_resolution(ov5647_mode_t *mode)
         return -EINVAL;
 
     int fd_sub_dev = ov5647_get_fd_subdev();
-  
+
     if (fd_sub_dev < 0)
         return -ENODEV;
 
     struct v4l2_subdev_format local_subdev_fmt = v4l2_subdev_fmt;
-    
 
     int ret = ioctl(fd_sub_dev, VIDIOC_SUBDEV_G_FMT, &local_subdev_fmt);
-    
 
-    if (ret < 0 )
+    if (ret < 0)
     {
         int e = -errno;
-        perror("ioctl: VIDIOC_SUBDEV_G_FMT");
+        perror("func:get_mode_resolution err:ioctl: VIDIOC_SUBDEV_G_FMT ");
         return e;
     }
-   
+
     ov5647_mode current_mode = {local_subdev_fmt.format.width, local_subdev_fmt.format.height};
     *mode = find_mode_enum_by_size(current_mode);
 
@@ -177,20 +175,18 @@ int ov5647_get_test_pattern(ov5647_test_pattern_t *tp)
     struct v4l2_ext_control v4l_ctrl =
         {
             .id = V4L2_CID_TEST_PATTERN,
-            .value = 1
-        };
+            .value = 1};
 
     struct v4l2_ext_controls v4l_ctrls =
         {.count = 1,
-         .controls = &v4l_ctrl
-        };
+         .controls = &v4l_ctrl};
 
     int ret = ioctl(fd, VIDIOC_G_EXT_CTRLS, &v4l_ctrls);
 
     if (ret < 0)
     {
         int e = -errno;
-        perror("ioctl: VIDIOC_G_EXT_CTRLS");
+        perror("func:get_test_pattern err:ioctl-VIDIOC_G_EXT_CTRLS");
         return e;
     }
     *tp = v4l_ctrls.controls->value;
@@ -198,38 +194,40 @@ int ov5647_get_test_pattern(ov5647_test_pattern_t *tp)
     return 0;
 }
 
-
 int ov5647_stream_on()
 {
     int fd_video = ov5647_get_fd_video();
     if (fd_video < 0)
+    {
+        perror("video device not opened");
         return -ENODEV;
-
+    }
+    
     enum v4l2_buf_type type = V4L2_BUF_TYPE_VIDEO_CAPTURE;
-
     if (ioctl(fd_video, VIDIOC_STREAMON, &type) < 0)
     {
         int err = -errno;
-        perror("ioctl:VIDIOC_STREAMON");
+        perror("func:stream on,err:ioctl-VIDIOC_STREAMON");
         return err;
     }
 
     return 0;
 }
 
-
-
 int ov5647_stream_off()
 {
     int fd_video = ov5647_get_fd_video();
     if (fd_video < 0)
+    {
+        perror("video device not opened");
         return -ENODEV;
+    }
 
     enum v4l2_buf_type type = V4L2_BUF_TYPE_VIDEO_CAPTURE;
     if (ioctl(fd_video, VIDIOC_STREAMOFF, &type) < 0)
     {
         int err = -errno;
-        perror("ioctl:VIDIOC_STREAMOFF");
+        perror("func:stream off,err:ioctl-VIDIOC_STREAMOFF");
         return err;
     }
     return 0;

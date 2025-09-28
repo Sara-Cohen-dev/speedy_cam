@@ -2,8 +2,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "ov5647_config.h"
-#include "ov5647_device.h"
+#include "ov5647.h"
+
 
 
 
@@ -18,13 +18,15 @@ static void assert_ok(int rc, const char* step) {
     }
 }
 
-// int test_open_close_dev()
-// {
-//     assert_ok(ov5647_close_subdev(), "close subdev");
-//     assert_ok(ov5647_open_subdev(), "open subdev");
+int test_init_uninit_ov5647()
+{
+    assert_ok(ov5647_init(), "init ov5647");
 
-//     return 0;
-// }
+    assert_ok(ov5647_uninit(), "uninit ov5647");
+    return 0;
+}
+
+
 int test_set_get_all_modes(void)
 {
     assert_ok(ov5647_open_subdev(), "open subdev");
