@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "ov5647.h"
+#include "ov5647_device.h"
 
 
 

@@ -24,9 +24,12 @@ typedef enum
     TP_COUNT = 4
 } ov5647_test_pattern_t;
 
+
+
+
 /**
  * Set and get the camera resolution mode.
- * Must call ov5647_open_subdev() before using.
+ * Must call ov5647_init() before using.
  * @param mode The desired resolution mode.
  * @return 0 on success, negative errno on failure.
  */
@@ -36,7 +39,7 @@ int ov5647_get_mode_resolution(ov5647_mode_t *mode);
 
 /**
  * Set and get the camera test pattern.
- * Must call ov5647_open_subdev() before using.
+ * Must call ov5647_init() before using.
  * @param tp The desired test pattern.
  * @return 0 on success, negative errno on failure.
  */
@@ -49,6 +52,6 @@ int ov5647_get_test_pattern(ov5647_test_pattern_t *tp);
  * Must call ov5647_open_video() before using.
  * @return 0 on success, negative errno on failure.
  */
-int ov5647_stream_on();
+int ov5647_start();
 
-int ov5647_stream_off();
+int ov5647_stop();

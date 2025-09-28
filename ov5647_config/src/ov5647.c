@@ -1,4 +1,5 @@
 #include "ov5647.h"
+#include "ov5647_device.h"
 
 
 
@@ -30,18 +31,6 @@ int ov5647_uninit() {
     return 0;
 }
 
-int ov5647_start() {
-    int ret=ov5647_stream_on();
-    if(ret<0)
-        return ret;
-    return 0;
-}
 
-int ov5647_stop() {
-    int ret=ov5647_stream_off();
-    if(ret<0)
-        return ret;
-    return 0;
-}
 
 

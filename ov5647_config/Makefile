@@ -27,4 +27,3 @@ build:
 clean:
 	rm -rf build
 .PHONY: all clean
-קומפילציה:

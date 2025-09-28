@@ -68,7 +68,7 @@ int ov5647_open_video()
 {
      if(fd_video0 !=-1)
         return 0;
-    int local_fd=open_dev(VIDEO_DEV/*, O_RDWR*/);
+    int local_fd=open_dev(VIDEO_DEV);
     if (local_fd < 0)
         return local_fd;
     fd_video0 = local_fd;
