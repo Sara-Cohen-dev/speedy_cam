@@ -14,7 +14,7 @@ public:
     }
 
 
-    OutputBuffer process(const InputBuffer& input);
+    Buffer process(const InputBuffer& input);
 
     void setFormat(ImageFormat format) {
         format_ = format;
@@ -36,12 +36,12 @@ private:
 
     cv::Mat applyROI();
 
-    OutputBuffer matToBuffer(const cv::Mat& mat);
+    Buffer matToBuffer(const cv::Mat& mat);
 
-    OutputBuffer processRAW();
-    OutputBuffer processDeBayer(DeBayerAlgorithm algo);
-    OutputBuffer processSingleChannel(ColorChannel channel);
-    OutputBuffer processColorConversion(ColorFormat format);
-    OutputBuffer processLuminance();
-    OutputBuffer processWhiteBalance();
+    Buffer processRAW();
+    Buffer processDeBayer(DeBayerAlgorithm algo);
+    Buffer processSingleChannel(ColorChannel channel);
+    Buffer processColorConversion(ColorFormat format);
+    Buffer processLuminance();
+    Buffer processWhiteBalance();
 };

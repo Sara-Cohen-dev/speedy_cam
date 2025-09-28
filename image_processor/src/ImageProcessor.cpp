@@ -9,7 +9,7 @@
 
 
 // Main processing function
-OutputBuffer ImageProcessor::process(const InputBuffer& input) {
+Buffer ImageProcessor::process(const InputBuffer& input) {
 
     if (input.data.empty() || input.width <= 0 || input.height <= 0) {
         throw std::runtime_error("Invalid input buffer!");
@@ -34,7 +34,7 @@ OutputBuffer ImageProcessor::process(const InputBuffer& input) {
     mat_ = (mat_.isContinuous() ? mat_ : mat_.clone());
     
     //  Process based on format
-    OutputBuffer out;
+    Buffer out;
     switch (format_) {
         case ImageFormat::RAW_BAYER:            
             return processRAW(); 
@@ -104,10 +104,10 @@ std::vector<uint16_t> ImageProcessor::unpack10to16(
 }
 
 // Mat → Buffer
-OutputBuffer ImageProcessor::matToBuffer(const cv::Mat& mat) {
+Buffer ImageProcessor::matToBuffer(const cv::Mat& mat) {
     CV_Assert(mat.isContinuous());
 
-    OutputBuffer out;
+    Buffer out;
     out.width    = mat.cols;
     out.height   = mat.rows;
     out.channels = mat.channels();
@@ -118,12 +118,12 @@ OutputBuffer ImageProcessor::matToBuffer(const cv::Mat& mat) {
 }
 
 // Process RAW image
-OutputBuffer ImageProcessor::processRAW() {
+Buffer ImageProcessor::processRAW() {
     return matToBuffer(mat_);
 }
 
 // DeBayer
-OutputBuffer ImageProcessor::processDeBayer(DeBayerAlgorithm algo) {
+Buffer ImageProcessor::processDeBayer(DeBayerAlgorithm algo) {
     CV_Assert(mat_.channels() == 1);
     cv::Mat rgb(mat_.size(), CV_16UC3);
 
@@ -136,7 +136,7 @@ OutputBuffer ImageProcessor::processDeBayer(DeBayerAlgorithm algo) {
 }
 
 // Single channel extraction
-OutputBuffer ImageProcessor::processSingleChannel(ColorChannel channel) {
+Buffer ImageProcessor::processSingleChannel(ColorChannel channel) {
     CV_Assert(mat_.channels() == 1);
 
     cv::Mat outMat(mat_.rows, mat_.cols, CV_16UC1, cv::Scalar(0));
@@ -165,7 +165,7 @@ OutputBuffer ImageProcessor::processSingleChannel(ColorChannel channel) {
 }
 
 // Color conversion
-OutputBuffer ImageProcessor::processColorConversion(ColorFormat fmt) {
+Buffer ImageProcessor::processColorConversion(ColorFormat fmt) {
     cv::Mat temp16;
 
     switch(fmt) {
@@ -190,7 +190,7 @@ OutputBuffer ImageProcessor::processColorConversion(ColorFormat fmt) {
 }
 
 // Luminance extraction
-OutputBuffer ImageProcessor::processLuminance() {
+Buffer ImageProcessor::processLuminance() {
     cv::Mat bgr(mat_.size(), CV_16UC3);
     cv::demosaicing(mat_, bgr, cv::COLOR_BayerBG2BGR);
     cv::Mat lab;
@@ -204,7 +204,7 @@ OutputBuffer ImageProcessor::processLuminance() {
 }
 
 // White balance
-OutputBuffer ImageProcessor::processWhiteBalance() {
+Buffer ImageProcessor::processWhiteBalance() {
     CV_Assert(mat_.channels() == 1);
     cv::Mat bgr(mat_.size(), CV_16UC3);
     cv::demosaicing(mat_, bgr, cv::COLOR_BayerBG2BGR);

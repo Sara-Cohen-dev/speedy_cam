@@ -20,7 +20,7 @@ TEST_CASE("ROI correct size and bounds") {
 
     ROI roi{10,10,40,40};
     ImageProcessor processor(ImageFormat::RAW_BAYER, roi); 
-    OutputBuffer out = processor.process(img);
+    Buffer out = processor.process(img);
 
     CHECK(out.width == 40);
     CHECK(out.height == 40);
@@ -32,7 +32,7 @@ TEST_CASE("Process with custom color format") {
     InputBuffer input { bayer, 4, 4, 1 };
 
     ImageProcessor processor(ImageFormat::RAW_BAYER);
-    OutputBuffer out = processor.process(input);
+    Buffer out = processor.process(input);
 
     CHECK(out.width == 4);
     CHECK(out.height == 4);
@@ -45,7 +45,7 @@ TEST_CASE("Process with Advanced deBayerAlgorithm") {
     InputBuffer input { bayer, width, height, 1 };
 
     ImageProcessor processor(ImageFormat::RGB_DEBAYER);
-    OutputBuffer out = processor.process(input, DeBayerAlgorithm::Advanced);
+    Buffer out = processor.process(input, DeBayerAlgorithm::Advanced);
 
     CHECK(out.width == width);
     CHECK(out.height == height);
@@ -63,7 +63,7 @@ TEST_CASE("Process with Advanced deBayerAlgorithm") {
     
 //     InputBuffer input{bayer, width, height, 1};
 //     ImageProcessor processor(ImageFormat::RAW_BAYER);
-//     OutputBuffer out = processor.process(input);
+//     Buffer out = processor.process(input);
 
 //     uint16_t v0 = scale10to16(512); 
 //     for(size_t i = 0; i < out.data.size(); ++i){
@@ -75,7 +75,7 @@ TEST_CASE("10-bit to 16-bit scaling sanity check") {
     std::vector<uint8_t> packed = {0, 128, 1, 2}; 
     InputBuffer input{packed, 4, 1, 1};
     ImageProcessor proc(ImageFormat::RAW_BAYER);
-    OutputBuffer out = proc.process(input);
+    Buffer out = proc.process(input);
 
     for(auto v : out.data){
         CHECK(v >= 0);

@@ -22,7 +22,7 @@ TEST_CASE("Color Conversion - 10 frames average processing time (with and withou
         for(int i=0;i<numFrames;++i){
             InputBuffer input{frames[i], width, height, 1};
             auto t0 = std::chrono::high_resolution_clock::now();
-            OutputBuffer out = proc.process(input);  
+            Buffer out = proc.process(input);  
             auto t1 = std::chrono::high_resolution_clock::now();
             totalUs += std::chrono::duration_cast<std::chrono::microseconds>(t1-t0).count();
         }
@@ -48,7 +48,7 @@ TEST_CASE("Color Conversion – avg time over 10 varying frames (with & without 
         for(int i=0;i<numFrames;++i){
             InputBuffer input{frames[i], width, height, 1};
             auto t0 = std::chrono::high_resolution_clock::now();
-            OutputBuffer out = proc.process(input);
+            Buffer out = proc.process(input);
             auto t1 = std::chrono::high_resolution_clock::now();
             totalUs += std::chrono::duration_cast<std::chrono::microseconds>(t1-t0).count();
         }

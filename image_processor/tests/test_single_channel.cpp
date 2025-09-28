@@ -14,7 +14,7 @@ TEST_CASE("Single Channel RED (16-bit)") {
     InputBuffer img{data, width, height, channels};
 
     ImageProcessor processor(ImageFormat::SINGLE_CHANNEL,ImageParams{.channel = ColorChannel::RED});
-    OutputBuffer out = processor.process(img);
+    Buffer out = processor.process(img);
 
     CHECK(out.width == width);
     CHECK(out.height == height);
@@ -38,7 +38,7 @@ TEST_CASE("Single Channel GREEN (16-bit)") {
     InputBuffer img{data, width, height, channels};
 
     ImageProcessor processor(ImageFormat::SINGLE_CHANNEL,ImageParams{.channel = ColorChannel::GREEN});
-    OutputBuffer out = processor.process(img);
+    Buffer out = processor.process(img);
 
     CHECK(out.width == width);
     CHECK(out.height == height);
@@ -62,7 +62,7 @@ TEST_CASE("Single Channel BLUE (16-bit)") {
     InputBuffer img{data, width, height, channels};
 
     ImageProcessor processor(ImageFormat::SINGLE_CHANNEL, ImageParams{.channel = ColorChannel::BLUE});
-    OutputBuffer out = processor.process(img);
+    Buffer out = processor.process(img);
 
     CHECK(out.width == width);
     CHECK(out.height == height);
@@ -89,7 +89,7 @@ TEST_CASE("Single Channel BLUE (16-bit)") {
 //     ROI roi{0, 0, 8, 8};
 
 //     ImageProcessor processor(ImageFormat::SINGLE_CHANNEL, roi); // wrap roi in std::optional if needed
-//     OutputBuffer out = processor.process(img, ColorChannel::RED);
+//     Buffer out = processor.process(img, ColorChannel::RED);
 
 //     CHECK(out.width == width);
 //     CHECK(out.height == height);

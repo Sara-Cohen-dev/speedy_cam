@@ -59,4 +59,4 @@ using OutputType = uint16_t;
 
 // Buffers
 using InputBuffer  = ImageBuffer<InputType>;
-using OutputBuffer = ImageBuffer<OutputType>;
+using Buffer = ImageBuffer<OutputType>;

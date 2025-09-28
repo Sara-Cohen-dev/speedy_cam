@@ -18,7 +18,7 @@ TEST_CASE("RAW with ROI - output size is correct") {
     ROI roi{4, 8, 3, 7};
     ImageProcessor processor(ImageFormat::RAW_BAYER, ImageParams{.roi = roi});
 
-    OutputBuffer out = processor.process(img);
+    Buffer out = processor.process(img);
 
     CHECK(out.width == roi.width);
     CHECK(out.height == roi.height);
@@ -47,7 +47,7 @@ TEST_CASE("RAW passthrough - output size and few pixels") {
     InputBuffer img{dataVec, width, height, 1};
     ImageProcessor processor(ImageFormat::RAW_BAYER);
 
-    OutputBuffer out = processor.process(img);
+    Buffer out = processor.process(img);
 
     CHECK(out.width == width);
     CHECK(out.height == height);
@@ -67,13 +67,13 @@ TEST_CASE("RAW 5MP performance") {
 
     ImageProcessor proc_no_roi(ImageFormat::RAW_BAYER);
     auto t1 = std::chrono::high_resolution_clock::now();
-    OutputBuffer out1 = proc_no_roi.process(img);
+    Buffer out1 = proc_no_roi.process(img);
     auto t2 = std::chrono::high_resolution_clock::now();
 
     ROI roi{796, 1000, 472, 944};
     ImageProcessor proc_with_roi(ImageFormat::RAW_BAYER, ImageParams{.roi = roi});
     auto t3 = std::chrono::high_resolution_clock::now();
-    OutputBuffer out2 = proc_with_roi.process(img);
+    Buffer out2 = proc_with_roi.process(img);
     auto t4 = std::chrono::high_resolution_clock::now();
 
     std::cout << "RAW (5MP, no ROI) processing time: "

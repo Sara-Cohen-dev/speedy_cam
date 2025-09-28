@@ -18,7 +18,7 @@ TEST_CASE("White Balance - 5MP Bayer image (2592x1944) with ROI") {
     ImageProcessor proc(ImageFormat::WHITE_BALANCE, ImageParams{.roi = roi});
 
     auto start = std::chrono::high_resolution_clock::now();
-    OutputBuffer out = proc.process(input);
+    Buffer out = proc.process(input);
     auto end = std::chrono::high_resolution_clock::now();
 
     std::cout << "White Balance (5MP, ROI) processing time: "
@@ -39,7 +39,7 @@ TEST_CASE("White Balance - 5MP Bayer image (2592x1944) no ROI") {
     ImageProcessor proc(ImageFormat::WHITE_BALANCE);
 
     auto start = std::chrono::high_resolution_clock::now();
-    OutputBuffer out = proc.process(input);
+    Buffer out = proc.process(input);
     auto end = std::chrono::high_resolution_clock::now();
 
     std::cout << "White Balance (5MP, no ROI) processing time: "
@@ -60,7 +60,7 @@ TEST_CASE("White Balance - 1000x1000 Bayer image (no ROI)") {
     ImageProcessor proc(ImageFormat::WHITE_BALANCE);
 
     auto start = std::chrono::high_resolution_clock::now();
-    OutputBuffer out = proc.process(input);
+    Buffer out = proc.process(input);
     auto end = std::chrono::high_resolution_clock::now();
 
     std::cout << "White Balance (1000x1000, no ROI) processing time: "
@@ -82,7 +82,7 @@ TEST_CASE("White Balance - 1000x1000 Bayer image (ROI=all)") {
     ImageProcessor proc(ImageFormat::WHITE_BALANCE, ImageParams{.roi = roi});
 
     auto start = std::chrono::high_resolution_clock::now();
-    OutputBuffer out = proc.process(input);
+    Buffer out = proc.process(input);
     auto end = std::chrono::high_resolution_clock::now();
 
     std::cout << "White Balance (1000x1000, ROI=all) processing time: "
@@ -108,7 +108,7 @@ TEST_CASE("White Balance - 10 frames average processing time") {
     long long totalTimeROI = 0;
     for(int i=0; i<numFrames; ++i) {
         auto start = std::chrono::high_resolution_clock::now();
-        OutputBuffer out = procWithROI.process(input);
+        Buffer out = procWithROI.process(input);
         auto end = std::chrono::high_resolution_clock::now();
         totalTimeROI += std::chrono::duration_cast<std::chrono::milliseconds>(end-start).count();
 
@@ -122,7 +122,7 @@ TEST_CASE("White Balance - 10 frames average processing time") {
     long long totalTimeNoROI = 0;
     for(int i=0; i<numFrames; ++i) {
         auto start = std::chrono::high_resolution_clock::now();
-        OutputBuffer out = procNoROI.process(input);
+        Buffer out = procNoROI.process(input);
         auto end = std::chrono::high_resolution_clock::now();
         totalTimeNoROI += std::chrono::duration_cast<std::chrono::milliseconds>(end-start).count();
 
@@ -148,7 +148,7 @@ TEST_CASE("White Balance – avg time over 10 varying frames") {
         for(int i=0; i<N; ++i){
             InputBuffer in{frames[i], W, H, 1};
             auto t0 = clock::now();
-            OutputBuffer out = p.process(in);
+            Buffer out = p.process(in);
             auto t1 = clock::now();
             totalMs += std::chrono::duration_cast<std::chrono::milliseconds>(t1-t0).count();
 

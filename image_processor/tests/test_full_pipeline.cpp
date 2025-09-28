@@ -17,12 +17,12 @@ TEST_CASE("Full 10-bit RAW -> DeBayer -> ROI -> Save image pipeline") {
 
     // Step 1: DeBayer the full image (no ROI)
     ImageProcessor processor(ImageFormat::RGB_DEBAYER); // expects RAW input
-    OutputBuffer debayered = processor.process(input);  // RAW -> BGR (16-bit)
+    Buffer debayered = processor.process(input);  // RAW -> BGR (16-bit)
 
     // Step 2: Apply ROI
     ROI roi = {0, 0, width / 2, height};
     ImageProcessor roiProcessor(ImageFormat::RGB_DEBAYER, ImageParams{.roi = roi});
-    OutputBuffer output = roiProcessor.process(input);  // DeBayer with ROI
+    Buffer output = roiProcessor.process(input);  // DeBayer with ROI
 
     // Convert to OpenCV Mat (16-bit aware)
     cv::Mat outMat(output.height, output.width, CV_16UC3, output.data.data());
@@ -68,7 +68,7 @@ TEST_CASE("Full 10-bit RAW -> DeBayer -> ROI -> Save image pipeline") {
 //     // Apply ROI directly during DeBayer
 //     ROI roi = {0, 0, width / 2, height};
 //     ImageProcessor processor(ImageFormat::RGB_DEBAYER, roi);
-//     OutputBuffer output = processor.process(input);  // RAW -> BGR (16-bit) with ROI
+//     Buffer output = processor.process(input);  // RAW -> BGR (16-bit) with ROI
 
 //     // Convert to OpenCV Mat (16-bit aware)
 //     cv::Mat outMat(output.height, output.width, CV_16UC3, output.data.data());
@@ -93,7 +93,7 @@ TEST_CASE("Full 10-bit RAW -> DeBayer -> ROI -> Save image pipeline") {
 
 //     // DeBayer full image for comparison
 //     ImageProcessor fullProc(ImageFormat::RGB_DEBAYER);
-//     OutputBuffer fullOut = fullProc.process(input);
+//     Buffer fullOut = fullProc.process(input);
 //     cv::Mat fullMat(fullOut.height, fullOut.width, CV_16UC3, fullOut.data.data());
 
 //     // Check that the ROI in the full image matches the output
