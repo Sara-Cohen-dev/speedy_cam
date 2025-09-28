@@ -15,7 +15,7 @@ TEST_CASE("White Balance - 5MP Bayer image (2592x1944) with ROI") {
     InputBuffer input{bayer, width, height, 1};
 
     ROI roi{796, 472, 1000, 1000};
-    ImageProcessor proc(ImageFormat::WHITE_BALANCE, roi);
+    ImageProcessor proc(ImageFormat::WHITE_BALANCE, ImageParams{.roi = roi});
 
     auto start = std::chrono::high_resolution_clock::now();
     OutputBuffer out = proc.process(input);
@@ -79,7 +79,7 @@ TEST_CASE("White Balance - 1000x1000 Bayer image (ROI=all)") {
     InputBuffer input{bayer, width, height, 1};
 
     ROI roi{0, 0, width, height};
-    ImageProcessor proc(ImageFormat::WHITE_BALANCE, roi);
+    ImageProcessor proc(ImageFormat::WHITE_BALANCE, ImageParams{.roi = roi});
 
     auto start = std::chrono::high_resolution_clock::now();
     OutputBuffer out = proc.process(input);
@@ -104,7 +104,7 @@ TEST_CASE("White Balance - 10 frames average processing time") {
 
     ROI roi{796, 1000, 472, 944};
 
-    ImageProcessor procWithROI(ImageFormat::WHITE_BALANCE, roi);
+    ImageProcessor procWithROI(ImageFormat::WHITE_BALANCE, ImageParams{.roi = roi});
     long long totalTimeROI = 0;
     for(int i=0; i<numFrames; ++i) {
         auto start = std::chrono::high_resolution_clock::now();
@@ -141,8 +141,8 @@ TEST_CASE("White Balance – avg time over 10 varying frames") {
         frames[i] = create10bitBayerPattern(W, H, static_cast<uint16_t>((i*7)&0x3FF));
 
     ROI roi{796,1000,472,944};
-    auto bench = [&](std::optional<ROI> r){
-        ImageProcessor p(ImageFormat::WHITE_BALANCE, r);
+    auto bench = [&](std::optional<ROI> roi){
+        ImageProcessor p(ImageFormat::WHITE_BALANCE, ImageParams{.roi = roi});
         using clock = std::chrono::high_resolution_clock;
         long long totalMs = 0;
         for(int i=0; i<N; ++i){
@@ -152,8 +152,8 @@ TEST_CASE("White Balance – avg time over 10 varying frames") {
             auto t1 = clock::now();
             totalMs += std::chrono::duration_cast<std::chrono::milliseconds>(t1-t0).count();
 
-            CHECK(out.width == (r ? r->width : W));   
-            CHECK(out.height == (r ? r->height : H));
+            CHECK(out.width == (roi ? roi->width : W));
+            CHECK(out.height == (roi ? roi->height : H));
         }
         return totalMs / static_cast<double>(N);
     };

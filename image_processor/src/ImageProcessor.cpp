@@ -7,31 +7,9 @@
 #include <iostream>
 #include <algorithm>
 
-// Overloads
-OutputBuffer ImageProcessor::process(const InputBuffer& input) {
-    return processInternal(input, ColorFormat::BGR, DeBayerAlgorithm::Fast);
-}
-
-OutputBuffer ImageProcessor::process(const InputBuffer& input, ColorFormat format) {
-    CV_Assert(format_ == ImageFormat::COLOR_CONVERSION);
-    return processInternal(input, format, DeBayerAlgorithm::Fast);
-}
-
-OutputBuffer ImageProcessor::process(const InputBuffer& input, DeBayerAlgorithm algo) {
-    CV_Assert(format_ == ImageFormat::RGB_DEBAYER);
-    return processInternal(input, ColorFormat::BGR, algo);
-}
-
-OutputBuffer ImageProcessor::process(const InputBuffer& input, ColorChannel channel) {
-    CV_Assert(format_ == ImageFormat::SINGLE_CHANNEL);
-    return processInternal(input, ColorFormat::BGR, DeBayerAlgorithm::Fast, channel);
-}
 
 // Main processing function
-OutputBuffer ImageProcessor::processInternal(const InputBuffer& input,
-                                             ColorFormat colorFormat,
-                                             DeBayerAlgorithm debayerAlgorithm,
-                                             ColorChannel channel) {
+OutputBuffer ImageProcessor::process(const InputBuffer& input) {
 
     if (input.data.empty() || input.width <= 0 || input.height <= 0) {
         throw std::runtime_error("Invalid input buffer!");

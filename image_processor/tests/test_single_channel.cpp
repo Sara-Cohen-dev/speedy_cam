@@ -13,8 +13,8 @@ TEST_CASE("Single Channel RED (16-bit)") {
     auto decoded = decode10bitBayerScaled(data, width * height);
     InputBuffer img{data, width, height, channels};
 
-    ImageProcessor processor(ImageFormat::SINGLE_CHANNEL);
-    OutputBuffer out = processor.process(img, ColorChannel::RED);
+    ImageProcessor processor(ImageFormat::SINGLE_CHANNEL,ImageParams{.channel = ColorChannel::RED});
+    OutputBuffer out = processor.process(img);
 
     CHECK(out.width == width);
     CHECK(out.height == height);
@@ -37,8 +37,8 @@ TEST_CASE("Single Channel GREEN (16-bit)") {
     auto decoded = decode10bitBayerScaled(data, width * height);
     InputBuffer img{data, width, height, channels};
 
-    ImageProcessor processor(ImageFormat::SINGLE_CHANNEL);
-    OutputBuffer out = processor.process(img, ColorChannel::GREEN);
+    ImageProcessor processor(ImageFormat::SINGLE_CHANNEL,ImageParams{.channel = ColorChannel::GREEN});
+    OutputBuffer out = processor.process(img);
 
     CHECK(out.width == width);
     CHECK(out.height == height);
@@ -61,8 +61,8 @@ TEST_CASE("Single Channel BLUE (16-bit)") {
     auto decoded = decode10bitBayerScaled(data, width * height);
     InputBuffer img{data, width, height, channels};
 
-    ImageProcessor processor(ImageFormat::SINGLE_CHANNEL);
-    OutputBuffer out = processor.process(img, ColorChannel::BLUE);
+    ImageProcessor processor(ImageFormat::SINGLE_CHANNEL, ImageParams{.channel = ColorChannel::BLUE});
+    OutputBuffer out = processor.process(img);
 
     CHECK(out.width == width);
     CHECK(out.height == height);

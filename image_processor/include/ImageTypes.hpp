@@ -46,6 +46,13 @@ struct ROI {
     int height;
 };
 
+struct ImageParams {
+    ColorFormat colorFormat = ColorFormat::BGR;
+    DeBayerAlgorithm algo = DeBayerAlgorithm::Fast;
+    ColorChannel channel = ColorChannel::GREEN;
+    std::optional<ROI> roi = std::nullopt;
+};
+
 // Types
 using InputType  = uint8_t;
 using OutputType = uint16_t;

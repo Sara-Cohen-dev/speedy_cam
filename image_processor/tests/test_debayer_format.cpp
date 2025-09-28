@@ -13,7 +13,7 @@ TEST_CASE("10-bit Bayer - ROI integration") {
     auto bayer = create10bitBayerPattern(width, height, 512);
     InputBuffer input{bayer, width, height, 1};
     ROI roi{1,1,2,2};
-    ImageProcessor proc(ImageFormat::RGB_DEBAYER, roi);
+    ImageProcessor proc(ImageFormat::RGB_DEBAYER, ImageParams{.roi = roi});
     OutputBuffer out = proc.process(input);
 
     CHECK(out.width == roi.width);
@@ -60,7 +60,7 @@ TEST_CASE("10-bit Bayer - 5MP average processing time with/without ROI") {
     ROI roi{796,1000,472,944};
 
     auto bench = [&](std::optional<ROI> r){
-        ImageProcessor proc(ImageFormat::RGB_DEBAYER, r);
+        ImageProcessor proc(ImageFormat::RGB_DEBAYER, ImageParams{.roi = r});
         long long totalMs = 0;
         for(int i=0;i<N;++i){
             InputBuffer input{frames[i], W,H,1};

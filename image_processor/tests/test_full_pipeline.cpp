@@ -21,7 +21,7 @@ TEST_CASE("Full 10-bit RAW -> DeBayer -> ROI -> Save image pipeline") {
 
     // Step 2: Apply ROI
     ROI roi = {0, 0, width / 2, height};
-    ImageProcessor roiProcessor(ImageFormat::RGB_DEBAYER, roi);
+    ImageProcessor roiProcessor(ImageFormat::RGB_DEBAYER, ImageParams{.roi = roi});
     OutputBuffer output = roiProcessor.process(input);  // DeBayer with ROI
 
     // Convert to OpenCV Mat (16-bit aware)

@@ -17,7 +17,7 @@ TEST_CASE("Color Conversion - 10 frames average processing time (with and withou
     ROI roi{796, 1000, 472, 944};
 
     auto bench = [&](std::optional<ROI> r){
-        ImageProcessor proc(ImageFormat::COLOR_CONVERSION, r);
+        ImageProcessor proc(ImageFormat::COLOR_CONVERSION, ImageParams{.roi = r});
         long long totalUs = 0;
         for(int i=0;i<numFrames;++i){
             InputBuffer input{frames[i], width, height, 1};
@@ -43,7 +43,7 @@ TEST_CASE("Color Conversion – avg time over 10 varying frames (with & without 
     ROI roi{796, 1000, 472, 944};
 
     auto bench = [&](std::optional<ROI> r){
-        ImageProcessor proc(ImageFormat::COLOR_CONVERSION, r);
+        ImageProcessor proc(ImageFormat::COLOR_CONVERSION, ImageParams{.roi = r});
         long long totalUs = 0;
         for(int i=0;i<numFrames;++i){
             InputBuffer input{frames[i], width, height, 1};
