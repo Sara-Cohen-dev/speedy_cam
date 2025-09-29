@@ -19,7 +19,7 @@ TEST_CASE("ROI correct size and bounds") {
     InputBuffer img{data, width, height, channels};
 
     ROI roi{10,10,40,40};
-    ImageProcessor processor(ImageFormat::RAW_BAYER, roi); 
+    ImageProcessor processor(ImageFormat::RAW_BAYER, ImageParams{.roi = roi}); 
     Buffer out = processor.process(img);
 
     CHECK(out.width == 40);
@@ -44,8 +44,8 @@ TEST_CASE("Process with Advanced deBayerAlgorithm") {
     auto bayer = create10bitBayerBuffer(width, height, 512);
     InputBuffer input { bayer, width, height, 1 };
 
-    ImageProcessor processor(ImageFormat::RGB_DEBAYER);
-    Buffer out = processor.process(input, DeBayerAlgorithm::Advanced);
+    ImageProcessor processor(ImageFormat::RGB_DEBAYER, ImageParams{.algo = DeBayerAlgorithm::Advanced});
+    Buffer out = processor.process(input);
 
     CHECK(out.width == width);
     CHECK(out.height == height);
