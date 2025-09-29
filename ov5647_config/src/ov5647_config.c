@@ -194,7 +194,7 @@ int ov5647_get_test_pattern(ov5647_test_pattern_t *tp)
     return 0;
 }
 
-int ov5647_start()
+int ov5647_start_stream()
 {
     int fd_video = ov5647_get_fd_video();
     if (fd_video < 0)
@@ -214,7 +214,7 @@ int ov5647_start()
     return 0;
 }
 
-int ov5647_stop()
+int ov5647_stop_stream()
 {
     int fd_video = ov5647_get_fd_video();
     if (fd_video < 0)

@@ -26,7 +26,6 @@ typedef enum
 
 
 
-
 /**
  * Set and get the camera resolution mode.
  * Must call ov5647_init() before using.
@@ -52,6 +51,6 @@ int ov5647_get_test_pattern(ov5647_test_pattern_t *tp);
  * Must call ov5647_open_video() before using.
  * @return 0 on success, negative errno on failure.
  */
-int ov5647_start();
+int ov5647_start_stream();
 
-int ov5647_stop();
+int ov5647_stop_stream();

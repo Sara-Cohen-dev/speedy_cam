@@ -91,14 +91,14 @@ int test_stream_on_off()
         }
     }
 
-    int rc = ov5647_start();
+    int rc = ov5647_start_stream();
     if (rc)
     {
         printf("STREAMON rc=%d\n", rc);
         return 1;
     }
     sleep(2);
-    rc = ov5647_start();
+    rc = ov5647_start_stream();
     if (rc)
     {
         fprintf(stderr, "STREAMON rc=%d\n", rc);
@@ -113,7 +113,7 @@ int test_stream_on_off()
     if (r <= 0)
     { 
         fprintf(stderr, "select timeout/no frame\n");
-        ov5647_stop();
+        ov5647_stop_stream();
         return -ETIMEDOUT;
     }
     struct v4l2_buffer dq = {0};
@@ -122,7 +122,7 @@ int test_stream_on_off()
     if (ioctl(fd, VIDIOC_DQBUF, &dq) < 0)
     {
         perror("DQBUF");
-        ov5647_stop();
+        ov5647_stop_stream();
         return -errno;
     }
     if (dq.bytesused == 0)
@@ -132,11 +132,11 @@ int test_stream_on_off()
     if (ioctl(fd, VIDIOC_QBUF, &dq) < 0)
     {
         perror("QBUF (requeue)");
-        ov5647_stop();
+        ov5647_stop_stream();
         return -errno;
     }
 
-    rc = ov5647_stop();
+    rc = ov5647_stop_stream();
     if (rc)
     {
         printf("STREAMOFF FAIL rc=%d\n", rc);
