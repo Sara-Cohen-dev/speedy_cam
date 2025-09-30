@@ -49,7 +49,7 @@ void SpeedyCamMonitor::processFrame(
     info.frameID = frameStr;
     info.procTimeMs = processingTimeMs;
     info.temps = temps;
-    info.timestamp = std::chrono::steady_clock::now();
+    info.timestamp = std::chrono::system_clock::now();
     monitor.addFrame(info);
 }
 
