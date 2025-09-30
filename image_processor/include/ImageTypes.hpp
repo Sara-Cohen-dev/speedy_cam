@@ -2,6 +2,8 @@
 
 #include <cstdint>
 #include <vector>
+#include <optional>
+
 
 enum class DeBayerAlgorithm {
     Fast,
@@ -44,6 +46,13 @@ struct ROI {
     int top;
     int width;
     int height;
+};
+
+struct ImageParams {
+    ColorFormat colorFormat = ColorFormat::BGR;
+    DeBayerAlgorithm algo = DeBayerAlgorithm::Fast;
+    ColorChannel channel = ColorChannel::GREEN;
+    std::optional<ROI> roi = std::nullopt;
 };
 
 // Types

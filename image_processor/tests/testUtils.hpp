@@ -18,7 +18,6 @@ inline std::vector<uint8_t> create10bitBayerBuffer(int width, int height, uint16
         size_t bytePos = bitPos / 8;
         size_t bitOffset = bitPos % 8;
 
-        // כתיבה ל‑buffer עם ה‑bitOffset הנכון
         buffer[bytePos] |= (val << bitOffset) & 0xFF;
         if (bitOffset > 6) {
             buffer[bytePos + 1] |= (val >> (8 - bitOffset)) & 0xFF;

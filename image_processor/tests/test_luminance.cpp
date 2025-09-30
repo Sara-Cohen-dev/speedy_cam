@@ -15,10 +15,10 @@ TEST_CASE("Luminance Extraction (5MP Bayer image with ROI)") {
     InputBuffer input{bayer, width, height, 1};
     ROI roi{796, 1000, 472, 944};
 
-    ImageProcessor proc(ImageFormat::LUMINANCE_EXTRACTION, roi);
+    ImageProcessor proc(ImageFormat::LUMINANCE_EXTRACTION, ImageParams{.roi = roi});
 
     auto start = std::chrono::high_resolution_clock::now();
-    OutputBuffer out = proc.process(input);
+    Buffer out = proc.process(input);
     auto end = std::chrono::high_resolution_clock::now();
 
     auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
@@ -37,7 +37,7 @@ TEST_CASE("Luminance Extraction (5MP Bayer image, no ROI)") {
     ImageProcessor proc(ImageFormat::LUMINANCE_EXTRACTION);
 
     auto start = std::chrono::high_resolution_clock::now();
-    OutputBuffer out = proc.process(input);
+    Buffer out = proc.process(input);
     auto end = std::chrono::high_resolution_clock::now();
 
     auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
@@ -54,10 +54,10 @@ TEST_CASE("Luminance Extraction (1000x1000, ROI covering all)") {
     InputBuffer input{bayer, width, height, 1};
 
     ROI roi{0, 0, width, height};
-    ImageProcessor proc(ImageFormat::LUMINANCE_EXTRACTION, roi);
+    ImageProcessor proc(ImageFormat::LUMINANCE_EXTRACTION, ImageParams{.roi = roi});
 
     auto start = std::chrono::high_resolution_clock::now();
-    OutputBuffer out = proc.process(input);
+    Buffer out = proc.process(input);
     auto end = std::chrono::high_resolution_clock::now();
 
     auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
@@ -74,7 +74,7 @@ TEST_CASE("Luminance Extraction: Bayer BGGR to L channel small 2x2") {
 
     ImageProcessor proc(ImageFormat::LUMINANCE_EXTRACTION);
 
-    OutputBuffer out = proc.process(input);
+    Buffer out = proc.process(input);
 
     CHECK(out.width == 2);
     CHECK(out.height == 2);
@@ -91,12 +91,12 @@ TEST_CASE("Luminance Extraction - 10 frames average processing time (with and wi
     ROI roi{796, 1000, 472, 944};
 
     auto bench = [&](std::optional<ROI> r){
-        ImageProcessor proc(ImageFormat::LUMINANCE_EXTRACTION, r);
+        ImageProcessor proc(ImageFormat::LUMINANCE_EXTRACTION, ImageParams{.roi = r});
         long long totalMs = 0;
         for(int i=0;i<numFrames;++i){
             InputBuffer input{frames[i], width, height, 1};
             auto t0 = std::chrono::high_resolution_clock::now();
-            OutputBuffer out = proc.process(input);
+            Buffer out = proc.process(input);
             auto t1 = std::chrono::high_resolution_clock::now();
             totalMs += std::chrono::duration_cast<std::chrono::milliseconds>(t1-t0).count();
         }

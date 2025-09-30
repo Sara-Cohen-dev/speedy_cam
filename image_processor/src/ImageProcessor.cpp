@@ -3,12 +3,10 @@
 #include <stdexcept>
 #include <algorithm>
 
-ImageProcessor::ImageProcessor(ImageFormat format,
-                               ColorFormat colorFormat,
-                               DeBayerAlgorithm algo,
-                               ColorChannel channel)
+ImageProcessor::ImageProcessor(ImageFormat format, ImageParams params)
+    : roi_(params.roi)      
 {
-    setFormat(format, colorFormat, algo, channel);
+    setFormat(format, params.colorFormat, params.algo, params.channel);
 }
 
 void ImageProcessor::setFormat(ImageFormat format,

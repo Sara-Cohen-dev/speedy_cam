@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.16)
 project(image_processor LANGUAGES C CXX)
 
-# C++17
-set(CMAKE_CXX_STANDARD 17)
+# C++20
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # find OpenCV from sysroot
