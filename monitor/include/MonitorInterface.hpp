@@ -7,6 +7,7 @@
 #include <vector>
 #include <chrono>
 #include <map>
+#include <mutex>
 #include "StatsAggregator.hpp"
 
 using namespace std;
@@ -25,6 +26,7 @@ private:
     atomic<bool> running;
     StatsAggregator* aggregator;
     vector<FrameInfo> frames;
+    std::mutex framesMutex;  
 
     void threadFunc();
     void writeJson() ;
