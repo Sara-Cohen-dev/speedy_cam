@@ -59,7 +59,7 @@ void MonitorInterface::writeJson() {
 void MonitorInterface::threadFunc() {
     while (running) {
         writeJson();
-        this_thread::sleep_for(chrono::seconds(10));
+        this_thread::sleep_for(chrono::seconds(60));
     }
 }
 

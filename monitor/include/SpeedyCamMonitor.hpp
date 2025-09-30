@@ -1,24 +1,26 @@
 #pragma once
-#include <string>
-#include <map>
-#include <optional>
 #include "Logger.hpp"
-#include "StatsAggregator.hpp"
 #include "MonitorInterface.hpp"
-
-using namespace std;
+#include "StatsAggregator.hpp"
+#include <optional>
+#include <map>
+#include <string>
 
 class SpeedyCamMonitor {
-private:
-    Logger logger;
-    StatsAggregator stats;
-    MonitorInterface monitor;
-    optional<uint64_t> lastFrameID; 
-
 public:
-    SpeedyCamMonitor(const string& logPath, const string& monitorPath);
+    SpeedyCamMonitor(const std::string& logPath, const std::string& monitorPath);
+
     void startMonitoring();
     void stopMonitoring();
-    void processFrame(uint64_t frameID, double processingTimeMs, const map<string, float>& temps);
-    void handleError(int code, const string& message);
+    void processFrame(uint64_t frameID,
+                      double processingTimeMs,
+                      const std::map<std::string, float>& temps = {});
+    void handleError(int code, const std::string& message);
+    void setLogLevel(LogLevel level);
+
+private:
+    Logger& logger;
+    StatsAggregator stats;
+    MonitorInterface monitor;
+    std::optional<uint64_t> lastFrameID;
 };

@@ -5,6 +5,11 @@
 #include <filesystem>
 #include <stdexcept>
 
+Logger& Logger::getInstance(const std::string& path, size_t maxSizeBytes) {
+    static Logger instance(path, maxSizeBytes);
+    return instance;
+}
+
 Logger::Logger(const std::string& path, size_t maxSizeBytes)
     : filePath_(path), maxSize_(maxSizeBytes) 
 {
@@ -12,12 +17,19 @@ Logger::Logger(const std::string& path, size_t maxSizeBytes)
 }
 
 void Logger::log(LogLevel level, const std::string& msg) {
+    // Filter according to the minimum level
+    if (level < minLevel_) return; 
+
     std::lock_guard<std::mutex> lock(mtx_);
     rotateIfNeeded();
 
     file_ << timestamp()
           << " [" << levelToString(level) << "] "
           << msg << std::endl;
+}
+
+void Logger::setMinLevel(LogLevel level) {
+    minLevel_ = level;
 }
 
 void Logger::openFile() {
@@ -45,9 +57,10 @@ void Logger::rotateIfNeeded() {
 
 std::string Logger::levelToString(LogLevel lvl) {
     switch (lvl) {
-        case LogLevel::INFO: return "INFO";
+        case LogLevel::DEBUG:   return "DEBUG";
+        case LogLevel::INFO:    return "INFO";
         case LogLevel::WARNING: return "WARN";
-        case LogLevel::ERROR: return "ERROR";
+        case LogLevel::ERROR:   return "ERROR";
     }
     return "UNKNOWN";
 }
