@@ -6,13 +6,10 @@
 ImageProcessor::ImageProcessor(ImageFormat format, ImageParams params)
     : roi_(params.roi)      
 {
-    setFormat(format, params.colorFormat, params.algo, params.channel);
+    setFormat(format, params);
 }
 
-void ImageProcessor::setFormat(ImageFormat format,
-                               ColorFormat colorFormat,
-                               DeBayerAlgorithm algo,
-                               ColorChannel channel)
+void ImageProcessor::setFormat(ImageFormat format,ImageParams params)
 {
     format_ = format;
 
@@ -21,13 +18,13 @@ void ImageProcessor::setFormat(ImageFormat format,
             img_ = std::make_unique<RawBayerImage>(); 
             break;
         case ImageFormat::RGB_DEBAYER:      
-            img_ = std::make_unique<RGBDebayerImage>(algo); 
+            img_ = std::make_unique<RGBDebayerImage>(params.algo); 
             break;
         case ImageFormat::SINGLE_CHANNEL:   
-            img_ = std::make_unique<SingleChannelImage>(channel); 
+            img_ = std::make_unique<SingleChannelImage>(params.channel); 
             break;
         case ImageFormat::COLOR_CONVERSION: 
-            img_ = std::make_unique<ColorConversionImage>(colorFormat); 
+            img_ = std::make_unique<ColorConversionImage>(params.colorFormat); 
             break;
         case ImageFormat::WHITE_BALANCE:    
             img_ = std::make_unique<WhiteBalanceImage>(); 

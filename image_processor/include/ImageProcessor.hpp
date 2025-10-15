@@ -18,10 +18,7 @@ public:
 
     Buffer process(const InputBuffer& input);
 
-    void setFormat(ImageFormat format,
-                   ColorFormat colorFormat,
-                   DeBayerAlgorithm algo,
-                   ColorChannel channel);
+    void setFormat(ImageFormat format,ImageParams params=ImageParams());
 
 private:
     std::unique_ptr<Image> img_;
