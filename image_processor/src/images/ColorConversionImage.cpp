@@ -1,3 +1,3 @@
 #include "ColorConversionImage.hpp"
 
-void ColorConversionImage::process(Buffer& buffer) {}
+void ColorConversionImage::process(const Buffer& src, Buffer& dst) {}

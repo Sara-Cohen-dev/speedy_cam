@@ -49,8 +49,9 @@ Buffer ImageProcessor::process(const InputBuffer& input) {
     // Apply ROI
     applyROI();
 
-    img_->process(buffer_);
-    return buffer_;
+    Buffer dstBuffer;
+    img_->process(buffer_,dstBuffer);
+    return dstBuffer;
 }
 
 void ImageProcessor::applyROI() {

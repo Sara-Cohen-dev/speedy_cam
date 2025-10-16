@@ -1,3 +1,3 @@
 #include "RawBayerImage.hpp"
 
-void RawBayerImage::process(Buffer& buffer) {}
+void RawBayerImage::process(const Buffer& src, Buffer& dst) {}

@@ -1,3 +1,3 @@
 #include "RGBDebayerImage.hpp"
 
-void RGBDebayerImage::process(Buffer& buffer) {}
+void RGBDebayerImage::process(const Buffer& src, Buffer& dst) {}

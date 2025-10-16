@@ -10,6 +10,6 @@ public:
     explicit ColorConversionImage(ColorFormat colorFormat):colorFormat_(colorFormat) {}
 
     // Override the base process method
-    void process(Buffer& buffer) override;
+    void process(const Buffer& src, Buffer& dst ) override;
 
 };

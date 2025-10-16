@@ -10,6 +10,6 @@ public:
     explicit SingleChannelImage(ColorChannel channel):channel_(channel) {}
 
     // Override the base process method
-    void process(Buffer& buffer) override;
+    void process(const Buffer& src, Buffer& dst) override;
 
 };
