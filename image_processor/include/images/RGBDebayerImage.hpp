@@ -10,5 +10,6 @@ public:
     explicit RGBDebayerImage(DeBayerAlgorithm algo): algo_(algo) {}
 
     // Override the base process method
-    Buffer process(Buffer buffer) override;
+    void process(Buffer& buffer) override;
+
 };
