@@ -17,9 +17,11 @@ void SpeedyCamMonitor::stopMonitoring() {
 void SpeedyCamMonitor::startProcess(uint64_t frameID) {
     auto now = std::chrono::high_resolution_clock::now();
     std::lock_guard<std::mutex> lock(startTimesMutex);
-    startTimes[frameID] = now;
 
-    logger.log(LogLevel::INFO, "Frame start: Frame_" + std::to_string(frameID));
+    if(checkFrameContinuity(frameID)){
+      startTimes[frameID] = now;
+      logger.log(LogLevel::INFO, "Frame start: Frame_" + std::to_string(frameID));
+    }
 }
 
 void SpeedyCamMonitor::stopProcess(uint64_t frameID, const std::map<std::string, float>& temps) {
@@ -54,7 +56,7 @@ void SpeedyCamMonitor::processFrame(
     const std::map<std::string, float>& temps
 ) {
     // Continuity check
-    if (!checkFrameContinuity(frameID))
+    if (!checkFrameValidity(frameID))
         return;
 
     // Update stats
@@ -93,9 +95,50 @@ void SpeedyCamMonitor::setLogLevel(LogLevel level) {
 }
 
 bool SpeedyCamMonitor::checkFrameContinuity(uint64_t frameID) {
+    if (!startTimes.empty()) {
+        // Warn if previous frame(s) are still running
+        logger.log(LogLevel::WARNING,
+                   "Cannot start frame " + std::to_string(frameID) +
+                   " before previous frame(s) finished.");
+        return false;
+    }
+
     if (lastFrameID.has_value()) {
         uint64_t expected = lastFrameID.value() + 1;
+
+         if (frameID <= lastFrameID.value()) {
+            // Frame already processed or duplicate start
+            logger.log(LogLevel::WARNING,
+                       "Frame was already processed: Frame_" + std::to_string(frameID));
+            return false;
+        }
+        
         if (frameID != expected) {
+            // Frames skipped, log warning
+            uint64_t diff = (frameID > expected) ? (frameID - expected) : (expected - frameID);
+            logger.log(LogLevel::WARNING,
+                       "Non-continuous frame ID: got " + std::to_string(frameID) +
+                       ", expected " + std::to_string(expected) +
+                       ", difference = " + std::to_string(diff));
+            return false;
+        }
+    }
+    return true;
+}
+
+bool SpeedyCamMonitor::checkFrameValidity(uint64_t frameID) {
+    if (lastFrameID.has_value()) {
+        uint64_t expected = lastFrameID.value() + 1;
+
+         if (frameID == lastFrameID.value()) {
+            // Duplicate stopProcess call
+            logger.log(LogLevel::WARNING,
+                       "Duplicate stopProcess called for already processed frame " + std::to_string(frameID));
+            return false;
+        }
+
+        if (frameID != expected) {
+            // Non-sequential frame ID, log warning
             uint64_t diff = (frameID > expected) ? (frameID - expected) : (expected - frameID);
             logger.log(LogLevel::WARNING,
                        "Non-continuous frame ID: got " + std::to_string(frameID) +
@@ -105,6 +148,6 @@ bool SpeedyCamMonitor::checkFrameContinuity(uint64_t frameID) {
             return false;
         }
     }
-    lastFrameID = frameID;
+    lastFrameID = frameID; // update last processed frame
     return true;
 }

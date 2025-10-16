@@ -14,7 +14,7 @@ public:
     int minLevel = 0;
     size_t maxSize = 10;
     size_t currentSize = 0;
-    std::mutex mtx; // בשביל thread-safety
+    std::mutex mtx; //thread-safety
 
     void log(int level, const std::string& msg) {
         if(level < minLevel) return;
