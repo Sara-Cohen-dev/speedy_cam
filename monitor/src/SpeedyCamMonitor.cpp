@@ -6,31 +6,56 @@ SpeedyCamMonitor::SpeedyCamMonitor(const std::string& logPath, const std::string
 
 void SpeedyCamMonitor::startMonitoring() {
     monitor.start();
+    monitoring=true;
 }
 
 void SpeedyCamMonitor::stopMonitoring() {
     monitor.stop();
+    monitoring=false;
+}
+
+void SpeedyCamMonitor::startProcess(uint64_t frameID) {
+    auto now = std::chrono::high_resolution_clock::now();
+    std::lock_guard<std::mutex> lock(startTimesMutex);
+    startTimes[frameID] = now;
+
+    logger.log(LogLevel::INFO, "Frame start: Frame_" + std::to_string(frameID));
+}
+
+void SpeedyCamMonitor::stopProcess(uint64_t frameID, const std::map<std::string, float>& temps) {
+    auto endHighRes = std::chrono::high_resolution_clock::now();
+    auto endSystem = std::chrono::system_clock::now();
+
+    std::chrono::high_resolution_clock::time_point startHighRes;
+
+    {
+        std::lock_guard<std::mutex> lock(startTimesMutex);
+        auto it = startTimes.find(frameID);
+        if (it == startTimes.end()) {
+            logger.log(LogLevel::WARNING, "stopProcess called without startProcess for frame " + std::to_string(frameID));
+            return;
+        }
+        startHighRes = it->second;
+        startTimes.erase(it);
+    }
+
+    double durationMs = std::chrono::duration<double, std::milli>(endHighRes - startHighRes).count();
+
+    processFrame(frameID, durationMs, endSystem,temps);
+
+    logger.log(LogLevel::INFO, "Frame end: Frame_" + std::to_string(frameID) +
+                                " (" + std::to_string(durationMs) + " ms)");
 }
 
 void SpeedyCamMonitor::processFrame(
     uint64_t frameID,
     double processingTimeMs,
+    std::chrono::system_clock::time_point endTime,
     const std::map<std::string, float>& temps
 ) {
-   // Continuity check
-   if (lastFrameID.has_value()) {
-     uint64_t expected = lastFrameID.value() + 1;
-     if (frameID != expected) {
-        uint64_t diff = (frameID > expected) ? (frameID - expected) : (expected - frameID);
-        logger.log(LogLevel::WARNING,
-                   "Non-continuous frame ID: got " + std::to_string(frameID) +
-                   ", expected " + std::to_string(expected) +
-                   ", difference = " + std::to_string(diff));
-        lastFrameID = frameID;
+    // Continuity check
+    if (!checkFrameContinuity(frameID))
         return;
-     } 
-    }
-   lastFrameID = frameID;
 
     // Update stats
     stats.incrementFrames();
@@ -40,16 +65,20 @@ void SpeedyCamMonitor::processFrame(
 
     // Logging
     std::string frameStr = "Frame_" + std::to_string(frameID);
-    logger.log(LogLevel::INFO, "Frame start: " + frameStr);
     logger.log(LogLevel::INFO, "FrameAvg: " + std::to_string(processingTimeMs));
-    logger.log(LogLevel::INFO, "Frame end: " + frameStr);
+
+    //Check monitor state
+    if (!monitoring) {
+        logger.log(LogLevel::WARNING, "Monitor is not running — frames are not being recorded!");
+        return;
+    }
 
     // Add to monitor
     FrameInfo info;
     info.frameID = frameStr;
     info.procTimeMs = processingTimeMs;
     info.temps = temps;
-    info.timestamp = std::chrono::system_clock::now();
+    info.timestamp = endTime;
     monitor.addFrame(info);
 }
 
@@ -60,5 +89,22 @@ void SpeedyCamMonitor::handleError(int code, const std::string& message) {
 }
 
 void SpeedyCamMonitor::setLogLevel(LogLevel level) {
-    logger.setMinLevel(level);
+    logger.setLogLevel(level);
+}
+
+bool SpeedyCamMonitor::checkFrameContinuity(uint64_t frameID) {
+    if (lastFrameID.has_value()) {
+        uint64_t expected = lastFrameID.value() + 1;
+        if (frameID != expected) {
+            uint64_t diff = (frameID > expected) ? (frameID - expected) : (expected - frameID);
+            logger.log(LogLevel::WARNING,
+                       "Non-continuous frame ID: got " + std::to_string(frameID) +
+                       ", expected " + std::to_string(expected) +
+                       ", difference = " + std::to_string(diff));
+            lastFrameID = frameID;
+            return false;
+        }
+    }
+    lastFrameID = frameID;
+    return true;
 }

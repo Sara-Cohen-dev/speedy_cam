@@ -18,7 +18,7 @@ Logger::Logger(const std::string& path, size_t maxSizeBytes)
 
 void Logger::log(LogLevel level, const std::string& msg) {
     // Filter according to the minimum level
-    if (level < minLevel_) return; 
+    if (level < logLevel_) return; 
 
     std::lock_guard<std::mutex> lock(mtx_);
     rotateIfNeeded();
@@ -28,8 +28,8 @@ void Logger::log(LogLevel level, const std::string& msg) {
           << msg << std::endl;
 }
 
-void Logger::setMinLevel(LogLevel level) {
-    minLevel_ = level;
+void Logger::setLogLevel(LogLevel level) {
+    logLevel_ = level;
 }
 
 void Logger::openFile() {

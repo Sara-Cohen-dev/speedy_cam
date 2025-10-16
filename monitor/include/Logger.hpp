@@ -17,7 +17,7 @@ public:
     Logger& operator=(const Logger&) = delete;
 
     void log(LogLevel level, const std::string& msg);
-    void setMinLevel(LogLevel level);
+    void setLogLevel(LogLevel level);
 
 private:
     Logger(const std::string& path, size_t maxSizeBytes);
@@ -27,7 +27,7 @@ private:
     size_t maxSize_;
     std::ofstream file_;
     std::mutex mtx_;
-    LogLevel minLevel_ = LogLevel::INFO;
+    LogLevel logLevel_ = LogLevel::INFO;
 
     void openFile();
     void rotateIfNeeded();

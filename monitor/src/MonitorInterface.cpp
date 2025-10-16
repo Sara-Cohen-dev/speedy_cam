@@ -68,4 +68,7 @@ void MonitorInterface::stop() {
     running = false;
     if (monitorThread.joinable()) monitorThread.join();
     writeJson();
+
+    std::lock_guard<std::mutex> lock(framesMutex);
+    frames.clear();
 }
