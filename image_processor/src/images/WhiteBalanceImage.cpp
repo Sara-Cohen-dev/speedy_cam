@@ -3,4 +3,4 @@
 #include <algorithm>
 #include <cstdint>
 
-void WhiteBalanceImage::process(const Buffer& src, Buffer& dst) {}
+void WhiteBalanceImage::process(const Buffer& src, Buffer& dst) const{}

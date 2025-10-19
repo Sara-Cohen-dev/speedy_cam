@@ -73,7 +73,7 @@ TEST_CASE("RAW 5MP performance") {
     ROI roi{796, 1000, 472, 944};
     ImageProcessor proc_with_roi(ImageFormat::RAW_BAYER, ImageParams{.roi = roi});
     auto t3 = std::chrono::high_resolution_clock::now();
-    Buffer out2 = proc_with_roi.process(img,1);
+    Buffer out2 = proc_with_roi.process(img);
     auto t4 = std::chrono::high_resolution_clock::now();
 
     std::cout << "RAW (5MP, no ROI) processing time: "
