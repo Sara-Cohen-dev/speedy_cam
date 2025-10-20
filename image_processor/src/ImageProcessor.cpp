@@ -66,6 +66,10 @@ void ImageProcessor::applyROI() {
         throw std::runtime_error("ROI out of bounds!");
     }
 
+    if (r.width == buffer_.width && r.height == buffer_.height) {
+        return;
+    }
+
     std::vector<uint16_t> newData(r.width * r.height);
 
     for (int y = 0; y < r.height; y++) {
