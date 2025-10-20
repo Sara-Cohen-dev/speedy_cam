@@ -3,7 +3,6 @@
 #include "ImageProcessor.hpp"
 #include "ImageTypes.hpp"    
 #include "testUtils.hpp"
-#include <opencv2/opencv.hpp>
 #include <vector>
 
 TEST_CASE("Full 10-bit RAW -> DeBayer -> ROI -> Save image pipeline") {
