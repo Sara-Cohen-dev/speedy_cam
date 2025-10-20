@@ -29,7 +29,7 @@ private:
     bool monitoring = false;
 
     bool checkFrameContinuity(uint64_t frameID);
-    bool checkFrameValidity(uint64_t frameID); 
+    bool checkFrameValidity(uint64_t frameID,bool start=false); 
     void processFrame(uint64_t frameID,
                       double processingTimeMs,
                       std::chrono::system_clock::time_point endTime,

@@ -55,7 +55,7 @@ void SpeedyCamMonitor::processFrame(
     std::chrono::system_clock::time_point endTime,
     const std::map<std::string, float>& temps
 ) {
-    // Continuity check
+    // Validity check
     if (!checkFrameValidity(frameID))
         return;
 
@@ -67,7 +67,6 @@ void SpeedyCamMonitor::processFrame(
 
     // Logging
     std::string frameStr = "Frame_" + std::to_string(frameID);
-    logger.log(LogLevel::INFO, "FrameAvg: " + std::to_string(processingTimeMs));
 
     //Check monitor state
     if (!monitoring) {
@@ -103,41 +102,22 @@ bool SpeedyCamMonitor::checkFrameContinuity(uint64_t frameID) {
         return false;
     }
 
-    if (lastFrameID.has_value()) {
-        uint64_t expected = lastFrameID.value() + 1;
-
-         if (frameID <= lastFrameID.value()) {
-            // Frame already processed or duplicate start
-            logger.log(LogLevel::WARNING,
-                       "Frame was already processed: Frame_" + std::to_string(frameID));
-            return false;
-        }
-        
-        if (frameID != expected) {
-            // Frames skipped, log warning
-            uint64_t diff = (frameID > expected) ? (frameID - expected) : (expected - frameID);
-            logger.log(LogLevel::WARNING,
-                       "Non-continuous frame ID: got " + std::to_string(frameID) +
-                       ", expected " + std::to_string(expected) +
-                       ", difference = " + std::to_string(diff));
-            return false;
-        }
-    }
-    return true;
+    return checkFrameValidity(frameID, true);
 }
 
-bool SpeedyCamMonitor::checkFrameValidity(uint64_t frameID) {
+bool SpeedyCamMonitor::checkFrameValidity(uint64_t frameID,bool start) {
     if (lastFrameID.has_value()) {
         uint64_t expected = lastFrameID.value() + 1;
 
          if (frameID == lastFrameID.value()) {
+            std::string msg = (start) ? "Frame was already processed " : "Duplicate stopProcess called for already processed frame ";
             // Duplicate stopProcess call
             logger.log(LogLevel::WARNING,
-                       "Duplicate stopProcess called for already processed frame " + std::to_string(frameID));
+                       msg + std::to_string(frameID));
             return false;
         }
 
-        if (frameID != expected) {
+        if (frameID >= expected) {
             // Non-sequential frame ID, log warning
             uint64_t diff = (frameID > expected) ? (frameID - expected) : (expected - frameID);
             logger.log(LogLevel::WARNING,
