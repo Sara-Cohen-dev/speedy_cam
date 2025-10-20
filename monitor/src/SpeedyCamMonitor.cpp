@@ -18,7 +18,7 @@ void SpeedyCamMonitor::startProcess(uint64_t frameID) {
     auto now = std::chrono::high_resolution_clock::now();
     std::lock_guard<std::mutex> lock(startTimesMutex);
 
-    if(checkFrameContinuity(frameID)){
+    if(checkFrameValidity(frameID)){
       startTimes[frameID] = now;
       logger.log(LogLevel::INFO, "Frame start: Frame_" + std::to_string(frameID));
     }
@@ -55,8 +55,8 @@ void SpeedyCamMonitor::processFrame(
     std::chrono::system_clock::time_point endTime,
     const std::map<std::string, float>& temps
 ) {
-    // Validity check
-    if (!checkFrameValidity(frameID))
+    // Continuity check
+    if (!checkFrameContinuity(frameID))
         return;
 
     // Update stats
@@ -93,7 +93,7 @@ void SpeedyCamMonitor::setLogLevel(LogLevel level) {
     logger.setLogLevel(level);
 }
 
-bool SpeedyCamMonitor::checkFrameContinuity(uint64_t frameID) {
+bool SpeedyCamMonitor::checkFrameValidity(uint64_t frameID) {
     if (!startTimes.empty()) {
         // Warn if previous frame(s) are still running
         logger.log(LogLevel::WARNING,
@@ -102,14 +102,14 @@ bool SpeedyCamMonitor::checkFrameContinuity(uint64_t frameID) {
         return false;
     }
 
-    return checkFrameValidity(frameID, true);
+    return checkFrameContinuity(frameID, true);
 }
 
-bool SpeedyCamMonitor::checkFrameValidity(uint64_t frameID,bool start) {
+bool SpeedyCamMonitor::checkFrameContinuity(uint64_t frameID,bool start) {
     if (lastFrameID.has_value()) {
         uint64_t expected = lastFrameID.value() + 1;
 
-         if (frameID == lastFrameID.value()) {
+         if (frameID < lastFrameID.value()) {
             std::string msg = (start) ? "Frame was already processed " : "Duplicate stopProcess called for already processed frame ";
             // Duplicate stopProcess call
             logger.log(LogLevel::WARNING,
@@ -117,14 +117,13 @@ bool SpeedyCamMonitor::checkFrameValidity(uint64_t frameID,bool start) {
             return false;
         }
 
-        if (frameID >= expected) {
+        else if (frameID > expected) {
             // Non-sequential frame ID, log warning
             uint64_t diff = (frameID > expected) ? (frameID - expected) : (expected - frameID);
             logger.log(LogLevel::WARNING,
                        "Non-continuous frame ID: got " + std::to_string(frameID) +
                        ", expected " + std::to_string(expected) +
                        ", difference = " + std::to_string(diff));
-            lastFrameID = frameID;
             return false;
         }
     }
