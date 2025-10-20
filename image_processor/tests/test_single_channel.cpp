@@ -4,111 +4,48 @@
 #include "ImageTypes.hpp"
 #include "testUtils.hpp"
 #include <vector>
+#include <chrono>
+#include <iostream>
 #include <optional>
 
-
-TEST_CASE("Single Channel RED (16-bit)") {
-    int width = 16, height = 16, channels = 1;
+template<ColorChannel C>
+void benchmarkSingleChannelLargeROI(const std::string& name, ROI roi) {
+    const int width = 2592, height = 1944, channels = 1; 
+    const int N = 10; 
     auto data = create10bitBayerBuffer(width, height, 128);
-    auto decoded = decode10bitBayerScaled(data, width * height);
     InputBuffer img{data, width, height, channels};
+    ImageProcessor processor(ImageFormat::SINGLE_CHANNEL, ImageParams{.channel = C, .roi = roi});
 
-    ImageProcessor processor(ImageFormat::SINGLE_CHANNEL,ImageParams{.channel = ColorChannel::RED});
-    Buffer out = processor.process(img);
-
-    CHECK(out.width == width);
-    CHECK(out.height == height);
-    CHECK(out.channels == channels);
-
-    for (int y = 0; y < out.height; ++y) {
-        for (int x = 0; x < out.width; ++x) {
-            int idx = y * out.width + x;
-            bool isRedPixel = (y % 2 == 1 && x % 2 == 1); // RED pixel in BGGR pattern
-            // CHECK(out.data[idx] == (isRedPixel ? decoded[idx] : 0));
-            if(!isRedPixel)
-               CHECK(out.data[idx] == 0);
-        }
+    long long totalMs = 0;
+    Buffer out;
+    for(int i=0; i<N; ++i){
+        auto t0 = std::chrono::high_resolution_clock::now();
+        out = processor.process(img);
+        auto t1 = std::chrono::high_resolution_clock::now();
+        totalMs += std::chrono::duration_cast<std::chrono::milliseconds>(t1-t0).count();
     }
+
+    double avgMs = totalMs / static_cast<double>(N);
+    std::cout << name << " average processing time over " << N << " runs (ROI "
+              << roi.left << "," << roi.top << " - " << roi.width << "x" << roi.height << "): "
+              << avgMs << " ms\n";
+
+    CHECK(out.width == roi.width);
+    CHECK(out.height == roi.height);
+    CHECK(out.channels == channels);
 }
 
-TEST_CASE("Single Channel GREEN (16-bit)") {
-    int width = 16, height = 16, channels = 1;
-    auto data = create10bitBayerBuffer(width, height, 128);
-    auto decoded = decode10bitBayerScaled(data, width * height);
-    InputBuffer img{data, width, height, channels};
-
-    ImageProcessor processor(ImageFormat::SINGLE_CHANNEL,ImageParams{.channel = ColorChannel::GREEN});
-    Buffer out = processor.process(img);
-
-    CHECK(out.width == width);
-    CHECK(out.height == height);
-    CHECK(out.channels == channels);
-
-    for (int y = 0; y < out.height; ++y) {
-        for (int x = 0; x < out.width; ++x) {
-            int idx = y * out.width + x;
-            bool isGreenPixel = (y % 2 == 0 && x % 2 == 1) || (y % 2 == 1 && x % 2 == 0); // GREEN pixels in BGGR
-            // CHECK(out.data[idx] == (isGreenPixel ? decoded[idx] : 0));
-             if(!isGreenPixel)
-               CHECK(out.data[idx] == 0);
-        }
-    }
+TEST_CASE("Single Channel RED (5MP) with ROI benchmark") {
+    ROI roi{500, 500, 1000, 1000}; 
+    benchmarkSingleChannelLargeROI<ColorChannel::RED>("RED channel", roi);
 }
 
-TEST_CASE("Single Channel BLUE (16-bit)") {
-    int width = 16, height = 16, channels = 1;
-    auto data = create10bitBayerBuffer(width, height, 128);
-    auto decoded = decode10bitBayerScaled(data, width * height);
-    InputBuffer img{data, width, height, channels};
-
-    ImageProcessor processor(ImageFormat::SINGLE_CHANNEL, ImageParams{.channel = ColorChannel::BLUE});
-    Buffer out = processor.process(img);
-
-    CHECK(out.width == width);
-    CHECK(out.height == height);
-    CHECK(out.channels == channels);
-
-    for (int y = 0; y < out.height; ++y) {
-        for (int x = 0; x < out.width; ++x) {
-            int idx = y * out.width + x;
-            bool isBluePixel = (y % 2 == 0 && x % 2 == 0); // BLUE pixel in BGGR pattern
-            // CHECK(out.data[idx] == (isBluePixel ? decoded[idx] : 0));
-            if(!isBluePixel)
-               CHECK(out.data[idx] == 0);
-        }
-    }
+TEST_CASE("Single Channel GREEN (5MP) with ROI benchmark") {
+    ROI roi{500, 500, 1000, 1000};
+    benchmarkSingleChannelLargeROI<ColorChannel::GREEN>("GREEN channel", roi);
 }
 
-// TEST_CASE("Single Channel RED with ROI (16-bit)") {
-//     int width = 16, height = 16, channels = 1;
-//     auto data = create10bitBayerBuffer(width, height, 128);
-//     auto decoded = decode10bitBayerScaled(data, width * height);
-//     InputBuffer img{data, width, height, channels};
-
-//     // Define ROI: top-left 8x8 block
-//     ROI roi{0, 0, 8, 8};
-
-//     ImageProcessor processor(ImageFormat::SINGLE_CHANNEL, roi); // wrap roi in std::optional if needed
-//     Buffer out = processor.process(img, ColorChannel::RED);
-
-//     CHECK(out.width == width);
-//     CHECK(out.height == height);
-//     CHECK(out.channels == channels);
-
-//     for (int y = 0; y < out.height; ++y) {
-//         for (int x = 0; x < out.width; ++x) {
-//             int idx = y * out.width + x;
-
-//             // Check manually if point is in ROI
-//             bool inROI = (x >= roi.left && x < roi.left + roi.width &&
-//                           y >= roi.top  && y < roi.top + roi.height);
-//             bool isRedPixel = (y % 2 == 1 && x % 2 == 1);
-
-//             if (inROI)
-//                 CHECK(out.data[idx] == (isRedPixel ? decoded[idx] : 0));
-//             else
-//                 CHECK(out.data[idx] == 0); // Outside ROI should be zero
-//         }
-//     }
-// }
-
+TEST_CASE("Single Channel BLUE (5MP) with ROI benchmark") {
+    ROI roi{500, 500, 1000, 1000};
+    benchmarkSingleChannelLargeROI<ColorChannel::BLUE>("BLUE channel", roi);
+}

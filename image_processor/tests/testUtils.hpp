@@ -73,6 +73,27 @@ inline std::vector<uint8_t> create10bitBayerPattern(int width, int height, uint1
     return buffer;
 }
 
+inline std::vector<uint16_t> create10bitRGBPattern(int width, int height, uint16_t baseValue = 512) {
+    size_t numPixels = width * height;
+    std::vector<uint16_t> buffer(numPixels * 3);
+
+    for(int y = 0; y < height; ++y) {
+        for(int x = 0; x < width; ++x) {
+            size_t idx = (y * width + x) * 3;
+
+            float valR = baseValue + 50.0f * std::sin(float(x)/50.0f);
+            float valG = baseValue + 50.0f * std::cos(float(y)/50.0f);
+            float valB = baseValue + 50.0f * std::sin(float(x+y)/70.0f);
+
+            buffer[idx + 0] = static_cast<uint16_t>(std::clamp(valR, 0.0f, 1023.0f));
+            buffer[idx + 1] = static_cast<uint16_t>(std::clamp(valG, 0.0f, 1023.0f));
+            buffer[idx + 2] = static_cast<uint16_t>(std::clamp(valB, 0.0f, 1023.0f));
+        }
+    }
+
+    return buffer;
+}
+
 // Helper function: convert 10-bit packed to 16-bit
 inline std::vector<uint16_t> decode10bitBayerScaled(const std::vector<uint8_t>& packed, size_t numPixels) {
     std::vector<uint16_t> out(numPixels);

@@ -26,11 +26,15 @@ TEST_CASE("Color Conversion - 10 frames average processing time (with and withou
             auto t1 = std::chrono::high_resolution_clock::now();
             totalUs += std::chrono::duration_cast<std::chrono::microseconds>(t1-t0).count();
         }
-        return (totalUs/static_cast<double>(numFrames))/1000.0;
+        return (totalUs/static_cast<double>(numFrames))/1000.0; 
     };
 
     double avgROI = bench(roi);
     double avgNoROI = bench(std::nullopt);
+
+    std::cout << "Average processing time with ROI: " << avgROI << " ms\n";
+    std::cout << "Average processing time without ROI: " << avgNoROI << " ms\n";
+
     CHECK(avgROI >= 0.0);
     CHECK(avgNoROI >= 0.0);
 }
@@ -52,11 +56,15 @@ TEST_CASE("Color Conversion – avg time over 10 varying frames (with & without 
             auto t1 = std::chrono::high_resolution_clock::now();
             totalUs += std::chrono::duration_cast<std::chrono::microseconds>(t1-t0).count();
         }
-        return (totalUs/static_cast<double>(numFrames))/1000.0;
+        return (totalUs/static_cast<double>(numFrames))/1000.0; 
     };
 
     double avgROI = bench(roi);
     double avgNoROI = bench(std::nullopt);
+
+    std::cout << "Average processing time (varying frames) with ROI: " << avgROI << " ms\n";
+    std::cout << "Average processing time (varying frames) without ROI: " << avgNoROI << " ms\n";
+
     CHECK(avgROI >= 0.0);
     CHECK(avgNoROI >= 0.0);
 }
