@@ -45,6 +45,7 @@ Buffer ImageProcessor::process(const InputBuffer& input) {
     buffer_.data = std::move(pixels16);
     buffer_.width = input.width;
     buffer_.height = input.height;
+    buffer_.channels=input.channels;
 
     // Apply ROI
     applyROI();
