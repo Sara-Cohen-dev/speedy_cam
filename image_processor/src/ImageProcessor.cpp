@@ -45,6 +45,7 @@ Buffer ImageProcessor::process(const InputBuffer& input) {
     buffer_.data = std::move(pixels16);
     buffer_.width = input.width;
     buffer_.height = input.height;
+    buffer_.channels=input.channels;
 
     // Apply ROI
     applyROI();
@@ -55,9 +56,7 @@ Buffer ImageProcessor::process(const InputBuffer& input) {
 }
 
 void ImageProcessor::applyROI() {
-    if (!roi_) {
-        return;
-    }
+    if (!roi_) return;
 
     ROI r = *roi_;
     if (r.left < 0 || r.top < 0 ||
@@ -66,9 +65,8 @@ void ImageProcessor::applyROI() {
         throw std::runtime_error("ROI out of bounds!");
     }
 
-    if (r.width == buffer_.width && r.height == buffer_.height) {
-        return;
-    }
+    // if ROI is full image, nothing to do
+    if (r.width == buffer_.width && r.height == buffer_.height) return;
 
     std::vector<uint16_t> newData(r.width * r.height);
 
