@@ -8,5 +8,5 @@ public:
 
     virtual ~Image() = default;
 
-    virtual Buffer process(Buffer buffer) = 0;
+    virtual void process(const Buffer& src, Buffer& dst) const= 0 ;
 };

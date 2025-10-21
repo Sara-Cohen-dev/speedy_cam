@@ -3,7 +3,5 @@
 #include <algorithm>
 #include <cstdint>
 
-Buffer WhiteBalanceImage::process(Buffer buffer) {
 
-    
-}
+//void WhiteBalanceImage::process(const Buffer& src, Buffer& dst) {}

@@ -1,5 +1,3 @@
 #include "ColorConversionImage.hpp"
 
-Buffer ColorConversionImage::process(Buffer buffer) {
-    return buffer;
-}
+void ColorConversionImage::process(const Buffer& src, Buffer& dst) const {}

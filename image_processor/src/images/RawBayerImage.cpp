@@ -1,5 +1,4 @@
-#include "RawBayerImage.hpp"
+//#include "RawBayerImage.hpp"
+#include "images/RawBayerImage.hpp"
 
-Buffer RawBayerImage::process(Buffer buffer) {
-    return buffer;
-}
+void RawBayerImage::process(const Buffer& src, Buffer& dst) const {}

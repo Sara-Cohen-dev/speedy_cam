@@ -1,5 +1,3 @@
 #include "LuminanceExtractionImage.hpp"
 
-Buffer LuminanceExtractionImage::process(Buffer buffer) {
-    return buffer;
-}
+void LuminanceExtractionImage::process(const Buffer& src, Buffer& dst) const{}

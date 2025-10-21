@@ -6,5 +6,6 @@ public:
     explicit LuminanceExtractionImage() {}
 
     // Override the base process method
-    Buffer process(Buffer buffer) override;
+    void process(const Buffer& src, Buffer& dst ) const override;
+
 };

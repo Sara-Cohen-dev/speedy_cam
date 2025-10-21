@@ -8,5 +8,5 @@ public:
     explicit WhiteBalanceImage() {}
 
     // Override the base process method
-    Buffer process(Buffer buffer) override;
+   virtual void process(const Buffer& src, Buffer& dst) const=0;
 };

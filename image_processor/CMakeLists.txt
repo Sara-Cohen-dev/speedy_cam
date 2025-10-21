@@ -1,9 +1,13 @@
 cmake_minimum_required(VERSION 3.16)
 project(image_processor LANGUAGES C CXX)
 
+
 # C++20
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -save-temps")
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O3 -march=native -ftree-vectorize -fopt-info-vec-optimized")
+
 
 # find OpenCV from sysroot
 find_package(OpenCV REQUIRED core imgproc highgui imgcodecs xphoto)
@@ -11,6 +15,9 @@ find_package(OpenCV REQUIRED core imgproc highgui imgcodecs xphoto)
 include_directories(
     include
     ${OpenCV_INCLUDE_DIRS}
+    ${CMAKE_SOURCE_DIR}/include/images
+    ${CMAKE_SOURCE_DIR}/include/images/white_balance
+
 )
 
 # Output directories
@@ -18,7 +25,14 @@ set(LIBRARY_OUTPUT_PATH ${CMAKE_SOURCE_DIR}/lib)
 set(EXECUTABLE_OUTPUT_PATH ${CMAKE_SOURCE_DIR}/bin)
 
 #target library
-add_library(image_processor SHARED src/ImageProcessor.cpp)
+
+file(GLOB_RECURSE SRC_FILES
+    ${CMAKE_SOURCE_DIR}/src/*.cpp
+    ${CMAKE_SOURCE_DIR}/src/images/*.cpp
+    ${CMAKE_SOURCE_DIR}/white_balance/src/*.cpp
+)
+
+add_library(image_processor SHARED ${SRC_FILES})
 target_link_libraries(image_processor PRIVATE ${OpenCV_LIBS})
 target_link_options(image_processor PRIVATE
     "-Wl,-rpath-link,${CMAKE_SYSROOT}/usr/lib/aarch64-linux-gnu"

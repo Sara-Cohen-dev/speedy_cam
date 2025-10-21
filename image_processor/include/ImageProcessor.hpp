@@ -3,12 +3,13 @@
 #include <vector>
 #include "ImageTypes.hpp"
 #include "Image.hpp"
-#include "RawBayerImage.hpp"
-#include "RGBDebayerImage.hpp"
-#include "SingleChannelImage.hpp"
-#include "ColorConversionImage.hpp"
-#include "WhiteBalanceImage.hpp"
-#include "LuminanceExtractionImage.hpp"
+#include "images/RawBayerImage.hpp"
+#include "images/RGBDebayerImage.hpp"
+#include "images/SingleChannelImage.hpp"
+#include "images/ColorConversionImage.hpp"
+#include "images/white_balance/WhiteBalanceImage.hpp"
+#include "images/white_balance/GrayWorldWB.hpp"
+#include "images/LuminanceExtractionImage.hpp"
 
 
 
@@ -18,10 +19,7 @@ public:
 
     Buffer process(const InputBuffer& input);
 
-    void setFormat(ImageFormat format,
-                   ColorFormat colorFormat,
-                   DeBayerAlgorithm algo,
-                   ColorChannel channel);
+    void setFormat(ImageFormat format,ImageParams params=ImageParams());
 
 private:
     std::unique_ptr<Image> img_;

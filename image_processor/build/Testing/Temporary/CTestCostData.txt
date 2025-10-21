@@ -1,0 +1,15 @@
+test_color_conversion 10 0.322299
+test_debayer_format 0 0
+test_full_pipeline 0 0
+test_image_processor 0 0
+test_luminance 0 0
+test_raw 0 0
+test_single_channel 0 0
+test_white_balance 8 0.0205968
+---
+test_debayer_format
+test_full_pipeline
+test_image_processor
+test_luminance
+test_raw
+test_single_channel

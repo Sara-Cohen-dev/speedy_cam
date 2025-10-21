@@ -1,5 +1,3 @@
 #include "SingleChannelImage.hpp"
 
-Buffer SingleChannelImage::process(Buffer buffer) {
-    return buffer;
-}
+void SingleChannelImage::process(const Buffer& src, Buffer& dst)const {}
