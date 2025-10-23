@@ -2,7 +2,6 @@
 #include "doctest.h"
 #include <string>
 #include <thread>
-
 #include <map>
 #include <chrono>
 #include <mutex>

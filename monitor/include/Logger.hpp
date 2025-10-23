@@ -1,36 +1,53 @@
 #pragma once
-
-#include <fstream>
 #include <string>
+#include <fstream>
+#include <thread>
 #include <mutex>
+#include <condition_variable>
+#include <queue>
+#include <atomic>
 
-enum class LogLevel { DEBUG, INFO, WARNING, ERROR };
+enum class LogLevel {
+    DEBUG,
+    INFO,
+    WARNING,
+    ERROR
+};
 
 class Logger {
 public:
-    //Singleton
-    static Logger& getInstance(const std::string& path = "log.txt",
-                               size_t maxSizeBytes = 1024*1024);
-
-    //Not possible to move or clone
-    Logger(const Logger&) = delete;
-    Logger& operator=(const Logger&) = delete;
+    static Logger& getInstance(const std::string& basePath = "log", size_t maxSizeBytes = 1024 * 1024);
 
     void log(LogLevel level, const std::string& msg);
     void setLogLevel(LogLevel level);
-
-private:
-    Logger(const std::string& path, size_t maxSizeBytes);
-    ~Logger() = default;
-
-    std::string filePath_;
-    size_t maxSize_;
-    std::ofstream file_;
-    std::mutex mtx_;
-    LogLevel logLevel_ = LogLevel::INFO;
-
-    void openFile();
-    void rotateIfNeeded();
     static std::string levelToString(LogLevel lvl);
     static std::string timestamp(const char* fmt = "%Y-%m-%d %H:%M:%S");
+    void reconfigure(const std::string& newBasePath="log", size_t newMaxSize=1024); 
+
+    Logger(const Logger&) = delete;
+    Logger& operator=(const Logger&) = delete;
+
+    ~Logger();
+
+private:
+    Logger(const std::string& basePath, size_t maxSizeBytes);
+
+    void workerThread();
+    void openFile(const std::string& path);
+    void initFile();
+    void rotateIfNeeded();
+
+private:
+    std::string basePath_;
+    size_t maxSize_;
+    int currentFileIndex_ = 0;
+    LogLevel logLevel_ = LogLevel::DEBUG;
+
+    std::ofstream file_;
+    std::thread worker_;
+    std::mutex queueMtx_;
+    std::condition_variable cv_;
+    std::queue<std::string> logQueue_;
+    std::atomic<bool> running_{false};
+    std::atomic<size_t> pendingMessages_{0};
 };

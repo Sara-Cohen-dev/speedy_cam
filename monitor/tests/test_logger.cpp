@@ -1,90 +1,91 @@
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 #include "doctest.h"
-#include <vector>
-#include <string>
+#include "Logger.hpp"
+#include <filesystem>
 #include <thread>
-#include <mutex>
+#include <vector>
+#include <fstream>
+#include <chrono>
 
-// ---- MockLogger ----
-struct MockLogEntry { std::string msg; int level; };
-
-class MockLogger {
-public:
-    std::vector<MockLogEntry> entries;
-    int minLevel = 0;
-    size_t maxSize = 10;
-    size_t currentSize = 0;
-    std::mutex mtx; //thread-safety
-
-    void log(int level, const std::string& msg) {
-        if(level < minLevel) return;
-
-        std::lock_guard<std::mutex> lock(mtx);
-
-        if(currentSize + msg.size() > maxSize) { 
-            // overflow simulation
-            entries.clear();
-            currentSize = 0;
-        }
-
-        entries.push_back({msg, level});
-        currentSize += msg.size();
-    }
-
-    void setLogLevel(int level) { minLevel = level; }
-};
-
-// ---- Tests ----
-TEST_CASE("Logger with Mock: Basic logging") {
-    MockLogger logger;
-    logger.setLogLevel(1);
-
-    logger.log(1, "Info message");
-    logger.log(0, "Debug message");
-
-    CHECK(logger.entries.size() == 1);
-    CHECK(logger.entries[0].msg == "Info message");
+// Utility: read file content
+std::string readFile(const std::string& path) {
+    std::ifstream f(path);
+    if (!f.is_open()) return "";
+    return std::string((std::istreambuf_iterator<char>(f)),
+                        std::istreambuf_iterator<char>());
 }
 
-TEST_CASE("Logger with Mock: Singleton behavior") {
-    MockLogger logger1, logger2;
-    CHECK(&logger1 != &logger2); 
+// Remove files if exist
+void removeIfExists(const std::string& path) {
+    namespace fs = std::filesystem;
+    if(fs::exists(path)) fs::remove(path);
 }
 
-TEST_CASE("Logger with Mock: Log level filtering") {
-    MockLogger logger;
-    logger.setLogLevel(2);
-
-    logger.log(1, "INFO ignored");
-    logger.log(2, "WARNING logged");
-
-    CHECK(logger.entries.size() == 1);
-    CHECK(logger.entries[0].msg == "WARNING logged");
+// Utility: small wait for worker thread
+void waitForFlush() {
+    std::this_thread::sleep_for(std::chrono::milliseconds(500));
 }
 
-TEST_CASE("Logger with Mock: Max size overflow") {
-    MockLogger logger;
-    logger.setLogLevel(0);
+TEST_CASE("Async Logger: Basic logging and levels") {
+    std::string base = "test_log_basic";
+    removeIfExists(base + "_A.txt");
+    removeIfExists(base + "_B.txt");
 
-    logger.log(0, "12345");
-    logger.log(0, "67890");
-    CHECK(logger.entries.size() == 2);
+    auto& logger = Logger::getInstance(base, 1024 * 10);
+    logger.setLogLevel(LogLevel::INFO);
 
-    logger.log(0, "overflow");
-    CHECK(logger.entries.size() == 1);
-    CHECK(logger.entries[0].msg == "overflow");
+    logger.log(LogLevel::DEBUG, "Debug message");   // should be ignored
+    logger.log(LogLevel::INFO, "Info message");     // should appear
+
+    waitForFlush();
+
+    std::string content = readFile(base + "_A.txt");
+    bool foundInfo = content.find("Info message") != std::string::npos;
+    bool foundDebug = content.find("Debug message") != std::string::npos;
+
+    CHECK(foundInfo == true);
+    CHECK(foundDebug == false);
 }
 
-TEST_CASE("Logger with Mock: Multi-threaded safe logging") {
-    MockLogger logger;
-    logger.setLogLevel(0);
-    logger.maxSize = 1000; 
-    logger.currentSize = 0;
+TEST_CASE("Async Logger: File rotation") {
+    std::string base = "test_log_rotate";
+    removeIfExists(base + "_A.txt");
+    removeIfExists(base + "_B.txt");
+
+    auto& logger = Logger::getInstance();
+    logger.reconfigure(base, 500);
+    logger.setLogLevel(LogLevel::INFO);
+
+    for (int i = 0; i < 100; ++i)
+        logger.log(LogLevel::INFO, "Rotation message " + std::to_string(i));
+
+    waitForFlush();
+
+    namespace fs = std::filesystem;
+    bool aExists = fs::exists(base + "_A.txt");
+    bool bExists = fs::exists(base + "_B.txt");
+
+    bool rotationOccurred = aExists || bExists;
+    CHECK(rotationOccurred);
+
+    bool smallA = fs::exists(base + "_A.txt") && fs::file_size(base + "_A.txt") <= 600;
+    bool smallB = fs::exists(base + "_B.txt") && fs::file_size(base + "_B.txt") <= 600;
+    bool rotationValid = smallA || smallB;
+    CHECK_MESSAGE(rotationValid, "Expected at least one file to be smaller than 600 bytes");
+}
+
+TEST_CASE("Async Logger: Thread safety") {
+    std::string base = "test_log_thread";
+    removeIfExists(base + "_A.txt");
+    removeIfExists(base + "_B.txt");
+
+    auto& logger = Logger::getInstance();
+    logger.reconfigure(base, 204800);
+    logger.setLogLevel(LogLevel::INFO);
 
     auto worker = [&logger](int start) {
-        for(int i = 0; i < 50; ++i) {
-            logger.log(0, "Msg_" + std::to_string(start + i));
-        }
+        for (int i = 0; i < 50; ++i)
+            logger.log(LogLevel::INFO, "ThreadMsg_" + std::to_string(start + i));
     };
 
     std::thread t1(worker, 0);
@@ -92,18 +93,51 @@ TEST_CASE("Logger with Mock: Multi-threaded safe logging") {
     t1.join();
     t2.join();
 
-    std::vector<bool> seen(100, false); // Msg_0 .. Msg_99
-    for (const auto& entry : logger.entries) {
-        if (entry.msg.find("Msg_") == 0) {
-            int idx = std::stoi(entry.msg.substr(4));
-            if (idx >= 0 && idx < 100) {
-                seen[idx] = true;
-            }
-        }
-    }
-
+    waitForFlush();
+    
+    std::string content = readFile(base + "_A.txt") + readFile(base + "_B.txt");
     for (int i = 0; i < 100; ++i) {
-        CHECK(seen[i]); 
+        bool found = content.find("ThreadMsg_" + std::to_string(i)) != std::string::npos;
+        CHECK(found);
     }
+}
+
+TEST_CASE("Logger continues writing to last open file") {
+    std::string base = "test_log_resume";
+    namespace fs = std::filesystem;
+
+    removeIfExists(base + "_A.txt");
+    removeIfExists(base + "_B.txt");
+
+    auto& logger = Logger::getInstance();
+    logger.reconfigure(base, 1000);
+
+    for(int i = 0; i < 5; ++i)
+        logger.log(LogLevel::INFO, "Message " + std::to_string(i));
+
+    waitForFlush();
+
+    size_t sizeA = fs::exists(base + "_A.txt") ? fs::file_size(base + "_A.txt") : 0;
+    size_t sizeB = fs::exists(base + "_B.txt") ? fs::file_size(base + "_B.txt") : 0;
+
+    auto& logger2 = Logger::getInstance();
+    for(int i = 5; i < 10; ++i)
+        logger2.log(LogLevel::INFO, "Message " + std::to_string(i));
+
+    waitForFlush();
+
+    size_t sizeA2 = fs::exists(base + "_A.txt") ? fs::file_size(base + "_A.txt") : 0;
+    size_t sizeB2 = fs::exists(base + "_B.txt") ? fs::file_size(base + "_B.txt") : 0;
+
+    CHECK(sizeA2 >= sizeA);
+    CHECK(sizeB2 >= sizeB);
+
+    for(int i = 0; i < 100; ++i)
+        logger.log(LogLevel::INFO, "Extra " + std::to_string(i));
+
+    waitForFlush();
+
+    bool rotationOccurred = fs::file_size(base + "_A.txt") > 500 || fs::file_size(base + "_B.txt") > 500;
+    CHECK(rotationOccurred);
 }
 
