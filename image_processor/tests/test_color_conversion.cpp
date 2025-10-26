@@ -1,6 +1,6 @@
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 #include "doctest.h"
-#include "../include/ImageProcessor.hpp"
+#include "ImageProcessor.hpp"
 #include "testUtils.hpp"
 #include "ImageTypes.hpp" 
 #include <vector>

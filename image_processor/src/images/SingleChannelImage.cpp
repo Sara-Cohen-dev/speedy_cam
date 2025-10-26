@@ -1,4 +1,5 @@
-#include "SingleChannelImage.hpp"
+
+#include "images/SingleChannelImage.hpp"
 #include <stdexcept>
 
 #ifdef __ARM_NEON
@@ -232,4 +233,5 @@ void SingleChannelImage::process(const Buffer& src, Buffer& dst) const
 //     }
 // #endif
 // }
+
 
