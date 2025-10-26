@@ -3,12 +3,12 @@
 #include <vector>
 #include "ImageTypes.hpp"
 #include "Image.hpp"
-#include "RawBayerImage.hpp"
-#include "RGBDebayerImage.hpp"
-#include "SingleChannelImage.hpp"
-#include "ColorConversionImage.hpp"
-#include "WhiteBalanceImage.hpp"
-#include "LuminanceExtractionImage.hpp"
+#include "images/RawBayerImage.hpp"
+#include "images/RGBDebayerImage.hpp"
+#include "images/SingleChannelImage.hpp"
+#include "images/ColorConversionImage.hpp"
+#include "images/WhiteBalanceImage.hpp"
+#include "images/LuminanceExtractionImage.hpp"
 
 
 
