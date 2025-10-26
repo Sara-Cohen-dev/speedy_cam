@@ -41,7 +41,7 @@ private:
     std::string basePath_;
     size_t maxSize_;
     int currentFileIndex_ = 0;
-    LogLevel logLevel_ = LogLevel::DEBUG;
+    LogLevel logLevel_ = LogLevel::INFO;
 
     std::ofstream file_;
     std::thread worker_;

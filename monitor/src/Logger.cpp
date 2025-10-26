@@ -6,11 +6,13 @@
 #include <stdexcept>
 #include <iostream>
 
+/// Returns the singleton instance of Logger (thread-safe).
 Logger& Logger::getInstance(const std::string& basePath, size_t maxSizeBytes) {
     static Logger instance(basePath, maxSizeBytes);
     return instance;
 }
 
+/// Constructor: initializes logger, opens file, and starts background thread.
 Logger::Logger(const std::string& basePath, size_t maxSizeBytes)
     : basePath_(basePath),
       maxSize_(maxSizeBytes),
@@ -22,6 +24,7 @@ Logger::Logger(const std::string& basePath, size_t maxSizeBytes)
     worker_ = std::thread(&Logger::workerThread, this);
 }
 
+/// Destructor: stops background thread and closes file safely.
 Logger::~Logger() {
     {
         std::unique_lock<std::mutex> lock(queueMtx_);
@@ -36,6 +39,7 @@ Logger::~Logger() {
         file_.close();
 }
 
+/// Adds a log message to the queue (non-blocking, thread-safe).
 void Logger::log(LogLevel level, const std::string& msg) {
     if (level < logLevel_) return;
 
@@ -50,10 +54,12 @@ void Logger::log(LogLevel level, const std::string& msg) {
     cv_.notify_one();
 }
 
+/// Sets the minimum log level to record.
 void Logger::setLogLevel(LogLevel level) {
     logLevel_ = level;
 }
 
+/// Background worker thread: writes queued log messages to file.
 void Logger::workerThread() {
     while (true) {
         std::unique_lock<std::mutex> lock(queueMtx_);
@@ -75,6 +81,7 @@ void Logger::workerThread() {
     }
 }
 
+/// Checks if file exceeded max size and rotates between A/B log files.
 void Logger::rotateIfNeeded() {
     namespace fs = std::filesystem;
 
@@ -89,6 +96,7 @@ void Logger::rotateIfNeeded() {
     }
 }
 
+/// Opens a log file for appending (throws on failure).
 void Logger::openFile(const std::string& path) {
     file_.open(path, std::ios::out | std::ios::app);
     if (!file_) {
@@ -96,6 +104,7 @@ void Logger::openFile(const std::string& path) {
     }
 }
 
+/// Initializes the log file (chooses A or B depending on size).
 void Logger::initFile() {
     namespace fs = std::filesystem;
     std::string fileA = basePath_ + "_A.txt";
@@ -110,7 +119,7 @@ void Logger::initFile() {
     }
 }
 
-
+/// Converts a LogLevel enum to a string label.
 std::string Logger::levelToString(LogLevel lvl) {
     switch (lvl) {
         case LogLevel::DEBUG:   return "DEBUG";
@@ -121,6 +130,7 @@ std::string Logger::levelToString(LogLevel lvl) {
     return "UNKNOWN";
 }
 
+/// Generates a formatted timestamp with milliseconds.
 std::string Logger::timestamp(const char* fmt) {
     using namespace std::chrono;
     auto now = system_clock::now();
@@ -140,14 +150,15 @@ std::string Logger::timestamp(const char* fmt) {
     return oss.str();
 }
 
+/// Reconfigures the logger (updates base path and max file size).
 void Logger::reconfigure(const std::string& newBasePath, size_t newMaxSize) {
     std::lock_guard<std::mutex> lock(queueMtx_);
 
-    if(basePath_!="")
-      basePath_ = newBasePath;
-    if(maxSize_!=0)
-     maxSize_ = newMaxSize;
-    
+    if (basePath_ != "")
+        basePath_ = newBasePath;
+    if (maxSize_ != 0)
+        maxSize_ = newMaxSize;
+
     if (file_.is_open()) file_.close();
     currentFileIndex_ = 0;
     initFile();
