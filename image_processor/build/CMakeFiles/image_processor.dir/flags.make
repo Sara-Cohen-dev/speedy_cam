@@ -6,5 +6,5 @@ CXX_DEFINES = -Dimage_processor_EXPORTS
 
 CXX_INCLUDES = -I/home/sara/projects/SpeedyCam/image_processor/include -I/home/sara/projects/SpeedyCam/image_processor/include/images -I/home/sara/projects/SpeedyCam/image_processor/include/images/white_balance
 
-CXX_FLAGS = --sysroot=/home/sara/rpi-sysroot -nostdinc++      -I/home/sara/rpi-sysroot/usr/include/c++/12      -I/home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12 -save-temps -O3 -march=armv8-a -ftree-vectorize -fopt-info-vec-optimized -std=gnu++20 -fPIC
+CXX_FLAGS =  -save-temps -std=gnu++20 -fPIC
 

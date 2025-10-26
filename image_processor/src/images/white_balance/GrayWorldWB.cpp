@@ -4,9 +4,7 @@
 #include <cmath>
 #include <stdexcept>
 #include <algorithm>
-// #include <immintrin.h>
 #include <arm_neon.h>
-// #include <emmintrin.h>
 #include "GrayWorldWB.hpp"
 
 using namespace std;
@@ -47,39 +45,65 @@ void GrayWorldWB::calculateChannelSums(uint64_t &sumB, uint64_t &sumG, uint64_t 
   uint32_t thresh65535 = static_cast<int>(round(thresh * 65535));
 
 // #if defined(__ARM_NEON) || defined(__ARM_NEON__)
-//   const int step = 3 * 4;
-//   int i = 0;
-//   for (; i + step - 1 < src_len; i += step)
-//   {
-//      alignas(16) uint16_t tmp[12];
-//     // __m128i v1 = _mm_loadu_si128((__m128i const*)(src_data + i)); //load the values
-//     // __m128i v2 = _mm_loadu_si128((__m128i const*)(src_data + i + 8));
-//     // _mm_store_si128((__m128i*)tmp, v1);
-//     // _mm_store_si128((__m128i*)(tmp + 8), v2); //put the value in tmp array
-//     uint16x8_t v1 = vld1q_u16(src_data + i);
-//     uint16x8_t v2 = vld1q_u16(src_data + i + 8);
-//     vst1q_u16(tmp, v1);
-//     vst1q_u16(tmp + 8, v2);
-//     for (int j = 0; j < 12; j += 3)
+//     // Process 8 pixels per loop (8 * 3 channels = 24 uint16_t)
+//     const int pixels_per_iter = 8;
+//     const int values_per_iter = pixels_per_iter * 3; // 24
+//     int i = 0;
+
+//     alignas(16) uint16_t tmp[values_per_iter]; // 24 elements
+
+//     for (; i + values_per_iter - 1 < src_len; i += values_per_iter)
 //     {
-//       uint16_t b = tmp[j];
-//       uint16_t g = tmp[j + 1];
-//       uint16_t r = tmp[j + 2];
-//       uint16_t minRGB = std::min({b, g, r});
-//       uint16_t maxRGB = std::max({b, g, r});
+//         // load three registers (8 uint16_t each) => total 24 values (RGBRGB...)
+//         uint16x8_t v0 = vld1q_u16(src_data + i);           // values 0..7
+//         uint16x8_t v1 = vld1q_u16(src_data + i + 8);       // values 8..15
+//         uint16x8_t v2 = vld1q_u16(src_data + i + 16);      // values 16..23
 
-//       uint32_t diff = static_cast<uint32_t>(maxRGB - minRGB);
-//       if (diff * 65535 > thresh65535 * maxRGB)
-//         continue;
+//         vst1q_u16(tmp, v0);
+//         vst1q_u16(tmp + 8, v1);
+//         vst1q_u16(tmp + 16, v2);
 
-//       sumB += b;
-//       sumG += g;
-//       sumR += r;
+//         // Now tmp[0..23] contains 8 pixels: [B0,G0,R0, B1,G1,R1, ... B7,G7,R7]
+//         for (int j = 0; j < values_per_iter; j += 3)
+//         {
+//             uint16_t b = tmp[j];
+//             uint16_t g = tmp[j + 1];
+//             uint16_t r = tmp[j + 2];
+
+//             uint16_t minRGB = std::min({b, g, r});
+//             uint16_t maxRGB = std::max({b, g, r});
+
+//             uint32_t diff = static_cast<uint32_t>(maxRGB) - static_cast<uint32_t>(minRGB);
+//             // same condition as original
+//             if (diff * 65535u > thresh65535 * static_cast<uint32_t>(maxRGB))
+//                 continue;
+
+//             sumB += b;
+//             sumG += g;
+//             sumR += r;
+//         }
 //     }
-//   }
+
+//     // tail: remaining pixels (scalar)
+//     for (; i + 2 < src_len; i += 3)
+//     {
+//         uint16_t b = src_data[i];
+//         uint16_t g = src_data[i + 1];
+//         uint16_t r = src_data[i + 2];
+
+//         uint16_t minRGB = std::min({b, g, r});
+//         uint16_t maxRGB = std::max({b, g, r});
+//         uint32_t diff = static_cast<uint32_t>(maxRGB) - static_cast<uint32_t>(minRGB);
+//         if (diff * 65535u > thresh65535 * static_cast<uint32_t>(maxRGB))
+//             continue;
+//         sumB += b;
+//         sumG += g;
+//         sumR += r;
+//     }
 
 // #else
-//   int i = 0;
+//     int i = 0;
+
 // #endif
 
   for (int i=0; i < src_len; i += 3)
@@ -100,115 +124,123 @@ void GrayWorldWB::calculateChannelSums(uint64_t &sumB, uint64_t &sumG, uint64_t 
   }
 }
 
-// void GrayWorldWB::calculateChannelSums(uint64_t &sumB, uint64_t &sumG, uint64_t &sumR, const uint16_t *src_data, int src_len, float thresh) const
+// void GrayWorldWB::calculateChannelSums(uint64_t &sumB, uint64_t &sumG, uint64_t &sumR, const uint16_t *src, int src_len, float thresh) const
 // {
-//   // smid
-//   sumB = sumG = sumR = 0;
-//   uint32_t thresh65535 = static_cast<int>(round(thresh * 65535));
-//   int i = 0;
+// const int nPixels = src_len / 3;
+//     const uint32_t K65535 = 65535u;
+//     const uint32_t thresh65535 = static_cast<uint32_t>(thresh * 65535.0f + 0.5f);
 
-//   #if defined(__SSE2__)
-//   __m128i vB, vG, vR, v0, v1, v2;
-//   for (; i < src_len - 23; i += 24)
-//   {
+//     // אוגרים וקטוריים לסכימה (מצטברים ב-u32 ואז נגלגל ל-u64 בסוף)
+//     uint32x4_t accB0 = vdupq_n_u32(0), accB1 = vdupq_n_u32(0);
+//     uint32x4_t accG0 = vdupq_n_u32(0), accG1 = vdupq_n_u32(0);
+//     uint32x4_t accR0 = vdupq_n_u32(0), accR1 = vdupq_n_u32(0);
 
-//     // v0 = _mm_loadu_si128((__m128i const *)(src_data + i));
-//     // v1 = _mm_loadu_si128((__m128i const *)(src_data + 8 + i));
-//     // v2 = _mm_loadu_si128((__m128i const *)(src_data + 16 + i));
+//     const uint32x4_t vK65535   = vdupq_n_u32(K65535);
+//     const uint32x4_t vThresh   = vdupq_n_u32(thresh65535);
 
-//     // uint16_t tmp[24];
-//     // _mm_store_si128((__m128i *)tmp, v0);
-//     // _mm_store_si128((__m128i *)(tmp + 8), v1);
-//     // _mm_store_si128((__m128i *)(tmp + 16), v2);
+//     int i = 0;
+// #if defined(__aarch64__) || defined(__ARM_NEON) || defined(__ARM_NEON__)
+//     // מעבדים 8 פיקסלים (=24 ערכים) בכל איטרציה
+//     for (; i + 8 <= nPixels; i += 8) {
+//         // מצביע ל-RGB interleaved של 8 פיקסלים (24 uint16_t)
+//         const uint16_t* p = src + 3*i;
 
-//     // uint16_t B[8], G[8], R[8];
-//     // for (int i = 0; i < 8; i++)
-//     // {
-//     //   B[i] = tmp[i * 3 + 0];
-//     //   G[i] = tmp[i * 3 + 1];
-//     //   R[i] = tmp[i * 3 + 2];
-//     // }
+//         // טעינה דה-אינטרליבד: נקבל 3 וקטורים של 8 (B,G,R)
+//         uint16x8x3_t v = vld3q_u16(p);
+//         uint16x8_t vB = v.val[0];
+//         uint16x8_t vG = v.val[1];
+//         uint16x8_t vR = v.val[2];
 
-//     // vB = _mm_loadu_si128((__m128i *)B);
-//     // vG = _mm_loadu_si128((__m128i *)G);
-//     // vR = _mm_loadu_si128((__m128i *)R);
+//         // min/max פר־פיקסל
+//         uint16x8_t vMin = vminq_u16(vminq_u16(vB, vG), vR);
+//         uint16x8_t vMax = vmaxq_u16(vmaxq_u16(vB, vG), vR);
+//         uint16x8_t vDiff = vsubq_u16(vMax, vMin);
 
-//     __m128i v_min_val = _mm_min_epi16(vB, _mm_min_epi16(vR, vG));
-//     __m128i v_max_val = _mm_max_epi16(vB, _mm_max_epi16(vR, vG));
+//         // נרחיב ל-u32 כדי לבצע מכפלות ללא גלישה
+//         uint16x4_t vDiff_lo16 = vget_low_u16(vDiff);
+//         uint16x4_t vDiff_hi16 = vget_high_u16(vDiff);
+//         uint16x4_t vMax_lo16  = vget_low_u16(vMax);
+//         uint16x4_t vMax_hi16  = vget_high_u16(vMax);
 
-//     // calculate the mask
-//     __m128i v_diff = _mm_sub_epi16(v_max_val, v_min_val);
+//         uint32x4_t vDiff_lo32 = vmovl_u16(vDiff_lo16);
+//         uint32x4_t vDiff_hi32 = vmovl_u16(vDiff_hi16);
+//         uint32x4_t vMax_lo32  = vmovl_u16(vMax_lo16);
+//         uint32x4_t vMax_hi32  = vmovl_u16(vMax_hi16);
 
-//     __m128i v_diff_lo = _mm_unpacklo_epi16(v_diff, _mm_setzero_si128());
-//     __m128i v_diff_hi = _mm_unpackhi_epi16(v_diff, _mm_setzero_si128());
+//         // left  = diff * 65535
+//         // right = max  * (thresh*65535)
+//         uint32x4_t left_lo  = vmulq_u32(vDiff_lo32, vK65535);
+//         uint32x4_t left_hi  = vmulq_u32(vDiff_hi32, vK65535);
+//         uint32x4_t right_lo = vmulq_u32(vMax_lo32,  vThresh);
+//         uint32x4_t right_hi = vmulq_u32(vMax_hi32,  vThresh);
 
-//     __m128i v_max_lo = _mm_unpacklo_epi16(v_max_val, _mm_setzero_si128());
-//     __m128i v_max_hi = _mm_unpackhi_epi16(v_max_val, _mm_setzero_si128());
+//         // נרצה לשמור רק פיקסלים שעומדים בתנאי:
+//         // diff*65535 <= thresh65535 * max
+//         // מסיכה של "לשמור" (keep = NOT(left > right))
+//         uint32x4_t skip_lo  = vcgtq_u32(left_lo, right_lo); // 1 = צריך לדלג
+//         uint32x4_t skip_hi  = vcgtq_u32(left_hi, right_hi);
+//         uint32x4_t keep_lo  = vmvnq_u32(skip_lo);
+//         uint32x4_t keep_hi  = vmvnq_u32(skip_hi);
 
-//     __m128i scaled_lo = _mm_mullo_epi32(v_diff_lo, _mm_set1_epi32(65535));
-//     __m128i scaled_hi = _mm_mullo_epi32(v_diff_hi, _mm_set1_epi32(65535));
+//         // נמיר מסכת u32 ל-u16 כדי לאפס פיקסלים שלא שומרים
+//         uint16x4_t keep_lo16 = vmovn_u32(keep_lo);
+//         uint16x4_t keep_hi16 = vmovn_u32(keep_hi);
+//         uint16x8_t keep16    = vcombine_u16(keep_lo16, keep_hi16);
 
-//     __m128i v_thresh = _mm_set1_epi16((uint16_t)thresh65535);
+//         vB = vandq_u16(vB, keep16);
+//         vG = vandq_u16(vG, keep16);
+//         vR = vandq_u16(vR, keep16);
 
-//     __m128i thresh_lo = _mm_mullo_epi32(v_max_lo, _mm_unpacklo_epi16(v_thresh, _mm_setzero_si128()));
-//     __m128i thresh_hi = _mm_mullo_epi32(v_max_hi, _mm_unpackhi_epi16(v_thresh, _mm_setzero_si128()));
+//         // סכימה וקטורית: מרחיבים ל-u32 ומוסיפים לאוגרים
+//         uint32x4_t vB_lo32 = vmovl_u16(vget_low_u16(vB));
+//         uint32x4_t vB_hi32 = vmovl_u16(vget_high_u16(vB));
+//         uint32x4_t vG_lo32 = vmovl_u16(vget_low_u16(vG));
+//         uint32x4_t vG_hi32 = vmovl_u16(vget_high_u16(vG));
+//         uint32x4_t vR_lo32 = vmovl_u16(vget_low_u16(vR));
+//         uint32x4_t vR_hi32 = vmovl_u16(vget_high_u16(vR));
 
-//     __m128i cmp_lo = _mm_cmpgt_epi32(scaled_lo, thresh_lo);
-//     __m128i cmp_hi = _mm_cmpgt_epi32(scaled_hi, thresh_hi);
+//         accB0 = vaddq_u32(accB0, vB_lo32);
+//         accB1 = vaddq_u32(accB1, vB_hi32);
+//         accG0 = vaddq_u32(accG0, vG_lo32);
+//         accG1 = vaddq_u32(accG1, vG_hi32);
+//         accR0 = vaddq_u32(accR0, vR_lo32);
+//         accR1 = vaddq_u32(accR1, vR_hi32);
+//     }
+// #endif
 
-//     __m128i cmp_packed = _mm_packs_epi32(cmp_lo, cmp_hi);
+//     // סיכום אופקי של האוגרים הווקטוריים
+// #if defined(__aarch64__)
+//     sumB += static_cast<uint64_t>(vaddvq_u32(accB0)) + static_cast<uint64_t>(vaddvq_u32(accB1));
+//     sumG += static_cast<uint64_t>(vaddvq_u32(accG0)) + static_cast<uint64_t>(vaddvq_u32(accG1));
+//     sumR += static_cast<uint64_t>(vaddvq_u32(accR0)) + static_cast<uint64_t>(vaddvq_u32(accR1));
+// #else
+//     auto hadd4 = [](uint32x4_t v)->uint64_t {
+//         uint64x2_t w = vpaddlq_u32(v);
+//         return static_cast<uint64_t>(vgetq_lane_u64(w,0)) + static_cast<uint64_t>(vgetq_lane_u64(w,1));
+//     };
+//     sumB += hadd4(accB0) + hadd4(accB1);
+//     sumG += hadd4(accG0) + hadd4(accG1);
+//     sumR += hadd4(accR0) + hadd4(accR1);
+// #endif
 
-//     __m128i mask = _mm_xor_si128(cmp_packed, _mm_set1_epi16(0xFFFF));
+//     // שארית (tail) בסקלרי — בטוח ומהיר מספיק לכמה פיקסלים בודדים
+//     for (; i < nPixels; ++i) {
+//         uint16_t b = src[3*i + 0];
+//         uint16_t g = src[3*i + 1];
+//         uint16_t r = src[3*i + 2];
 
-//     // add the mask
-//     vB = _mm_and_si128(vB, mask);
-//     vG = _mm_and_si128(vG, mask);
-//     vR = _mm_and_si128(vR, mask);
+//         uint16_t minRGB = std::min({b,g,r});
+//         uint16_t maxRGB = std::max({b,g,r});
+//         uint32_t diff   = static_cast<uint32_t>(maxRGB - minRGB);
 
-//     // expand to 32 bit to prevent overflow
-//     __m128i vB_lo = _mm_unpacklo_epi16(vB, _mm_setzero_si128());
-//     __m128i vB_hi = _mm_unpackhi_epi16(vB, _mm_setzero_si128());
-//     __m128i vG_lo = _mm_unpacklo_epi16(vG, _mm_setzero_si128());
-//     __m128i vG_hi = _mm_unpackhi_epi16(vG, _mm_setzero_si128());
-//     __m128i vR_lo = _mm_unpacklo_epi16(vR, _mm_setzero_si128());
-//     __m128i vR_hi = _mm_unpackhi_epi16(vR, _mm_setzero_si128());
-
-//     __m128i v_sumB = _mm_setzero_si128();
-//     __m128i v_sumG = _mm_setzero_si128();
-//     __m128i v_sumR = _mm_setzero_si128();
-
-//     v_sumB = _mm_add_epi32(v_sumB, _mm_add_epi32(vB_lo, vB_hi));
-//     v_sumG = _mm_add_epi32(v_sumG, _mm_add_epi32(vG_lo, vG_hi));
-//     v_sumR = _mm_add_epi32(v_sumR, _mm_add_epi32(vR_lo, vR_hi));
-
-//     alignas(16) uint32_t tmpB[4], tmpG[4], tmpR[4];
-//     _mm_store_si128((__m128i *)tmpB, v_sumB);
-//     _mm_store_si128((__m128i *)tmpG, v_sumG);
-//     _mm_store_si128((__m128i *)tmpR, v_sumR);
-
-//     sumB += tmpB[0] + tmpB[1] + tmpB[2] + tmpB[3];
-//     sumG += tmpG[0] + tmpG[1] + tmpG[2] + tmpG[3];
-//     sumR += tmpR[0] + tmpR[1] + tmpR[2] + tmpR[3];
-//     #endif
-
-//     for (; i < src_len; i += 3)
-//     {
-//         uint16_t b = src_data[i];
-//         uint16_t g = src_data[i + 1];
-//         uint16_t r = src_data[i + 2];
-
-//         uint16_t minRGB = std::min({b, g, r});
-//         uint16_t maxRGB = std::max({b, g, r});
-
-//         if ((maxRGB - minRGB) * 65535 > thresh65535 * maxRGB)
+//         // אותה לוגיקה כמו בווקטורי
+//         if (diff * K65535 > static_cast<uint32_t>(maxRGB) * thresh65535)
 //             continue;
 
-//         sumB += b;
-//         sumG += g;
-//         sumR += r;
+//         sumB += b; sumG += g; sumR += r;
 //     }
-//   }
 // }
+
 
 void GrayWorldWB::applyChannelGains(float gainB, float gainG, float gainR, const vector<uint16_t> &_src, vector<uint16_t> &_dst) const
 {

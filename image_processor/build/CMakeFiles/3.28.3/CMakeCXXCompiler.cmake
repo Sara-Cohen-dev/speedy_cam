@@ -79,7 +79,7 @@ endif()
 
 
 
-set(CMAKE_CXX_IMPLICIT_INCLUDE_DIRECTORIES "/home/sara/rpi-sysroot/usr/include/c++/12;/home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12;/usr/lib/gcc-cross/aarch64-linux-gnu/12/include;/usr/aarch64-linux-gnu/include;/home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu;/home/sara/rpi-sysroot/usr/include")
-set(CMAKE_CXX_IMPLICIT_LINK_LIBRARIES "")
-set(CMAKE_CXX_IMPLICIT_LINK_DIRECTORIES "/home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu;/home/sara/rpi-sysroot/lib/aarch64-linux-gnu;/usr/lib/gcc-cross/aarch64-linux-gnu/12;/usr/aarch64-linux-gnu/lib;/home/sara/rpi-sysroot/lib;/home/sara/rpi-sysroot/usr/lib")
+set(CMAKE_CXX_IMPLICIT_INCLUDE_DIRECTORIES "/usr/aarch64-linux-gnu/include/c++/12;/usr/aarch64-linux-gnu/include/c++/12/aarch64-linux-gnu;/usr/aarch64-linux-gnu/include/c++/12/backward;/usr/lib/gcc-cross/aarch64-linux-gnu/12/include;/usr/aarch64-linux-gnu/include;/home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu;/home/sara/rpi-sysroot/usr/include")
+set(CMAKE_CXX_IMPLICIT_LINK_LIBRARIES "stdc++;m;gcc_s;gcc;c;gcc_s;gcc")
+set(CMAKE_CXX_IMPLICIT_LINK_DIRECTORIES "/usr/lib/gcc-cross/aarch64-linux-gnu/12;/usr/aarch64-linux-gnu/lib;/home/sara/rpi-sysroot/lib/aarch64-linux-gnu;/home/sara/rpi-sysroot/lib;/home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu;/home/sara/rpi-sysroot/usr/lib")
 set(CMAKE_CXX_IMPLICIT_LINK_FRAMEWORK_DIRECTORIES "")

@@ -1,9 +1,7 @@
 	.arch armv8-a
 	.file	"test_color_conversion.cpp"
 	.text
-	.section	.text.startup,"ax",@progbits
 	.align	2
-	.p2align 4,,11
 	.global	main
 	.type	main, %function
 main:
