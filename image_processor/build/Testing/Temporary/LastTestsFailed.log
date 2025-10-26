@@ -1,6 +1,0 @@
-2:test_debayer_format
-3:test_full_pipeline
-4:test_image_processor
-5:test_luminance
-6:test_raw
-7:test_single_channel

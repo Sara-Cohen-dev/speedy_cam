@@ -73,15 +73,15 @@ CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.o: CMakeFiles/tes
 CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.o: /home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp
 CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.o: CMakeFiles/test_white_balance.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.o -MF CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.o.d -o CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.o -c /home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp
+	/usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.o -MF CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.o.d -o CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.o -c /home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp
 
 CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp > CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.i
+	/usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp > CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.i
 
 CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp -o CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.s
+	/usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp -o CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.s
 
 # Object files for target test_white_balance
 test_white_balance_OBJECTS = \
@@ -93,13 +93,6 @@ test_white_balance_EXTERNAL_OBJECTS =
 /home/sara/projects/SpeedyCam/image_processor/bin/test_white_balance: CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.o
 /home/sara/projects/SpeedyCam/image_processor/bin/test_white_balance: CMakeFiles/test_white_balance.dir/build.make
 /home/sara/projects/SpeedyCam/image_processor/bin/test_white_balance: /home/sara/projects/SpeedyCam/image_processor/lib/libimage_processor.so
-/home/sara/projects/SpeedyCam/image_processor/bin/test_white_balance: /usr/lib/x86_64-linux-gnu/libopencv_highgui.so.4.6.0
-/home/sara/projects/SpeedyCam/image_processor/bin/test_white_balance: /usr/lib/x86_64-linux-gnu/libopencv_xphoto.so.4.6.0
-/home/sara/projects/SpeedyCam/image_processor/bin/test_white_balance: /usr/lib/x86_64-linux-gnu/libopencv_videoio.so.4.6.0
-/home/sara/projects/SpeedyCam/image_processor/bin/test_white_balance: /usr/lib/x86_64-linux-gnu/libopencv_imgcodecs.so.4.6.0
-/home/sara/projects/SpeedyCam/image_processor/bin/test_white_balance: /usr/lib/x86_64-linux-gnu/libopencv_photo.so.4.6.0
-/home/sara/projects/SpeedyCam/image_processor/bin/test_white_balance: /usr/lib/x86_64-linux-gnu/libopencv_imgproc.so.4.6.0
-/home/sara/projects/SpeedyCam/image_processor/bin/test_white_balance: /usr/lib/x86_64-linux-gnu/libopencv_core.so.4.6.0
 /home/sara/projects/SpeedyCam/image_processor/bin/test_white_balance: CMakeFiles/test_white_balance.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable /home/sara/projects/SpeedyCam/image_processor/bin/test_white_balance"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/test_white_balance.dir/link.txt --verbose=$(VERBOSE)

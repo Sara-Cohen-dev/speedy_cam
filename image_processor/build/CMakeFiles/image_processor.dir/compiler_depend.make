@@ -12,1756 +12,1515 @@ CMakeFiles/image_processor.dir/src/ImageProcessor.cpp.o: /home/sara/projects/Spe
   /home/sara/projects/SpeedyCam/image_processor/include/images/SingleChannelImage.hpp \
   /home/sara/projects/SpeedyCam/image_processor/include/images/white_balance/GrayWorldWB.hpp \
   /home/sara/projects/SpeedyCam/image_processor/include/images/white_balance/WhiteBalanceImage.hpp \
-  /usr/include/alloca.h \
-  /usr/include/asm-generic/errno-base.h \
-  /usr/include/asm-generic/errno.h \
-  /usr/include/c++/13/algorithm \
-  /usr/include/c++/13/backward/auto_ptr.h \
-  /usr/include/c++/13/backward/binders.h \
-  /usr/include/c++/13/bit \
-  /usr/include/c++/13/bits/algorithmfwd.h \
-  /usr/include/c++/13/bits/align.h \
-  /usr/include/c++/13/bits/alloc_traits.h \
-  /usr/include/c++/13/bits/allocated_ptr.h \
-  /usr/include/c++/13/bits/allocator.h \
-  /usr/include/c++/13/bits/atomic_base.h \
-  /usr/include/c++/13/bits/atomic_lockfree_defines.h \
-  /usr/include/c++/13/bits/atomic_wait.h \
-  /usr/include/c++/13/bits/basic_ios.h \
-  /usr/include/c++/13/bits/basic_ios.tcc \
-  /usr/include/c++/13/bits/basic_string.h \
-  /usr/include/c++/13/bits/basic_string.tcc \
-  /usr/include/c++/13/bits/char_traits.h \
-  /usr/include/c++/13/bits/charconv.h \
-  /usr/include/c++/13/bits/concept_check.h \
-  /usr/include/c++/13/bits/cpp_type_traits.h \
-  /usr/include/c++/13/bits/cxxabi_forced.h \
-  /usr/include/c++/13/bits/cxxabi_init_exception.h \
-  /usr/include/c++/13/bits/enable_special_members.h \
-  /usr/include/c++/13/bits/exception.h \
-  /usr/include/c++/13/bits/exception_defines.h \
-  /usr/include/c++/13/bits/exception_ptr.h \
-  /usr/include/c++/13/bits/functexcept.h \
-  /usr/include/c++/13/bits/functional_hash.h \
-  /usr/include/c++/13/bits/hash_bytes.h \
-  /usr/include/c++/13/bits/invoke.h \
-  /usr/include/c++/13/bits/ios_base.h \
-  /usr/include/c++/13/bits/iterator_concepts.h \
-  /usr/include/c++/13/bits/locale_classes.h \
-  /usr/include/c++/13/bits/locale_classes.tcc \
-  /usr/include/c++/13/bits/locale_facets.h \
-  /usr/include/c++/13/bits/locale_facets.tcc \
-  /usr/include/c++/13/bits/localefwd.h \
-  /usr/include/c++/13/bits/max_size_type.h \
-  /usr/include/c++/13/bits/memory_resource.h \
-  /usr/include/c++/13/bits/memoryfwd.h \
-  /usr/include/c++/13/bits/move.h \
-  /usr/include/c++/13/bits/nested_exception.h \
-  /usr/include/c++/13/bits/new_allocator.h \
-  /usr/include/c++/13/bits/ostream.tcc \
-  /usr/include/c++/13/bits/ostream_insert.h \
-  /usr/include/c++/13/bits/postypes.h \
-  /usr/include/c++/13/bits/predefined_ops.h \
-  /usr/include/c++/13/bits/ptr_traits.h \
-  /usr/include/c++/13/bits/range_access.h \
-  /usr/include/c++/13/bits/ranges_algo.h \
-  /usr/include/c++/13/bits/ranges_algobase.h \
-  /usr/include/c++/13/bits/ranges_base.h \
-  /usr/include/c++/13/bits/ranges_cmp.h \
-  /usr/include/c++/13/bits/ranges_uninitialized.h \
-  /usr/include/c++/13/bits/ranges_util.h \
-  /usr/include/c++/13/bits/refwrap.h \
-  /usr/include/c++/13/bits/requires_hosted.h \
-  /usr/include/c++/13/bits/shared_ptr.h \
-  /usr/include/c++/13/bits/shared_ptr_atomic.h \
-  /usr/include/c++/13/bits/shared_ptr_base.h \
-  /usr/include/c++/13/bits/std_abs.h \
-  /usr/include/c++/13/bits/std_mutex.h \
-  /usr/include/c++/13/bits/stl_algo.h \
-  /usr/include/c++/13/bits/stl_algobase.h \
-  /usr/include/c++/13/bits/stl_bvector.h \
-  /usr/include/c++/13/bits/stl_construct.h \
-  /usr/include/c++/13/bits/stl_function.h \
-  /usr/include/c++/13/bits/stl_heap.h \
-  /usr/include/c++/13/bits/stl_iterator.h \
-  /usr/include/c++/13/bits/stl_iterator_base_funcs.h \
-  /usr/include/c++/13/bits/stl_iterator_base_types.h \
-  /usr/include/c++/13/bits/stl_pair.h \
-  /usr/include/c++/13/bits/stl_raw_storage_iter.h \
-  /usr/include/c++/13/bits/stl_tempbuf.h \
-  /usr/include/c++/13/bits/stl_uninitialized.h \
-  /usr/include/c++/13/bits/stl_vector.h \
-  /usr/include/c++/13/bits/streambuf.tcc \
-  /usr/include/c++/13/bits/streambuf_iterator.h \
-  /usr/include/c++/13/bits/string_view.tcc \
-  /usr/include/c++/13/bits/stringfwd.h \
-  /usr/include/c++/13/bits/uniform_int_dist.h \
-  /usr/include/c++/13/bits/unique_ptr.h \
-  /usr/include/c++/13/bits/uses_allocator.h \
-  /usr/include/c++/13/bits/uses_allocator_args.h \
-  /usr/include/c++/13/bits/utility.h \
-  /usr/include/c++/13/bits/vector.tcc \
-  /usr/include/c++/13/cctype \
-  /usr/include/c++/13/cerrno \
-  /usr/include/c++/13/climits \
-  /usr/include/c++/13/clocale \
-  /usr/include/c++/13/compare \
-  /usr/include/c++/13/concepts \
-  /usr/include/c++/13/cstddef \
-  /usr/include/c++/13/cstdint \
-  /usr/include/c++/13/cstdio \
-  /usr/include/c++/13/cstdlib \
-  /usr/include/c++/13/cstring \
-  /usr/include/c++/13/cwchar \
-  /usr/include/c++/13/cwctype \
-  /usr/include/c++/13/debug/assertions.h \
-  /usr/include/c++/13/debug/debug.h \
-  /usr/include/c++/13/exception \
-  /usr/include/c++/13/ext/aligned_buffer.h \
-  /usr/include/c++/13/ext/alloc_traits.h \
-  /usr/include/c++/13/ext/atomicity.h \
-  /usr/include/c++/13/ext/concurrence.h \
-  /usr/include/c++/13/ext/numeric_traits.h \
-  /usr/include/c++/13/ext/string_conversions.h \
-  /usr/include/c++/13/ext/type_traits.h \
-  /usr/include/c++/13/initializer_list \
-  /usr/include/c++/13/ios \
-  /usr/include/c++/13/iosfwd \
-  /usr/include/c++/13/memory \
-  /usr/include/c++/13/new \
-  /usr/include/c++/13/numbers \
-  /usr/include/c++/13/optional \
-  /usr/include/c++/13/ostream \
-  /usr/include/c++/13/pstl/execution_defs.h \
-  /usr/include/c++/13/pstl/glue_algorithm_defs.h \
-  /usr/include/c++/13/pstl/glue_memory_defs.h \
-  /usr/include/c++/13/pstl/pstl_config.h \
-  /usr/include/c++/13/stdexcept \
-  /usr/include/c++/13/streambuf \
-  /usr/include/c++/13/string \
-  /usr/include/c++/13/string_view \
-  /usr/include/c++/13/system_error \
-  /usr/include/c++/13/tuple \
-  /usr/include/c++/13/type_traits \
-  /usr/include/c++/13/typeinfo \
-  /usr/include/c++/13/vector \
-  /usr/include/ctype.h \
-  /usr/include/endian.h \
-  /usr/include/errno.h \
-  /usr/include/features-time64.h \
-  /usr/include/features.h \
-  /usr/include/limits.h \
-  /usr/include/linux/close_range.h \
-  /usr/include/linux/errno.h \
-  /usr/include/linux/limits.h \
-  /usr/include/locale.h \
-  /usr/include/pthread.h \
-  /usr/include/sched.h \
-  /usr/include/stdc-predef.h \
-  /usr/include/stdint.h \
-  /usr/include/stdio.h \
-  /usr/include/stdlib.h \
-  /usr/include/string.h \
-  /usr/include/strings.h \
-  /usr/include/syscall.h \
-  /usr/include/time.h \
-  /usr/include/unistd.h \
-  /usr/include/wchar.h \
-  /usr/include/wctype.h \
-  /usr/include/x86_64-linux-gnu/asm/errno.h \
-  /usr/include/x86_64-linux-gnu/asm/unistd.h \
-  /usr/include/x86_64-linux-gnu/asm/unistd_64.h \
-  /usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h \
-  /usr/include/x86_64-linux-gnu/bits/byteswap.h \
-  /usr/include/x86_64-linux-gnu/bits/confname.h \
-  /usr/include/x86_64-linux-gnu/bits/cpu-set.h \
-  /usr/include/x86_64-linux-gnu/bits/endian.h \
-  /usr/include/x86_64-linux-gnu/bits/endianness.h \
-  /usr/include/x86_64-linux-gnu/bits/environments.h \
-  /usr/include/x86_64-linux-gnu/bits/errno.h \
-  /usr/include/x86_64-linux-gnu/bits/floatn-common.h \
-  /usr/include/x86_64-linux-gnu/bits/floatn.h \
-  /usr/include/x86_64-linux-gnu/bits/getopt_core.h \
-  /usr/include/x86_64-linux-gnu/bits/getopt_posix.h \
-  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
-  /usr/include/x86_64-linux-gnu/bits/local_lim.h \
-  /usr/include/x86_64-linux-gnu/bits/locale.h \
-  /usr/include/x86_64-linux-gnu/bits/long-double.h \
-  /usr/include/x86_64-linux-gnu/bits/posix1_lim.h \
-  /usr/include/x86_64-linux-gnu/bits/posix2_lim.h \
-  /usr/include/x86_64-linux-gnu/bits/posix_opt.h \
-  /usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h \
-  /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h \
-  /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
-  /usr/include/x86_64-linux-gnu/bits/sched.h \
-  /usr/include/x86_64-linux-gnu/bits/select-decl.h \
-  /usr/include/x86_64-linux-gnu/bits/select.h \
-  /usr/include/x86_64-linux-gnu/bits/select2.h \
-  /usr/include/x86_64-linux-gnu/bits/setjmp.h \
-  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
-  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
-  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
-  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
-  /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
-  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
-  /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
-  /usr/include/x86_64-linux-gnu/bits/strings_fortified.h \
-  /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
-  /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
-  /usr/include/x86_64-linux-gnu/bits/syscall.h \
-  /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h \
-  /usr/include/x86_64-linux-gnu/bits/time.h \
-  /usr/include/x86_64-linux-gnu/bits/time64.h \
-  /usr/include/x86_64-linux-gnu/bits/timesize.h \
-  /usr/include/x86_64-linux-gnu/bits/timex.h \
-  /usr/include/x86_64-linux-gnu/bits/types.h \
-  /usr/include/x86_64-linux-gnu/bits/types/FILE.h \
-  /usr/include/x86_64-linux-gnu/bits/types/__FILE.h \
-  /usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/__fpos_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/__sigset_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/clock_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/clockid_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/cookie_io_functions_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/error_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/locale_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/mbstate_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/sigset_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/struct_FILE.h \
-  /usr/include/x86_64-linux-gnu/bits/types/struct___jmp_buf_tag.h \
-  /usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h \
-  /usr/include/x86_64-linux-gnu/bits/types/struct_sched_param.h \
-  /usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h \
-  /usr/include/x86_64-linux-gnu/bits/types/struct_timeval.h \
-  /usr/include/x86_64-linux-gnu/bits/types/struct_tm.h \
-  /usr/include/x86_64-linux-gnu/bits/types/time_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/timer_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/wint_t.h \
-  /usr/include/x86_64-linux-gnu/bits/typesizes.h \
-  /usr/include/x86_64-linux-gnu/bits/uintn-identity.h \
-  /usr/include/x86_64-linux-gnu/bits/uio_lim.h \
-  /usr/include/x86_64-linux-gnu/bits/unistd-decl.h \
-  /usr/include/x86_64-linux-gnu/bits/unistd.h \
-  /usr/include/x86_64-linux-gnu/bits/unistd_ext.h \
-  /usr/include/x86_64-linux-gnu/bits/waitflags.h \
-  /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
-  /usr/include/x86_64-linux-gnu/bits/wchar.h \
-  /usr/include/x86_64-linux-gnu/bits/wchar2-decl.h \
-  /usr/include/x86_64-linux-gnu/bits/wchar2.h \
-  /usr/include/x86_64-linux-gnu/bits/wctype-wchar.h \
-  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
-  /usr/include/x86_64-linux-gnu/bits/xopen_lim.h \
-  /usr/include/x86_64-linux-gnu/c++/13/bits/atomic_word.h \
-  /usr/include/x86_64-linux-gnu/c++/13/bits/c++allocator.h \
-  /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
-  /usr/include/x86_64-linux-gnu/c++/13/bits/c++locale.h \
-  /usr/include/x86_64-linux-gnu/c++/13/bits/cpu_defines.h \
-  /usr/include/x86_64-linux-gnu/c++/13/bits/ctype_base.h \
-  /usr/include/x86_64-linux-gnu/c++/13/bits/ctype_inline.h \
-  /usr/include/x86_64-linux-gnu/c++/13/bits/error_constants.h \
-  /usr/include/x86_64-linux-gnu/c++/13/bits/gthr-default.h \
-  /usr/include/x86_64-linux-gnu/c++/13/bits/gthr.h \
-  /usr/include/x86_64-linux-gnu/c++/13/bits/os_defines.h \
-  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
-  /usr/include/x86_64-linux-gnu/gnu/stubs.h \
-  /usr/include/x86_64-linux-gnu/sys/cdefs.h \
-  /usr/include/x86_64-linux-gnu/sys/select.h \
-  /usr/include/x86_64-linux-gnu/sys/single_threaded.h \
-  /usr/include/x86_64-linux-gnu/sys/syscall.h \
-  /usr/include/x86_64-linux-gnu/sys/types.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/limits.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/syslimits.h
+  /home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/atomic_word.h \
+  /home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/c++allocator.h \
+  /home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/c++config.h \
+  /home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/c++locale.h \
+  /home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/cpu_defines.h \
+  /home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/ctype_base.h \
+  /home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/ctype_inline.h \
+  /home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/error_constants.h \
+  /home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/gthr-default.h \
+  /home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/gthr.h \
+  /home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/os_defines.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/algorithm \
+  /home/sara/rpi-sysroot/usr/include/c++/12/backward/auto_ptr.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/backward/binders.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bit \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/algorithmfwd.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/align.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/alloc_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/allocated_ptr.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/allocator.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/atomic_base.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/atomic_lockfree_defines.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/atomic_wait.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/basic_ios.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/basic_ios.tcc \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/basic_string.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/basic_string.tcc \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/char_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/charconv.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/concept_check.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/cpp_type_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/cxxabi_forced.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/cxxabi_init_exception.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/enable_special_members.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/exception.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/exception_defines.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/exception_ptr.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/functexcept.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/functional_hash.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/hash_bytes.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/invoke.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/ios_base.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/iterator_concepts.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/locale_classes.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/locale_classes.tcc \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/locale_facets.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/locale_facets.tcc \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/localefwd.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/max_size_type.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/memoryfwd.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/move.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/nested_exception.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/new_allocator.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/ostream.tcc \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/ostream_insert.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/postypes.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/predefined_ops.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/ptr_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/range_access.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/ranges_algo.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/ranges_algobase.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/ranges_base.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/ranges_cmp.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/ranges_uninitialized.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/ranges_util.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/refwrap.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/shared_ptr.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/shared_ptr_atomic.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/shared_ptr_base.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/std_abs.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/std_mutex.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_algo.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_algobase.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_bvector.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_construct.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_function.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_heap.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_iterator.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_iterator_base_funcs.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_iterator_base_types.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_pair.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_raw_storage_iter.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_tempbuf.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_uninitialized.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_vector.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/streambuf.tcc \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/streambuf_iterator.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/string_view.tcc \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stringfwd.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/uniform_int_dist.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/unique_ptr.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/uses_allocator.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/uses_allocator_args.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/utility.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/vector.tcc \
+  /home/sara/rpi-sysroot/usr/include/c++/12/cctype \
+  /home/sara/rpi-sysroot/usr/include/c++/12/cerrno \
+  /home/sara/rpi-sysroot/usr/include/c++/12/climits \
+  /home/sara/rpi-sysroot/usr/include/c++/12/clocale \
+  /home/sara/rpi-sysroot/usr/include/c++/12/compare \
+  /home/sara/rpi-sysroot/usr/include/c++/12/concepts \
+  /home/sara/rpi-sysroot/usr/include/c++/12/cstdint \
+  /home/sara/rpi-sysroot/usr/include/c++/12/cstdio \
+  /home/sara/rpi-sysroot/usr/include/c++/12/cstdlib \
+  /home/sara/rpi-sysroot/usr/include/c++/12/cstring \
+  /home/sara/rpi-sysroot/usr/include/c++/12/cwchar \
+  /home/sara/rpi-sysroot/usr/include/c++/12/cwctype \
+  /home/sara/rpi-sysroot/usr/include/c++/12/debug/assertions.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/debug/debug.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/exception \
+  /home/sara/rpi-sysroot/usr/include/c++/12/ext/aligned_buffer.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/ext/alloc_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/ext/atomicity.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/ext/concurrence.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/ext/numeric_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/ext/string_conversions.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/ext/type_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/initializer_list \
+  /home/sara/rpi-sysroot/usr/include/c++/12/ios \
+  /home/sara/rpi-sysroot/usr/include/c++/12/iosfwd \
+  /home/sara/rpi-sysroot/usr/include/c++/12/memory \
+  /home/sara/rpi-sysroot/usr/include/c++/12/new \
+  /home/sara/rpi-sysroot/usr/include/c++/12/numbers \
+  /home/sara/rpi-sysroot/usr/include/c++/12/optional \
+  /home/sara/rpi-sysroot/usr/include/c++/12/ostream \
+  /home/sara/rpi-sysroot/usr/include/c++/12/pstl/execution_defs.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/pstl/glue_algorithm_defs.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/pstl/glue_memory_defs.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/pstl/pstl_config.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/stdexcept \
+  /home/sara/rpi-sysroot/usr/include/c++/12/streambuf \
+  /home/sara/rpi-sysroot/usr/include/c++/12/string \
+  /home/sara/rpi-sysroot/usr/include/c++/12/string_view \
+  /home/sara/rpi-sysroot/usr/include/c++/12/system_error \
+  /home/sara/rpi-sysroot/usr/include/c++/12/tuple \
+  /home/sara/rpi-sysroot/usr/include/c++/12/type_traits \
+  /home/sara/rpi-sysroot/usr/include/c++/12/typeinfo \
+  /home/sara/rpi-sysroot/usr/include/c++/12/vector \
+  /usr/aarch64-linux-gnu/include/alloca.h \
+  /usr/aarch64-linux-gnu/include/asm-generic/bitsperlong.h \
+  /usr/aarch64-linux-gnu/include/asm-generic/errno-base.h \
+  /usr/aarch64-linux-gnu/include/asm-generic/errno.h \
+  /usr/aarch64-linux-gnu/include/asm-generic/unistd.h \
+  /usr/aarch64-linux-gnu/include/asm/bitsperlong.h \
+  /usr/aarch64-linux-gnu/include/asm/errno.h \
+  /usr/aarch64-linux-gnu/include/asm/unistd.h \
+  /usr/aarch64-linux-gnu/include/bits/atomic_wide_counter.h \
+  /usr/aarch64-linux-gnu/include/bits/byteswap.h \
+  /usr/aarch64-linux-gnu/include/bits/confname.h \
+  /usr/aarch64-linux-gnu/include/bits/cpu-set.h \
+  /usr/aarch64-linux-gnu/include/bits/endian.h \
+  /usr/aarch64-linux-gnu/include/bits/endianness.h \
+  /usr/aarch64-linux-gnu/include/bits/environments.h \
+  /usr/aarch64-linux-gnu/include/bits/errno.h \
+  /usr/aarch64-linux-gnu/include/bits/floatn-common.h \
+  /usr/aarch64-linux-gnu/include/bits/floatn.h \
+  /usr/aarch64-linux-gnu/include/bits/getopt_core.h \
+  /usr/aarch64-linux-gnu/include/bits/getopt_posix.h \
+  /usr/aarch64-linux-gnu/include/bits/libc-header-start.h \
+  /usr/aarch64-linux-gnu/include/bits/local_lim.h \
+  /usr/aarch64-linux-gnu/include/bits/locale.h \
+  /usr/aarch64-linux-gnu/include/bits/long-double.h \
+  /usr/aarch64-linux-gnu/include/bits/posix1_lim.h \
+  /usr/aarch64-linux-gnu/include/bits/posix2_lim.h \
+  /usr/aarch64-linux-gnu/include/bits/posix_opt.h \
+  /usr/aarch64-linux-gnu/include/bits/pthread_stack_min-dynamic.h \
+  /usr/aarch64-linux-gnu/include/bits/pthreadtypes-arch.h \
+  /usr/aarch64-linux-gnu/include/bits/pthreadtypes.h \
+  /usr/aarch64-linux-gnu/include/bits/sched.h \
+  /usr/aarch64-linux-gnu/include/bits/select-decl.h \
+  /usr/aarch64-linux-gnu/include/bits/select.h \
+  /usr/aarch64-linux-gnu/include/bits/select2.h \
+  /usr/aarch64-linux-gnu/include/bits/setjmp.h \
+  /usr/aarch64-linux-gnu/include/bits/stdint-intn.h \
+  /usr/aarch64-linux-gnu/include/bits/stdint-least.h \
+  /usr/aarch64-linux-gnu/include/bits/stdint-uintn.h \
+  /usr/aarch64-linux-gnu/include/bits/stdio.h \
+  /usr/aarch64-linux-gnu/include/bits/stdio2-decl.h \
+  /usr/aarch64-linux-gnu/include/bits/stdio2.h \
+  /usr/aarch64-linux-gnu/include/bits/stdio_lim.h \
+  /usr/aarch64-linux-gnu/include/bits/stdlib-bsearch.h \
+  /usr/aarch64-linux-gnu/include/bits/stdlib-float.h \
+  /usr/aarch64-linux-gnu/include/bits/stdlib.h \
+  /usr/aarch64-linux-gnu/include/bits/string_fortified.h \
+  /usr/aarch64-linux-gnu/include/bits/strings_fortified.h \
+  /usr/aarch64-linux-gnu/include/bits/struct_mutex.h \
+  /usr/aarch64-linux-gnu/include/bits/struct_rwlock.h \
+  /usr/aarch64-linux-gnu/include/bits/syscall.h \
+  /usr/aarch64-linux-gnu/include/bits/thread-shared-types.h \
+  /usr/aarch64-linux-gnu/include/bits/time.h \
+  /usr/aarch64-linux-gnu/include/bits/time64.h \
+  /usr/aarch64-linux-gnu/include/bits/timesize.h \
+  /usr/aarch64-linux-gnu/include/bits/timex.h \
+  /usr/aarch64-linux-gnu/include/bits/types.h \
+  /usr/aarch64-linux-gnu/include/bits/types/FILE.h \
+  /usr/aarch64-linux-gnu/include/bits/types/__FILE.h \
+  /usr/aarch64-linux-gnu/include/bits/types/__fpos64_t.h \
+  /usr/aarch64-linux-gnu/include/bits/types/__fpos_t.h \
+  /usr/aarch64-linux-gnu/include/bits/types/__locale_t.h \
+  /usr/aarch64-linux-gnu/include/bits/types/__mbstate_t.h \
+  /usr/aarch64-linux-gnu/include/bits/types/__sigset_t.h \
+  /usr/aarch64-linux-gnu/include/bits/types/clock_t.h \
+  /usr/aarch64-linux-gnu/include/bits/types/clockid_t.h \
+  /usr/aarch64-linux-gnu/include/bits/types/cookie_io_functions_t.h \
+  /usr/aarch64-linux-gnu/include/bits/types/error_t.h \
+  /usr/aarch64-linux-gnu/include/bits/types/locale_t.h \
+  /usr/aarch64-linux-gnu/include/bits/types/mbstate_t.h \
+  /usr/aarch64-linux-gnu/include/bits/types/sigset_t.h \
+  /usr/aarch64-linux-gnu/include/bits/types/struct_FILE.h \
+  /usr/aarch64-linux-gnu/include/bits/types/struct___jmp_buf_tag.h \
+  /usr/aarch64-linux-gnu/include/bits/types/struct_itimerspec.h \
+  /usr/aarch64-linux-gnu/include/bits/types/struct_sched_param.h \
+  /usr/aarch64-linux-gnu/include/bits/types/struct_timespec.h \
+  /usr/aarch64-linux-gnu/include/bits/types/struct_timeval.h \
+  /usr/aarch64-linux-gnu/include/bits/types/struct_tm.h \
+  /usr/aarch64-linux-gnu/include/bits/types/time_t.h \
+  /usr/aarch64-linux-gnu/include/bits/types/timer_t.h \
+  /usr/aarch64-linux-gnu/include/bits/types/wint_t.h \
+  /usr/aarch64-linux-gnu/include/bits/typesizes.h \
+  /usr/aarch64-linux-gnu/include/bits/uintn-identity.h \
+  /usr/aarch64-linux-gnu/include/bits/uio_lim.h \
+  /usr/aarch64-linux-gnu/include/bits/unistd-decl.h \
+  /usr/aarch64-linux-gnu/include/bits/unistd.h \
+  /usr/aarch64-linux-gnu/include/bits/unistd_ext.h \
+  /usr/aarch64-linux-gnu/include/bits/waitflags.h \
+  /usr/aarch64-linux-gnu/include/bits/waitstatus.h \
+  /usr/aarch64-linux-gnu/include/bits/wchar.h \
+  /usr/aarch64-linux-gnu/include/bits/wchar2-decl.h \
+  /usr/aarch64-linux-gnu/include/bits/wchar2.h \
+  /usr/aarch64-linux-gnu/include/bits/wctype-wchar.h \
+  /usr/aarch64-linux-gnu/include/bits/wordsize.h \
+  /usr/aarch64-linux-gnu/include/bits/xopen_lim.h \
+  /usr/aarch64-linux-gnu/include/ctype.h \
+  /usr/aarch64-linux-gnu/include/endian.h \
+  /usr/aarch64-linux-gnu/include/errno.h \
+  /usr/aarch64-linux-gnu/include/features-time64.h \
+  /usr/aarch64-linux-gnu/include/features.h \
+  /usr/aarch64-linux-gnu/include/gnu/stubs-lp64.h \
+  /usr/aarch64-linux-gnu/include/gnu/stubs.h \
+  /usr/aarch64-linux-gnu/include/limits.h \
+  /usr/aarch64-linux-gnu/include/linux/close_range.h \
+  /usr/aarch64-linux-gnu/include/linux/errno.h \
+  /usr/aarch64-linux-gnu/include/linux/limits.h \
+  /usr/aarch64-linux-gnu/include/locale.h \
+  /usr/aarch64-linux-gnu/include/pthread.h \
+  /usr/aarch64-linux-gnu/include/sched.h \
+  /usr/aarch64-linux-gnu/include/stdc-predef.h \
+  /usr/aarch64-linux-gnu/include/stdint.h \
+  /usr/aarch64-linux-gnu/include/stdio.h \
+  /usr/aarch64-linux-gnu/include/stdlib.h \
+  /usr/aarch64-linux-gnu/include/string.h \
+  /usr/aarch64-linux-gnu/include/strings.h \
+  /usr/aarch64-linux-gnu/include/sys/cdefs.h \
+  /usr/aarch64-linux-gnu/include/sys/select.h \
+  /usr/aarch64-linux-gnu/include/sys/single_threaded.h \
+  /usr/aarch64-linux-gnu/include/sys/syscall.h \
+  /usr/aarch64-linux-gnu/include/sys/types.h \
+  /usr/aarch64-linux-gnu/include/syscall.h \
+  /usr/aarch64-linux-gnu/include/time.h \
+  /usr/aarch64-linux-gnu/include/unistd.h \
+  /usr/aarch64-linux-gnu/include/wchar.h \
+  /usr/aarch64-linux-gnu/include/wctype.h \
+  /usr/lib/gcc-cross/aarch64-linux-gnu/12/include/limits.h \
+  /usr/lib/gcc-cross/aarch64-linux-gnu/12/include/stdarg.h \
+  /usr/lib/gcc-cross/aarch64-linux-gnu/12/include/stddef.h \
+  /usr/lib/gcc-cross/aarch64-linux-gnu/12/include/stdint.h \
+  /usr/lib/gcc-cross/aarch64-linux-gnu/12/include/syslimits.h
 
 CMakeFiles/image_processor.dir/src/images/ColorConversionImage.cpp.o: /home/sara/projects/SpeedyCam/image_processor/src/images/ColorConversionImage.cpp \
   /home/sara/projects/SpeedyCam/image_processor/include/Image.hpp \
   /home/sara/projects/SpeedyCam/image_processor/include/ImageTypes.hpp \
   /home/sara/projects/SpeedyCam/image_processor/include/images/ColorConversionImage.hpp \
-  /usr/include/c++/13/backward/binders.h \
-  /usr/include/c++/13/bit \
-  /usr/include/c++/13/bits/alloc_traits.h \
-  /usr/include/c++/13/bits/allocator.h \
-  /usr/include/c++/13/bits/concept_check.h \
-  /usr/include/c++/13/bits/cpp_type_traits.h \
-  /usr/include/c++/13/bits/cxxabi_init_exception.h \
-  /usr/include/c++/13/bits/enable_special_members.h \
-  /usr/include/c++/13/bits/exception.h \
-  /usr/include/c++/13/bits/exception_defines.h \
-  /usr/include/c++/13/bits/exception_ptr.h \
-  /usr/include/c++/13/bits/functexcept.h \
-  /usr/include/c++/13/bits/functional_hash.h \
-  /usr/include/c++/13/bits/hash_bytes.h \
-  /usr/include/c++/13/bits/invoke.h \
-  /usr/include/c++/13/bits/iterator_concepts.h \
-  /usr/include/c++/13/bits/max_size_type.h \
-  /usr/include/c++/13/bits/memory_resource.h \
-  /usr/include/c++/13/bits/memoryfwd.h \
-  /usr/include/c++/13/bits/move.h \
-  /usr/include/c++/13/bits/nested_exception.h \
-  /usr/include/c++/13/bits/new_allocator.h \
-  /usr/include/c++/13/bits/predefined_ops.h \
-  /usr/include/c++/13/bits/ptr_traits.h \
-  /usr/include/c++/13/bits/range_access.h \
-  /usr/include/c++/13/bits/ranges_base.h \
-  /usr/include/c++/13/bits/ranges_cmp.h \
-  /usr/include/c++/13/bits/ranges_util.h \
-  /usr/include/c++/13/bits/refwrap.h \
-  /usr/include/c++/13/bits/requires_hosted.h \
-  /usr/include/c++/13/bits/stl_algobase.h \
-  /usr/include/c++/13/bits/stl_bvector.h \
-  /usr/include/c++/13/bits/stl_construct.h \
-  /usr/include/c++/13/bits/stl_function.h \
-  /usr/include/c++/13/bits/stl_iterator.h \
-  /usr/include/c++/13/bits/stl_iterator_base_funcs.h \
-  /usr/include/c++/13/bits/stl_iterator_base_types.h \
-  /usr/include/c++/13/bits/stl_pair.h \
-  /usr/include/c++/13/bits/stl_uninitialized.h \
-  /usr/include/c++/13/bits/stl_vector.h \
-  /usr/include/c++/13/bits/uses_allocator.h \
-  /usr/include/c++/13/bits/uses_allocator_args.h \
-  /usr/include/c++/13/bits/utility.h \
-  /usr/include/c++/13/bits/vector.tcc \
-  /usr/include/c++/13/compare \
-  /usr/include/c++/13/concepts \
-  /usr/include/c++/13/cstddef \
-  /usr/include/c++/13/cstdint \
-  /usr/include/c++/13/debug/assertions.h \
-  /usr/include/c++/13/debug/debug.h \
-  /usr/include/c++/13/exception \
-  /usr/include/c++/13/ext/alloc_traits.h \
-  /usr/include/c++/13/ext/numeric_traits.h \
-  /usr/include/c++/13/ext/type_traits.h \
-  /usr/include/c++/13/initializer_list \
-  /usr/include/c++/13/new \
-  /usr/include/c++/13/numbers \
-  /usr/include/c++/13/optional \
-  /usr/include/c++/13/pstl/pstl_config.h \
-  /usr/include/c++/13/tuple \
-  /usr/include/c++/13/type_traits \
-  /usr/include/c++/13/typeinfo \
-  /usr/include/c++/13/vector \
-  /usr/include/features-time64.h \
-  /usr/include/features.h \
-  /usr/include/stdc-predef.h \
-  /usr/include/stdint.h \
-  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
-  /usr/include/x86_64-linux-gnu/bits/long-double.h \
-  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
-  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
-  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
-  /usr/include/x86_64-linux-gnu/bits/time64.h \
-  /usr/include/x86_64-linux-gnu/bits/timesize.h \
-  /usr/include/x86_64-linux-gnu/bits/types.h \
-  /usr/include/x86_64-linux-gnu/bits/typesizes.h \
-  /usr/include/x86_64-linux-gnu/bits/wchar.h \
-  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
-  /usr/include/x86_64-linux-gnu/c++/13/bits/c++allocator.h \
-  /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
-  /usr/include/x86_64-linux-gnu/c++/13/bits/cpu_defines.h \
-  /usr/include/x86_64-linux-gnu/c++/13/bits/os_defines.h \
-  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
-  /usr/include/x86_64-linux-gnu/gnu/stubs.h \
-  /usr/include/x86_64-linux-gnu/sys/cdefs.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
+  /home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/c++allocator.h \
+  /home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/c++config.h \
+  /home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/cpu_defines.h \
+  /home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/os_defines.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/backward/binders.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/alloc_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/allocator.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/concept_check.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/cpp_type_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/cxxabi_init_exception.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/enable_special_members.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/exception.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/exception_defines.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/exception_ptr.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/functexcept.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/functional_hash.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/hash_bytes.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/invoke.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/iterator_concepts.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/memoryfwd.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/move.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/nested_exception.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/new_allocator.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/predefined_ops.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/ptr_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/range_access.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/ranges_cmp.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/refwrap.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_algobase.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_bvector.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_construct.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_function.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_iterator.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_iterator_base_funcs.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_iterator_base_types.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_pair.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_uninitialized.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_vector.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/utility.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/vector.tcc \
+  /home/sara/rpi-sysroot/usr/include/c++/12/compare \
+  /home/sara/rpi-sysroot/usr/include/c++/12/concepts \
+  /home/sara/rpi-sysroot/usr/include/c++/12/cstdint \
+  /home/sara/rpi-sysroot/usr/include/c++/12/debug/assertions.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/debug/debug.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/exception \
+  /home/sara/rpi-sysroot/usr/include/c++/12/ext/alloc_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/ext/numeric_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/ext/type_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/initializer_list \
+  /home/sara/rpi-sysroot/usr/include/c++/12/new \
+  /home/sara/rpi-sysroot/usr/include/c++/12/optional \
+  /home/sara/rpi-sysroot/usr/include/c++/12/pstl/pstl_config.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/type_traits \
+  /home/sara/rpi-sysroot/usr/include/c++/12/typeinfo \
+  /home/sara/rpi-sysroot/usr/include/c++/12/vector \
+  /usr/aarch64-linux-gnu/include/bits/libc-header-start.h \
+  /usr/aarch64-linux-gnu/include/bits/long-double.h \
+  /usr/aarch64-linux-gnu/include/bits/stdint-intn.h \
+  /usr/aarch64-linux-gnu/include/bits/stdint-least.h \
+  /usr/aarch64-linux-gnu/include/bits/stdint-uintn.h \
+  /usr/aarch64-linux-gnu/include/bits/time64.h \
+  /usr/aarch64-linux-gnu/include/bits/timesize.h \
+  /usr/aarch64-linux-gnu/include/bits/types.h \
+  /usr/aarch64-linux-gnu/include/bits/typesizes.h \
+  /usr/aarch64-linux-gnu/include/bits/wchar.h \
+  /usr/aarch64-linux-gnu/include/bits/wordsize.h \
+  /usr/aarch64-linux-gnu/include/features-time64.h \
+  /usr/aarch64-linux-gnu/include/features.h \
+  /usr/aarch64-linux-gnu/include/gnu/stubs-lp64.h \
+  /usr/aarch64-linux-gnu/include/gnu/stubs.h \
+  /usr/aarch64-linux-gnu/include/stdc-predef.h \
+  /usr/aarch64-linux-gnu/include/stdint.h \
+  /usr/aarch64-linux-gnu/include/sys/cdefs.h \
+  /usr/lib/gcc-cross/aarch64-linux-gnu/12/include/stddef.h \
+  /usr/lib/gcc-cross/aarch64-linux-gnu/12/include/stdint.h
 
 CMakeFiles/image_processor.dir/src/images/LuminanceExtractionImage.cpp.o: /home/sara/projects/SpeedyCam/image_processor/src/images/LuminanceExtractionImage.cpp \
   /home/sara/projects/SpeedyCam/image_processor/include/Image.hpp \
   /home/sara/projects/SpeedyCam/image_processor/include/ImageTypes.hpp \
   /home/sara/projects/SpeedyCam/image_processor/include/images/LuminanceExtractionImage.hpp \
-  /usr/include/c++/13/backward/binders.h \
-  /usr/include/c++/13/bit \
-  /usr/include/c++/13/bits/alloc_traits.h \
-  /usr/include/c++/13/bits/allocator.h \
-  /usr/include/c++/13/bits/concept_check.h \
-  /usr/include/c++/13/bits/cpp_type_traits.h \
-  /usr/include/c++/13/bits/cxxabi_init_exception.h \
-  /usr/include/c++/13/bits/enable_special_members.h \
-  /usr/include/c++/13/bits/exception.h \
-  /usr/include/c++/13/bits/exception_defines.h \
-  /usr/include/c++/13/bits/exception_ptr.h \
-  /usr/include/c++/13/bits/functexcept.h \
-  /usr/include/c++/13/bits/functional_hash.h \
-  /usr/include/c++/13/bits/hash_bytes.h \
-  /usr/include/c++/13/bits/invoke.h \
-  /usr/include/c++/13/bits/iterator_concepts.h \
-  /usr/include/c++/13/bits/max_size_type.h \
-  /usr/include/c++/13/bits/memory_resource.h \
-  /usr/include/c++/13/bits/memoryfwd.h \
-  /usr/include/c++/13/bits/move.h \
-  /usr/include/c++/13/bits/nested_exception.h \
-  /usr/include/c++/13/bits/new_allocator.h \
-  /usr/include/c++/13/bits/predefined_ops.h \
-  /usr/include/c++/13/bits/ptr_traits.h \
-  /usr/include/c++/13/bits/range_access.h \
-  /usr/include/c++/13/bits/ranges_base.h \
-  /usr/include/c++/13/bits/ranges_cmp.h \
-  /usr/include/c++/13/bits/ranges_util.h \
-  /usr/include/c++/13/bits/refwrap.h \
-  /usr/include/c++/13/bits/requires_hosted.h \
-  /usr/include/c++/13/bits/stl_algobase.h \
-  /usr/include/c++/13/bits/stl_bvector.h \
-  /usr/include/c++/13/bits/stl_construct.h \
-  /usr/include/c++/13/bits/stl_function.h \
-  /usr/include/c++/13/bits/stl_iterator.h \
-  /usr/include/c++/13/bits/stl_iterator_base_funcs.h \
-  /usr/include/c++/13/bits/stl_iterator_base_types.h \
-  /usr/include/c++/13/bits/stl_pair.h \
-  /usr/include/c++/13/bits/stl_uninitialized.h \
-  /usr/include/c++/13/bits/stl_vector.h \
-  /usr/include/c++/13/bits/uses_allocator.h \
-  /usr/include/c++/13/bits/uses_allocator_args.h \
-  /usr/include/c++/13/bits/utility.h \
-  /usr/include/c++/13/bits/vector.tcc \
-  /usr/include/c++/13/compare \
-  /usr/include/c++/13/concepts \
-  /usr/include/c++/13/cstddef \
-  /usr/include/c++/13/cstdint \
-  /usr/include/c++/13/debug/assertions.h \
-  /usr/include/c++/13/debug/debug.h \
-  /usr/include/c++/13/exception \
-  /usr/include/c++/13/ext/alloc_traits.h \
-  /usr/include/c++/13/ext/numeric_traits.h \
-  /usr/include/c++/13/ext/type_traits.h \
-  /usr/include/c++/13/initializer_list \
-  /usr/include/c++/13/new \
-  /usr/include/c++/13/numbers \
-  /usr/include/c++/13/optional \
-  /usr/include/c++/13/pstl/pstl_config.h \
-  /usr/include/c++/13/tuple \
-  /usr/include/c++/13/type_traits \
-  /usr/include/c++/13/typeinfo \
-  /usr/include/c++/13/vector \
-  /usr/include/features-time64.h \
-  /usr/include/features.h \
-  /usr/include/stdc-predef.h \
-  /usr/include/stdint.h \
-  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
-  /usr/include/x86_64-linux-gnu/bits/long-double.h \
-  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
-  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
-  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
-  /usr/include/x86_64-linux-gnu/bits/time64.h \
-  /usr/include/x86_64-linux-gnu/bits/timesize.h \
-  /usr/include/x86_64-linux-gnu/bits/types.h \
-  /usr/include/x86_64-linux-gnu/bits/typesizes.h \
-  /usr/include/x86_64-linux-gnu/bits/wchar.h \
-  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
-  /usr/include/x86_64-linux-gnu/c++/13/bits/c++allocator.h \
-  /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
-  /usr/include/x86_64-linux-gnu/c++/13/bits/cpu_defines.h \
-  /usr/include/x86_64-linux-gnu/c++/13/bits/os_defines.h \
-  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
-  /usr/include/x86_64-linux-gnu/gnu/stubs.h \
-  /usr/include/x86_64-linux-gnu/sys/cdefs.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
+  /home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/c++allocator.h \
+  /home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/c++config.h \
+  /home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/cpu_defines.h \
+  /home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/os_defines.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/backward/binders.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/alloc_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/allocator.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/concept_check.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/cpp_type_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/cxxabi_init_exception.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/enable_special_members.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/exception.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/exception_defines.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/exception_ptr.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/functexcept.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/functional_hash.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/hash_bytes.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/invoke.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/iterator_concepts.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/memoryfwd.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/move.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/nested_exception.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/new_allocator.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/predefined_ops.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/ptr_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/range_access.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/ranges_cmp.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/refwrap.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_algobase.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_bvector.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_construct.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_function.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_iterator.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_iterator_base_funcs.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_iterator_base_types.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_pair.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_uninitialized.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_vector.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/utility.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/vector.tcc \
+  /home/sara/rpi-sysroot/usr/include/c++/12/compare \
+  /home/sara/rpi-sysroot/usr/include/c++/12/concepts \
+  /home/sara/rpi-sysroot/usr/include/c++/12/cstdint \
+  /home/sara/rpi-sysroot/usr/include/c++/12/debug/assertions.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/debug/debug.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/exception \
+  /home/sara/rpi-sysroot/usr/include/c++/12/ext/alloc_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/ext/numeric_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/ext/type_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/initializer_list \
+  /home/sara/rpi-sysroot/usr/include/c++/12/new \
+  /home/sara/rpi-sysroot/usr/include/c++/12/optional \
+  /home/sara/rpi-sysroot/usr/include/c++/12/pstl/pstl_config.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/type_traits \
+  /home/sara/rpi-sysroot/usr/include/c++/12/typeinfo \
+  /home/sara/rpi-sysroot/usr/include/c++/12/vector \
+  /usr/aarch64-linux-gnu/include/bits/libc-header-start.h \
+  /usr/aarch64-linux-gnu/include/bits/long-double.h \
+  /usr/aarch64-linux-gnu/include/bits/stdint-intn.h \
+  /usr/aarch64-linux-gnu/include/bits/stdint-least.h \
+  /usr/aarch64-linux-gnu/include/bits/stdint-uintn.h \
+  /usr/aarch64-linux-gnu/include/bits/time64.h \
+  /usr/aarch64-linux-gnu/include/bits/timesize.h \
+  /usr/aarch64-linux-gnu/include/bits/types.h \
+  /usr/aarch64-linux-gnu/include/bits/typesizes.h \
+  /usr/aarch64-linux-gnu/include/bits/wchar.h \
+  /usr/aarch64-linux-gnu/include/bits/wordsize.h \
+  /usr/aarch64-linux-gnu/include/features-time64.h \
+  /usr/aarch64-linux-gnu/include/features.h \
+  /usr/aarch64-linux-gnu/include/gnu/stubs-lp64.h \
+  /usr/aarch64-linux-gnu/include/gnu/stubs.h \
+  /usr/aarch64-linux-gnu/include/stdc-predef.h \
+  /usr/aarch64-linux-gnu/include/stdint.h \
+  /usr/aarch64-linux-gnu/include/sys/cdefs.h \
+  /usr/lib/gcc-cross/aarch64-linux-gnu/12/include/stddef.h \
+  /usr/lib/gcc-cross/aarch64-linux-gnu/12/include/stdint.h
 
 CMakeFiles/image_processor.dir/src/images/RGBDebayerImage.cpp.o: /home/sara/projects/SpeedyCam/image_processor/src/images/RGBDebayerImage.cpp \
   /home/sara/projects/SpeedyCam/image_processor/include/Image.hpp \
   /home/sara/projects/SpeedyCam/image_processor/include/ImageTypes.hpp \
   /home/sara/projects/SpeedyCam/image_processor/include/images/RGBDebayerImage.hpp \
-  /usr/include/c++/13/backward/binders.h \
-  /usr/include/c++/13/bit \
-  /usr/include/c++/13/bits/alloc_traits.h \
-  /usr/include/c++/13/bits/allocator.h \
-  /usr/include/c++/13/bits/concept_check.h \
-  /usr/include/c++/13/bits/cpp_type_traits.h \
-  /usr/include/c++/13/bits/cxxabi_init_exception.h \
-  /usr/include/c++/13/bits/enable_special_members.h \
-  /usr/include/c++/13/bits/exception.h \
-  /usr/include/c++/13/bits/exception_defines.h \
-  /usr/include/c++/13/bits/exception_ptr.h \
-  /usr/include/c++/13/bits/functexcept.h \
-  /usr/include/c++/13/bits/functional_hash.h \
-  /usr/include/c++/13/bits/hash_bytes.h \
-  /usr/include/c++/13/bits/invoke.h \
-  /usr/include/c++/13/bits/iterator_concepts.h \
-  /usr/include/c++/13/bits/max_size_type.h \
-  /usr/include/c++/13/bits/memory_resource.h \
-  /usr/include/c++/13/bits/memoryfwd.h \
-  /usr/include/c++/13/bits/move.h \
-  /usr/include/c++/13/bits/nested_exception.h \
-  /usr/include/c++/13/bits/new_allocator.h \
-  /usr/include/c++/13/bits/predefined_ops.h \
-  /usr/include/c++/13/bits/ptr_traits.h \
-  /usr/include/c++/13/bits/range_access.h \
-  /usr/include/c++/13/bits/ranges_base.h \
-  /usr/include/c++/13/bits/ranges_cmp.h \
-  /usr/include/c++/13/bits/ranges_util.h \
-  /usr/include/c++/13/bits/refwrap.h \
-  /usr/include/c++/13/bits/requires_hosted.h \
-  /usr/include/c++/13/bits/stl_algobase.h \
-  /usr/include/c++/13/bits/stl_bvector.h \
-  /usr/include/c++/13/bits/stl_construct.h \
-  /usr/include/c++/13/bits/stl_function.h \
-  /usr/include/c++/13/bits/stl_iterator.h \
-  /usr/include/c++/13/bits/stl_iterator_base_funcs.h \
-  /usr/include/c++/13/bits/stl_iterator_base_types.h \
-  /usr/include/c++/13/bits/stl_pair.h \
-  /usr/include/c++/13/bits/stl_uninitialized.h \
-  /usr/include/c++/13/bits/stl_vector.h \
-  /usr/include/c++/13/bits/uses_allocator.h \
-  /usr/include/c++/13/bits/uses_allocator_args.h \
-  /usr/include/c++/13/bits/utility.h \
-  /usr/include/c++/13/bits/vector.tcc \
-  /usr/include/c++/13/compare \
-  /usr/include/c++/13/concepts \
-  /usr/include/c++/13/cstddef \
-  /usr/include/c++/13/cstdint \
-  /usr/include/c++/13/debug/assertions.h \
-  /usr/include/c++/13/debug/debug.h \
-  /usr/include/c++/13/exception \
-  /usr/include/c++/13/ext/alloc_traits.h \
-  /usr/include/c++/13/ext/numeric_traits.h \
-  /usr/include/c++/13/ext/type_traits.h \
-  /usr/include/c++/13/initializer_list \
-  /usr/include/c++/13/new \
-  /usr/include/c++/13/numbers \
-  /usr/include/c++/13/optional \
-  /usr/include/c++/13/pstl/pstl_config.h \
-  /usr/include/c++/13/tuple \
-  /usr/include/c++/13/type_traits \
-  /usr/include/c++/13/typeinfo \
-  /usr/include/c++/13/vector \
-  /usr/include/features-time64.h \
-  /usr/include/features.h \
-  /usr/include/stdc-predef.h \
-  /usr/include/stdint.h \
-  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
-  /usr/include/x86_64-linux-gnu/bits/long-double.h \
-  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
-  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
-  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
-  /usr/include/x86_64-linux-gnu/bits/time64.h \
-  /usr/include/x86_64-linux-gnu/bits/timesize.h \
-  /usr/include/x86_64-linux-gnu/bits/types.h \
-  /usr/include/x86_64-linux-gnu/bits/typesizes.h \
-  /usr/include/x86_64-linux-gnu/bits/wchar.h \
-  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
-  /usr/include/x86_64-linux-gnu/c++/13/bits/c++allocator.h \
-  /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
-  /usr/include/x86_64-linux-gnu/c++/13/bits/cpu_defines.h \
-  /usr/include/x86_64-linux-gnu/c++/13/bits/os_defines.h \
-  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
-  /usr/include/x86_64-linux-gnu/gnu/stubs.h \
-  /usr/include/x86_64-linux-gnu/sys/cdefs.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
+  /home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/c++allocator.h \
+  /home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/c++config.h \
+  /home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/cpu_defines.h \
+  /home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/os_defines.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/backward/binders.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/alloc_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/allocator.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/concept_check.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/cpp_type_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/cxxabi_init_exception.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/enable_special_members.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/exception.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/exception_defines.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/exception_ptr.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/functexcept.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/functional_hash.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/hash_bytes.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/invoke.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/iterator_concepts.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/memoryfwd.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/move.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/nested_exception.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/new_allocator.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/predefined_ops.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/ptr_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/range_access.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/ranges_cmp.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/refwrap.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_algobase.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_bvector.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_construct.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_function.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_iterator.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_iterator_base_funcs.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_iterator_base_types.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_pair.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_uninitialized.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_vector.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/utility.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/vector.tcc \
+  /home/sara/rpi-sysroot/usr/include/c++/12/compare \
+  /home/sara/rpi-sysroot/usr/include/c++/12/concepts \
+  /home/sara/rpi-sysroot/usr/include/c++/12/cstdint \
+  /home/sara/rpi-sysroot/usr/include/c++/12/debug/assertions.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/debug/debug.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/exception \
+  /home/sara/rpi-sysroot/usr/include/c++/12/ext/alloc_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/ext/numeric_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/ext/type_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/initializer_list \
+  /home/sara/rpi-sysroot/usr/include/c++/12/new \
+  /home/sara/rpi-sysroot/usr/include/c++/12/optional \
+  /home/sara/rpi-sysroot/usr/include/c++/12/pstl/pstl_config.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/type_traits \
+  /home/sara/rpi-sysroot/usr/include/c++/12/typeinfo \
+  /home/sara/rpi-sysroot/usr/include/c++/12/vector \
+  /usr/aarch64-linux-gnu/include/bits/libc-header-start.h \
+  /usr/aarch64-linux-gnu/include/bits/long-double.h \
+  /usr/aarch64-linux-gnu/include/bits/stdint-intn.h \
+  /usr/aarch64-linux-gnu/include/bits/stdint-least.h \
+  /usr/aarch64-linux-gnu/include/bits/stdint-uintn.h \
+  /usr/aarch64-linux-gnu/include/bits/time64.h \
+  /usr/aarch64-linux-gnu/include/bits/timesize.h \
+  /usr/aarch64-linux-gnu/include/bits/types.h \
+  /usr/aarch64-linux-gnu/include/bits/typesizes.h \
+  /usr/aarch64-linux-gnu/include/bits/wchar.h \
+  /usr/aarch64-linux-gnu/include/bits/wordsize.h \
+  /usr/aarch64-linux-gnu/include/features-time64.h \
+  /usr/aarch64-linux-gnu/include/features.h \
+  /usr/aarch64-linux-gnu/include/gnu/stubs-lp64.h \
+  /usr/aarch64-linux-gnu/include/gnu/stubs.h \
+  /usr/aarch64-linux-gnu/include/stdc-predef.h \
+  /usr/aarch64-linux-gnu/include/stdint.h \
+  /usr/aarch64-linux-gnu/include/sys/cdefs.h \
+  /usr/lib/gcc-cross/aarch64-linux-gnu/12/include/stddef.h \
+  /usr/lib/gcc-cross/aarch64-linux-gnu/12/include/stdint.h
 
 CMakeFiles/image_processor.dir/src/images/RawBayerImage.cpp.o: /home/sara/projects/SpeedyCam/image_processor/src/images/RawBayerImage.cpp \
   /home/sara/projects/SpeedyCam/image_processor/include/Image.hpp \
   /home/sara/projects/SpeedyCam/image_processor/include/ImageTypes.hpp \
   /home/sara/projects/SpeedyCam/image_processor/include/images/RawBayerImage.hpp \
-  /usr/include/c++/13/backward/binders.h \
-  /usr/include/c++/13/bit \
-  /usr/include/c++/13/bits/alloc_traits.h \
-  /usr/include/c++/13/bits/allocator.h \
-  /usr/include/c++/13/bits/concept_check.h \
-  /usr/include/c++/13/bits/cpp_type_traits.h \
-  /usr/include/c++/13/bits/cxxabi_init_exception.h \
-  /usr/include/c++/13/bits/enable_special_members.h \
-  /usr/include/c++/13/bits/exception.h \
-  /usr/include/c++/13/bits/exception_defines.h \
-  /usr/include/c++/13/bits/exception_ptr.h \
-  /usr/include/c++/13/bits/functexcept.h \
-  /usr/include/c++/13/bits/functional_hash.h \
-  /usr/include/c++/13/bits/hash_bytes.h \
-  /usr/include/c++/13/bits/invoke.h \
-  /usr/include/c++/13/bits/iterator_concepts.h \
-  /usr/include/c++/13/bits/max_size_type.h \
-  /usr/include/c++/13/bits/memory_resource.h \
-  /usr/include/c++/13/bits/memoryfwd.h \
-  /usr/include/c++/13/bits/move.h \
-  /usr/include/c++/13/bits/nested_exception.h \
-  /usr/include/c++/13/bits/new_allocator.h \
-  /usr/include/c++/13/bits/predefined_ops.h \
-  /usr/include/c++/13/bits/ptr_traits.h \
-  /usr/include/c++/13/bits/range_access.h \
-  /usr/include/c++/13/bits/ranges_base.h \
-  /usr/include/c++/13/bits/ranges_cmp.h \
-  /usr/include/c++/13/bits/ranges_util.h \
-  /usr/include/c++/13/bits/refwrap.h \
-  /usr/include/c++/13/bits/requires_hosted.h \
-  /usr/include/c++/13/bits/stl_algobase.h \
-  /usr/include/c++/13/bits/stl_bvector.h \
-  /usr/include/c++/13/bits/stl_construct.h \
-  /usr/include/c++/13/bits/stl_function.h \
-  /usr/include/c++/13/bits/stl_iterator.h \
-  /usr/include/c++/13/bits/stl_iterator_base_funcs.h \
-  /usr/include/c++/13/bits/stl_iterator_base_types.h \
-  /usr/include/c++/13/bits/stl_pair.h \
-  /usr/include/c++/13/bits/stl_uninitialized.h \
-  /usr/include/c++/13/bits/stl_vector.h \
-  /usr/include/c++/13/bits/uses_allocator.h \
-  /usr/include/c++/13/bits/uses_allocator_args.h \
-  /usr/include/c++/13/bits/utility.h \
-  /usr/include/c++/13/bits/vector.tcc \
-  /usr/include/c++/13/compare \
-  /usr/include/c++/13/concepts \
-  /usr/include/c++/13/cstddef \
-  /usr/include/c++/13/cstdint \
-  /usr/include/c++/13/debug/assertions.h \
-  /usr/include/c++/13/debug/debug.h \
-  /usr/include/c++/13/exception \
-  /usr/include/c++/13/ext/alloc_traits.h \
-  /usr/include/c++/13/ext/numeric_traits.h \
-  /usr/include/c++/13/ext/type_traits.h \
-  /usr/include/c++/13/initializer_list \
-  /usr/include/c++/13/new \
-  /usr/include/c++/13/numbers \
-  /usr/include/c++/13/optional \
-  /usr/include/c++/13/pstl/pstl_config.h \
-  /usr/include/c++/13/tuple \
-  /usr/include/c++/13/type_traits \
-  /usr/include/c++/13/typeinfo \
-  /usr/include/c++/13/vector \
-  /usr/include/features-time64.h \
-  /usr/include/features.h \
-  /usr/include/stdc-predef.h \
-  /usr/include/stdint.h \
-  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
-  /usr/include/x86_64-linux-gnu/bits/long-double.h \
-  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
-  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
-  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
-  /usr/include/x86_64-linux-gnu/bits/time64.h \
-  /usr/include/x86_64-linux-gnu/bits/timesize.h \
-  /usr/include/x86_64-linux-gnu/bits/types.h \
-  /usr/include/x86_64-linux-gnu/bits/typesizes.h \
-  /usr/include/x86_64-linux-gnu/bits/wchar.h \
-  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
-  /usr/include/x86_64-linux-gnu/c++/13/bits/c++allocator.h \
-  /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
-  /usr/include/x86_64-linux-gnu/c++/13/bits/cpu_defines.h \
-  /usr/include/x86_64-linux-gnu/c++/13/bits/os_defines.h \
-  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
-  /usr/include/x86_64-linux-gnu/gnu/stubs.h \
-  /usr/include/x86_64-linux-gnu/sys/cdefs.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
+  /home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/c++allocator.h \
+  /home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/c++config.h \
+  /home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/cpu_defines.h \
+  /home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/os_defines.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/backward/binders.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/alloc_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/allocator.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/concept_check.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/cpp_type_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/cxxabi_init_exception.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/enable_special_members.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/exception.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/exception_defines.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/exception_ptr.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/functexcept.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/functional_hash.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/hash_bytes.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/invoke.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/iterator_concepts.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/memoryfwd.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/move.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/nested_exception.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/new_allocator.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/predefined_ops.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/ptr_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/range_access.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/ranges_cmp.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/refwrap.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_algobase.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_bvector.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_construct.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_function.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_iterator.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_iterator_base_funcs.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_iterator_base_types.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_pair.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_uninitialized.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_vector.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/utility.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/vector.tcc \
+  /home/sara/rpi-sysroot/usr/include/c++/12/compare \
+  /home/sara/rpi-sysroot/usr/include/c++/12/concepts \
+  /home/sara/rpi-sysroot/usr/include/c++/12/cstdint \
+  /home/sara/rpi-sysroot/usr/include/c++/12/debug/assertions.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/debug/debug.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/exception \
+  /home/sara/rpi-sysroot/usr/include/c++/12/ext/alloc_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/ext/numeric_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/ext/type_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/initializer_list \
+  /home/sara/rpi-sysroot/usr/include/c++/12/new \
+  /home/sara/rpi-sysroot/usr/include/c++/12/optional \
+  /home/sara/rpi-sysroot/usr/include/c++/12/pstl/pstl_config.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/type_traits \
+  /home/sara/rpi-sysroot/usr/include/c++/12/typeinfo \
+  /home/sara/rpi-sysroot/usr/include/c++/12/vector \
+  /usr/aarch64-linux-gnu/include/bits/libc-header-start.h \
+  /usr/aarch64-linux-gnu/include/bits/long-double.h \
+  /usr/aarch64-linux-gnu/include/bits/stdint-intn.h \
+  /usr/aarch64-linux-gnu/include/bits/stdint-least.h \
+  /usr/aarch64-linux-gnu/include/bits/stdint-uintn.h \
+  /usr/aarch64-linux-gnu/include/bits/time64.h \
+  /usr/aarch64-linux-gnu/include/bits/timesize.h \
+  /usr/aarch64-linux-gnu/include/bits/types.h \
+  /usr/aarch64-linux-gnu/include/bits/typesizes.h \
+  /usr/aarch64-linux-gnu/include/bits/wchar.h \
+  /usr/aarch64-linux-gnu/include/bits/wordsize.h \
+  /usr/aarch64-linux-gnu/include/features-time64.h \
+  /usr/aarch64-linux-gnu/include/features.h \
+  /usr/aarch64-linux-gnu/include/gnu/stubs-lp64.h \
+  /usr/aarch64-linux-gnu/include/gnu/stubs.h \
+  /usr/aarch64-linux-gnu/include/stdc-predef.h \
+  /usr/aarch64-linux-gnu/include/stdint.h \
+  /usr/aarch64-linux-gnu/include/sys/cdefs.h \
+  /usr/lib/gcc-cross/aarch64-linux-gnu/12/include/stddef.h \
+  /usr/lib/gcc-cross/aarch64-linux-gnu/12/include/stdint.h
 
 CMakeFiles/image_processor.dir/src/images/SingleChannelImage.cpp.o: /home/sara/projects/SpeedyCam/image_processor/src/images/SingleChannelImage.cpp \
   /home/sara/projects/SpeedyCam/image_processor/include/Image.hpp \
   /home/sara/projects/SpeedyCam/image_processor/include/ImageTypes.hpp \
   /home/sara/projects/SpeedyCam/image_processor/include/images/SingleChannelImage.hpp \
-  /usr/include/c++/13/backward/binders.h \
-  /usr/include/c++/13/bit \
-  /usr/include/c++/13/bits/alloc_traits.h \
-  /usr/include/c++/13/bits/allocator.h \
-  /usr/include/c++/13/bits/concept_check.h \
-  /usr/include/c++/13/bits/cpp_type_traits.h \
-  /usr/include/c++/13/bits/cxxabi_init_exception.h \
-  /usr/include/c++/13/bits/enable_special_members.h \
-  /usr/include/c++/13/bits/exception.h \
-  /usr/include/c++/13/bits/exception_defines.h \
-  /usr/include/c++/13/bits/exception_ptr.h \
-  /usr/include/c++/13/bits/functexcept.h \
-  /usr/include/c++/13/bits/functional_hash.h \
-  /usr/include/c++/13/bits/hash_bytes.h \
-  /usr/include/c++/13/bits/invoke.h \
-  /usr/include/c++/13/bits/iterator_concepts.h \
-  /usr/include/c++/13/bits/max_size_type.h \
-  /usr/include/c++/13/bits/memory_resource.h \
-  /usr/include/c++/13/bits/memoryfwd.h \
-  /usr/include/c++/13/bits/move.h \
-  /usr/include/c++/13/bits/nested_exception.h \
-  /usr/include/c++/13/bits/new_allocator.h \
-  /usr/include/c++/13/bits/predefined_ops.h \
-  /usr/include/c++/13/bits/ptr_traits.h \
-  /usr/include/c++/13/bits/range_access.h \
-  /usr/include/c++/13/bits/ranges_base.h \
-  /usr/include/c++/13/bits/ranges_cmp.h \
-  /usr/include/c++/13/bits/ranges_util.h \
-  /usr/include/c++/13/bits/refwrap.h \
-  /usr/include/c++/13/bits/requires_hosted.h \
-  /usr/include/c++/13/bits/stl_algobase.h \
-  /usr/include/c++/13/bits/stl_bvector.h \
-  /usr/include/c++/13/bits/stl_construct.h \
-  /usr/include/c++/13/bits/stl_function.h \
-  /usr/include/c++/13/bits/stl_iterator.h \
-  /usr/include/c++/13/bits/stl_iterator_base_funcs.h \
-  /usr/include/c++/13/bits/stl_iterator_base_types.h \
-  /usr/include/c++/13/bits/stl_pair.h \
-  /usr/include/c++/13/bits/stl_uninitialized.h \
-  /usr/include/c++/13/bits/stl_vector.h \
-  /usr/include/c++/13/bits/uses_allocator.h \
-  /usr/include/c++/13/bits/uses_allocator_args.h \
-  /usr/include/c++/13/bits/utility.h \
-  /usr/include/c++/13/bits/vector.tcc \
-  /usr/include/c++/13/compare \
-  /usr/include/c++/13/concepts \
-  /usr/include/c++/13/cstddef \
-  /usr/include/c++/13/cstdint \
-  /usr/include/c++/13/debug/assertions.h \
-  /usr/include/c++/13/debug/debug.h \
-  /usr/include/c++/13/exception \
-  /usr/include/c++/13/ext/alloc_traits.h \
-  /usr/include/c++/13/ext/numeric_traits.h \
-  /usr/include/c++/13/ext/type_traits.h \
-  /usr/include/c++/13/initializer_list \
-  /usr/include/c++/13/new \
-  /usr/include/c++/13/numbers \
-  /usr/include/c++/13/optional \
-  /usr/include/c++/13/pstl/pstl_config.h \
-  /usr/include/c++/13/tuple \
-  /usr/include/c++/13/type_traits \
-  /usr/include/c++/13/typeinfo \
-  /usr/include/c++/13/vector \
-  /usr/include/features-time64.h \
-  /usr/include/features.h \
-  /usr/include/stdc-predef.h \
-  /usr/include/stdint.h \
-  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
-  /usr/include/x86_64-linux-gnu/bits/long-double.h \
-  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
-  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
-  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
-  /usr/include/x86_64-linux-gnu/bits/time64.h \
-  /usr/include/x86_64-linux-gnu/bits/timesize.h \
-  /usr/include/x86_64-linux-gnu/bits/types.h \
-  /usr/include/x86_64-linux-gnu/bits/typesizes.h \
-  /usr/include/x86_64-linux-gnu/bits/wchar.h \
-  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
-  /usr/include/x86_64-linux-gnu/c++/13/bits/c++allocator.h \
-  /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
-  /usr/include/x86_64-linux-gnu/c++/13/bits/cpu_defines.h \
-  /usr/include/x86_64-linux-gnu/c++/13/bits/os_defines.h \
-  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
-  /usr/include/x86_64-linux-gnu/gnu/stubs.h \
-  /usr/include/x86_64-linux-gnu/sys/cdefs.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
+  /home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/c++allocator.h \
+  /home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/c++config.h \
+  /home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/cpu_defines.h \
+  /home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/os_defines.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/backward/binders.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/alloc_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/allocator.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/concept_check.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/cpp_type_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/cxxabi_init_exception.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/enable_special_members.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/exception.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/exception_defines.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/exception_ptr.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/functexcept.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/functional_hash.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/hash_bytes.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/invoke.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/iterator_concepts.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/memoryfwd.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/move.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/nested_exception.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/new_allocator.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/predefined_ops.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/ptr_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/range_access.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/ranges_cmp.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/refwrap.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_algobase.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_bvector.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_construct.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_function.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_iterator.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_iterator_base_funcs.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_iterator_base_types.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_pair.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_uninitialized.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_vector.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/utility.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/vector.tcc \
+  /home/sara/rpi-sysroot/usr/include/c++/12/compare \
+  /home/sara/rpi-sysroot/usr/include/c++/12/concepts \
+  /home/sara/rpi-sysroot/usr/include/c++/12/cstdint \
+  /home/sara/rpi-sysroot/usr/include/c++/12/debug/assertions.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/debug/debug.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/exception \
+  /home/sara/rpi-sysroot/usr/include/c++/12/ext/alloc_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/ext/numeric_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/ext/type_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/initializer_list \
+  /home/sara/rpi-sysroot/usr/include/c++/12/new \
+  /home/sara/rpi-sysroot/usr/include/c++/12/optional \
+  /home/sara/rpi-sysroot/usr/include/c++/12/pstl/pstl_config.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/type_traits \
+  /home/sara/rpi-sysroot/usr/include/c++/12/typeinfo \
+  /home/sara/rpi-sysroot/usr/include/c++/12/vector \
+  /usr/aarch64-linux-gnu/include/bits/libc-header-start.h \
+  /usr/aarch64-linux-gnu/include/bits/long-double.h \
+  /usr/aarch64-linux-gnu/include/bits/stdint-intn.h \
+  /usr/aarch64-linux-gnu/include/bits/stdint-least.h \
+  /usr/aarch64-linux-gnu/include/bits/stdint-uintn.h \
+  /usr/aarch64-linux-gnu/include/bits/time64.h \
+  /usr/aarch64-linux-gnu/include/bits/timesize.h \
+  /usr/aarch64-linux-gnu/include/bits/types.h \
+  /usr/aarch64-linux-gnu/include/bits/typesizes.h \
+  /usr/aarch64-linux-gnu/include/bits/wchar.h \
+  /usr/aarch64-linux-gnu/include/bits/wordsize.h \
+  /usr/aarch64-linux-gnu/include/features-time64.h \
+  /usr/aarch64-linux-gnu/include/features.h \
+  /usr/aarch64-linux-gnu/include/gnu/stubs-lp64.h \
+  /usr/aarch64-linux-gnu/include/gnu/stubs.h \
+  /usr/aarch64-linux-gnu/include/stdc-predef.h \
+  /usr/aarch64-linux-gnu/include/stdint.h \
+  /usr/aarch64-linux-gnu/include/sys/cdefs.h \
+  /usr/lib/gcc-cross/aarch64-linux-gnu/12/include/stddef.h \
+  /usr/lib/gcc-cross/aarch64-linux-gnu/12/include/stdint.h
 
 CMakeFiles/image_processor.dir/src/images/WhiteBalanceImage.cpp.o: /home/sara/projects/SpeedyCam/image_processor/src/images/WhiteBalanceImage.cpp \
-  /home/sara/projects/SpeedyCam/image_processor/include/Image.hpp \
-  /home/sara/projects/SpeedyCam/image_processor/include/ImageTypes.hpp \
-  /home/sara/projects/SpeedyCam/image_processor/include/images/white_balance/WhiteBalanceImage.hpp \
-  /usr/include/alloca.h \
-  /usr/include/asm-generic/errno-base.h \
-  /usr/include/asm-generic/errno.h \
-  /usr/include/c++/13/algorithm \
-  /usr/include/c++/13/backward/binders.h \
-  /usr/include/c++/13/bit \
-  /usr/include/c++/13/bits/algorithmfwd.h \
-  /usr/include/c++/13/bits/alloc_traits.h \
-  /usr/include/c++/13/bits/allocator.h \
-  /usr/include/c++/13/bits/basic_string.h \
-  /usr/include/c++/13/bits/basic_string.tcc \
-  /usr/include/c++/13/bits/char_traits.h \
-  /usr/include/c++/13/bits/charconv.h \
-  /usr/include/c++/13/bits/concept_check.h \
-  /usr/include/c++/13/bits/cpp_type_traits.h \
-  /usr/include/c++/13/bits/cxxabi_forced.h \
-  /usr/include/c++/13/bits/cxxabi_init_exception.h \
-  /usr/include/c++/13/bits/enable_special_members.h \
-  /usr/include/c++/13/bits/exception.h \
-  /usr/include/c++/13/bits/exception_defines.h \
-  /usr/include/c++/13/bits/exception_ptr.h \
-  /usr/include/c++/13/bits/functexcept.h \
-  /usr/include/c++/13/bits/functional_hash.h \
-  /usr/include/c++/13/bits/hash_bytes.h \
-  /usr/include/c++/13/bits/invoke.h \
-  /usr/include/c++/13/bits/iterator_concepts.h \
-  /usr/include/c++/13/bits/localefwd.h \
-  /usr/include/c++/13/bits/max_size_type.h \
-  /usr/include/c++/13/bits/memory_resource.h \
-  /usr/include/c++/13/bits/memoryfwd.h \
-  /usr/include/c++/13/bits/move.h \
-  /usr/include/c++/13/bits/nested_exception.h \
-  /usr/include/c++/13/bits/new_allocator.h \
-  /usr/include/c++/13/bits/ostream_insert.h \
-  /usr/include/c++/13/bits/postypes.h \
-  /usr/include/c++/13/bits/predefined_ops.h \
-  /usr/include/c++/13/bits/ptr_traits.h \
-  /usr/include/c++/13/bits/range_access.h \
-  /usr/include/c++/13/bits/ranges_algo.h \
-  /usr/include/c++/13/bits/ranges_algobase.h \
-  /usr/include/c++/13/bits/ranges_base.h \
-  /usr/include/c++/13/bits/ranges_cmp.h \
-  /usr/include/c++/13/bits/ranges_util.h \
-  /usr/include/c++/13/bits/refwrap.h \
-  /usr/include/c++/13/bits/requires_hosted.h \
-  /usr/include/c++/13/bits/std_abs.h \
-  /usr/include/c++/13/bits/stl_algo.h \
-  /usr/include/c++/13/bits/stl_algobase.h \
-  /usr/include/c++/13/bits/stl_bvector.h \
-  /usr/include/c++/13/bits/stl_construct.h \
-  /usr/include/c++/13/bits/stl_function.h \
-  /usr/include/c++/13/bits/stl_heap.h \
-  /usr/include/c++/13/bits/stl_iterator.h \
-  /usr/include/c++/13/bits/stl_iterator_base_funcs.h \
-  /usr/include/c++/13/bits/stl_iterator_base_types.h \
-  /usr/include/c++/13/bits/stl_pair.h \
-  /usr/include/c++/13/bits/stl_tempbuf.h \
-  /usr/include/c++/13/bits/stl_uninitialized.h \
-  /usr/include/c++/13/bits/stl_vector.h \
-  /usr/include/c++/13/bits/string_view.tcc \
-  /usr/include/c++/13/bits/stringfwd.h \
-  /usr/include/c++/13/bits/uniform_int_dist.h \
-  /usr/include/c++/13/bits/uses_allocator.h \
-  /usr/include/c++/13/bits/uses_allocator_args.h \
-  /usr/include/c++/13/bits/utility.h \
-  /usr/include/c++/13/bits/vector.tcc \
-  /usr/include/c++/13/cctype \
-  /usr/include/c++/13/cerrno \
-  /usr/include/c++/13/clocale \
-  /usr/include/c++/13/compare \
-  /usr/include/c++/13/concepts \
-  /usr/include/c++/13/cstddef \
-  /usr/include/c++/13/cstdint \
-  /usr/include/c++/13/cstdio \
-  /usr/include/c++/13/cstdlib \
-  /usr/include/c++/13/cwchar \
-  /usr/include/c++/13/debug/assertions.h \
-  /usr/include/c++/13/debug/debug.h \
-  /usr/include/c++/13/exception \
-  /usr/include/c++/13/ext/alloc_traits.h \
-  /usr/include/c++/13/ext/numeric_traits.h \
-  /usr/include/c++/13/ext/string_conversions.h \
-  /usr/include/c++/13/ext/type_traits.h \
-  /usr/include/c++/13/initializer_list \
-  /usr/include/c++/13/iosfwd \
-  /usr/include/c++/13/new \
-  /usr/include/c++/13/numbers \
-  /usr/include/c++/13/optional \
-  /usr/include/c++/13/pstl/execution_defs.h \
-  /usr/include/c++/13/pstl/glue_algorithm_defs.h \
-  /usr/include/c++/13/pstl/pstl_config.h \
-  /usr/include/c++/13/stdexcept \
-  /usr/include/c++/13/string \
-  /usr/include/c++/13/string_view \
-  /usr/include/c++/13/tuple \
-  /usr/include/c++/13/type_traits \
-  /usr/include/c++/13/typeinfo \
-  /usr/include/c++/13/vector \
-  /usr/include/ctype.h \
-  /usr/include/endian.h \
-  /usr/include/errno.h \
-  /usr/include/features-time64.h \
-  /usr/include/features.h \
-  /usr/include/linux/errno.h \
-  /usr/include/locale.h \
-  /usr/include/stdc-predef.h \
-  /usr/include/stdint.h \
-  /usr/include/stdio.h \
-  /usr/include/stdlib.h \
-  /usr/include/wchar.h \
-  /usr/include/x86_64-linux-gnu/asm/errno.h \
-  /usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h \
-  /usr/include/x86_64-linux-gnu/bits/byteswap.h \
-  /usr/include/x86_64-linux-gnu/bits/endian.h \
-  /usr/include/x86_64-linux-gnu/bits/endianness.h \
-  /usr/include/x86_64-linux-gnu/bits/errno.h \
-  /usr/include/x86_64-linux-gnu/bits/floatn-common.h \
-  /usr/include/x86_64-linux-gnu/bits/floatn.h \
-  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
-  /usr/include/x86_64-linux-gnu/bits/locale.h \
-  /usr/include/x86_64-linux-gnu/bits/long-double.h \
-  /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h \
-  /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
-  /usr/include/x86_64-linux-gnu/bits/select-decl.h \
-  /usr/include/x86_64-linux-gnu/bits/select.h \
-  /usr/include/x86_64-linux-gnu/bits/select2.h \
-  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
-  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
-  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
-  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
-  /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
-  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
-  /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
-  /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
-  /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h \
-  /usr/include/x86_64-linux-gnu/bits/time64.h \
-  /usr/include/x86_64-linux-gnu/bits/timesize.h \
-  /usr/include/x86_64-linux-gnu/bits/types.h \
-  /usr/include/x86_64-linux-gnu/bits/types/FILE.h \
-  /usr/include/x86_64-linux-gnu/bits/types/__FILE.h \
-  /usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/__fpos_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/__sigset_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/clock_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/clockid_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/cookie_io_functions_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/error_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/locale_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/mbstate_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/sigset_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/struct_FILE.h \
-  /usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h \
-  /usr/include/x86_64-linux-gnu/bits/types/struct_timeval.h \
-  /usr/include/x86_64-linux-gnu/bits/types/time_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/timer_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/wint_t.h \
-  /usr/include/x86_64-linux-gnu/bits/typesizes.h \
-  /usr/include/x86_64-linux-gnu/bits/uintn-identity.h \
-  /usr/include/x86_64-linux-gnu/bits/waitflags.h \
-  /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
-  /usr/include/x86_64-linux-gnu/bits/wchar.h \
-  /usr/include/x86_64-linux-gnu/bits/wchar2-decl.h \
-  /usr/include/x86_64-linux-gnu/bits/wchar2.h \
-  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
-  /usr/include/x86_64-linux-gnu/c++/13/bits/c++allocator.h \
-  /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
-  /usr/include/x86_64-linux-gnu/c++/13/bits/c++locale.h \
-  /usr/include/x86_64-linux-gnu/c++/13/bits/cpu_defines.h \
-  /usr/include/x86_64-linux-gnu/c++/13/bits/os_defines.h \
-  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
-  /usr/include/x86_64-linux-gnu/gnu/stubs.h \
-  /usr/include/x86_64-linux-gnu/sys/cdefs.h \
-  /usr/include/x86_64-linux-gnu/sys/select.h \
-  /usr/include/x86_64-linux-gnu/sys/types.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
+  /usr/aarch64-linux-gnu/include/stdc-predef.h
 
 CMakeFiles/image_processor.dir/src/images/white_balance/GrayWorldWB.cpp.o: /home/sara/projects/SpeedyCam/image_processor/src/images/white_balance/GrayWorldWB.cpp \
   /home/sara/projects/SpeedyCam/image_processor/include/Image.hpp \
   /home/sara/projects/SpeedyCam/image_processor/include/ImageTypes.hpp \
   /home/sara/projects/SpeedyCam/image_processor/include/images/white_balance/GrayWorldWB.hpp \
   /home/sara/projects/SpeedyCam/image_processor/include/images/white_balance/WhiteBalanceImage.hpp \
-  /usr/include/alloca.h \
-  /usr/include/asm-generic/errno-base.h \
-  /usr/include/asm-generic/errno.h \
-  /usr/include/c++/13/algorithm \
-  /usr/include/c++/13/backward/binders.h \
-  /usr/include/c++/13/bit \
-  /usr/include/c++/13/bits/algorithmfwd.h \
-  /usr/include/c++/13/bits/alloc_traits.h \
-  /usr/include/c++/13/bits/allocator.h \
-  /usr/include/c++/13/bits/basic_string.h \
-  /usr/include/c++/13/bits/basic_string.tcc \
-  /usr/include/c++/13/bits/char_traits.h \
-  /usr/include/c++/13/bits/charconv.h \
-  /usr/include/c++/13/bits/concept_check.h \
-  /usr/include/c++/13/bits/cpp_type_traits.h \
-  /usr/include/c++/13/bits/cxxabi_forced.h \
-  /usr/include/c++/13/bits/cxxabi_init_exception.h \
-  /usr/include/c++/13/bits/enable_special_members.h \
-  /usr/include/c++/13/bits/exception.h \
-  /usr/include/c++/13/bits/exception_defines.h \
-  /usr/include/c++/13/bits/exception_ptr.h \
-  /usr/include/c++/13/bits/functexcept.h \
-  /usr/include/c++/13/bits/functional_hash.h \
-  /usr/include/c++/13/bits/hash_bytes.h \
-  /usr/include/c++/13/bits/invoke.h \
-  /usr/include/c++/13/bits/iterator_concepts.h \
-  /usr/include/c++/13/bits/localefwd.h \
-  /usr/include/c++/13/bits/max_size_type.h \
-  /usr/include/c++/13/bits/memory_resource.h \
-  /usr/include/c++/13/bits/memoryfwd.h \
-  /usr/include/c++/13/bits/move.h \
-  /usr/include/c++/13/bits/nested_exception.h \
-  /usr/include/c++/13/bits/new_allocator.h \
-  /usr/include/c++/13/bits/ostream_insert.h \
-  /usr/include/c++/13/bits/postypes.h \
-  /usr/include/c++/13/bits/predefined_ops.h \
-  /usr/include/c++/13/bits/ptr_traits.h \
-  /usr/include/c++/13/bits/range_access.h \
-  /usr/include/c++/13/bits/ranges_algo.h \
-  /usr/include/c++/13/bits/ranges_algobase.h \
-  /usr/include/c++/13/bits/ranges_base.h \
-  /usr/include/c++/13/bits/ranges_cmp.h \
-  /usr/include/c++/13/bits/ranges_util.h \
-  /usr/include/c++/13/bits/refwrap.h \
-  /usr/include/c++/13/bits/requires_hosted.h \
-  /usr/include/c++/13/bits/specfun.h \
-  /usr/include/c++/13/bits/std_abs.h \
-  /usr/include/c++/13/bits/stl_algo.h \
-  /usr/include/c++/13/bits/stl_algobase.h \
-  /usr/include/c++/13/bits/stl_bvector.h \
-  /usr/include/c++/13/bits/stl_construct.h \
-  /usr/include/c++/13/bits/stl_function.h \
-  /usr/include/c++/13/bits/stl_heap.h \
-  /usr/include/c++/13/bits/stl_iterator.h \
-  /usr/include/c++/13/bits/stl_iterator_base_funcs.h \
-  /usr/include/c++/13/bits/stl_iterator_base_types.h \
-  /usr/include/c++/13/bits/stl_pair.h \
-  /usr/include/c++/13/bits/stl_tempbuf.h \
-  /usr/include/c++/13/bits/stl_uninitialized.h \
-  /usr/include/c++/13/bits/stl_vector.h \
-  /usr/include/c++/13/bits/string_view.tcc \
-  /usr/include/c++/13/bits/stringfwd.h \
-  /usr/include/c++/13/bits/uniform_int_dist.h \
-  /usr/include/c++/13/bits/uses_allocator.h \
-  /usr/include/c++/13/bits/uses_allocator_args.h \
-  /usr/include/c++/13/bits/utility.h \
-  /usr/include/c++/13/bits/vector.tcc \
-  /usr/include/c++/13/cctype \
-  /usr/include/c++/13/cerrno \
-  /usr/include/c++/13/clocale \
-  /usr/include/c++/13/cmath \
-  /usr/include/c++/13/compare \
-  /usr/include/c++/13/concepts \
-  /usr/include/c++/13/cstddef \
-  /usr/include/c++/13/cstdint \
-  /usr/include/c++/13/cstdio \
-  /usr/include/c++/13/cstdlib \
-  /usr/include/c++/13/cwchar \
-  /usr/include/c++/13/debug/assertions.h \
-  /usr/include/c++/13/debug/debug.h \
-  /usr/include/c++/13/exception \
-  /usr/include/c++/13/ext/alloc_traits.h \
-  /usr/include/c++/13/ext/numeric_traits.h \
-  /usr/include/c++/13/ext/string_conversions.h \
-  /usr/include/c++/13/ext/type_traits.h \
-  /usr/include/c++/13/initializer_list \
-  /usr/include/c++/13/iosfwd \
-  /usr/include/c++/13/limits \
-  /usr/include/c++/13/new \
-  /usr/include/c++/13/numbers \
-  /usr/include/c++/13/optional \
-  /usr/include/c++/13/pstl/execution_defs.h \
-  /usr/include/c++/13/pstl/glue_algorithm_defs.h \
-  /usr/include/c++/13/pstl/pstl_config.h \
-  /usr/include/c++/13/stdexcept \
-  /usr/include/c++/13/string \
-  /usr/include/c++/13/string_view \
-  /usr/include/c++/13/tr1/bessel_function.tcc \
-  /usr/include/c++/13/tr1/beta_function.tcc \
-  /usr/include/c++/13/tr1/ell_integral.tcc \
-  /usr/include/c++/13/tr1/exp_integral.tcc \
-  /usr/include/c++/13/tr1/gamma.tcc \
-  /usr/include/c++/13/tr1/hypergeometric.tcc \
-  /usr/include/c++/13/tr1/legendre_function.tcc \
-  /usr/include/c++/13/tr1/modified_bessel_func.tcc \
-  /usr/include/c++/13/tr1/poly_hermite.tcc \
-  /usr/include/c++/13/tr1/poly_laguerre.tcc \
-  /usr/include/c++/13/tr1/riemann_zeta.tcc \
-  /usr/include/c++/13/tr1/special_function_util.h \
-  /usr/include/c++/13/tuple \
-  /usr/include/c++/13/type_traits \
-  /usr/include/c++/13/typeinfo \
-  /usr/include/c++/13/vector \
-  /usr/include/ctype.h \
-  /usr/include/endian.h \
-  /usr/include/errno.h \
-  /usr/include/features-time64.h \
-  /usr/include/features.h \
-  /usr/include/linux/errno.h \
-  /usr/include/locale.h \
-  /usr/include/math.h \
-  /usr/include/stdc-predef.h \
-  /usr/include/stdint.h \
-  /usr/include/stdio.h \
-  /usr/include/stdlib.h \
-  /usr/include/wchar.h \
-  /usr/include/x86_64-linux-gnu/asm/errno.h \
-  /usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h \
-  /usr/include/x86_64-linux-gnu/bits/byteswap.h \
-  /usr/include/x86_64-linux-gnu/bits/endian.h \
-  /usr/include/x86_64-linux-gnu/bits/endianness.h \
-  /usr/include/x86_64-linux-gnu/bits/errno.h \
-  /usr/include/x86_64-linux-gnu/bits/floatn-common.h \
-  /usr/include/x86_64-linux-gnu/bits/floatn.h \
-  /usr/include/x86_64-linux-gnu/bits/flt-eval-method.h \
-  /usr/include/x86_64-linux-gnu/bits/fp-fast.h \
-  /usr/include/x86_64-linux-gnu/bits/fp-logb.h \
-  /usr/include/x86_64-linux-gnu/bits/iscanonical.h \
-  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \
-  /usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h \
-  /usr/include/x86_64-linux-gnu/bits/locale.h \
-  /usr/include/x86_64-linux-gnu/bits/long-double.h \
-  /usr/include/x86_64-linux-gnu/bits/math-vector.h \
-  /usr/include/x86_64-linux-gnu/bits/mathcalls-helper-functions.h \
-  /usr/include/x86_64-linux-gnu/bits/mathcalls-narrow.h \
-  /usr/include/x86_64-linux-gnu/bits/mathcalls.h \
-  /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h \
-  /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h \
-  /usr/include/x86_64-linux-gnu/bits/select-decl.h \
-  /usr/include/x86_64-linux-gnu/bits/select.h \
-  /usr/include/x86_64-linux-gnu/bits/select2.h \
-  /usr/include/x86_64-linux-gnu/bits/stdint-intn.h \
-  /usr/include/x86_64-linux-gnu/bits/stdint-least.h \
-  /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio2-decl.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio2.h \
-  /usr/include/x86_64-linux-gnu/bits/stdio_lim.h \
-  /usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h \
-  /usr/include/x86_64-linux-gnu/bits/stdlib-float.h \
-  /usr/include/x86_64-linux-gnu/bits/stdlib.h \
-  /usr/include/x86_64-linux-gnu/bits/struct_mutex.h \
-  /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h \
-  /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h \
-  /usr/include/x86_64-linux-gnu/bits/time64.h \
-  /usr/include/x86_64-linux-gnu/bits/timesize.h \
-  /usr/include/x86_64-linux-gnu/bits/types.h \
-  /usr/include/x86_64-linux-gnu/bits/types/FILE.h \
-  /usr/include/x86_64-linux-gnu/bits/types/__FILE.h \
-  /usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/__fpos_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/__sigset_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/clock_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/clockid_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/cookie_io_functions_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/error_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/locale_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/mbstate_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/sigset_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/struct_FILE.h \
-  /usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h \
-  /usr/include/x86_64-linux-gnu/bits/types/struct_timeval.h \
-  /usr/include/x86_64-linux-gnu/bits/types/time_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/timer_t.h \
-  /usr/include/x86_64-linux-gnu/bits/types/wint_t.h \
-  /usr/include/x86_64-linux-gnu/bits/typesizes.h \
-  /usr/include/x86_64-linux-gnu/bits/uintn-identity.h \
-  /usr/include/x86_64-linux-gnu/bits/waitflags.h \
-  /usr/include/x86_64-linux-gnu/bits/waitstatus.h \
-  /usr/include/x86_64-linux-gnu/bits/wchar.h \
-  /usr/include/x86_64-linux-gnu/bits/wchar2-decl.h \
-  /usr/include/x86_64-linux-gnu/bits/wchar2.h \
-  /usr/include/x86_64-linux-gnu/bits/wordsize.h \
-  /usr/include/x86_64-linux-gnu/c++/13/bits/c++allocator.h \
-  /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
-  /usr/include/x86_64-linux-gnu/c++/13/bits/c++locale.h \
-  /usr/include/x86_64-linux-gnu/c++/13/bits/cpu_defines.h \
-  /usr/include/x86_64-linux-gnu/c++/13/bits/os_defines.h \
-  /usr/include/x86_64-linux-gnu/gnu/stubs-64.h \
-  /usr/include/x86_64-linux-gnu/gnu/stubs.h \
-  /usr/include/x86_64-linux-gnu/sys/cdefs.h \
-  /usr/include/x86_64-linux-gnu/sys/select.h \
-  /usr/include/x86_64-linux-gnu/sys/types.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h \
-  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h
+  /home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/c++allocator.h \
+  /home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/c++config.h \
+  /home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/c++locale.h \
+  /home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/cpu_defines.h \
+  /home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/os_defines.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/algorithm \
+  /home/sara/rpi-sysroot/usr/include/c++/12/backward/binders.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/algorithmfwd.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/alloc_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/allocator.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/basic_string.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/basic_string.tcc \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/char_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/charconv.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/concept_check.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/cpp_type_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/cxxabi_forced.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/cxxabi_init_exception.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/enable_special_members.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/exception.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/exception_defines.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/exception_ptr.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/functexcept.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/functional_hash.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/hash_bytes.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/invoke.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/iterator_concepts.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/localefwd.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/max_size_type.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/memoryfwd.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/move.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/nested_exception.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/new_allocator.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/ostream_insert.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/postypes.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/predefined_ops.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/ptr_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/range_access.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/ranges_algo.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/ranges_algobase.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/ranges_base.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/ranges_cmp.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/ranges_util.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/refwrap.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/specfun.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/std_abs.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_algo.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_algobase.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_bvector.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_construct.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_function.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_heap.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_iterator.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_iterator_base_funcs.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_iterator_base_types.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_pair.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_tempbuf.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_uninitialized.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_vector.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/string_view.tcc \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/stringfwd.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/uniform_int_dist.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/utility.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/bits/vector.tcc \
+  /home/sara/rpi-sysroot/usr/include/c++/12/cctype \
+  /home/sara/rpi-sysroot/usr/include/c++/12/cerrno \
+  /home/sara/rpi-sysroot/usr/include/c++/12/clocale \
+  /home/sara/rpi-sysroot/usr/include/c++/12/cmath \
+  /home/sara/rpi-sysroot/usr/include/c++/12/compare \
+  /home/sara/rpi-sysroot/usr/include/c++/12/concepts \
+  /home/sara/rpi-sysroot/usr/include/c++/12/cstdint \
+  /home/sara/rpi-sysroot/usr/include/c++/12/cstdio \
+  /home/sara/rpi-sysroot/usr/include/c++/12/cstdlib \
+  /home/sara/rpi-sysroot/usr/include/c++/12/cwchar \
+  /home/sara/rpi-sysroot/usr/include/c++/12/debug/assertions.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/debug/debug.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/exception \
+  /home/sara/rpi-sysroot/usr/include/c++/12/ext/alloc_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/ext/numeric_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/ext/string_conversions.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/ext/type_traits.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/initializer_list \
+  /home/sara/rpi-sysroot/usr/include/c++/12/iosfwd \
+  /home/sara/rpi-sysroot/usr/include/c++/12/limits \
+  /home/sara/rpi-sysroot/usr/include/c++/12/new \
+  /home/sara/rpi-sysroot/usr/include/c++/12/numbers \
+  /home/sara/rpi-sysroot/usr/include/c++/12/optional \
+  /home/sara/rpi-sysroot/usr/include/c++/12/pstl/execution_defs.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/pstl/glue_algorithm_defs.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/pstl/pstl_config.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/stdexcept \
+  /home/sara/rpi-sysroot/usr/include/c++/12/string \
+  /home/sara/rpi-sysroot/usr/include/c++/12/string_view \
+  /home/sara/rpi-sysroot/usr/include/c++/12/tr1/bessel_function.tcc \
+  /home/sara/rpi-sysroot/usr/include/c++/12/tr1/beta_function.tcc \
+  /home/sara/rpi-sysroot/usr/include/c++/12/tr1/ell_integral.tcc \
+  /home/sara/rpi-sysroot/usr/include/c++/12/tr1/exp_integral.tcc \
+  /home/sara/rpi-sysroot/usr/include/c++/12/tr1/gamma.tcc \
+  /home/sara/rpi-sysroot/usr/include/c++/12/tr1/hypergeometric.tcc \
+  /home/sara/rpi-sysroot/usr/include/c++/12/tr1/legendre_function.tcc \
+  /home/sara/rpi-sysroot/usr/include/c++/12/tr1/modified_bessel_func.tcc \
+  /home/sara/rpi-sysroot/usr/include/c++/12/tr1/poly_hermite.tcc \
+  /home/sara/rpi-sysroot/usr/include/c++/12/tr1/poly_laguerre.tcc \
+  /home/sara/rpi-sysroot/usr/include/c++/12/tr1/riemann_zeta.tcc \
+  /home/sara/rpi-sysroot/usr/include/c++/12/tr1/special_function_util.h \
+  /home/sara/rpi-sysroot/usr/include/c++/12/type_traits \
+  /home/sara/rpi-sysroot/usr/include/c++/12/typeinfo \
+  /home/sara/rpi-sysroot/usr/include/c++/12/vector \
+  /usr/aarch64-linux-gnu/include/alloca.h \
+  /usr/aarch64-linux-gnu/include/asm-generic/errno-base.h \
+  /usr/aarch64-linux-gnu/include/asm-generic/errno.h \
+  /usr/aarch64-linux-gnu/include/asm/errno.h \
+  /usr/aarch64-linux-gnu/include/bits/atomic_wide_counter.h \
+  /usr/aarch64-linux-gnu/include/bits/byteswap.h \
+  /usr/aarch64-linux-gnu/include/bits/endian.h \
+  /usr/aarch64-linux-gnu/include/bits/endianness.h \
+  /usr/aarch64-linux-gnu/include/bits/errno.h \
+  /usr/aarch64-linux-gnu/include/bits/floatn-common.h \
+  /usr/aarch64-linux-gnu/include/bits/floatn.h \
+  /usr/aarch64-linux-gnu/include/bits/flt-eval-method.h \
+  /usr/aarch64-linux-gnu/include/bits/fp-fast.h \
+  /usr/aarch64-linux-gnu/include/bits/fp-logb.h \
+  /usr/aarch64-linux-gnu/include/bits/iscanonical.h \
+  /usr/aarch64-linux-gnu/include/bits/libc-header-start.h \
+  /usr/aarch64-linux-gnu/include/bits/libm-simd-decl-stubs.h \
+  /usr/aarch64-linux-gnu/include/bits/locale.h \
+  /usr/aarch64-linux-gnu/include/bits/long-double.h \
+  /usr/aarch64-linux-gnu/include/bits/math-vector.h \
+  /usr/aarch64-linux-gnu/include/bits/mathcalls-helper-functions.h \
+  /usr/aarch64-linux-gnu/include/bits/mathcalls-narrow.h \
+  /usr/aarch64-linux-gnu/include/bits/mathcalls.h \
+  /usr/aarch64-linux-gnu/include/bits/pthreadtypes-arch.h \
+  /usr/aarch64-linux-gnu/include/bits/pthreadtypes.h \
+  /usr/aarch64-linux-gnu/include/bits/select-decl.h \
+  /usr/aarch64-linux-gnu/include/bits/select.h \
+  /usr/aarch64-linux-gnu/include/bits/select2.h \
+  /usr/aarch64-linux-gnu/include/bits/stdint-intn.h \
+  /usr/aarch64-linux-gnu/include/bits/stdint-least.h \
+  /usr/aarch64-linux-gnu/include/bits/stdint-uintn.h \
+  /usr/aarch64-linux-gnu/include/bits/stdio.h \
+  /usr/aarch64-linux-gnu/include/bits/stdio2-decl.h \
+  /usr/aarch64-linux-gnu/include/bits/stdio2.h \
+  /usr/aarch64-linux-gnu/include/bits/stdio_lim.h \
+  /usr/aarch64-linux-gnu/include/bits/stdlib-bsearch.h \
+  /usr/aarch64-linux-gnu/include/bits/stdlib-float.h \
+  /usr/aarch64-linux-gnu/include/bits/stdlib.h \
+  /usr/aarch64-linux-gnu/include/bits/struct_mutex.h \
+  /usr/aarch64-linux-gnu/include/bits/struct_rwlock.h \
+  /usr/aarch64-linux-gnu/include/bits/thread-shared-types.h \
+  /usr/aarch64-linux-gnu/include/bits/time64.h \
+  /usr/aarch64-linux-gnu/include/bits/timesize.h \
+  /usr/aarch64-linux-gnu/include/bits/types.h \
+  /usr/aarch64-linux-gnu/include/bits/types/FILE.h \
+  /usr/aarch64-linux-gnu/include/bits/types/__FILE.h \
+  /usr/aarch64-linux-gnu/include/bits/types/__fpos64_t.h \
+  /usr/aarch64-linux-gnu/include/bits/types/__fpos_t.h \
+  /usr/aarch64-linux-gnu/include/bits/types/__locale_t.h \
+  /usr/aarch64-linux-gnu/include/bits/types/__mbstate_t.h \
+  /usr/aarch64-linux-gnu/include/bits/types/__sigset_t.h \
+  /usr/aarch64-linux-gnu/include/bits/types/clock_t.h \
+  /usr/aarch64-linux-gnu/include/bits/types/clockid_t.h \
+  /usr/aarch64-linux-gnu/include/bits/types/cookie_io_functions_t.h \
+  /usr/aarch64-linux-gnu/include/bits/types/error_t.h \
+  /usr/aarch64-linux-gnu/include/bits/types/locale_t.h \
+  /usr/aarch64-linux-gnu/include/bits/types/mbstate_t.h \
+  /usr/aarch64-linux-gnu/include/bits/types/sigset_t.h \
+  /usr/aarch64-linux-gnu/include/bits/types/struct_FILE.h \
+  /usr/aarch64-linux-gnu/include/bits/types/struct_timespec.h \
+  /usr/aarch64-linux-gnu/include/bits/types/struct_timeval.h \
+  /usr/aarch64-linux-gnu/include/bits/types/time_t.h \
+  /usr/aarch64-linux-gnu/include/bits/types/timer_t.h \
+  /usr/aarch64-linux-gnu/include/bits/types/wint_t.h \
+  /usr/aarch64-linux-gnu/include/bits/typesizes.h \
+  /usr/aarch64-linux-gnu/include/bits/uintn-identity.h \
+  /usr/aarch64-linux-gnu/include/bits/waitflags.h \
+  /usr/aarch64-linux-gnu/include/bits/waitstatus.h \
+  /usr/aarch64-linux-gnu/include/bits/wchar.h \
+  /usr/aarch64-linux-gnu/include/bits/wchar2-decl.h \
+  /usr/aarch64-linux-gnu/include/bits/wchar2.h \
+  /usr/aarch64-linux-gnu/include/bits/wordsize.h \
+  /usr/aarch64-linux-gnu/include/ctype.h \
+  /usr/aarch64-linux-gnu/include/endian.h \
+  /usr/aarch64-linux-gnu/include/errno.h \
+  /usr/aarch64-linux-gnu/include/features-time64.h \
+  /usr/aarch64-linux-gnu/include/features.h \
+  /usr/aarch64-linux-gnu/include/gnu/stubs-lp64.h \
+  /usr/aarch64-linux-gnu/include/gnu/stubs.h \
+  /usr/aarch64-linux-gnu/include/linux/errno.h \
+  /usr/aarch64-linux-gnu/include/locale.h \
+  /usr/aarch64-linux-gnu/include/math.h \
+  /usr/aarch64-linux-gnu/include/stdc-predef.h \
+  /usr/aarch64-linux-gnu/include/stdint.h \
+  /usr/aarch64-linux-gnu/include/stdio.h \
+  /usr/aarch64-linux-gnu/include/stdlib.h \
+  /usr/aarch64-linux-gnu/include/sys/cdefs.h \
+  /usr/aarch64-linux-gnu/include/sys/select.h \
+  /usr/aarch64-linux-gnu/include/sys/types.h \
+  /usr/aarch64-linux-gnu/include/wchar.h \
+  /usr/lib/gcc-cross/aarch64-linux-gnu/12/include/arm_bf16.h \
+  /usr/lib/gcc-cross/aarch64-linux-gnu/12/include/arm_fp16.h \
+  /usr/lib/gcc-cross/aarch64-linux-gnu/12/include/arm_neon.h \
+  /usr/lib/gcc-cross/aarch64-linux-gnu/12/include/stdarg.h \
+  /usr/lib/gcc-cross/aarch64-linux-gnu/12/include/stddef.h \
+  /usr/lib/gcc-cross/aarch64-linux-gnu/12/include/stdint.h
 
 
-/usr/include/x86_64-linux-gnu/bits/mathcalls.h:
+/usr/lib/gcc-cross/aarch64-linux-gnu/12/include/arm_neon.h:
 
-/usr/include/x86_64-linux-gnu/bits/mathcalls-narrow.h:
+/usr/lib/gcc-cross/aarch64-linux-gnu/12/include/arm_fp16.h:
 
-/usr/include/x86_64-linux-gnu/bits/mathcalls-helper-functions.h:
+/usr/lib/gcc-cross/aarch64-linux-gnu/12/include/arm_bf16.h:
 
-/usr/include/x86_64-linux-gnu/bits/math-vector.h:
+/usr/aarch64-linux-gnu/include/math.h:
 
-/usr/include/x86_64-linux-gnu/bits/fp-fast.h:
+/usr/aarch64-linux-gnu/include/bits/math-vector.h:
 
-/usr/include/c++/13/tr1/special_function_util.h:
+/usr/aarch64-linux-gnu/include/bits/iscanonical.h:
 
-/usr/include/c++/13/tr1/poly_laguerre.tcc:
+/usr/aarch64-linux-gnu/include/bits/fp-logb.h:
 
-/usr/include/c++/13/tr1/poly_hermite.tcc:
+/home/sara/rpi-sysroot/usr/include/c++/12/tr1/special_function_util.h:
 
-/usr/include/c++/13/tr1/legendre_function.tcc:
+/home/sara/rpi-sysroot/usr/include/c++/12/tr1/riemann_zeta.tcc:
 
-/usr/include/c++/13/tr1/gamma.tcc:
+/home/sara/rpi-sysroot/usr/include/c++/12/tr1/poly_hermite.tcc:
 
-/usr/include/c++/13/tr1/exp_integral.tcc:
+/usr/aarch64-linux-gnu/include/bits/mathcalls-narrow.h:
 
-/usr/include/c++/13/tr1/ell_integral.tcc:
+/home/sara/rpi-sysroot/usr/include/c++/12/tr1/legendre_function.tcc:
 
-/usr/include/c++/13/tr1/beta_function.tcc:
+/home/sara/rpi-sysroot/usr/include/c++/12/tr1/hypergeometric.tcc:
 
-/home/sara/projects/SpeedyCam/image_processor/src/images/white_balance/GrayWorldWB.cpp:
+/home/sara/rpi-sysroot/usr/include/c++/12/tr1/exp_integral.tcc:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/tr1/ell_integral.tcc:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/limits:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/cmath:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/specfun.h:
 
 /home/sara/projects/SpeedyCam/image_processor/src/images/RawBayerImage.cpp:
 
-/home/sara/projects/SpeedyCam/image_processor/src/images/RGBDebayerImage.cpp:
+/usr/lib/gcc-cross/aarch64-linux-gnu/12/include/syslimits.h:
 
-/home/sara/projects/SpeedyCam/image_processor/src/images/LuminanceExtractionImage.cpp:
+/usr/lib/gcc-cross/aarch64-linux-gnu/12/include/stdint.h:
 
-/home/sara/projects/SpeedyCam/image_processor/src/images/ColorConversionImage.cpp:
+/usr/lib/gcc-cross/aarch64-linux-gnu/12/include/stdarg.h:
 
-/usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h:
+/usr/lib/gcc-cross/aarch64-linux-gnu/12/include/limits.h:
 
-/usr/lib/gcc/x86_64-linux-gnu/13/include/stdarg.h:
+/usr/aarch64-linux-gnu/include/wchar.h:
 
-/usr/include/x86_64-linux-gnu/sys/types.h:
+/usr/aarch64-linux-gnu/include/sys/types.h:
 
-/usr/include/x86_64-linux-gnu/sys/single_threaded.h:
+/usr/aarch64-linux-gnu/include/sys/syscall.h:
 
-/usr/include/x86_64-linux-gnu/sys/cdefs.h:
+/usr/aarch64-linux-gnu/include/sys/cdefs.h:
 
-/usr/include/x86_64-linux-gnu/gnu/stubs.h:
+/usr/aarch64-linux-gnu/include/strings.h:
 
-/usr/include/x86_64-linux-gnu/gnu/stubs-64.h:
+/usr/aarch64-linux-gnu/include/string.h:
 
-/usr/include/x86_64-linux-gnu/c++/13/bits/os_defines.h:
+/usr/aarch64-linux-gnu/include/stdlib.h:
 
-/usr/include/x86_64-linux-gnu/c++/13/bits/gthr.h:
+/usr/aarch64-linux-gnu/include/stdc-predef.h:
 
-/usr/include/x86_64-linux-gnu/c++/13/bits/error_constants.h:
+/home/sara/rpi-sysroot/usr/include/c++/12/ext/string_conversions.h:
 
-/usr/include/x86_64-linux-gnu/c++/13/bits/cpu_defines.h:
+/home/sara/rpi-sysroot/usr/include/c++/12/ext/atomicity.h:
 
-/usr/include/x86_64-linux-gnu/c++/13/bits/c++locale.h:
+/home/sara/rpi-sysroot/usr/include/c++/12/cstdlib:
 
-/usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h:
+/usr/aarch64-linux-gnu/include/bits/posix_opt.h:
 
-/usr/include/x86_64-linux-gnu/c++/13/bits/c++allocator.h:
+/home/sara/rpi-sysroot/usr/include/c++/12/cstdio:
 
-/usr/include/x86_64-linux-gnu/bits/wchar2-decl.h:
+/home/sara/rpi-sysroot/usr/include/c++/12/cwchar:
 
-/usr/include/c++/13/ext/type_traits.h:
+/home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/atomic_word.h:
 
-/usr/include/c++/13/ext/string_conversions.h:
+/home/sara/rpi-sysroot/usr/include/c++/12/compare:
 
-/usr/include/c++/13/ext/concurrence.h:
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/streambuf.tcc:
 
-/usr/include/c++/13/pstl/glue_algorithm_defs.h:
+/home/sara/rpi-sysroot/usr/include/c++/12/clocale:
 
-/usr/include/c++/13/cctype:
+/home/sara/rpi-sysroot/usr/include/c++/12/climits:
 
-/usr/include/x86_64-linux-gnu/bits/posix1_lim.h:
+/home/sara/rpi-sysroot/usr/include/c++/12/cctype:
 
-/usr/include/c++/13/debug/assertions.h:
-
-/usr/include/x86_64-linux-gnu/bits/select-decl.h:
-
-/usr/include/c++/13/cstdlib:
-
-/usr/include/c++/13/cstdint:
-
-/usr/include/c++/13/cstdio:
-
-/usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/struct_FILE.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/sigset_t.h:
-
-/usr/include/c++/13/concepts:
-
-/usr/include/c++/13/memory:
-
-/usr/include/x86_64-linux-gnu/bits/floatn.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/struct_itimerspec.h:
-
-/usr/include/x86_64-linux-gnu/sys/syscall.h:
-
-/usr/include/c++/13/clocale:
-
-/usr/include/c++/13/bits/uses_allocator_args.h:
-
-/usr/include/c++/13/bits/atomic_base.h:
-
-/usr/include/c++/13/bits/stl_pair.h:
-
-/usr/include/x86_64-linux-gnu/bits/errno.h:
-
-/usr/include/c++/13/bits/uses_allocator.h:
-
-/usr/include/c++/13/bits/std_abs.h:
-
-/usr/include/c++/13/bits/postypes.h:
-
-/usr/include/c++/13/cstring:
-
-/usr/include/c++/13/bits/align.h:
-
-/usr/include/x86_64-linux-gnu/bits/waitflags.h:
-
-/usr/include/c++/13/bits/specfun.h:
-
-/usr/include/c++/13/bits/streambuf.tcc:
-
-/usr/include/c++/13/bits/max_size_type.h:
-
-/usr/include/c++/13/bits/new_allocator.h:
-
-/usr/include/c++/13/bits/stl_uninitialized.h:
-
-/usr/include/c++/13/bits/stl_vector.h:
-
-/usr/include/c++/13/bits/stl_tempbuf.h:
-
-/home/sara/projects/SpeedyCam/image_processor/include/ImageProcessor.hpp:
-
-/usr/include/x86_64-linux-gnu/bits/types/struct_sched_param.h:
-
-/usr/include/asm-generic/errno.h:
-
-/usr/include/syscall.h:
-
-/usr/include/c++/13/bits/functexcept.h:
-
-/usr/include/x86_64-linux-gnu/bits/libc-header-start.h:
-
-/usr/include/c++/13/bits/stl_heap.h:
-
-/usr/include/c++/13/bits/stl_construct.h:
-
-/usr/include/c++/13/bits/std_mutex.h:
-
-/usr/include/c++/13/bits/stl_bvector.h:
-
-/usr/include/c++/13/bits/allocator.h:
-
-/usr/include/c++/13/bits/stl_algobase.h:
-
-/usr/include/c++/13/bits/stl_algo.h:
-
-/usr/include/c++/13/cstddef:
-
-/usr/include/c++/13/bits/shared_ptr_atomic.h:
-
-/usr/include/c++/13/bits/shared_ptr.h:
-
-/usr/include/x86_64-linux-gnu/bits/struct_mutex.h:
-
-/usr/include/c++/13/bits/locale_facets.tcc:
-
-/usr/include/x86_64-linux-gnu/bits/types/__fpos_t.h:
-
-/usr/include/x86_64-linux-gnu/bits/fp-logb.h:
-
-/usr/include/x86_64-linux-gnu/bits/wchar2.h:
-
-/usr/include/x86_64-linux-gnu/c++/13/bits/ctype_base.h:
-
-/usr/include/c++/13/bits/ranges_util.h:
-
-/usr/include/c++/13/bits/stl_iterator_base_funcs.h:
-
-/usr/include/asm-generic/errno-base.h:
-
-/usr/include/c++/13/bits/ranges_cmp.h:
-
-/usr/include/c++/13/bits/predefined_ops.h:
-
-/usr/include/x86_64-linux-gnu/bits/unistd.h:
-
-/usr/include/c++/13/tr1/modified_bessel_func.tcc:
-
-/usr/lib/gcc/x86_64-linux-gnu/13/include/limits.h:
-
-/usr/include/c++/13/bits/ranges_base.h:
-
-/usr/include/c++/13/bits/stl_function.h:
-
-/usr/include/c++/13/bits/ranges_algobase.h:
-
-/usr/include/c++/13/bits/ostream_insert.h:
-
-/usr/include/c++/13/tr1/hypergeometric.tcc:
-
-/usr/include/c++/13/bits/range_access.h:
-
-/usr/include/c++/13/compare:
-
-/usr/include/c++/13/system_error:
-
-/usr/include/c++/13/bits/string_view.tcc:
-
-/usr/include/x86_64-linux-gnu/bits/thread-shared-types.h:
-
-/usr/include/c++/13/bits/ranges_uninitialized.h:
-
-/usr/include/c++/13/bits/basic_string.h:
-
-/usr/include/x86_64-linux-gnu/bits/endianness.h:
-
-/usr/include/c++/13/backward/binders.h:
-
-/usr/include/c++/13/ext/aligned_buffer.h:
-
-/usr/include/locale.h:
-
-/usr/include/c++/13/bits/utility.h:
-
-/usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h:
-
-/usr/include/c++/13/bits/basic_ios.h:
-
-/usr/include/x86_64-linux-gnu/bits/time64.h:
-
-/usr/include/x86_64-linux-gnu/bits/long-double.h:
-
-/usr/include/c++/13/bits/algorithmfwd.h:
-
-/usr/include/c++/13/ext/alloc_traits.h:
-
-/usr/include/c++/13/new:
-
-/usr/include/c++/13/bits/alloc_traits.h:
-
-/home/sara/projects/SpeedyCam/image_processor/src/images/SingleChannelImage.cpp:
-
-/usr/include/c++/13/bits/concept_check.h:
-
-/usr/include/c++/13/ios:
-
-/usr/include/c++/13/cerrno:
-
-/usr/include/x86_64-linux-gnu/bits/stdint-least.h:
-
-/usr/include/x86_64-linux-gnu/bits/strings_fortified.h:
-
-/usr/include/c++/13/bits/unique_ptr.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/mbstate_t.h:
-
-/usr/include/c++/13/backward/auto_ptr.h:
-
-/usr/include/c++/13/bits/stl_raw_storage_iter.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/error_t.h:
-
-/usr/include/c++/13/algorithm:
-
-/home/sara/projects/SpeedyCam/image_processor/src/ImageProcessor.cpp:
-
-/usr/include/x86_64-linux-gnu/bits/local_lim.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/cookie_io_functions_t.h:
-
-/usr/include/x86_64-linux-gnu/bits/wchar.h:
-
-/usr/include/c++/13/bits/locale_facets.h:
-
-/usr/include/c++/13/bits/ios_base.h:
-
-/usr/include/c++/13/bits/ostream.tcc:
-
-/usr/include/c++/13/numbers:
-
-/usr/include/c++/13/bits/atomic_lockfree_defines.h:
-
-/usr/include/x86_64-linux-gnu/asm/errno.h:
-
-/usr/include/x86_64-linux-gnu/bits/stdlib.h:
-
-/usr/include/c++/13/ext/numeric_traits.h:
-
-/usr/include/c++/13/bits/stl_iterator.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/struct_timeval.h:
-
-/home/sara/projects/SpeedyCam/image_processor/include/ImageTypes.hpp:
-
-/usr/include/c++/13/exception:
-
-/usr/include/c++/13/pstl/glue_memory_defs.h:
-
-/usr/include/strings.h:
-
-/usr/include/x86_64-linux-gnu/bits/struct_rwlock.h:
-
-/home/sara/projects/SpeedyCam/image_processor/include/images/RGBDebayerImage.hpp:
-
-/usr/include/c++/13/iosfwd:
-
-/home/sara/projects/SpeedyCam/image_processor/include/images/LuminanceExtractionImage.hpp:
-
-/usr/include/c++/13/bits/stringfwd.h:
-
-/usr/include/c++/13/bits/iterator_concepts.h:
-
-/usr/include/c++/13/bits/allocated_ptr.h:
-
-/usr/include/c++/13/bit:
-
-/usr/include/c++/13/bits/basic_string.tcc:
-
-/usr/include/c++/13/pstl/pstl_config.h:
-
-/usr/include/x86_64-linux-gnu/sys/select.h:
-
-/usr/include/c++/13/cwchar:
-
-/usr/include/c++/13/bits/hash_bytes.h:
-
-/usr/include/alloca.h:
-
-/usr/include/x86_64-linux-gnu/c++/13/bits/ctype_inline.h:
-
-/usr/include/c++/13/bits/char_traits.h:
-
-/usr/lib/gcc/x86_64-linux-gnu/13/include/syslimits.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/clock_t.h:
-
-/usr/include/x86_64-linux-gnu/bits/flt-eval-method.h:
-
-/usr/include/c++/13/bits/streambuf_iterator.h:
-
-/usr/include/c++/13/ostream:
-
-/usr/include/x86_64-linux-gnu/bits/confname.h:
-
-/usr/include/c++/13/bits/cpp_type_traits.h:
-
-/usr/include/x86_64-linux-gnu/bits/types.h:
-
-/usr/include/c++/13/bits/move.h:
-
-/usr/include/c++/13/bits/cxxabi_forced.h:
-
-/usr/include/c++/13/bits/localefwd.h:
-
-/usr/include/c++/13/bits/cxxabi_init_exception.h:
-
-/usr/include/c++/13/typeinfo:
-
-/usr/include/c++/13/bits/exception.h:
-
-/usr/include/x86_64-linux-gnu/bits/stdlib-float.h:
-
-/usr/include/x86_64-linux-gnu/bits/uintn-identity.h:
-
-/usr/include/c++/13/bits/exception_ptr.h:
-
-/usr/include/c++/13/bits/vector.tcc:
-
-/usr/include/c++/13/optional:
-
-/usr/include/c++/13/bits/basic_ios.tcc:
-
-/usr/include/c++/13/pstl/execution_defs.h:
-
-/usr/include/c++/13/cwctype:
-
-/home/sara/projects/SpeedyCam/image_processor/include/images/SingleChannelImage.hpp:
-
-/usr/include/c++/13/tuple:
-
-/usr/include/c++/13/bits/nested_exception.h:
-
-/usr/include/c++/13/bits/functional_hash.h:
-
-/usr/include/errno.h:
-
-/usr/include/c++/13/bits/uniform_int_dist.h:
-
-/usr/include/c++/13/bits/locale_classes.tcc:
-
-/usr/include/c++/13/bits/ranges_algo.h:
-
-/usr/include/c++/13/bits/invoke.h:
-
-/usr/lib/gcc/x86_64-linux-gnu/13/include/stddef.h:
-
-/usr/include/x86_64-linux-gnu/bits/environments.h:
-
-/usr/include/c++/13/streambuf:
-
-/usr/include/c++/13/bits/memory_resource.h:
-
-/usr/include/c++/13/bits/shared_ptr_base.h:
-
-/usr/include/wchar.h:
-
-/usr/include/c++/13/bits/memoryfwd.h:
-
-/usr/include/c++/13/bits/refwrap.h:
-
-/home/sara/projects/SpeedyCam/image_processor/include/images/white_balance/WhiteBalanceImage.hpp:
-
-/usr/include/x86_64-linux-gnu/bits/sched.h:
-
-/usr/include/c++/13/stdexcept:
-
-/usr/include/x86_64-linux-gnu/bits/stdint-intn.h:
-
-/usr/include/c++/13/string:
-
-/usr/include/x86_64-linux-gnu/bits/iscanonical.h:
-
-/usr/include/c++/13/string_view:
-
-/usr/include/features-time64.h:
-
-/usr/include/c++/13/type_traits:
-
-/usr/include/c++/13/vector:
-
-/usr/include/ctype.h:
-
-/usr/include/c++/13/bits/atomic_wait.h:
-
-/usr/include/features.h:
-
-/usr/include/c++/13/tr1/bessel_function.tcc:
-
-/usr/include/c++/13/initializer_list:
-
-/home/sara/projects/SpeedyCam/image_processor/include/Image.hpp:
-
-/usr/include/limits.h:
-
-/usr/include/linux/close_range.h:
-
-/usr/include/c++/13/debug/debug.h:
-
-/usr/include/linux/errno.h:
-
-/usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h:
-
-/usr/include/linux/limits.h:
-
-/usr/include/endian.h:
-
-/usr/include/stdint.h:
-
-/usr/include/c++/13/bits/enable_special_members.h:
-
-/usr/include/x86_64-linux-gnu/bits/posix2_lim.h:
-
-/usr/include/pthread.h:
-
-/usr/include/wctype.h:
-
-/usr/include/sched.h:
-
-/usr/include/stdc-predef.h:
-
-/usr/include/c++/13/bits/stl_iterator_base_types.h:
-
-/usr/include/stdio.h:
-
-/usr/include/stdlib.h:
-
-/usr/include/string.h:
-
-/usr/include/x86_64-linux-gnu/bits/stdio.h:
-
-/usr/include/unistd.h:
-
-/usr/include/x86_64-linux-gnu/c++/13/bits/gthr-default.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h:
-
-/usr/include/x86_64-linux-gnu/bits/stdint-uintn.h:
-
-/usr/include/c++/13/tr1/riemann_zeta.tcc:
-
-/usr/include/x86_64-linux-gnu/asm/unistd.h:
-
-/usr/include/x86_64-linux-gnu/asm/unistd_64.h:
-
-/usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h:
-
-/usr/include/x86_64-linux-gnu/bits/byteswap.h:
-
-/usr/include/x86_64-linux-gnu/bits/cpu-set.h:
-
-/usr/include/x86_64-linux-gnu/bits/endian.h:
-
-/usr/include/c++/13/bits/requires_hosted.h:
-
-/usr/include/x86_64-linux-gnu/bits/floatn-common.h:
-
-/usr/include/c++/13/limits:
-
-/usr/include/x86_64-linux-gnu/bits/types/wint_t.h:
-
-/usr/include/x86_64-linux-gnu/bits/getopt_core.h:
-
-/usr/include/x86_64-linux-gnu/bits/locale.h:
-
-/usr/include/c++/13/climits:
-
-/usr/include/x86_64-linux-gnu/bits/posix_opt.h:
-
-/usr/include/x86_64-linux-gnu/bits/pthreadtypes.h:
-
-/usr/include/c++/13/cmath:
-
-/home/sara/projects/SpeedyCam/image_processor/include/images/RawBayerImage.hpp:
-
-/usr/include/x86_64-linux-gnu/bits/select2.h:
-
-/usr/include/x86_64-linux-gnu/bits/getopt_posix.h:
-
-/usr/include/time.h:
-
-/usr/include/x86_64-linux-gnu/bits/setjmp.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h:
-
-/usr/include/c++/13/bits/ptr_traits.h:
-
-/usr/include/x86_64-linux-gnu/bits/stdio2-decl.h:
-
-/usr/include/x86_64-linux-gnu/bits/stdio2.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/FILE.h:
-
-/usr/include/x86_64-linux-gnu/bits/string_fortified.h:
-
-/usr/include/x86_64-linux-gnu/bits/syscall.h:
-
-/usr/include/x86_64-linux-gnu/bits/select.h:
-
-/usr/include/x86_64-linux-gnu/bits/time.h:
-
-/usr/include/c++/13/bits/locale_classes.h:
-
-/usr/include/x86_64-linux-gnu/bits/timesize.h:
-
-/home/sara/projects/SpeedyCam/image_processor/include/images/ColorConversionImage.hpp:
-
-/usr/include/x86_64-linux-gnu/bits/stdio_lim.h:
-
-/usr/include/x86_64-linux-gnu/bits/timex.h:
-
-/usr/include/math.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/__FILE.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/__locale_t.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h:
-
-/usr/include/c++/13/bits/charconv.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/__sigset_t.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/struct___jmp_buf_tag.h:
-
-/usr/include/x86_64-linux-gnu/bits/stdlib-bsearch.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/clockid_t.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/locale_t.h:
-
-/usr/include/x86_64-linux-gnu/bits/wctype-wchar.h:
-
-/usr/include/c++/13/ext/atomicity.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/struct_tm.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/time_t.h:
-
-/usr/include/x86_64-linux-gnu/bits/types/timer_t.h:
-
-/usr/include/x86_64-linux-gnu/bits/unistd-decl.h:
-
-/usr/include/x86_64-linux-gnu/bits/typesizes.h:
-
-/usr/include/x86_64-linux-gnu/bits/uio_lim.h:
+/usr/aarch64-linux-gnu/include/bits/types/struct_FILE.h:
 
 /home/sara/projects/SpeedyCam/image_processor/src/images/WhiteBalanceImage.cpp:
 
 /home/sara/projects/SpeedyCam/image_processor/include/images/white_balance/GrayWorldWB.hpp:
 
-/usr/include/x86_64-linux-gnu/bits/unistd_ext.h:
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_uninitialized.h:
 
-/usr/include/c++/13/bits/exception_defines.h:
+/usr/aarch64-linux-gnu/include/bits/types/struct_timespec.h:
 
-/usr/include/x86_64-linux-gnu/bits/waitstatus.h:
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_tempbuf.h:
 
-/usr/include/x86_64-linux-gnu/bits/xopen_lim.h:
+/usr/aarch64-linux-gnu/include/bits/endianness.h:
 
-/usr/include/x86_64-linux-gnu/bits/wordsize.h:
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_pair.h:
 
-/usr/include/x86_64-linux-gnu/c++/13/bits/atomic_word.h:
+/usr/aarch64-linux-gnu/include/bits/libm-simd-decl-stubs.h:
+
+/home/sara/projects/SpeedyCam/image_processor/include/images/RGBDebayerImage.hpp:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_iterator.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/string_view.tcc:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/ranges_util.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/std_mutex.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/unique_ptr.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/ostream.tcc:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/ranges_algo.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/tr1/gamma.tcc:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_bvector.h:
+
+/usr/aarch64-linux-gnu/include/asm-generic/bitsperlong.h:
+
+/usr/aarch64-linux-gnu/include/bits/fp-fast.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/vector.tcc:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/atomic_lockfree_defines.h:
+
+/usr/aarch64-linux-gnu/include/bits/mathcalls.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/range_access.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/cstdint:
+
+/usr/aarch64-linux-gnu/include/bits/thread-shared-types.h:
+
+/usr/aarch64-linux-gnu/include/bits/getopt_posix.h:
+
+/usr/aarch64-linux-gnu/include/bits/wchar.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_algo.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/new_allocator.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/move.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/functexcept.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/max_size_type.h:
+
+/usr/aarch64-linux-gnu/include/syscall.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/cerrno:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/ext/aligned_buffer.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bit:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/ranges_algobase.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/predefined_ops.h:
+
+/usr/aarch64-linux-gnu/include/unistd.h:
+
+/usr/aarch64-linux-gnu/include/bits/floatn.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/ext/alloc_traits.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/backward/auto_ptr.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/tr1/poly_laguerre.tcc:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/backward/binders.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/debug/assertions.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/utility.h:
+
+/usr/aarch64-linux-gnu/include/bits/stdio.h:
+
+/usr/aarch64-linux-gnu/include/bits/types/error_t.h:
+
+/usr/aarch64-linux-gnu/include/bits/types/clock_t.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/ranges_base.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/algorithmfwd.h:
+
+/usr/aarch64-linux-gnu/include/bits/flt-eval-method.h:
+
+/usr/aarch64-linux-gnu/include/time.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/basic_string.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/shared_ptr_atomic.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/numbers:
+
+/home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/error_constants.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/alloc_traits.h:
+
+/home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/gthr-default.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/streambuf_iterator.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_raw_storage_iter.h:
+
+/home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/os_defines.h:
+
+/home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/c++locale.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/std_abs.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/uniform_int_dist.h:
+
+/home/sara/projects/SpeedyCam/image_processor/src/images/LuminanceExtractionImage.cpp:
+
+/home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/c++config.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/pstl/pstl_config.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/exception:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_vector.h:
+
+/usr/aarch64-linux-gnu/include/bits/floatn-common.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/exception_defines.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/cxxabi_forced.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_iterator_base_funcs.h:
+
+/usr/aarch64-linux-gnu/include/bits/endian.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_construct.h:
+
+/usr/aarch64-linux-gnu/include/bits/types/__FILE.h:
+
+/usr/aarch64-linux-gnu/include/bits/mathcalls-helper-functions.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/basic_ios.tcc:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/type_traits:
+
+/home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/cpu_defines.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/concept_check.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/tr1/bessel_function.tcc:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/string:
+
+/home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/gthr.h:
+
+/usr/aarch64-linux-gnu/include/bits/types/locale_t.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/exception_ptr.h:
+
+/usr/aarch64-linux-gnu/include/linux/errno.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/cstring:
+
+/home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/c++allocator.h:
+
+/usr/aarch64-linux-gnu/include/bits/types/mbstate_t.h:
+
+/home/sara/projects/SpeedyCam/image_processor/include/images/RawBayerImage.hpp:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_heap.h:
+
+/usr/aarch64-linux-gnu/include/asm-generic/errno.h:
+
+/home/sara/projects/SpeedyCam/image_processor/src/images/ColorConversionImage.cpp:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/enable_special_members.h:
+
+/home/sara/projects/SpeedyCam/image_processor/include/Image.hpp:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/hash_bytes.h:
+
+/usr/aarch64-linux-gnu/include/bits/stdlib-float.h:
+
+/home/sara/projects/SpeedyCam/image_processor/include/images/white_balance/WhiteBalanceImage.hpp:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/atomic_wait.h:
+
+/usr/aarch64-linux-gnu/include/bits/select2.h:
+
+/home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/ctype_base.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/locale_classes.tcc:
+
+/home/sara/projects/SpeedyCam/image_processor/include/images/ColorConversionImage.hpp:
+
+/home/sara/projects/SpeedyCam/image_processor/include/images/SingleChannelImage.hpp:
+
+/usr/aarch64-linux-gnu/include/bits/types/cookie_io_functions_t.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/algorithm:
+
+/home/sara/projects/SpeedyCam/image_processor/include/images/LuminanceExtractionImage.hpp:
+
+/home/sara/projects/SpeedyCam/image_processor/src/images/white_balance/GrayWorldWB.cpp:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/atomic_base.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/concepts:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/ostream_insert.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/char_traits.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/ext/numeric_traits.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/locale_classes.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/basic_ios.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/exception.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/string_view:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/invoke.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_iterator_base_types.h:
+
+/usr/aarch64-linux-gnu/include/stdint.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/postypes.h:
+
+/usr/aarch64-linux-gnu/include/bits/sched.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/charconv.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/streambuf:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/allocator.h:
+
+/usr/aarch64-linux-gnu/include/bits/types/__fpos64_t.h:
+
+/usr/aarch64-linux-gnu/include/gnu/stubs-lp64.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/cwctype:
+
+/usr/aarch64-linux-gnu/include/bits/typesizes.h:
+
+/usr/aarch64-linux-gnu/include/bits/getopt_core.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/cpp_type_traits.h:
+
+/usr/aarch64-linux-gnu/include/bits/stdlib.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_function.h:
+
+/usr/aarch64-linux-gnu/include/bits/types/__mbstate_t.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/tr1/beta_function.tcc:
+
+/usr/aarch64-linux-gnu/include/stdio.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/ios_base.h:
+
+/home/sara/rpi-sysroot/usr/include/aarch64-linux-gnu/c++/12/bits/ctype_inline.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/locale_facets.h:
+
+/usr/aarch64-linux-gnu/include/bits/string_fortified.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/ext/type_traits.h:
+
+/usr/aarch64-linux-gnu/include/bits/waitstatus.h:
+
+/usr/aarch64-linux-gnu/include/wctype.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/initializer_list:
+
+/usr/aarch64-linux-gnu/include/bits/stdint-uintn.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/ios:
+
+/home/sara/projects/SpeedyCam/image_processor/src/images/SingleChannelImage.cpp:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/iosfwd:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/memory:
+
+/usr/aarch64-linux-gnu/include/bits/syscall.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/new:
+
+/usr/aarch64-linux-gnu/include/bits/stdio2-decl.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/basic_string.tcc:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/optional:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/ostream:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/debug/debug.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/pstl/execution_defs.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/tr1/modified_bessel_func.tcc:
+
+/usr/aarch64-linux-gnu/include/bits/types/__sigset_t.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/pstl/glue_algorithm_defs.h:
+
+/usr/aarch64-linux-gnu/include/bits/types/struct_sched_param.h:
+
+/usr/aarch64-linux-gnu/include/bits/environments.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/system_error:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/ptr_traits.h:
+
+/usr/aarch64-linux-gnu/include/asm/bitsperlong.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/shared_ptr.h:
+
+/usr/aarch64-linux-gnu/include/locale.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/tuple:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/ranges_uninitialized.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/typeinfo:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/ext/concurrence.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/vector:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/refwrap.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/allocated_ptr.h:
+
+/usr/aarch64-linux-gnu/include/bits/timesize.h:
+
+/usr/aarch64-linux-gnu/include/alloca.h:
+
+/usr/aarch64-linux-gnu/include/sys/single_threaded.h:
+
+/usr/aarch64-linux-gnu/include/asm-generic/errno-base.h:
+
+/home/sara/projects/SpeedyCam/image_processor/src/ImageProcessor.cpp:
+
+/usr/aarch64-linux-gnu/include/bits/strings_fortified.h:
+
+/usr/lib/gcc-cross/aarch64-linux-gnu/12/include/stddef.h:
+
+/home/sara/projects/SpeedyCam/image_processor/include/ImageProcessor.hpp:
+
+/usr/aarch64-linux-gnu/include/asm/errno.h:
+
+/usr/aarch64-linux-gnu/include/asm/unistd.h:
+
+/usr/aarch64-linux-gnu/include/bits/uintn-identity.h:
+
+/usr/aarch64-linux-gnu/include/bits/select.h:
+
+/usr/aarch64-linux-gnu/include/bits/atomic_wide_counter.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/iterator_concepts.h:
+
+/usr/aarch64-linux-gnu/include/bits/byteswap.h:
+
+/usr/aarch64-linux-gnu/include/gnu/stubs.h:
+
+/usr/aarch64-linux-gnu/include/bits/confname.h:
+
+/usr/aarch64-linux-gnu/include/asm-generic/unistd.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/cxxabi_init_exception.h:
+
+/usr/aarch64-linux-gnu/include/ctype.h:
+
+/usr/aarch64-linux-gnu/include/errno.h:
+
+/usr/aarch64-linux-gnu/include/bits/cpu-set.h:
+
+/usr/aarch64-linux-gnu/include/bits/wordsize.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/stdexcept:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/locale_facets.tcc:
+
+/usr/aarch64-linux-gnu/include/linux/close_range.h:
+
+/usr/aarch64-linux-gnu/include/bits/libc-header-start.h:
+
+/usr/aarch64-linux-gnu/include/bits/local_lim.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/align.h:
+
+/usr/aarch64-linux-gnu/include/bits/locale.h:
+
+/usr/aarch64-linux-gnu/include/linux/limits.h:
+
+/usr/aarch64-linux-gnu/include/bits/posix1_lim.h:
+
+/usr/aarch64-linux-gnu/include/bits/posix2_lim.h:
+
+/usr/aarch64-linux-gnu/include/bits/pthread_stack_min-dynamic.h:
+
+/usr/aarch64-linux-gnu/include/bits/pthreadtypes-arch.h:
+
+/usr/aarch64-linux-gnu/include/bits/pthreadtypes.h:
+
+/usr/aarch64-linux-gnu/include/bits/select-decl.h:
+
+/usr/aarch64-linux-gnu/include/bits/setjmp.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/uses_allocator_args.h:
+
+/usr/aarch64-linux-gnu/include/bits/types/__fpos_t.h:
+
+/usr/aarch64-linux-gnu/include/bits/stdint-intn.h:
+
+/home/sara/projects/SpeedyCam/image_processor/include/ImageTypes.hpp:
+
+/usr/aarch64-linux-gnu/include/bits/types/struct_itimerspec.h:
+
+/usr/aarch64-linux-gnu/include/bits/stdio2.h:
+
+/usr/aarch64-linux-gnu/include/bits/types/struct_timeval.h:
+
+/usr/aarch64-linux-gnu/include/bits/stdio_lim.h:
+
+/usr/aarch64-linux-gnu/include/bits/stdlib-bsearch.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/ranges_cmp.h:
+
+/usr/aarch64-linux-gnu/include/bits/struct_mutex.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/uses_allocator.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/shared_ptr_base.h:
+
+/usr/aarch64-linux-gnu/include/bits/struct_rwlock.h:
+
+/usr/aarch64-linux-gnu/include/bits/time.h:
+
+/usr/aarch64-linux-gnu/include/bits/time64.h:
+
+/home/sara/projects/SpeedyCam/image_processor/src/images/RGBDebayerImage.cpp:
+
+/usr/aarch64-linux-gnu/include/bits/types/struct___jmp_buf_tag.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/functional_hash.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/memoryfwd.h:
+
+/usr/aarch64-linux-gnu/include/bits/types.h:
+
+/usr/aarch64-linux-gnu/include/bits/long-double.h:
+
+/usr/aarch64-linux-gnu/include/bits/types/__locale_t.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/localefwd.h:
+
+/usr/aarch64-linux-gnu/include/bits/types/clockid_t.h:
+
+/usr/aarch64-linux-gnu/include/bits/types/sigset_t.h:
+
+/usr/aarch64-linux-gnu/include/bits/types/time_t.h:
+
+/usr/aarch64-linux-gnu/include/sys/select.h:
+
+/usr/aarch64-linux-gnu/include/bits/types/timer_t.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/stringfwd.h:
+
+/usr/aarch64-linux-gnu/include/bits/types/wint_t.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/stl_algobase.h:
+
+/usr/aarch64-linux-gnu/include/bits/stdint-least.h:
+
+/usr/aarch64-linux-gnu/include/bits/uio_lim.h:
+
+/usr/aarch64-linux-gnu/include/bits/types/struct_tm.h:
+
+/usr/aarch64-linux-gnu/include/bits/unistd-decl.h:
+
+/usr/aarch64-linux-gnu/include/bits/unistd.h:
+
+/usr/aarch64-linux-gnu/include/bits/wchar2.h:
+
+/usr/aarch64-linux-gnu/include/bits/waitflags.h:
+
+/usr/aarch64-linux-gnu/include/bits/types/FILE.h:
+
+/usr/aarch64-linux-gnu/include/bits/timex.h:
+
+/usr/aarch64-linux-gnu/include/bits/errno.h:
+
+/usr/aarch64-linux-gnu/include/bits/wchar2-decl.h:
+
+/usr/aarch64-linux-gnu/include/bits/unistd_ext.h:
+
+/usr/aarch64-linux-gnu/include/bits/wctype-wchar.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/bits/nested_exception.h:
+
+/home/sara/rpi-sysroot/usr/include/c++/12/pstl/glue_memory_defs.h:
+
+/usr/aarch64-linux-gnu/include/bits/xopen_lim.h:
+
+/usr/aarch64-linux-gnu/include/endian.h:
+
+/usr/aarch64-linux-gnu/include/features-time64.h:
+
+/usr/aarch64-linux-gnu/include/features.h:
+
+/usr/aarch64-linux-gnu/include/limits.h:
+
+/usr/aarch64-linux-gnu/include/pthread.h:
+
+/usr/aarch64-linux-gnu/include/sched.h:

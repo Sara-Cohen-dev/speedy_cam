@@ -73,113 +73,113 @@ CMakeFiles/image_processor.dir/src/ImageProcessor.cpp.o: CMakeFiles/image_proces
 CMakeFiles/image_processor.dir/src/ImageProcessor.cpp.o: /home/sara/projects/SpeedyCam/image_processor/src/ImageProcessor.cpp
 CMakeFiles/image_processor.dir/src/ImageProcessor.cpp.o: CMakeFiles/image_processor.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/image_processor.dir/src/ImageProcessor.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/image_processor.dir/src/ImageProcessor.cpp.o -MF CMakeFiles/image_processor.dir/src/ImageProcessor.cpp.o.d -o CMakeFiles/image_processor.dir/src/ImageProcessor.cpp.o -c /home/sara/projects/SpeedyCam/image_processor/src/ImageProcessor.cpp
+	/usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/image_processor.dir/src/ImageProcessor.cpp.o -MF CMakeFiles/image_processor.dir/src/ImageProcessor.cpp.o.d -o CMakeFiles/image_processor.dir/src/ImageProcessor.cpp.o -c /home/sara/projects/SpeedyCam/image_processor/src/ImageProcessor.cpp
 
 CMakeFiles/image_processor.dir/src/ImageProcessor.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/image_processor.dir/src/ImageProcessor.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/sara/projects/SpeedyCam/image_processor/src/ImageProcessor.cpp > CMakeFiles/image_processor.dir/src/ImageProcessor.cpp.i
+	/usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/sara/projects/SpeedyCam/image_processor/src/ImageProcessor.cpp > CMakeFiles/image_processor.dir/src/ImageProcessor.cpp.i
 
 CMakeFiles/image_processor.dir/src/ImageProcessor.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/image_processor.dir/src/ImageProcessor.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/sara/projects/SpeedyCam/image_processor/src/ImageProcessor.cpp -o CMakeFiles/image_processor.dir/src/ImageProcessor.cpp.s
+	/usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/sara/projects/SpeedyCam/image_processor/src/ImageProcessor.cpp -o CMakeFiles/image_processor.dir/src/ImageProcessor.cpp.s
 
 CMakeFiles/image_processor.dir/src/images/ColorConversionImage.cpp.o: CMakeFiles/image_processor.dir/flags.make
 CMakeFiles/image_processor.dir/src/images/ColorConversionImage.cpp.o: /home/sara/projects/SpeedyCam/image_processor/src/images/ColorConversionImage.cpp
 CMakeFiles/image_processor.dir/src/images/ColorConversionImage.cpp.o: CMakeFiles/image_processor.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/image_processor.dir/src/images/ColorConversionImage.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/image_processor.dir/src/images/ColorConversionImage.cpp.o -MF CMakeFiles/image_processor.dir/src/images/ColorConversionImage.cpp.o.d -o CMakeFiles/image_processor.dir/src/images/ColorConversionImage.cpp.o -c /home/sara/projects/SpeedyCam/image_processor/src/images/ColorConversionImage.cpp
+	/usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/image_processor.dir/src/images/ColorConversionImage.cpp.o -MF CMakeFiles/image_processor.dir/src/images/ColorConversionImage.cpp.o.d -o CMakeFiles/image_processor.dir/src/images/ColorConversionImage.cpp.o -c /home/sara/projects/SpeedyCam/image_processor/src/images/ColorConversionImage.cpp
 
 CMakeFiles/image_processor.dir/src/images/ColorConversionImage.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/image_processor.dir/src/images/ColorConversionImage.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/sara/projects/SpeedyCam/image_processor/src/images/ColorConversionImage.cpp > CMakeFiles/image_processor.dir/src/images/ColorConversionImage.cpp.i
+	/usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/sara/projects/SpeedyCam/image_processor/src/images/ColorConversionImage.cpp > CMakeFiles/image_processor.dir/src/images/ColorConversionImage.cpp.i
 
 CMakeFiles/image_processor.dir/src/images/ColorConversionImage.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/image_processor.dir/src/images/ColorConversionImage.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/sara/projects/SpeedyCam/image_processor/src/images/ColorConversionImage.cpp -o CMakeFiles/image_processor.dir/src/images/ColorConversionImage.cpp.s
+	/usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/sara/projects/SpeedyCam/image_processor/src/images/ColorConversionImage.cpp -o CMakeFiles/image_processor.dir/src/images/ColorConversionImage.cpp.s
 
 CMakeFiles/image_processor.dir/src/images/LuminanceExtractionImage.cpp.o: CMakeFiles/image_processor.dir/flags.make
 CMakeFiles/image_processor.dir/src/images/LuminanceExtractionImage.cpp.o: /home/sara/projects/SpeedyCam/image_processor/src/images/LuminanceExtractionImage.cpp
 CMakeFiles/image_processor.dir/src/images/LuminanceExtractionImage.cpp.o: CMakeFiles/image_processor.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/image_processor.dir/src/images/LuminanceExtractionImage.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/image_processor.dir/src/images/LuminanceExtractionImage.cpp.o -MF CMakeFiles/image_processor.dir/src/images/LuminanceExtractionImage.cpp.o.d -o CMakeFiles/image_processor.dir/src/images/LuminanceExtractionImage.cpp.o -c /home/sara/projects/SpeedyCam/image_processor/src/images/LuminanceExtractionImage.cpp
+	/usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/image_processor.dir/src/images/LuminanceExtractionImage.cpp.o -MF CMakeFiles/image_processor.dir/src/images/LuminanceExtractionImage.cpp.o.d -o CMakeFiles/image_processor.dir/src/images/LuminanceExtractionImage.cpp.o -c /home/sara/projects/SpeedyCam/image_processor/src/images/LuminanceExtractionImage.cpp
 
 CMakeFiles/image_processor.dir/src/images/LuminanceExtractionImage.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/image_processor.dir/src/images/LuminanceExtractionImage.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/sara/projects/SpeedyCam/image_processor/src/images/LuminanceExtractionImage.cpp > CMakeFiles/image_processor.dir/src/images/LuminanceExtractionImage.cpp.i
+	/usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/sara/projects/SpeedyCam/image_processor/src/images/LuminanceExtractionImage.cpp > CMakeFiles/image_processor.dir/src/images/LuminanceExtractionImage.cpp.i
 
 CMakeFiles/image_processor.dir/src/images/LuminanceExtractionImage.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/image_processor.dir/src/images/LuminanceExtractionImage.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/sara/projects/SpeedyCam/image_processor/src/images/LuminanceExtractionImage.cpp -o CMakeFiles/image_processor.dir/src/images/LuminanceExtractionImage.cpp.s
+	/usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/sara/projects/SpeedyCam/image_processor/src/images/LuminanceExtractionImage.cpp -o CMakeFiles/image_processor.dir/src/images/LuminanceExtractionImage.cpp.s
 
 CMakeFiles/image_processor.dir/src/images/RGBDebayerImage.cpp.o: CMakeFiles/image_processor.dir/flags.make
 CMakeFiles/image_processor.dir/src/images/RGBDebayerImage.cpp.o: /home/sara/projects/SpeedyCam/image_processor/src/images/RGBDebayerImage.cpp
 CMakeFiles/image_processor.dir/src/images/RGBDebayerImage.cpp.o: CMakeFiles/image_processor.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/image_processor.dir/src/images/RGBDebayerImage.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/image_processor.dir/src/images/RGBDebayerImage.cpp.o -MF CMakeFiles/image_processor.dir/src/images/RGBDebayerImage.cpp.o.d -o CMakeFiles/image_processor.dir/src/images/RGBDebayerImage.cpp.o -c /home/sara/projects/SpeedyCam/image_processor/src/images/RGBDebayerImage.cpp
+	/usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/image_processor.dir/src/images/RGBDebayerImage.cpp.o -MF CMakeFiles/image_processor.dir/src/images/RGBDebayerImage.cpp.o.d -o CMakeFiles/image_processor.dir/src/images/RGBDebayerImage.cpp.o -c /home/sara/projects/SpeedyCam/image_processor/src/images/RGBDebayerImage.cpp
 
 CMakeFiles/image_processor.dir/src/images/RGBDebayerImage.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/image_processor.dir/src/images/RGBDebayerImage.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/sara/projects/SpeedyCam/image_processor/src/images/RGBDebayerImage.cpp > CMakeFiles/image_processor.dir/src/images/RGBDebayerImage.cpp.i
+	/usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/sara/projects/SpeedyCam/image_processor/src/images/RGBDebayerImage.cpp > CMakeFiles/image_processor.dir/src/images/RGBDebayerImage.cpp.i
 
 CMakeFiles/image_processor.dir/src/images/RGBDebayerImage.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/image_processor.dir/src/images/RGBDebayerImage.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/sara/projects/SpeedyCam/image_processor/src/images/RGBDebayerImage.cpp -o CMakeFiles/image_processor.dir/src/images/RGBDebayerImage.cpp.s
+	/usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/sara/projects/SpeedyCam/image_processor/src/images/RGBDebayerImage.cpp -o CMakeFiles/image_processor.dir/src/images/RGBDebayerImage.cpp.s
 
 CMakeFiles/image_processor.dir/src/images/RawBayerImage.cpp.o: CMakeFiles/image_processor.dir/flags.make
 CMakeFiles/image_processor.dir/src/images/RawBayerImage.cpp.o: /home/sara/projects/SpeedyCam/image_processor/src/images/RawBayerImage.cpp
 CMakeFiles/image_processor.dir/src/images/RawBayerImage.cpp.o: CMakeFiles/image_processor.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/image_processor.dir/src/images/RawBayerImage.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/image_processor.dir/src/images/RawBayerImage.cpp.o -MF CMakeFiles/image_processor.dir/src/images/RawBayerImage.cpp.o.d -o CMakeFiles/image_processor.dir/src/images/RawBayerImage.cpp.o -c /home/sara/projects/SpeedyCam/image_processor/src/images/RawBayerImage.cpp
+	/usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/image_processor.dir/src/images/RawBayerImage.cpp.o -MF CMakeFiles/image_processor.dir/src/images/RawBayerImage.cpp.o.d -o CMakeFiles/image_processor.dir/src/images/RawBayerImage.cpp.o -c /home/sara/projects/SpeedyCam/image_processor/src/images/RawBayerImage.cpp
 
 CMakeFiles/image_processor.dir/src/images/RawBayerImage.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/image_processor.dir/src/images/RawBayerImage.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/sara/projects/SpeedyCam/image_processor/src/images/RawBayerImage.cpp > CMakeFiles/image_processor.dir/src/images/RawBayerImage.cpp.i
+	/usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/sara/projects/SpeedyCam/image_processor/src/images/RawBayerImage.cpp > CMakeFiles/image_processor.dir/src/images/RawBayerImage.cpp.i
 
 CMakeFiles/image_processor.dir/src/images/RawBayerImage.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/image_processor.dir/src/images/RawBayerImage.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/sara/projects/SpeedyCam/image_processor/src/images/RawBayerImage.cpp -o CMakeFiles/image_processor.dir/src/images/RawBayerImage.cpp.s
+	/usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/sara/projects/SpeedyCam/image_processor/src/images/RawBayerImage.cpp -o CMakeFiles/image_processor.dir/src/images/RawBayerImage.cpp.s
 
 CMakeFiles/image_processor.dir/src/images/SingleChannelImage.cpp.o: CMakeFiles/image_processor.dir/flags.make
 CMakeFiles/image_processor.dir/src/images/SingleChannelImage.cpp.o: /home/sara/projects/SpeedyCam/image_processor/src/images/SingleChannelImage.cpp
 CMakeFiles/image_processor.dir/src/images/SingleChannelImage.cpp.o: CMakeFiles/image_processor.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/image_processor.dir/src/images/SingleChannelImage.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/image_processor.dir/src/images/SingleChannelImage.cpp.o -MF CMakeFiles/image_processor.dir/src/images/SingleChannelImage.cpp.o.d -o CMakeFiles/image_processor.dir/src/images/SingleChannelImage.cpp.o -c /home/sara/projects/SpeedyCam/image_processor/src/images/SingleChannelImage.cpp
+	/usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/image_processor.dir/src/images/SingleChannelImage.cpp.o -MF CMakeFiles/image_processor.dir/src/images/SingleChannelImage.cpp.o.d -o CMakeFiles/image_processor.dir/src/images/SingleChannelImage.cpp.o -c /home/sara/projects/SpeedyCam/image_processor/src/images/SingleChannelImage.cpp
 
 CMakeFiles/image_processor.dir/src/images/SingleChannelImage.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/image_processor.dir/src/images/SingleChannelImage.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/sara/projects/SpeedyCam/image_processor/src/images/SingleChannelImage.cpp > CMakeFiles/image_processor.dir/src/images/SingleChannelImage.cpp.i
+	/usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/sara/projects/SpeedyCam/image_processor/src/images/SingleChannelImage.cpp > CMakeFiles/image_processor.dir/src/images/SingleChannelImage.cpp.i
 
 CMakeFiles/image_processor.dir/src/images/SingleChannelImage.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/image_processor.dir/src/images/SingleChannelImage.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/sara/projects/SpeedyCam/image_processor/src/images/SingleChannelImage.cpp -o CMakeFiles/image_processor.dir/src/images/SingleChannelImage.cpp.s
+	/usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/sara/projects/SpeedyCam/image_processor/src/images/SingleChannelImage.cpp -o CMakeFiles/image_processor.dir/src/images/SingleChannelImage.cpp.s
 
 CMakeFiles/image_processor.dir/src/images/WhiteBalanceImage.cpp.o: CMakeFiles/image_processor.dir/flags.make
 CMakeFiles/image_processor.dir/src/images/WhiteBalanceImage.cpp.o: /home/sara/projects/SpeedyCam/image_processor/src/images/WhiteBalanceImage.cpp
 CMakeFiles/image_processor.dir/src/images/WhiteBalanceImage.cpp.o: CMakeFiles/image_processor.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/image_processor.dir/src/images/WhiteBalanceImage.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/image_processor.dir/src/images/WhiteBalanceImage.cpp.o -MF CMakeFiles/image_processor.dir/src/images/WhiteBalanceImage.cpp.o.d -o CMakeFiles/image_processor.dir/src/images/WhiteBalanceImage.cpp.o -c /home/sara/projects/SpeedyCam/image_processor/src/images/WhiteBalanceImage.cpp
+	/usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/image_processor.dir/src/images/WhiteBalanceImage.cpp.o -MF CMakeFiles/image_processor.dir/src/images/WhiteBalanceImage.cpp.o.d -o CMakeFiles/image_processor.dir/src/images/WhiteBalanceImage.cpp.o -c /home/sara/projects/SpeedyCam/image_processor/src/images/WhiteBalanceImage.cpp
 
 CMakeFiles/image_processor.dir/src/images/WhiteBalanceImage.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/image_processor.dir/src/images/WhiteBalanceImage.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/sara/projects/SpeedyCam/image_processor/src/images/WhiteBalanceImage.cpp > CMakeFiles/image_processor.dir/src/images/WhiteBalanceImage.cpp.i
+	/usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/sara/projects/SpeedyCam/image_processor/src/images/WhiteBalanceImage.cpp > CMakeFiles/image_processor.dir/src/images/WhiteBalanceImage.cpp.i
 
 CMakeFiles/image_processor.dir/src/images/WhiteBalanceImage.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/image_processor.dir/src/images/WhiteBalanceImage.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/sara/projects/SpeedyCam/image_processor/src/images/WhiteBalanceImage.cpp -o CMakeFiles/image_processor.dir/src/images/WhiteBalanceImage.cpp.s
+	/usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/sara/projects/SpeedyCam/image_processor/src/images/WhiteBalanceImage.cpp -o CMakeFiles/image_processor.dir/src/images/WhiteBalanceImage.cpp.s
 
 CMakeFiles/image_processor.dir/src/images/white_balance/GrayWorldWB.cpp.o: CMakeFiles/image_processor.dir/flags.make
 CMakeFiles/image_processor.dir/src/images/white_balance/GrayWorldWB.cpp.o: /home/sara/projects/SpeedyCam/image_processor/src/images/white_balance/GrayWorldWB.cpp
 CMakeFiles/image_processor.dir/src/images/white_balance/GrayWorldWB.cpp.o: CMakeFiles/image_processor.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/image_processor.dir/src/images/white_balance/GrayWorldWB.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/image_processor.dir/src/images/white_balance/GrayWorldWB.cpp.o -MF CMakeFiles/image_processor.dir/src/images/white_balance/GrayWorldWB.cpp.o.d -o CMakeFiles/image_processor.dir/src/images/white_balance/GrayWorldWB.cpp.o -c /home/sara/projects/SpeedyCam/image_processor/src/images/white_balance/GrayWorldWB.cpp
+	/usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/image_processor.dir/src/images/white_balance/GrayWorldWB.cpp.o -MF CMakeFiles/image_processor.dir/src/images/white_balance/GrayWorldWB.cpp.o.d -o CMakeFiles/image_processor.dir/src/images/white_balance/GrayWorldWB.cpp.o -c /home/sara/projects/SpeedyCam/image_processor/src/images/white_balance/GrayWorldWB.cpp
 
 CMakeFiles/image_processor.dir/src/images/white_balance/GrayWorldWB.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/image_processor.dir/src/images/white_balance/GrayWorldWB.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/sara/projects/SpeedyCam/image_processor/src/images/white_balance/GrayWorldWB.cpp > CMakeFiles/image_processor.dir/src/images/white_balance/GrayWorldWB.cpp.i
+	/usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/sara/projects/SpeedyCam/image_processor/src/images/white_balance/GrayWorldWB.cpp > CMakeFiles/image_processor.dir/src/images/white_balance/GrayWorldWB.cpp.i
 
 CMakeFiles/image_processor.dir/src/images/white_balance/GrayWorldWB.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/image_processor.dir/src/images/white_balance/GrayWorldWB.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/sara/projects/SpeedyCam/image_processor/src/images/white_balance/GrayWorldWB.cpp -o CMakeFiles/image_processor.dir/src/images/white_balance/GrayWorldWB.cpp.s
+	/usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/sara/projects/SpeedyCam/image_processor/src/images/white_balance/GrayWorldWB.cpp -o CMakeFiles/image_processor.dir/src/images/white_balance/GrayWorldWB.cpp.s
 
 # Object files for target image_processor
 image_processor_OBJECTS = \
@@ -204,13 +204,6 @@ image_processor_EXTERNAL_OBJECTS =
 /home/sara/projects/SpeedyCam/image_processor/lib/libimage_processor.so: CMakeFiles/image_processor.dir/src/images/WhiteBalanceImage.cpp.o
 /home/sara/projects/SpeedyCam/image_processor/lib/libimage_processor.so: CMakeFiles/image_processor.dir/src/images/white_balance/GrayWorldWB.cpp.o
 /home/sara/projects/SpeedyCam/image_processor/lib/libimage_processor.so: CMakeFiles/image_processor.dir/build.make
-/home/sara/projects/SpeedyCam/image_processor/lib/libimage_processor.so: /usr/lib/x86_64-linux-gnu/libopencv_highgui.so.4.6.0
-/home/sara/projects/SpeedyCam/image_processor/lib/libimage_processor.so: /usr/lib/x86_64-linux-gnu/libopencv_xphoto.so.4.6.0
-/home/sara/projects/SpeedyCam/image_processor/lib/libimage_processor.so: /usr/lib/x86_64-linux-gnu/libopencv_videoio.so.4.6.0
-/home/sara/projects/SpeedyCam/image_processor/lib/libimage_processor.so: /usr/lib/x86_64-linux-gnu/libopencv_imgcodecs.so.4.6.0
-/home/sara/projects/SpeedyCam/image_processor/lib/libimage_processor.so: /usr/lib/x86_64-linux-gnu/libopencv_photo.so.4.6.0
-/home/sara/projects/SpeedyCam/image_processor/lib/libimage_processor.so: /usr/lib/x86_64-linux-gnu/libopencv_imgproc.so.4.6.0
-/home/sara/projects/SpeedyCam/image_processor/lib/libimage_processor.so: /usr/lib/x86_64-linux-gnu/libopencv_core.so.4.6.0
 /home/sara/projects/SpeedyCam/image_processor/lib/libimage_processor.so: CMakeFiles/image_processor.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Linking CXX shared library /home/sara/projects/SpeedyCam/image_processor/lib/libimage_processor.so"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/image_processor.dir/link.txt --verbose=$(VERBOSE)

@@ -73,15 +73,15 @@ CMakeFiles/test_single_channel.dir/tests/test_single_channel.cpp.o: CMakeFiles/t
 CMakeFiles/test_single_channel.dir/tests/test_single_channel.cpp.o: /home/sara/projects/SpeedyCam/image_processor/tests/test_single_channel.cpp
 CMakeFiles/test_single_channel.dir/tests/test_single_channel.cpp.o: CMakeFiles/test_single_channel.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object CMakeFiles/test_single_channel.dir/tests/test_single_channel.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_single_channel.dir/tests/test_single_channel.cpp.o -MF CMakeFiles/test_single_channel.dir/tests/test_single_channel.cpp.o.d -o CMakeFiles/test_single_channel.dir/tests/test_single_channel.cpp.o -c /home/sara/projects/SpeedyCam/image_processor/tests/test_single_channel.cpp
+	/usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/test_single_channel.dir/tests/test_single_channel.cpp.o -MF CMakeFiles/test_single_channel.dir/tests/test_single_channel.cpp.o.d -o CMakeFiles/test_single_channel.dir/tests/test_single_channel.cpp.o -c /home/sara/projects/SpeedyCam/image_processor/tests/test_single_channel.cpp
 
 CMakeFiles/test_single_channel.dir/tests/test_single_channel.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/test_single_channel.dir/tests/test_single_channel.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/sara/projects/SpeedyCam/image_processor/tests/test_single_channel.cpp > CMakeFiles/test_single_channel.dir/tests/test_single_channel.cpp.i
+	/usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/sara/projects/SpeedyCam/image_processor/tests/test_single_channel.cpp > CMakeFiles/test_single_channel.dir/tests/test_single_channel.cpp.i
 
 CMakeFiles/test_single_channel.dir/tests/test_single_channel.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/test_single_channel.dir/tests/test_single_channel.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/sara/projects/SpeedyCam/image_processor/tests/test_single_channel.cpp -o CMakeFiles/test_single_channel.dir/tests/test_single_channel.cpp.s
+	/usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/sara/projects/SpeedyCam/image_processor/tests/test_single_channel.cpp -o CMakeFiles/test_single_channel.dir/tests/test_single_channel.cpp.s
 
 # Object files for target test_single_channel
 test_single_channel_OBJECTS = \
@@ -93,13 +93,6 @@ test_single_channel_EXTERNAL_OBJECTS =
 /home/sara/projects/SpeedyCam/image_processor/bin/test_single_channel: CMakeFiles/test_single_channel.dir/tests/test_single_channel.cpp.o
 /home/sara/projects/SpeedyCam/image_processor/bin/test_single_channel: CMakeFiles/test_single_channel.dir/build.make
 /home/sara/projects/SpeedyCam/image_processor/bin/test_single_channel: /home/sara/projects/SpeedyCam/image_processor/lib/libimage_processor.so
-/home/sara/projects/SpeedyCam/image_processor/bin/test_single_channel: /usr/lib/x86_64-linux-gnu/libopencv_highgui.so.4.6.0
-/home/sara/projects/SpeedyCam/image_processor/bin/test_single_channel: /usr/lib/x86_64-linux-gnu/libopencv_xphoto.so.4.6.0
-/home/sara/projects/SpeedyCam/image_processor/bin/test_single_channel: /usr/lib/x86_64-linux-gnu/libopencv_videoio.so.4.6.0
-/home/sara/projects/SpeedyCam/image_processor/bin/test_single_channel: /usr/lib/x86_64-linux-gnu/libopencv_imgcodecs.so.4.6.0
-/home/sara/projects/SpeedyCam/image_processor/bin/test_single_channel: /usr/lib/x86_64-linux-gnu/libopencv_photo.so.4.6.0
-/home/sara/projects/SpeedyCam/image_processor/bin/test_single_channel: /usr/lib/x86_64-linux-gnu/libopencv_imgproc.so.4.6.0
-/home/sara/projects/SpeedyCam/image_processor/bin/test_single_channel: /usr/lib/x86_64-linux-gnu/libopencv_core.so.4.6.0
 /home/sara/projects/SpeedyCam/image_processor/bin/test_single_channel: CMakeFiles/test_single_channel.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable /home/sara/projects/SpeedyCam/image_processor/bin/test_single_channel"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/test_single_channel.dir/link.txt --verbose=$(VERBOSE)
