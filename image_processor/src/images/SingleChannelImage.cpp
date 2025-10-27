@@ -10,9 +10,6 @@
 
 void SingleChannelImage::process(const Buffer& src, Buffer& dst) const
 {
-    if (src.channels != 1)
-        throw std::invalid_argument("Source must be single-channel raw Bayer data");
-
     // Initialize destination buffer
     dst.width = src.width;
     dst.height = src.height;
