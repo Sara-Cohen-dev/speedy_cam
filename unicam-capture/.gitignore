@@ -1,0 +1,16 @@
+# build artifacts
+*.o
+*.so
+*.a
+
+# temporary files
+*.out
+*.log
+
+# compiled executables
+a.out
+
+# vscode settings
+.vscode/
+
+raspi-sysroot/
