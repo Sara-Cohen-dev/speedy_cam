@@ -56,7 +56,7 @@ int init(const char *dev_name,
     /* Default values */
     if (mode < 0 || mode > OV5647_MODE_BINING2_SUBSAMPLE_640x480)
         mode = OV5647_MODE_FULL_2592x1944;
-    if (pixfmt == 0) pixfmt = V4L2_PIX_FMT_YUYV;
+    if (pixfmt == 0) pixfmt = v4l2_fourcc('G','B','1','0');
     if (field == 0) field = V4L2_FIELD_NONE;
     if (req_buffers == 0) req_buffers = 4;
 
@@ -117,7 +117,7 @@ int set_format(ov5647_mode_t mode,
     ctx.fmt.type = V4L2_BUF_TYPE_VIDEO_CAPTURE;
     ctx.fmt.fmt.pix.width       = width;
     ctx.fmt.fmt.pix.height      = height;
-    ctx.fmt.fmt.pix.pixelformat = pixfmt;  // For example: V4L2_PIX_FMT_YUYV
+    ctx.fmt.fmt.pix.pixelformat = pixfmt;  // For example: v4l2_fourcc('G','B','1','0')
     ctx.fmt.fmt.pix.field       = field;   // For example: V4L2_FIELD_NONE
 
     if (xioctl(ctx.fd, VIDIOC_S_FMT, &ctx.fmt) < 0)

@@ -35,7 +35,7 @@ int test_set_format_modes(void) {
     for (size_t i = 0; i < sizeof(modes)/sizeof(modes[0]); ++i) {
         char msg[128];
         snprintf(msg, sizeof(msg), "set_format(mode=%d)", (int)modes[i]);
-        int rc = set_format(modes[i], V4L2_PIX_FMT_YUYV, V4L2_FIELD_NONE);
+        int rc = set_format(modes[i], v4l2_fourcc('G','B','1','0'), V4L2_FIELD_NONE);
         if (rc == 0) {
             printf("OK  : %s\n", msg);
         } else {

@@ -45,7 +45,7 @@ int test_init_uninit(void) {
 
     /* 3) set_format without opening (should return -1) */
     uninit();
-    rc = set_format(OV5647_MODE_CENTER_CROP_1920x1080, V4L2_PIX_FMT_YUYV, V4L2_FIELD_NONE);
+    rc = set_format(OV5647_MODE_CENTER_CROP_1920x1080, v4l2_fourcc('G','B','1','0'), V4L2_FIELD_NONE);
     if (rc < 0) {
         printf("OK  : set_format() before open failed as expected (rc=%d)\n", rc);
     } else {
