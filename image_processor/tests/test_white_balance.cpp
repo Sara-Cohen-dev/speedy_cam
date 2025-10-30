@@ -11,7 +11,7 @@
 // 5MP image with ROI
 TEST_CASE("White Balance - 5MP Bayer image (2592x1944) with ROI") {
     const int width = 2592, height = 1944;
-    auto bayer = create10bitBayerPattern(width, height, 512);
+    auto bayer = create10bitRGBPattern(width, height, 512);
     InputBuffer input{bayer, width, height, 1};
 
     ROI roi{796, 472, 1000, 1000};
@@ -33,7 +33,7 @@ TEST_CASE("White Balance - 5MP Bayer image (2592x1944) with ROI") {
 // 5MP image no ROI
 TEST_CASE("White Balance - 5MP Bayer image (2592x1944) no ROI") {
     const int width = 2592, height = 1944;
-    auto bayer = create10bitBayerPattern(width, height, 512);
+    auto bayer = create10bitRGBPattern(width, height, 512);
     InputBuffer input{bayer, width, height, 1};
 
     ImageProcessor proc(ImageFormat::WHITE_BALANCE);
@@ -54,7 +54,7 @@ TEST_CASE("White Balance - 5MP Bayer image (2592x1944) no ROI") {
 // 1000x1000 image no ROI
 TEST_CASE("White Balance - 1000x1000 Bayer image (no ROI)") {
     const int width = 1000, height = 1000;
-    auto bayer = create10bitBayerPattern(width, height, 512);
+    auto bayer = create10bitRGBPattern(width, height, 512);
     InputBuffer input{bayer, width, height, 1};
 
     ImageProcessor proc(ImageFormat::WHITE_BALANCE);
@@ -75,7 +75,7 @@ TEST_CASE("White Balance - 1000x1000 Bayer image (no ROI)") {
 // 1000x1000 image ROI=all
 TEST_CASE("White Balance - 1000x1000 Bayer image (ROI=all)") {
     const int width = 1000, height = 1000;
-    auto bayer = create10bitBayerPattern(width, height, 512);
+    auto bayer = create10bitRGBPattern(width, height, 512);
     InputBuffer input{bayer, width, height, 1};
 
     ROI roi{0, 0, width, height};
@@ -99,7 +99,7 @@ TEST_CASE("White Balance - 10 frames average processing time") {
     const int width = 2592, height = 1944, channels = 1;
     const int numFrames = 10;
 
-    auto bayer = create10bitBayerPattern(width, height, 512);
+    auto bayer = create10bitRGBPattern(width, height, 512);
     InputBuffer input{bayer, width, height, channels};
 
     ROI roi{796, 1000, 472, 944};
@@ -138,7 +138,7 @@ TEST_CASE("White Balance – avg time over 10 varying frames") {
     const int W = 2592, H = 1944, N = 10;
     std::vector<std::vector<uint8_t>> frames(N);
     for(int i=0; i<N; ++i)
-        frames[i] = create10bitBayerPattern(W, H, static_cast<uint16_t>((i*7)&0x3FF));
+        frames[i] = create10bitRGBPattern(W, H, static_cast<uint16_t>((i*7)&0x3FF));
 
     ROI roi{796,1000,472,944};
     auto bench = [&](std::optional<ROI> roi){

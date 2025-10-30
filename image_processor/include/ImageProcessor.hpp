@@ -16,7 +16,7 @@ public:
 
     Buffer process(const InputBuffer& input);
 
-    void setFormat(ImageFormat format) {
+    void setFormat(ImageFormat format,ImageParams params=ImageParams()) {
         format_ = format;
     }
 
