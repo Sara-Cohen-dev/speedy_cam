@@ -20,14 +20,6 @@ public:
         format_ = format;
     }
 
-private:
-    ImageFormat format_;
-    std::optional<ROI> roi_;
-    cv::Mat mat_;
-    ColorFormat colorFormat = ColorFormat::BGR;
-    DeBayerAlgorithm debayerAlgorithm = DeBayerAlgorithm::Fast;
-    ColorChannel channel = ColorChannel::GREEN;
-
     std::vector<uint16_t> unpack10to16(const uint8_t* in,
                                        size_t lenBytes,
                                        int width,
@@ -35,13 +27,24 @@ private:
                                        bool scaleToFull16bit);
 
     cv::Mat applyROI();
+    
+    cv::Mat processRAW();
+    cv::Mat processDeBayer(DeBayerAlgorithm algo);
+    cv::Mat processSingleChannel(ColorChannel channel);
+    cv::Mat processColorConversion(ColorFormat format);
+    cv::Mat processLuminance();
+    cv::Mat processWhiteBalance();
+
+    cv::Mat mat_;
+    ColorChannel channel = ColorChannel::GREEN;
+    ColorFormat colorFormat = ColorFormat::BGR;
+    DeBayerAlgorithm debayerAlgorithm = DeBayerAlgorithm::Fast;
+
+private:
+    ImageFormat format_;
+    std::optional<ROI> roi_;
 
     Buffer matToBuffer(const cv::Mat& mat);
 
-    Buffer processRAW();
-    Buffer processDeBayer(DeBayerAlgorithm algo);
-    Buffer processSingleChannel(ColorChannel channel);
-    Buffer processColorConversion(ColorFormat format);
-    Buffer processLuminance();
-    Buffer processWhiteBalance();
+
 };

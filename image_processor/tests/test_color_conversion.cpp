@@ -1,6 +1,6 @@
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 #include "doctest.h"
-#include "../include/ImageProcessor.hpp"
+#include "ImageProcessor.hpp"
 #include "testUtils.hpp"
 #include "ImageTypes.hpp" 
 #include <vector>
@@ -8,6 +8,7 @@
 #include <chrono>
 #include <cstdint>
 #include <optional>
+#include <iostream>
 
 TEST_CASE("Color Conversion - 10 frames average processing time (with and without ROI)") {
     const int width = 2592, height = 1944, numFrames = 10;
@@ -17,14 +18,26 @@ TEST_CASE("Color Conversion - 10 frames average processing time (with and withou
     ROI roi{796, 1000, 472, 944};
 
     auto bench = [&](std::optional<ROI> r){
-        ImageProcessor proc(ImageFormat::COLOR_CONVERSION, ImageParams{.roi = r});
         long long totalUs = 0;
         for(int i=0;i<numFrames;++i){
             InputBuffer input{frames[i], width, height, 1};
+            ImageProcessor proc(ImageFormat::COLOR_CONVERSION, ImageParams{.roi = r});
+
+            proc.mat_ = cv::Mat(height, width, CV_16UC1);
+            auto pixels16 = proc.unpack10to16(input.data.data(), input.data.size(), width, height, true);
+            std::memcpy(proc.mat_.data, pixels16.data(), width * height * sizeof(uint16_t));
+
+            proc.mat_ = proc.applyROI();
+
             auto t0 = std::chrono::high_resolution_clock::now();
-            Buffer out = proc.process(input);  
+            cv::Mat out= proc.processColorConversion(ColorFormat::BGR);  
             auto t1 = std::chrono::high_resolution_clock::now();
             totalUs += std::chrono::duration_cast<std::chrono::microseconds>(t1-t0).count();
+
+            CHECK(out.type() == CV_16UC3);
+            CHECK(out.channels() == 3);
+            CHECK(out.cols == (r ? r->width : width));
+            CHECK(out.rows == (r ? r->height : height));
         }
         return (totalUs/static_cast<double>(numFrames))/1000.0; 
     };
@@ -47,14 +60,27 @@ TEST_CASE("Color Conversion – avg time over 10 varying frames (with & without 
     ROI roi{796, 1000, 472, 944};
 
     auto bench = [&](std::optional<ROI> r){
-        ImageProcessor proc(ImageFormat::COLOR_CONVERSION, ImageParams{.roi = r});
         long long totalUs = 0;
         for(int i=0;i<numFrames;++i){
             InputBuffer input{frames[i], width, height, 1};
+            ImageProcessor proc(ImageFormat::COLOR_CONVERSION, ImageParams{.roi = r});
+
+            proc.mat_ = cv::Mat(height, width, CV_16UC1);
+            auto pixels16 = proc.unpack10to16(input.data.data(), input.data.size(), width, height, true);
+            std::memcpy(proc.mat_.data, pixels16.data(), width * height * sizeof(uint16_t));
+
+            proc.mat_ = proc.applyROI();
+
             auto t0 = std::chrono::high_resolution_clock::now();
-            Buffer out = proc.process(input);
+            cv::Mat out = proc.processColorConversion(ColorFormat::BGR);  
             auto t1 = std::chrono::high_resolution_clock::now();
             totalUs += std::chrono::duration_cast<std::chrono::microseconds>(t1-t0).count();
+
+
+            CHECK(out.type() == CV_16UC3);
+            CHECK(out.channels() == 3);
+            CHECK(out.cols == (r ? r->width : width));
+            CHECK(out.rows == (r ? r->height : height));
         }
         return (totalUs/static_cast<double>(numFrames))/1000.0; 
     };

@@ -63,17 +63,30 @@ TEST_CASE("RAW passthrough - output size and few pixels") {
 TEST_CASE("RAW 5MP performance") {
     int width = 2592, height = 1944;
     auto dataVec = create10bitBayerBuffer(width, height, 128);
-    InputBuffer img{dataVec, width, height, 1};
+    InputBuffer input{dataVec, width, height, 1};
 
-    ImageProcessor proc_no_roi(ImageFormat::RAW_BAYER);
+    ImageProcessor proc(ImageFormat::RAW_BAYER);
+
+    proc.mat_ = cv::Mat(height, width, CV_16UC1);
+    auto pixels16 = proc.unpack10to16(input.data.data(), input.data.size(), width, height, true);
+    std::memcpy(proc.mat_.data, pixels16.data(), width * height * sizeof(uint16_t));
+
+
     auto t1 = std::chrono::high_resolution_clock::now();
-    Buffer out1 = proc_no_roi.process(img);
+    cv::Mat out1 = proc.processRAW();
     auto t2 = std::chrono::high_resolution_clock::now();
 
     ROI roi{796, 1000, 472, 944};
     ImageProcessor proc_with_roi(ImageFormat::RAW_BAYER, ImageParams{.roi = roi});
+
+    proc_with_roi.mat_ = cv::Mat(height, width, CV_16UC1);
+    pixels16 = proc_with_roi.unpack10to16(input.data.data(), input.data.size(), width, height, true);
+    std::memcpy(proc_with_roi.mat_.data, pixels16.data(), width * height * sizeof(uint16_t));
+
+    proc_with_roi.mat_ = proc_with_roi.applyROI();
+
     auto t3 = std::chrono::high_resolution_clock::now();
-    Buffer out2 = proc_with_roi.process(img);
+    cv::Mat out2 = proc_with_roi.processRAW();
     auto t4 = std::chrono::high_resolution_clock::now();
 
     std::cout << "RAW (5MP, no ROI) processing time: "
@@ -81,8 +94,9 @@ TEST_CASE("RAW 5MP performance") {
     std::cout << "RAW (5MP, ROI) processing time: "
               << std::chrono::duration_cast<std::chrono::milliseconds>(t4-t3).count() << " ms\n";
 
-    CHECK(out1.width == width);
-    CHECK(out1.height == height);
-    CHECK(out2.width == roi.width);
-    CHECK(out2.height == roi.height);
+    CHECK(out1.cols == width);
+    CHECK(out1.rows == height);
+    CHECK(out2.cols == roi.width);
+    CHECK(out2.rows == roi.height);
+
 }

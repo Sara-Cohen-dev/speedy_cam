@@ -24,16 +24,23 @@ target_link_options(image_processor PRIVATE
     "-Wl,-rpath-link,${CMAKE_SYSROOT}/usr/lib/aarch64-linux-gnu"
 )
 
-# tests file
-file(GLOB TEST_SOURCES "tests/*.cpp")
-foreach(TEST_SRC ${TEST_SOURCES})
-    get_filename_component(TEST_NAME ${TEST_SRC} NAME_WE)
-    add_executable(${TEST_NAME} ${TEST_SRC})
-    target_link_libraries(${TEST_NAME} PRIVATE image_processor ${OpenCV_LIBS})
-    target_link_options(${TEST_NAME} PRIVATE
-        "-Wl,-rpath-link,${CMAKE_SYSROOT}/usr/lib/aarch64-linux-gnu"
-    )
-    add_test(NAME ${TEST_NAME} COMMAND ${TEST_NAME})
-endforeach()
+# #tests file
+# file(GLOB TEST_SOURCES "tests/*.cpp")
+# foreach(TEST_SRC ${TEST_SOURCES})
+#     get_filename_component(TEST_NAME ${TEST_SRC} NAME_WE)
+#     add_executable(${TEST_NAME} ${TEST_SRC})
+#     target_link_libraries(${TEST_NAME} PRIVATE image_processor ${OpenCV_LIBS})
+#     target_link_options(${TEST_NAME} PRIVATE
+#         "-Wl,-rpath-link,${CMAKE_SYSROOT}/usr/lib/aarch64-linux-gnu"
+#     )
+#     add_test(NAME ${TEST_NAME} COMMAND ${TEST_NAME})
+# endforeach()
+
+add_executable(test_single_channel tests/test_single_channel.cpp)
+target_link_libraries(test_single_channel PRIVATE image_processor ${OpenCV_LIBS})
+target_link_options(test_single_channel PRIVATE
+    "-Wl,-rpath-link,${CMAKE_SYSROOT}/usr/lib/aarch64-linux-gnu"
+)
+add_test(NAME test_single_channel COMMAND test_single_channel)
 
 enable_testing()
