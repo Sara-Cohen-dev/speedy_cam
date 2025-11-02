@@ -1,4 +1,4 @@
-#include "WhiteBalanceImage.hpp"
+#include "images/WhiteBalanceImage.hpp"
 #include <stdexcept>
 #include <algorithm>
 #include <cstdint>
