@@ -142,3 +142,19 @@ inline std::vector<uint16_t> decode10bitBayerScaled(const std::vector<uint8_t>& 
 
     return out;
 }
+
+const int WIDTH = 2592;
+const int HEIGHT = 1944;
+const int N = 10; 
+
+Buffer createTestBuffer() {
+    Buffer buf;
+    buf.width = WIDTH;
+    buf.height = HEIGHT;
+    buf.channels = 1;
+    buf.data.resize(WIDTH * HEIGHT);
+    for (int y = 0; y < HEIGHT; ++y)
+        for (int x = 0; x < WIDTH; ++x)
+            buf.data[y * WIDTH + x] = (x + y) % 1024; 
+    return buf;
+}
