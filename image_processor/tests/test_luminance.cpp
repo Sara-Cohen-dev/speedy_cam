@@ -80,33 +80,45 @@ TEST_CASE("Luminance Extraction: Bayer BGGR to L channel small 2x2") {
     CHECK(out.channels == 1);
 }
 
+const int N = 10;
 TEST_CASE("Luminance Extraction - 10 frames average processing time (with and without ROI)") {
-    const int width = 2592, height = 1944, numFrames = 10;
-    std::vector<std::vector<unsigned char>> frames(numFrames);
+    const int width = 2592, height = 1944;
 
-    for(int i=0;i<numFrames;++i)
-        frames[i] = create10bitBayerBuffer(width, height, 512+i);
+    auto bench = [&](){
+       Buffer src = createTestBuffer();
+       Buffer dst,srcROI,dstROI;
+       LuminanceExtractionImage img;
+       long long totalFull = 0;
+       long long totalROI  = 0;
 
-    ROI roi{796, 1000, 472, 944};
+       for (int i = 0; i < N; ++i) {
+        // Full
+        auto t0 = std::chrono::high_resolution_clock::now();
+        img.process(src,dst);
+        auto t1 = std::chrono::high_resolution_clock::now();
+        totalFull += std::chrono::duration_cast<std::chrono::milliseconds>(t1 - t0).count();
 
-    auto bench = [&](std::optional<ROI> r){
-        ImageProcessor proc(ImageFormat::LUMINANCE_EXTRACTION, ImageParams{.roi = r});
-        long long totalMs = 0;
-        for(int i=0;i<numFrames;++i){
-            InputBuffer input{frames[i], width, height, 1};
-            auto t0 = std::chrono::high_resolution_clock::now();
-            Buffer out = proc.process(input);
-            auto t1 = std::chrono::high_resolution_clock::now();
-            totalMs += std::chrono::duration_cast<std::chrono::milliseconds>(t1-t0).count();
-        }
-        return totalMs / static_cast<double>(numFrames);
+        // ROI
+        srcROI = extractROI(src, roi);
+
+        t0 = std::chrono::high_resolution_clock::now();
+        img.process(srcROI,dstROI);
+        t1 = std::chrono::high_resolution_clock::now();
+        totalROI += std::chrono::duration_cast<std::chrono::milliseconds>(t1 - t0).count();
+       }
+
+      double avgFull = totalFull / static_cast<double>(N);
+      double avgROI  = totalROI  / static_cast<double>(N);
+
+      std::cout << "Average with ROI: " << avgROI << " ms\n";
+      std::cout << "Average without ROI: " << avgFull << " ms\n";
+
+      CHECK(dstROI.width == roi.width );
+      CHECK(dst.width == src.width);
+      CHECK(dstROI.height == roi.height);
+      CHECK(dst.height == src.height);
     };
 
-    double avgROI = bench(roi);
-    double avgNoROI = bench(std::nullopt);
-    std::cout << "Average with ROI: " << avgROI << " ms\n";
-    std::cout << "Average without ROI: " << avgNoROI << " ms\n";
+    bench();
 
-    CHECK(avgROI >= 0.0);
-    CHECK(avgNoROI >= 0.0);
 }
