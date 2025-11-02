@@ -175,3 +175,4 @@ Buffer extractROI(const Buffer& src, const ROI& roi) {
 
     return dst;
 }
+ROI roi{796, 1000, 472, 944};

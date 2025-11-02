@@ -62,5 +62,3 @@ using OutputType = uint16_t;
 // Buffers
 using InputBuffer  = ImageBuffer<InputType>;
 using Buffer = ImageBuffer<OutputType>;
-
-ROI roi {796,1000,472,944};

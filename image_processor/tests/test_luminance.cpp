@@ -12,7 +12,6 @@ TEST_CASE("Luminance Extraction (5MP Bayer image with ROI)") {
     const int width = 2592, height = 1944;
     auto bayer = create10bitBayerBuffer(width, height, 127);
     InputBuffer input{bayer, width, height, 1};
-    ROI roi{796, 1000, 472, 944};
 
     ImageProcessor proc(ImageFormat::LUMINANCE_EXTRACTION, ImageParams{.roi = roi});
 
@@ -80,7 +79,6 @@ TEST_CASE("Luminance Extraction: Bayer BGGR to L channel small 2x2") {
     CHECK(out.channels == 1);
 }
 
-const int N = 10;
 TEST_CASE("Luminance Extraction - 10 frames average processing time (with and without ROI)") {
     const int width = 2592, height = 1944;
 
