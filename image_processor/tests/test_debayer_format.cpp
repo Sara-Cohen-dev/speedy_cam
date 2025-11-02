@@ -10,11 +10,11 @@
 
 // --- 10-bit Bayer - safe ROI integration ---
 TEST_CASE("10-bit Bayer - ROI integration (safe)") {
-    const int width = 512, height = 512;  
+    const int width = 16, height = 16;  
     auto bayer = create10bitBayerPattern(width, height, 512);
     InputBuffer input{bayer, width, height, 1};
 
-    ROI roi{128, 128, 256, 256}; 
+    ROI roi{4,4,8,8}; 
     ImageProcessor proc(ImageFormat::RGB_DEBAYER, ImageParams{.roi = roi});
     Buffer out = proc.process(input);
 

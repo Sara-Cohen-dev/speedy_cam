@@ -62,21 +62,18 @@ TEST_CASE("RAW passthrough - output size and few pixels") {
 // RAW 5MP performance
 TEST_CASE("RAW 5MP performance") {
     Buffer src = createTestBuffer();
-    Buffer dst;
+    Buffer dst,srcROI,dstROI;
     RawBayerImage img;
 
     auto t1 = std::chrono::high_resolution_clock::now();
     img.process(src,dst);
     auto t2 = std::chrono::high_resolution_clock::now();
 
-    ROI roi{796, 1000, 472, 944};
     int width = 2592, height = 1944;
-    auto dataVec = create10bitBayerBuffer(width, height, 128);
-
-    InputBuffer input{dataVec, width, height, 1};
-    ImageProcessor proc_with_roi(ImageFormat::RAW_BAYER, ImageParams{.roi = roi});
+    
+    srcROI = extractROI(src,roi);
     auto t3 = std::chrono::high_resolution_clock::now();
-    Buffer out2 = proc_with_roi.process(input);
+    img.process(srcROI,dstROI);
     auto t4 = std::chrono::high_resolution_clock::now();
 
     std::cout << "RAW (5MP, no ROI) processing time: "
@@ -84,8 +81,8 @@ TEST_CASE("RAW 5MP performance") {
     std::cout << "RAW (5MP, ROI) processing time: "
               << std::chrono::duration_cast<std::chrono::milliseconds>(t4-t3).count() << " ms\n";
 
-    CHECK(dst.width == WIDTH);
-    CHECK(dst.height == HEIGHT);
-    CHECK(out2.width == roi.width);
-    CHECK(out2.height == roi.height);
+    CHECK(dst.width == src.width);
+    CHECK(dst.height == src.height);
+    CHECK(dstROI.width == roi.width);
+    CHECK(dstROI.height == roi.height);
 }

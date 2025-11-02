@@ -51,9 +51,6 @@ void benchmarkSingleChannelLargeROI(const std::string& name, ROI roi) {
 //     benchmarkSingleChannelLargeROI<ColorChannel::BLUE>("BLUE channel", roi);
 // }
 
-
-
-
 void runSingleChannelTiming(ColorChannel ch, const std::string &name) {
     Buffer src = createTestBuffer();
     Buffer dst;
@@ -97,10 +94,3 @@ TEST_CASE("SingleChannelImage::process GREEN channel 5MP with timing") {
 TEST_CASE("SingleChannelImage::process RED channel 5MP with timing") {
     runSingleChannelTiming(ColorChannel::RED, "RED channel");
 }
-
-
-
-
-
-
-
