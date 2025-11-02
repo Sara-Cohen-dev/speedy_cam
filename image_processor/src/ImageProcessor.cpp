@@ -142,29 +142,18 @@ cv::Mat ImageProcessor::processDeBayer(DeBayerAlgorithm algo) {
 // Single channel extraction
 cv::Mat ImageProcessor::processSingleChannel(ColorChannel channel) {
     CV_Assert(mat_.channels() == 1);
+    //cv::Mat outMat(mat_.rows, mat_.cols, CV_16UC1, cv::Scalar(0));
 
-    cv::Mat outMat(mat_.rows, mat_.cols, CV_16UC1, cv::Scalar(0));
+    cv::Mat mask(mat_.size(), CV_8UC1, cv::Scalar(0));
+    for (int y = 0; y < mat_.rows; ++y)
+     for (int x = 0; x < mat_.cols; ++x)
+        if ((channel == ColorChannel::RED   && y % 2 == 1 && x % 2 == 1) ||
+            (channel == ColorChannel::GREEN && ((y % 2 == 0 && x % 2 == 1) || (y % 2 == 1 && x % 2 == 0))) ||
+            (channel == ColorChannel::BLUE  && y % 2 == 0 && x % 2 == 0))
+            mask.at<uint8_t>(y, x) = 255;
 
-    for (int y = 0; y < mat_.rows; ++y) {
-        const uint16_t* src = mat_.ptr<uint16_t>(y);
-        uint16_t* dst       = outMat.ptr<uint16_t>(y);
-
-        for (int x = 0; x < mat_.cols; ++x) {
-            bool pickPixel = false;
-
-            switch(channel) {
-                case ColorChannel::RED:   pickPixel = (y % 2 == 1 && x % 2 == 1); break;
-                case ColorChannel::GREEN: pickPixel = (y % 2 == 0 && x % 2 == 1) || (y % 2 == 1 && x % 2 == 0); break;
-                case ColorChannel::BLUE:  pickPixel = (y % 2 == 0 && x % 2 == 0); break;
-            }
-
-            dst[x] = 0;             
-            if(pickPixel)
-              dst[x] = src[x];
-
-        }
-    }
-
+    cv::Mat outMat;
+    mat_.copyTo(outMat, mask);
     return outMat;
     //return matToBuffer(outMat);
 }
