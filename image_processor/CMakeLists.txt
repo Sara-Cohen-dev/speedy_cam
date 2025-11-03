@@ -36,11 +36,11 @@ target_link_options(image_processor PRIVATE
 #     add_test(NAME ${TEST_NAME} COMMAND ${TEST_NAME})
 # endforeach()
 
-add_executable(test_single_channel tests/test_single_channel.cpp)
-target_link_libraries(test_single_channel PRIVATE image_processor ${OpenCV_LIBS})
-target_link_options(test_single_channel PRIVATE
+add_executable(test_debayer_format tests/test_debayer_format.cpp)
+target_link_libraries(test_debayer_format PRIVATE image_processor ${OpenCV_LIBS})
+target_link_options(test_debayer_format PRIVATE
     "-Wl,-rpath-link,${CMAKE_SYSROOT}/usr/lib/aarch64-linux-gnu"
 )
-add_test(NAME test_single_channel COMMAND test_single_channel)
+add_test(NAME test_debayer_format COMMAND test_debayer_format)
 
 enable_testing()
