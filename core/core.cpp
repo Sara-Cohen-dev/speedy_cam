@@ -72,17 +72,19 @@ static const FrameSize modes[] = {
 };
 
 // ===== שמירת PNG פעם אחת – זמין רק ב-UNIT_TEST =====
-//#ifdef UNIT_TEST
+// #ifdef UNIT_TEST
 #include <opencv2/opencv.hpp>
+#include <opencv2/xphoto/white_balance.hpp>
 static int g_width_for_png = 0;
 static int g_height_for_png = 0;
 static std::atomic<bool> g_saved_png_once{false};
-//#endif
+// #endif
 //////////////////////////////////
 
 static bool g_running = false;
 static pthread_t g_cap_thread, g_proc_thread;
 static ImageProcessor *g_processor = nullptr;
+static std::atomic<bool> g_processing_active{false};
 
 struct Ring
 {
@@ -149,7 +151,7 @@ static inline void drain_done_queue()
         if (buf)
         {
             requeue(buf);
-           // delete buf;
+            // delete buf;
         }
     }
 }
@@ -162,14 +164,20 @@ static void *capture_thread_fn(void *)
         drain_done_queue();
 
         auto *ubuf = new v4l2cam_buffer_t{};
+        if (!ubuf)
+        {
+            std::fprintf(stderr, "Allocation failed!\n");
+           break;
+        }
         int rc = dequeue(ubuf, /*timeout_sec=*/1);
         if (rc == 0)
         {
-            std::cout<<"accept bufer frame from v4l"<<std::endl;
+            std::cout << "accept bufer frame from v4l" << std::endl;
             ring_push(&g_ready_q, ubuf);
         }
         else
         {
+            std::cout << "wowww" << std::endl;
             delete ubuf;
             if (!g_running)
                 break;
@@ -177,6 +185,7 @@ static void *capture_thread_fn(void *)
         }
     }
     drain_done_queue();
+    std::cout << "[CAP] exiting capture\n";
     return NULL;
 }
 
@@ -187,79 +196,82 @@ static void *process_thread_fn(void *)
     {
         v4l2cam_buffer_t *buf = ring_pop(&g_ready_q);
         if (!buf)
-            continue;
-        
- int width = modes[g_cfg.mode].width;
-int height = modes[g_cfg.mode].height;
-uint8_t* src = static_cast<uint8_t*>(buf->start);
+            break;
+        // continue;
+        g_processing_active = true;
+        int width = modes[g_cfg.mode].width;
+        int height = modes[g_cfg.mode].height;
+        uint16_t *src = static_cast<uint16_t *>(buf->start);
 
-// ניצור מטריצה 16 ביט לכל פיקסל
-cv::Mat raw16(height, width, CV_16UC1, buf->start);
+        cv::Mat raw16(height, width, CV_16UC1, buf->start);
+        cv::Mat color;
+        cv::cvtColor(raw16, color, cv::COLOR_BayerBG2BGR);
 
-// אם רוצים תצוגה – להמיר ל-8 ביט
-cv::Mat raw8;
-raw16.convertTo(raw8, CV_8UC1, 255.0 / 1023.0);
+        cv::Ptr<cv::xphoto::GrayworldWB> wb = cv::xphoto::createGrayworldWB();
+        // wb->setP(0.5f); // אחוז הפיקסלים הלבנים (כיוונון רגישות)
+        cv::Mat balanced;
+        wb->balanceWhite(color, balanced);
 
-// המרה ל־BGR
-cv::Mat color;
-cv::cvtColor(raw8, color, cv::COLOR_BayerBG2BGR);
-cv::imwrite("frame1.png", color);
+        cv::Mat color8;
+        balanced.convertTo(color8, CV_8UC3, 255.0 / 1023.0);
 
+        cv::imwrite("frame1.png", color8);
+        std::printf("[Process] Frame processed! \n");
 
         // InputBuffer in;
 
         // in.width = (int)modes[g_cfg.mode].width;
         // in.height = (int)modes[g_cfg.mode].height;
-        // in.channels = 3;
+        // in.channels = 1;
         // in.data.resize(buf->length);
         // std::memcpy(in.data.data(), buf->start, buf->length);
 
-        //  Buffer output = g_processor->process(in);
+        // Buffer output = g_processor->process(in);
         // std::printf("[Process] Frame processed! bytes=%zu\n",
         //             output.data.size() * sizeof(output.data[0]));
-        
-//#ifdef UNIT_TEST
-//        if (!g_saved_png_once.exchange(true))
-// {
-//     if (!output.data.empty() && modes[g_cfg.mode].width > 0 && modes[g_cfg.mode].height > 0)
-//     {
-//         const int ch = (output.channels > 0 ? output.channels : 3);
-//         const int type16 = (ch == 3 ? CV_16UC3 : CV_16UC1);
 
-//         // יוצרים את התמונה המקורית (16 ביט)
-//         cv::Mat img16(
-//             (int)modes[g_cfg.mode].height,
-//             (int)modes[g_cfg.mode].width,
-//             type16,
-//             const_cast<uint16_t *>(output.data.data())
-//         );
+        // // #ifdef UNIT_TEST
+        // if (!g_saved_png_once.exchange(true))
+        // {
+        //     if (!output.data.empty() && modes[g_cfg.mode].width > 0 && modes[g_cfg.mode].height > 0)
+        //     {
+        //         const int ch = (output.channels > 0 ? output.channels : 3);
+        //         const int type16 = (ch == 3 ? CV_16UC3 : CV_16UC1);
 
-//         // === שלב חדש: המרה ל-8 ביט ===
-//         cv::Mat img8;
-//         double scale = 1.0 / 256.0; // 65535 / 255 ≈ 257, לכן בקירוב 1/256
-//         img16.convertTo(img8, (ch == 3 ? CV_8UC3 : CV_8UC1), scale);
+        //         // יוצרים את התמונה המקורית (16 ביט)
+        //         cv::Mat img16(
+        //             (int)modes[g_cfg.mode].height,
+        //             (int)modes[g_cfg.mode].width,
+        //             type16,
+        //             const_cast<uint16_t *>(output.data.data()));
 
-//         // כעת שומרים את התמונה החדשה (8 ביט)
-//         if (cv::imwrite("frame1.png", img8))
-//         {
-//             std::printf("[Process] Saved frame1_8bit.png (%ux%u, %s)\n",
-//                        modes[g_cfg.mode].width,
-//                        modes[g_cfg.mode].height,
-//                        (ch == 3 ? "8UC3" : "8UC1"));
-//         }
-//         else
-//         {
-//             std::fprintf(stderr, "[Process] imwrite failed\n");
-//         }
-//     }
-//     else
-//     {
-//         std::fprintf(stderr, "[Process] Cannot save PNG (missing dims/data)\n");
-//     }
-// }
+        //         // === שלב חדש: המרה ל-8 ביט ===
+        //         cv::Mat img8;
+        //         double scale = 1.0 / 256.0; // 65535 / 255 ≈ 257, לכן בקירוב 1/256
+        //         img16.convertTo(img8, (ch == 3 ? CV_8UC3 : CV_8UC1), scale);
 
+        //         // כעת שומרים את התמונה החדשה (8 ביט)
+        //         if (cv::imwrite("frame1.png", img8))
+        //         {
+        //             std::printf("[Process] Saved frame1_8bit.png (%ux%u, %s)\n",
+        //                         modes[g_cfg.mode].width,
+        //                         modes[g_cfg.mode].height,
+        //                         (ch == 3 ? "8UC3" : "8UC1"));
+        //         }
+        //         else
+        //         {
+        //             std::fprintf(stderr, "[Process] imwrite failed\n");
+        //         }
+        //     }
+        //     else
+        //     {
+        //         std::fprintf(stderr, "[Process] Cannot save PNG (missing dims/data)\n");
+        //     }
+        // }
+        g_processing_active = false;
         ring_push(&g_done_q, buf);
     }
+    std::cout << "[CAP] exiting proccess\n";
     return NULL;
 }
 
@@ -318,22 +330,25 @@ int core_stop(void)
 {
     std::printf("Core stop...\n");
 
-
     // if (ov5647_stop_stream() < 0)
     //
     // return -1;
     g_running = false;
-
+    std::cout << "before" << std::endl;
     sem_post(&g_ready_q.items);
+    std::cout << "middle" << std::endl;
     sem_post(&g_done_q.items);
+    std::cout << "after" << std::endl;
 
     pthread_join(g_cap_thread, NULL);
+    std::cout << "hiii" << std::endl;
     pthread_join(g_proc_thread, NULL);
-
-        if (stop() != 0)
-        return -1;
-
+    std::cout << "byyyy" << std::endl;
+   
     drain_done_queue();
+
+     if (stop() != 0)
+        return -1;
     return 0;
 }
 
@@ -348,6 +363,7 @@ int core_close(void)
     ov5647_uninit();
 
     ring_destroy(&g_ready_q);
+    ring_push(&g_ready_q, nullptr);
     ring_destroy(&g_done_q);
     return 0;
 }
