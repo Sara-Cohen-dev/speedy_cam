@@ -19,7 +19,8 @@ jobs:
     - name: Install cross-compilers
       run: |
         sudo apt-get update
-        sudo apt-get install -y gcc-aarch64-linux-gnu g++-aarch64-linux-gnu cmake make
+        sudo apt-get install -y gcc-12-aarch64-linux-gnu g++-12-aarch64-linux-gnu cmake make
+
 
     # Configure CMake for the whole project
     - name: Configure CMake
