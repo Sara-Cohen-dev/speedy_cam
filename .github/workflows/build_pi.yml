@@ -1,0 +1,27 @@
+name: Build SpeedyCam Project for Raspberry Pi
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    # Configure CMake for the whole project
+    - name: Configure CMake
+      run: cmake -B build -S . -DCMAKE_TOOLCHAIN_FILE=toolchain.cmake
+
+    # Build everything (monitor, image_processor, ov5647_config)
+    - name: Build Project
+      run: cmake --build build -j$(nproc)
+
+    ## Run all tests defined in CMake
+    #- name: Run Tests
+      #working-directory: build
+      #run: ctest --output-on-failure
