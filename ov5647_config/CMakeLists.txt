@@ -8,7 +8,7 @@ set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 # Output directory
 set(LIBRARY_OUTPUT_PATH ${CMAKE_SOURCE_DIR}/../lib)
 
-# Cross-compilation toolchain (אם צריך, ניתן גם להגדיר ב-toolchain.cmake)
+# Cross-compilation toolchain settings
 set(CMAKE_C_COMPILER aarch64-linux-gnu-gcc)
 
 # Source files
