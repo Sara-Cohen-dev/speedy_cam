@@ -1,0 +1,12 @@
+/home/tamarpoli/SpeedyCam/image_processor/build/CMakeFiles/image_processor.dir
+/home/tamarpoli/SpeedyCam/image_processor/build/CMakeFiles/test_color_conversion.dir
+/home/tamarpoli/SpeedyCam/image_processor/build/CMakeFiles/test_debayer_format.dir
+/home/tamarpoli/SpeedyCam/image_processor/build/CMakeFiles/test_debayer_timing.dir
+/home/tamarpoli/SpeedyCam/image_processor/build/CMakeFiles/test_full_pipeline.dir
+/home/tamarpoli/SpeedyCam/image_processor/build/CMakeFiles/test_image_processor.dir
+/home/tamarpoli/SpeedyCam/image_processor/build/CMakeFiles/test_luminance.dir
+/home/tamarpoli/SpeedyCam/image_processor/build/CMakeFiles/test_raw.dir
+/home/tamarpoli/SpeedyCam/image_processor/build/CMakeFiles/test_single_channel.dir
+/home/tamarpoli/SpeedyCam/image_processor/build/CMakeFiles/test_white_balance.dir
+/home/tamarpoli/SpeedyCam/image_processor/build/CMakeFiles/edit_cache.dir
+/home/tamarpoli/SpeedyCam/image_processor/build/CMakeFiles/rebuild_cache.dir
