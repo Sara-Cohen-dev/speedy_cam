@@ -160,27 +160,47 @@ cv::Mat ImageProcessor::processSingleChannel(ColorChannel channel) {
 
 // Color conversion
 cv::Mat ImageProcessor::processColorConversion(ColorFormat fmt) {
-    cv::Mat temp16;
+    cv::Mat temp16;       
+    cv::Mat tempBGR;   
 
     switch(fmt) {
-        case ColorFormat::YUV: {
-            cv::Mat tempBGR;
+
+        case ColorFormat::YUV:{
             cv::demosaicing(mat_, tempBGR, cv::COLOR_BayerBG2BGR);
             cv::cvtColor(tempBGR, temp16, cv::COLOR_BGR2YUV);
             break;
         }
-        case ColorFormat::Gray:
-            temp16.create(mat_.size(), CV_16UC1);  
+        
+        case ColorFormat::Gray: {
             cv::demosaicing(mat_, temp16, cv::COLOR_BayerBG2GRAY);
+            temp16.convertTo(temp16, CV_16U); 
             break;
+        }
+
+        case ColorFormat::Luv: {
+            cv::demosaicing(mat_, tempBGR, cv::COLOR_BayerBG2BGR);
+            tempBGR.convertTo(tempBGR, CV_8U, 1.0 / 65535.0);
+            cv::cvtColor(tempBGR, temp16, cv::COLOR_BGR2Luv);
+            break;
+        }
+
+        case ColorFormat::Lab: {
+            cv::demosaicing(mat_, tempBGR, cv::COLOR_BayerBG2BGR);
+            tempBGR.convertTo(tempBGR, CV_8U, 1.0 / 65535.0);
+            cv::cvtColor(tempBGR, temp16, cv::COLOR_BGR2Lab);
+            break;
+        }
+
         case ColorFormat::BGR:
-        default:
-            temp16.create(mat_.size(), CV_16UC3);
+        default: {
             cv::demosaicing(mat_, temp16, cv::COLOR_BayerBG2BGR);
+            temp16.convertTo(temp16, CV_16U);
             break;
+        }
     }
 
     return temp16;
+
     //return matToBuffer(temp16);
 }
 

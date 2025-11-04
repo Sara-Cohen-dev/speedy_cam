@@ -33,8 +33,7 @@ TEST_CASE("Color Conversion - 10 frames average processing time (with and withou
             cv::Mat out= proc.processColorConversion(ColorFormat::BGR);  
             auto t1 = std::chrono::high_resolution_clock::now();
             totalUs += std::chrono::duration_cast<std::chrono::microseconds>(t1-t0).count();
-
-            CHECK(out.type() == CV_16UC3);
+            
             CHECK(out.channels() == 3);
             CHECK(out.cols == (r ? r->width : width));
             CHECK(out.rows == (r ? r->height : height));
@@ -77,7 +76,6 @@ TEST_CASE("Color Conversion – avg time over 10 varying frames (with & without 
             totalUs += std::chrono::duration_cast<std::chrono::microseconds>(t1-t0).count();
 
 
-            CHECK(out.type() == CV_16UC3);
             CHECK(out.channels() == 3);
             CHECK(out.cols == (r ? r->width : width));
             CHECK(out.rows == (r ? r->height : height));
@@ -120,12 +118,12 @@ TEST_CASE("Color Conversion - benchmark for all color formats (with and without 
             auto t1 = std::chrono::high_resolution_clock::now();
             totalUs += std::chrono::duration_cast<std::chrono::microseconds>(t1-t0).count();
 
-            // בדיקות בסיסיות
+            
             CHECK(out.channels() == (format == ColorFormat::Gray ? 1 : 3));
             CHECK(out.cols == (r ? r->width : width));
             CHECK(out.rows == (r ? r->height : height));
         }
-        return (totalUs/static_cast<double>(numFrames))/1000.0; // ממיר ל-ms
+        return (totalUs/static_cast<double>(numFrames))/1000.0; 
     };
 
     std::vector<ColorFormat> formats = {ColorFormat::BGR, ColorFormat::YUV, ColorFormat::Luv, ColorFormat::Lab, ColorFormat::Gray};

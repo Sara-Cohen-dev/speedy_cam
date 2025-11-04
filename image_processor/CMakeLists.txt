@@ -25,22 +25,14 @@ target_link_options(image_processor PRIVATE
 )
 
 # #tests file
-# file(GLOB TEST_SOURCES "tests/*.cpp")
-# foreach(TEST_SRC ${TEST_SOURCES})
-#     get_filename_component(TEST_NAME ${TEST_SRC} NAME_WE)
-#     add_executable(${TEST_NAME} ${TEST_SRC})
-#     target_link_libraries(${TEST_NAME} PRIVATE image_processor ${OpenCV_LIBS})
-#     target_link_options(${TEST_NAME} PRIVATE
-#         "-Wl,-rpath-link,${CMAKE_SYSROOT}/usr/lib/aarch64-linux-gnu"
-#     )
-#     add_test(NAME ${TEST_NAME} COMMAND ${TEST_NAME})
-# endforeach()
+file(GLOB TEST_SOURCES "tests/*.cpp")
+foreach(TEST_SRC ${TEST_SOURCES})
+    get_filename_component(TEST_NAME ${TEST_SRC} NAME_WE)
+    add_executable(${TEST_NAME} ${TEST_SRC})
+    target_link_libraries(${TEST_NAME} PRIVATE image_processor ${OpenCV_LIBS})
+    target_link_options(${TEST_NAME} PRIVATE
+        "-Wl,-rpath-link,${CMAKE_SYSROOT}/usr/lib/aarch64-linux-gnu"
+    )
+    add_test(NAME ${TEST_NAME} COMMAND ${TEST_NAME})
+endforeach()
 
-add_executable(test_debayer_format tests/test_debayer_format.cpp)
-target_link_libraries(test_debayer_format PRIVATE image_processor ${OpenCV_LIBS})
-target_link_options(test_debayer_format PRIVATE
-    "-Wl,-rpath-link,${CMAKE_SYSROOT}/usr/lib/aarch64-linux-gnu"
-)
-add_test(NAME test_debayer_format COMMAND test_debayer_format)
-
-enable_testing()
