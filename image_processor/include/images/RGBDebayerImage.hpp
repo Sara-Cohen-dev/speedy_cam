@@ -6,6 +6,9 @@ class RGBDebayerImage : public Image {
 private:
   DeBayerAlgorithm algo_;
 
+  void processFast(const Buffer& src, Buffer& dst) const;
+  void processAdvanced(const Buffer& src, Buffer& dst) const;
+
 public:
     explicit RGBDebayerImage(DeBayerAlgorithm algo): algo_(algo) {}
 
