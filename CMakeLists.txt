@@ -13,12 +13,5 @@ enable_testing()
 # Subdirectories with CMakeLists
 add_subdirectory(monitor)
 add_subdirectory(ov5647_config)
-#add_subdirectory(image_processor)
+add_subdirectory(image_processor)
 
-
-# # ImageProcessor precompiled library
-# add_library(ImageProcessor SHARED IMPORTED)
-# set_target_properties(ImageProcessor PROPERTIES
-#     IMPORTED_LOCATION "${CMAKE_SOURCE_DIR}/lib/libimage_processor.so"
-#     INTERFACE_INCLUDE_DIRECTORIES "${CMAKE_SOURCE_DIR}/ImageProcessor/include"
-# )

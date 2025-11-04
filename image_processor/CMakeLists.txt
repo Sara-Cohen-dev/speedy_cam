@@ -6,9 +6,9 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # --- Output directories ---
-set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/lib)
-set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/lib)
-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/bin)
+set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY lib)
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY lib)
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY bin)
 
 # --- Find OpenCV built for ARM64 without JPEG2000 ---
 set(OpenCV_DIR /mnt/c/Users/User/opencv/install_arm64/lib/cmake/opencv4)
@@ -19,7 +19,7 @@ add_library(image_processor SHARED src/ImageProcessor.cpp)
 
 # --- Include directories ---
 target_include_directories(image_processor PRIVATE
-    ${CMAKE_SOURCE_DIR}/image_processor/include
+    include
     ${OpenCV_INCLUDE_DIRS}
 )
 
@@ -37,10 +37,11 @@ foreach(TEST_SRC ${TEST_SOURCES})
     get_filename_component(TEST_NAME ${TEST_SRC} NAME_WE)
     add_executable(${TEST_NAME} ${TEST_SRC})
     target_include_directories(${TEST_NAME} PRIVATE
-        ${CMAKE_SOURCE_DIR}/image_processor/include
+        include
         ${OpenCV_INCLUDE_DIRS}
     )
-    target_link_libraries(${TEST_NAME} PRIVATE image_processor)
+    target_link_libraries(${TEST_NAME} PRIVATE image_processor ${OpenCV_LIBS})
+
 endforeach()
 
 enable_testing()
