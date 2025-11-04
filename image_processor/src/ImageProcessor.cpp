@@ -206,18 +206,26 @@ cv::Mat ImageProcessor::processColorConversion(ColorFormat fmt) {
 
 // Luminance extraction
 cv::Mat ImageProcessor::processLuminance() {
+    // Demosaic the raw Bayer image to 16-bit BGR
     cv::Mat bgr(mat_.size(), CV_16UC3);
     cv::demosaicing(mat_, bgr, cv::COLOR_BayerBG2BGR);
-    cv::Mat lab;
-    bgr.convertTo(lab, CV_32F);
-    cv::cvtColor(lab, lab, cv::COLOR_BGR2Lab);
-    std::vector<cv::Mat> lab_ch;
-    cv::split(lab, lab_ch);
-    cv::Mat lum16;
-    lab_ch[0].convertTo(lum16, CV_16UC1);
 
-    return lum16;
-    //return matToBuffer(lum16);
+    // Convert BGR to 8-bit float for Lab conversion (scale 0..1)
+    bgr.convertTo(bgr, CV_8U, 1.0 / 65535.0); 
+
+    // Convert BGR image to Lab color space
+    cv::Mat lab;
+    cv::cvtColor(bgr, lab, cv::COLOR_BGR2Lab);
+
+    // Extract the L (lightness / luminance) channel from Lab
+    cv::Mat lum;
+    cv::extractChannel(lab, lum, 0); // channel 0 = L
+
+    // Convert Luminance back to 16-bit unsigned if needed
+    lum.convertTo(lum, CV_16UC1, 65535.0);
+
+    return lum;
+    //return matToBuffer(lum);
 }
 
 // White balance
