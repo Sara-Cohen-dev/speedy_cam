@@ -12,11 +12,13 @@ enable_testing()
 
 # Subdirectories with CMakeLists
 add_subdirectory(monitor)
-#add_subdirectory(ov5647_config)
+add_subdirectory(ov5647_config)
+#add_subdirectory(image_processor)
 
-#ov5647_config with Makefile as custom target
-add_custom_target(ov5647_config_build ALL
-    COMMAND make SYSROOT=$ENV{HOME}/rpi-sysroot
-    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/ov5647_config
-    COMMENT "Building ov5647_config"
-)
+
+# # ImageProcessor precompiled library
+# add_library(ImageProcessor SHARED IMPORTED)
+# set_target_properties(ImageProcessor PROPERTIES
+#     IMPORTED_LOCATION "${CMAKE_SOURCE_DIR}/lib/libimage_processor.so"
+#     INTERFACE_INCLUDE_DIRECTORIES "${CMAKE_SOURCE_DIR}/ImageProcessor/include"
+# )
