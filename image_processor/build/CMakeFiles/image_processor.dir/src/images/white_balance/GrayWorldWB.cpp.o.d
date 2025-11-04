@@ -193,6 +193,47 @@ CMakeFiles/image_processor.dir/src/images/white_balance/GrayWorldWB.cpp.o: \
  /usr/lib/gcc-cross/aarch64-linux-gnu/12/include/arm_neon.h \
  /usr/lib/gcc-cross/aarch64-linux-gnu/12/include/arm_fp16.h \
  /usr/lib/gcc-cross/aarch64-linux-gnu/12/include/arm_bf16.h \
+ /usr/aarch64-linux-gnu/include/c++/12/iostream \
+ /usr/aarch64-linux-gnu/include/c++/12/ostream \
+ /usr/aarch64-linux-gnu/include/c++/12/ios \
+ /usr/aarch64-linux-gnu/include/c++/12/bits/ios_base.h \
+ /usr/aarch64-linux-gnu/include/c++/12/ext/atomicity.h \
+ /usr/aarch64-linux-gnu/include/c++/12/aarch64-linux-gnu/bits/gthr.h \
+ /usr/aarch64-linux-gnu/include/c++/12/aarch64-linux-gnu/bits/gthr-default.h \
+ /usr/aarch64-linux-gnu/include/pthread.h \
+ /usr/aarch64-linux-gnu/include/sched.h \
+ /usr/aarch64-linux-gnu/include/bits/sched.h \
+ /usr/aarch64-linux-gnu/include/bits/types/struct_sched_param.h \
+ /usr/aarch64-linux-gnu/include/bits/cpu-set.h \
+ /usr/aarch64-linux-gnu/include/time.h \
+ /usr/aarch64-linux-gnu/include/bits/time.h \
+ /usr/aarch64-linux-gnu/include/bits/timex.h \
+ /usr/aarch64-linux-gnu/include/bits/types/struct_tm.h \
+ /usr/aarch64-linux-gnu/include/bits/types/struct_itimerspec.h \
+ /usr/aarch64-linux-gnu/include/bits/setjmp.h \
+ /usr/aarch64-linux-gnu/include/bits/types/struct___jmp_buf_tag.h \
+ /usr/aarch64-linux-gnu/include/bits/pthread_stack_min-dynamic.h \
+ /usr/aarch64-linux-gnu/include/c++/12/aarch64-linux-gnu/bits/atomic_word.h \
+ /usr/aarch64-linux-gnu/include/sys/single_threaded.h \
+ /usr/aarch64-linux-gnu/include/c++/12/bits/locale_classes.h \
+ /usr/aarch64-linux-gnu/include/c++/12/bits/locale_classes.tcc \
+ /usr/aarch64-linux-gnu/include/c++/12/system_error \
+ /usr/aarch64-linux-gnu/include/c++/12/aarch64-linux-gnu/bits/error_constants.h \
+ /usr/aarch64-linux-gnu/include/c++/12/streambuf \
+ /usr/aarch64-linux-gnu/include/c++/12/bits/streambuf.tcc \
+ /usr/aarch64-linux-gnu/include/c++/12/bits/basic_ios.h \
+ /usr/aarch64-linux-gnu/include/c++/12/bits/locale_facets.h \
+ /usr/aarch64-linux-gnu/include/c++/12/cwctype \
+ /usr/aarch64-linux-gnu/include/wctype.h \
+ /usr/aarch64-linux-gnu/include/bits/wctype-wchar.h \
+ /usr/aarch64-linux-gnu/include/c++/12/aarch64-linux-gnu/bits/ctype_base.h \
+ /usr/aarch64-linux-gnu/include/c++/12/bits/streambuf_iterator.h \
+ /usr/aarch64-linux-gnu/include/c++/12/aarch64-linux-gnu/bits/ctype_inline.h \
+ /usr/aarch64-linux-gnu/include/c++/12/bits/locale_facets.tcc \
+ /usr/aarch64-linux-gnu/include/c++/12/bits/basic_ios.tcc \
+ /usr/aarch64-linux-gnu/include/c++/12/bits/ostream.tcc \
+ /usr/aarch64-linux-gnu/include/c++/12/istream \
+ /usr/aarch64-linux-gnu/include/c++/12/bits/istream.tcc \
  /home/sara/projects/SpeedyCam/image_processor/include/images/white_balance/GrayWorldWB.hpp \
  /home/sara/projects/SpeedyCam/image_processor/include/images/white_balance/WhiteBalanceImage.hpp \
  /home/sara/projects/SpeedyCam/image_processor/include/Image.hpp \

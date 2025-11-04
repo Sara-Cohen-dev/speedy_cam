@@ -90,12 +90,14 @@ _ZSt5roundf:
 	.cfi_endproc
 .LFE1393:
 	.size	_ZSt5roundf, .-_ZSt5roundf
+	.local	_ZStL8__ioinit
+	.comm	_ZStL8__ioinit,1,8
 	.section	.text._ZN5ImageD2Ev,"axG",@progbits,_ZN5ImageD5Ev,comdat
 	.align	2
 	.weak	_ZN5ImageD2Ev
 	.type	_ZN5ImageD2Ev, %function
 _ZN5ImageD2Ev:
-.LFB7413:
+.LFB7978:
 	.cfi_startproc
 	sub	sp, sp, #16
 	.cfi_def_cfa_offset 16
@@ -110,7 +112,7 @@ _ZN5ImageD2Ev:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE7413:
+.LFE7978:
 	.size	_ZN5ImageD2Ev, .-_ZN5ImageD2Ev
 	.weak	_ZN5ImageD1Ev
 	.set	_ZN5ImageD1Ev,_ZN5ImageD2Ev
@@ -119,7 +121,7 @@ _ZN5ImageD2Ev:
 	.weak	_ZN5ImageD0Ev
 	.type	_ZN5ImageD0Ev, %function
 _ZN5ImageD0Ev:
-.LFB7415:
+.LFB7980:
 	.cfi_startproc
 	stp	x29, x30, [sp, -32]!
 	.cfi_def_cfa_offset 32
@@ -138,14 +140,14 @@ _ZN5ImageD0Ev:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE7415:
+.LFE7980:
 	.size	_ZN5ImageD0Ev, .-_ZN5ImageD0Ev
 	.section	.text._ZN17WhiteBalanceImageD2Ev,"axG",@progbits,_ZN17WhiteBalanceImageD5Ev,comdat
 	.align	2
 	.weak	_ZN17WhiteBalanceImageD2Ev
 	.type	_ZN17WhiteBalanceImageD2Ev, %function
 _ZN17WhiteBalanceImageD2Ev:
-.LFB7420:
+.LFB7985:
 	.cfi_startproc
 	stp	x29, x30, [sp, -32]!
 	.cfi_def_cfa_offset 32
@@ -167,7 +169,7 @@ _ZN17WhiteBalanceImageD2Ev:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE7420:
+.LFE7985:
 	.size	_ZN17WhiteBalanceImageD2Ev, .-_ZN17WhiteBalanceImageD2Ev
 	.weak	_ZN17WhiteBalanceImageD1Ev
 	.set	_ZN17WhiteBalanceImageD1Ev,_ZN17WhiteBalanceImageD2Ev
@@ -176,7 +178,7 @@ _ZN17WhiteBalanceImageD2Ev:
 	.weak	_ZN17WhiteBalanceImageD0Ev
 	.type	_ZN17WhiteBalanceImageD0Ev, %function
 _ZN17WhiteBalanceImageD0Ev:
-.LFB7422:
+.LFB7987:
 	.cfi_startproc
 	stp	x29, x30, [sp, -32]!
 	.cfi_def_cfa_offset 32
@@ -195,14 +197,14 @@ _ZN17WhiteBalanceImageD0Ev:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE7422:
+.LFE7987:
 	.size	_ZN17WhiteBalanceImageD0Ev, .-_ZN17WhiteBalanceImageD0Ev
 	.section	.text._ZSt3maxIdERKT_S2_S2_,"axG",@progbits,_ZSt3maxIdERKT_S2_S2_,comdat
 	.align	2
 	.weak	_ZSt3maxIdERKT_S2_S2_
 	.type	_ZSt3maxIdERKT_S2_S2_, %function
 _ZSt3maxIdERKT_S2_S2_:
-.LFB7428:
+.LFB7993:
 	.cfi_startproc
 	sub	sp, sp, #16
 	.cfi_def_cfa_offset 16
@@ -225,7 +227,7 @@ _ZSt3maxIdERKT_S2_S2_:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE7428:
+.LFE7993:
 	.size	_ZSt3maxIdERKT_S2_S2_, .-_ZSt3maxIdERKT_S2_S2_
 	.section	.rodata
 	.align	3
@@ -236,10 +238,10 @@ _ZSt3maxIdERKT_S2_S2_:
 	.global	_ZNK11GrayWorldWB7processERK11ImageBufferItERS1_
 	.type	_ZNK11GrayWorldWB7processERK11ImageBufferItERS1_, %function
 _ZNK11GrayWorldWB7processERK11ImageBufferItERS1_:
-.LFB7427:
+.LFB7992:
 	.cfi_startproc
 	.cfi_personality 0x9b,DW.ref.__gxx_personality_v0
-	.cfi_lsda 0x1b,.LLSDA7427
+	.cfi_lsda 0x1b,.LLSDA7992
 	sub	sp, sp, #160
 	.cfi_def_cfa_offset 160
 	stp	x29, x30, [sp, 128]
@@ -460,44 +462,55 @@ _ZNK11GrayWorldWB7processERK11ImageBufferItERS1_:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE7427:
+.LFE7992:
 	.global	__gxx_personality_v0
 	.section	.gcc_except_table,"a",@progbits
-.LLSDA7427:
+.LLSDA7992:
 	.byte	0xff
 	.byte	0xff
 	.byte	0x1
-	.uleb128 .LLSDACSE7427-.LLSDACSB7427
-.LLSDACSB7427:
-	.uleb128 .LEHB0-.LFB7427
+	.uleb128 .LLSDACSE7992-.LLSDACSB7992
+.LLSDACSB7992:
+	.uleb128 .LEHB0-.LFB7992
 	.uleb128 .LEHE0-.LEHB0
-	.uleb128 .L39-.LFB7427
+	.uleb128 .L39-.LFB7992
 	.uleb128 0
-	.uleb128 .LEHB1-.LFB7427
+	.uleb128 .LEHB1-.LFB7992
 	.uleb128 .LEHE1-.LEHB1
 	.uleb128 0
 	.uleb128 0
-.LLSDACSE7427:
+.LLSDACSE7992:
 	.text
 	.size	_ZNK11GrayWorldWB7processERK11ImageBufferItERS1_, .-_ZNK11GrayWorldWB7processERK11ImageBufferItERS1_
+	.section	.rodata
+	.align	3
+.LC2:
+	.string	"neon\n"
+	.text
 	.align	2
 	.global	_ZNK11GrayWorldWB20calculateChannelSumsERmS0_S0_PKtif
 	.type	_ZNK11GrayWorldWB20calculateChannelSumsERmS0_S0_PKtif, %function
 _ZNK11GrayWorldWB20calculateChannelSumsERmS0_S0_PKtif:
-.LFB7429:
+.LFB7994:
 	.cfi_startproc
-	sub	sp, sp, #144
-	.cfi_def_cfa_offset 144
-	stp	x29, x30, [sp, 96]
-	.cfi_offset 29, -48
-	.cfi_offset 30, -40
-	add	x29, sp, 96
-	stp	x20, x21, [sp, 112]
-	stp	x22, x23, [sp, 128]
-	.cfi_offset 20, -32
-	.cfi_offset 21, -24
-	.cfi_offset 22, -16
-	.cfi_offset 23, -8
+	sub	sp, sp, #304
+	.cfi_def_cfa_offset 304
+	stp	x29, x30, [sp, 224]
+	.cfi_offset 29, -80
+	.cfi_offset 30, -72
+	add	x29, sp, 224
+	stp	x20, x21, [sp, 240]
+	stp	x22, x23, [sp, 256]
+	stp	x24, x25, [sp, 272]
+	stp	x26, x27, [sp, 288]
+	.cfi_offset 20, -64
+	.cfi_offset 21, -56
+	.cfi_offset 22, -48
+	.cfi_offset 23, -40
+	.cfi_offset 24, -32
+	.cfi_offset 25, -24
+	.cfi_offset 26, -16
+	.cfi_offset 27, -8
 	str	x0, [sp, 40]
 	str	x1, [sp, 32]
 	str	x2, [sp, 24]
@@ -508,7 +521,7 @@ _ZNK11GrayWorldWB20calculateChannelSumsERmS0_S0_PKtif:
 	adrp	x0, :got:__stack_chk_guard
 	ldr	x0, [x0, :got_lo12:__stack_chk_guard]
 	ldr	x1, [x0]
-	str	x1, [sp, 88]
+	str	x1, [sp, 216]
 	mov	x1, 0
 	ldr	x0, [sp, 16]
 	str	xzr, [x0]
@@ -527,116 +540,268 @@ _ZNK11GrayWorldWB20calculateChannelSumsERmS0_S0_PKtif:
 	fmul	s0, s0, s1
 	bl	_ZSt5roundf
 	fcvtzs	s0, s0
-	str	s0, [sp, 76]
-	str	wzr, [sp, 72]
+	str	s0, [sp, 84]
+	adrp	x0, .LC2
+	add	x1, x0, :lo12:.LC2
+	adrp	x0, :got:_ZSt4cout
+	ldr	x0, [x0, :got_lo12:_ZSt4cout]
+	bl	_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc
+	mov	w0, 12
+	str	w0, [sp, 88]
+	str	wzr, [sp, 76]
 	b	.L48
+.L55:
+	ldrsw	x0, [sp, 76]
+	lsl	x0, x0, 1
+	ldr	x1, [sp, 8]
+	add	x0, x1, x0
+	str	x0, [sp, 136]
+	ldr	x0, [sp, 136]
+	ldr	q0, [x0]
+	nop
+	str	q0, [sp, 144]
+	ldrsw	x0, [sp, 76]
+	add	x0, x0, 8
+	lsl	x0, x0, 1
+	ldr	x1, [sp, 8]
+	add	x0, x1, x0
+	str	x0, [sp, 128]
+	ldr	x0, [sp, 128]
+	ldr	d0, [x0]
+	nop
+	str	d0, [sp, 96]
+	add	x0, sp, 192
+	str	x0, [sp, 120]
+	ldr	q0, [sp, 144]
+	str	q0, [sp, 160]
+	ldr	q0, [sp, 160]
+	ldr	x0, [sp, 120]
+	str	q0, [x0]
+	nop
+	add	x0, sp, 192
+	add	x0, x0, 16
+	str	x0, [sp, 104]
+	ldr	d0, [sp, 96]
+	str	d0, [sp, 112]
+	ldr	d0, [sp, 112]
+	ldr	x0, [sp, 104]
+	str	d0, [x0]
+	nop
+	str	wzr, [sp, 80]
+	b	.L51
+.L54:
+	ldrsw	x0, [sp, 80]
+	lsl	x0, x0, 1
+	add	x1, sp, 192
+	ldrh	w0, [x1, x0]
+	strh	w0, [sp, 66]
+	ldr	w0, [sp, 80]
+	add	w0, w0, 1
+	sxtw	x0, w0
+	lsl	x0, x0, 1
+	add	x1, sp, 192
+	ldrh	w0, [x1, x0]
+	strh	w0, [sp, 68]
+	ldr	w0, [sp, 80]
+	add	w0, w0, 2
+	sxtw	x0, w0
+	lsl	x0, x0, 1
+	add	x1, sp, 192
+	ldrh	w0, [x1, x0]
+	strh	w0, [sp, 70]
+	ldrh	w0, [sp, 66]
+	strh	w0, [sp, 184]
+	ldrh	w0, [sp, 68]
+	strh	w0, [sp, 186]
+	ldrh	w0, [sp, 70]
+	strh	w0, [sp, 188]
+	add	x0, sp, 184
+	mov	x26, x0
+	mov	x27, 3
+	mov	x0, x26
+	mov	x1, x27
+	bl	_ZSt3minItET_St16initializer_listIS0_E
+	and	w0, w0, 65535
+	strh	w0, [sp, 72]
+	ldrh	w0, [sp, 66]
+	strh	w0, [sp, 184]
+	ldrh	w0, [sp, 68]
+	strh	w0, [sp, 186]
+	ldrh	w0, [sp, 70]
+	strh	w0, [sp, 188]
+	add	x0, sp, 184
+	mov	x24, x0
+	mov	x25, 3
+	mov	x0, x24
+	mov	x1, x25
+	bl	_ZSt3maxItET_St16initializer_listIS0_E
+	and	w0, w0, 65535
+	strh	w0, [sp, 74]
+	ldrh	w1, [sp, 74]
+	ldrh	w0, [sp, 72]
+	sub	w0, w1, w0
+	str	w0, [sp, 92]
+	ldr	w1, [sp, 92]
+	mov	w0, w1
+	lsl	w0, w0, 16
+	sub	w1, w0, w1
+	ldrh	w2, [sp, 74]
+	ldr	w0, [sp, 84]
+	mul	w0, w2, w0
+	cmp	w1, w0
+	bhi	.L61
+	ldr	x0, [sp, 32]
+	ldr	x1, [x0]
+	ldrh	w0, [sp, 66]
+	add	x1, x1, x0
+	ldr	x0, [sp, 32]
+	str	x1, [x0]
+	ldr	x0, [sp, 24]
+	ldr	x1, [x0]
+	ldrh	w0, [sp, 68]
+	add	x1, x1, x0
+	ldr	x0, [sp, 24]
+	str	x1, [x0]
+	ldr	x0, [sp, 16]
+	ldr	x1, [x0]
+	ldrh	w0, [sp, 70]
+	add	x1, x1, x0
+	ldr	x0, [sp, 16]
+	str	x1, [x0]
+	b	.L53
+.L61:
+	nop
+.L53:
+	ldr	w0, [sp, 80]
+	add	w0, w0, 3
+	str	w0, [sp, 80]
 .L51:
-	ldrsw	x0, [sp, 72]
+	ldr	w0, [sp, 80]
+	cmp	w0, 11
+	ble	.L54
+	ldr	w0, [sp, 76]
+	add	w0, w0, 12
+	str	w0, [sp, 76]
+.L48:
+	ldr	w0, [sp, 76]
+	add	w0, w0, 11
+	ldr	w1, [sp, 4]
+	cmp	w1, w0
+	bgt	.L55
+	b	.L56
+.L59:
+	ldrsw	x0, [sp, 76]
 	lsl	x0, x0, 1
 	ldr	x1, [sp, 8]
 	add	x0, x1, x0
 	ldrh	w0, [x0]
-	strh	w0, [sp, 62]
-	ldrsw	x0, [sp, 72]
+	strh	w0, [sp, 56]
+	ldrsw	x0, [sp, 76]
 	add	x0, x0, 1
 	lsl	x0, x0, 1
 	ldr	x1, [sp, 8]
 	add	x0, x1, x0
 	ldrh	w0, [x0]
-	strh	w0, [sp, 64]
-	ldrsw	x0, [sp, 72]
+	strh	w0, [sp, 58]
+	ldrsw	x0, [sp, 76]
 	add	x0, x0, 2
 	lsl	x0, x0, 1
 	ldr	x1, [sp, 8]
 	add	x0, x1, x0
 	ldrh	w0, [x0]
-	strh	w0, [sp, 66]
-	ldrh	w0, [sp, 62]
-	strh	w0, [sp, 80]
-	ldrh	w0, [sp, 64]
-	strh	w0, [sp, 82]
-	ldrh	w0, [sp, 66]
-	strh	w0, [sp, 84]
-	add	x0, sp, 80
+	strh	w0, [sp, 60]
+	ldrh	w0, [sp, 56]
+	strh	w0, [sp, 184]
+	ldrh	w0, [sp, 58]
+	strh	w0, [sp, 186]
+	ldrh	w0, [sp, 60]
+	strh	w0, [sp, 188]
+	add	x0, sp, 184
 	mov	x22, x0
 	mov	x23, 3
 	mov	x0, x22
 	mov	x1, x23
 	bl	_ZSt3minItET_St16initializer_listIS0_E
 	and	w0, w0, 65535
-	strh	w0, [sp, 68]
-	ldrh	w0, [sp, 62]
-	strh	w0, [sp, 80]
-	ldrh	w0, [sp, 64]
-	strh	w0, [sp, 82]
-	ldrh	w0, [sp, 66]
-	strh	w0, [sp, 84]
-	add	x0, sp, 80
+	strh	w0, [sp, 62]
+	ldrh	w0, [sp, 56]
+	strh	w0, [sp, 184]
+	ldrh	w0, [sp, 58]
+	strh	w0, [sp, 186]
+	ldrh	w0, [sp, 60]
+	strh	w0, [sp, 188]
+	add	x0, sp, 184
 	mov	x20, x0
 	mov	x21, 3
 	mov	x0, x20
 	mov	x1, x21
 	bl	_ZSt3maxItET_St16initializer_listIS0_E
 	and	w0, w0, 65535
-	strh	w0, [sp, 70]
-	ldrh	w1, [sp, 70]
-	ldrh	w0, [sp, 68]
+	strh	w0, [sp, 64]
+	ldrh	w1, [sp, 64]
+	ldrh	w0, [sp, 62]
 	sub	w1, w1, w0
 	mov	w0, w1
 	lsl	w0, w0, 16
 	sub	w0, w0, w1
 	mov	w2, w0
-	ldrh	w1, [sp, 70]
-	ldr	w0, [sp, 76]
+	ldrh	w1, [sp, 64]
+	ldr	w0, [sp, 84]
 	mul	w0, w1, w0
 	cmp	w2, w0
-	bhi	.L53
+	bhi	.L62
 	ldr	x0, [sp, 32]
 	ldr	x1, [x0]
-	ldrh	w0, [sp, 62]
+	ldrh	w0, [sp, 56]
 	add	x1, x1, x0
 	ldr	x0, [sp, 32]
 	str	x1, [x0]
 	ldr	x0, [sp, 24]
 	ldr	x1, [x0]
-	ldrh	w0, [sp, 64]
+	ldrh	w0, [sp, 58]
 	add	x1, x1, x0
 	ldr	x0, [sp, 24]
 	str	x1, [x0]
 	ldr	x0, [sp, 16]
 	ldr	x1, [x0]
-	ldrh	w0, [sp, 66]
+	ldrh	w0, [sp, 60]
 	add	x1, x1, x0
 	ldr	x0, [sp, 16]
 	str	x1, [x0]
-	b	.L50
-.L53:
+	b	.L58
+.L62:
 	nop
-.L50:
-	ldr	w0, [sp, 72]
+.L58:
+	ldr	w0, [sp, 76]
 	add	w0, w0, 3
-	str	w0, [sp, 72]
-.L48:
-	ldr	w1, [sp, 72]
+	str	w0, [sp, 76]
+.L56:
+	ldr	w1, [sp, 76]
 	ldr	w0, [sp, 4]
 	cmp	w1, w0
-	blt	.L51
+	blt	.L59
 	nop
 	adrp	x0, :got:__stack_chk_guard
 	ldr	x0, [x0, :got_lo12:__stack_chk_guard]
-	ldr	x2, [sp, 88]
+	ldr	x2, [sp, 216]
 	ldr	x1, [x0]
 	subs	x2, x2, x1
 	mov	x1, 0
-	beq	.L52
+	beq	.L60
 	bl	__stack_chk_fail
-.L52:
-	ldp	x20, x21, [sp, 112]
-	ldp	x22, x23, [sp, 128]
-	ldp	x29, x30, [sp, 96]
-	add	sp, sp, 144
+.L60:
+	ldp	x20, x21, [sp, 240]
+	ldp	x22, x23, [sp, 256]
+	ldp	x24, x25, [sp, 272]
+	ldp	x26, x27, [sp, 288]
+	ldp	x29, x30, [sp, 224]
+	add	sp, sp, 304
 	.cfi_restore 29
 	.cfi_restore 30
+	.cfi_restore 26
+	.cfi_restore 27
+	.cfi_restore 24
+	.cfi_restore 25
 	.cfi_restore 22
 	.cfi_restore 23
 	.cfi_restore 20
@@ -644,14 +809,14 @@ _ZNK11GrayWorldWB20calculateChannelSumsERmS0_S0_PKtif:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE7429:
+.LFE7994:
 	.size	_ZNK11GrayWorldWB20calculateChannelSumsERmS0_S0_PKtif, .-_ZNK11GrayWorldWB20calculateChannelSumsERmS0_S0_PKtif
 	.section	.text._ZSt3maxIfERKT_S2_S2_,"axG",@progbits,_ZSt3maxIfERKT_S2_S2_,comdat
 	.align	2
 	.weak	_ZSt3maxIfERKT_S2_S2_
 	.type	_ZSt3maxIfERKT_S2_S2_, %function
 _ZSt3maxIfERKT_S2_S2_:
-.LFB7431:
+.LFB7996:
 	.cfi_startproc
 	sub	sp, sp, #16
 	.cfi_def_cfa_offset 16
@@ -662,26 +827,26 @@ _ZSt3maxIfERKT_S2_S2_:
 	ldr	x0, [sp]
 	ldr	s0, [x0]
 	fcmpe	s1, s0
-	bmi	.L58
-	b	.L59
-.L58:
+	bmi	.L67
+	b	.L68
+.L67:
 	ldr	x0, [sp]
-	b	.L57
-.L59:
+	b	.L66
+.L68:
 	ldr	x0, [sp, 8]
-.L57:
+.L66:
 	add	sp, sp, 16
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE7431:
+.LFE7996:
 	.size	_ZSt3maxIfERKT_S2_S2_, .-_ZSt3maxIfERKT_S2_S2_
 	.text
 	.align	2
 	.global	_ZNK11GrayWorldWB17applyChannelGainsEfffRKSt6vectorItSaItEERS2_
 	.type	_ZNK11GrayWorldWB17applyChannelGainsEfffRKSt6vectorItSaItEERS2_, %function
 _ZNK11GrayWorldWB17applyChannelGainsEfffRKSt6vectorItSaItEERS2_:
-.LFB7430:
+.LFB7995:
 	.cfi_startproc
 	stp	x29, x30, [sp, -112]!
 	.cfi_def_cfa_offset 112
@@ -710,9 +875,9 @@ _ZNK11GrayWorldWB17applyChannelGainsEfffRKSt6vectorItSaItEERS2_:
 	str	s0, [sp, 96]
 	ldr	s0, [sp, 96]
 	fcmpe	s0, #0.0
-	bgt	.L65
-	b	.L61
-.L65:
+	bgt	.L74
+	b	.L70
+.L74:
 	ldr	s1, [sp, 68]
 	ldr	s0, [sp, 96]
 	fdiv	s0, s1, s0
@@ -725,7 +890,7 @@ _ZNK11GrayWorldWB17applyChannelGainsEfffRKSt6vectorItSaItEERS2_:
 	ldr	s0, [sp, 96]
 	fdiv	s0, s1, s0
 	str	s0, [sp, 60]
-.L61:
+.L70:
 	ldr	s0, [sp, 68]
 	mov	w0, 1199570944
 	fmov	s1, w0
@@ -747,8 +912,8 @@ _ZNK11GrayWorldWB17applyChannelGainsEfffRKSt6vectorItSaItEERS2_:
 	bl	_ZSt5roundf
 	fcvtzs	s0, s0
 	str	s0, [sp, 108]
-	b	.L63
-.L64:
+	b	.L72
+.L73:
 	ldrsw	x0, [sp, 88]
 	mov	x1, x0
 	ldr	x0, [sp, 48]
@@ -808,11 +973,11 @@ _ZNK11GrayWorldWB17applyChannelGainsEfffRKSt6vectorItSaItEERS2_:
 	ldr	w0, [sp, 88]
 	add	w0, w0, 3
 	str	w0, [sp, 88]
-.L63:
+.L72:
 	ldr	w1, [sp, 88]
 	ldr	w0, [sp, 92]
 	cmp	w1, w0
-	blt	.L64
+	blt	.L73
 	nop
 	nop
 	ldr	x19, [sp, 16]
@@ -823,14 +988,14 @@ _ZNK11GrayWorldWB17applyChannelGainsEfffRKSt6vectorItSaItEERS2_:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE7430:
+.LFE7995:
 	.size	_ZNK11GrayWorldWB17applyChannelGainsEfffRKSt6vectorItSaItEERS2_, .-_ZNK11GrayWorldWB17applyChannelGainsEfffRKSt6vectorItSaItEERS2_
 	.section	.text._ZNKSt6vectorItSaItEE5emptyEv,"axG",@progbits,_ZNKSt6vectorItSaItEE5emptyEv,comdat
 	.align	2
 	.weak	_ZNKSt6vectorItSaItEE5emptyEv
 	.type	_ZNKSt6vectorItSaItEE5emptyEv, %function
 _ZNKSt6vectorItSaItEE5emptyEv:
-.LFB7803:
+.LFB8373:
 	.cfi_startproc
 	sub	sp, sp, #64
 	.cfi_def_cfa_offset 64
@@ -861,9 +1026,9 @@ _ZNKSt6vectorItSaItEE5emptyEv:
 	ldr	x2, [x0]
 	subs	x3, x3, x2
 	mov	x2, 0
-	beq	.L68
+	beq	.L77
 	bl	__stack_chk_fail
-.L68:
+.L77:
 	mov	w0, w1
 	ldp	x29, x30, [sp, 48]
 	add	sp, sp, 64
@@ -872,14 +1037,14 @@ _ZNKSt6vectorItSaItEE5emptyEv:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE7803:
+.LFE8373:
 	.size	_ZNKSt6vectorItSaItEE5emptyEv, .-_ZNKSt6vectorItSaItEE5emptyEv
 	.section	.text._ZNKSt6vectorItSaItEE4sizeEv,"axG",@progbits,_ZNKSt6vectorItSaItEE4sizeEv,comdat
 	.align	2
 	.weak	_ZNKSt6vectorItSaItEE4sizeEv
 	.type	_ZNKSt6vectorItSaItEE4sizeEv, %function
 _ZNKSt6vectorItSaItEE4sizeEv:
-.LFB7804:
+.LFB8374:
 	.cfi_startproc
 	sub	sp, sp, #16
 	.cfi_def_cfa_offset 16
@@ -894,14 +1059,14 @@ _ZNKSt6vectorItSaItEE4sizeEv:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE7804:
+.LFE8374:
 	.size	_ZNKSt6vectorItSaItEE4sizeEv, .-_ZNKSt6vectorItSaItEE4sizeEv
 	.section	.text._ZNSt6vectorItSaItEE6resizeEm,"axG",@progbits,_ZNSt6vectorItSaItEE6resizeEm,comdat
 	.align	2
 	.weak	_ZNSt6vectorItSaItEE6resizeEm
 	.type	_ZNSt6vectorItSaItEE6resizeEm, %function
 _ZNSt6vectorItSaItEE6resizeEm:
-.LFB7805:
+.LFB8375:
 	.cfi_startproc
 	stp	x29, x30, [sp, -32]!
 	.cfi_def_cfa_offset 32
@@ -918,7 +1083,7 @@ _ZNSt6vectorItSaItEE6resizeEm:
 	cset	w0, hi
 	and	w0, w0, 255
 	cmp	w0, 0
-	beq	.L72
+	beq	.L81
 	ldr	x0, [sp, 24]
 	bl	_ZNKSt6vectorItSaItEE4sizeEv
 	mov	x1, x0
@@ -927,8 +1092,8 @@ _ZNSt6vectorItSaItEE6resizeEm:
 	mov	x1, x0
 	ldr	x0, [sp, 24]
 	bl	_ZNSt6vectorItSaItEE17_M_default_appendEm
-	b	.L74
-.L72:
+	b	.L83
+.L81:
 	ldr	x0, [sp, 24]
 	bl	_ZNKSt6vectorItSaItEE4sizeEv
 	mov	x1, x0
@@ -937,7 +1102,7 @@ _ZNSt6vectorItSaItEE6resizeEm:
 	cset	w0, cc
 	and	w0, w0, 255
 	cmp	w0, 0
-	beq	.L74
+	beq	.L83
 	ldr	x0, [sp, 24]
 	ldr	x1, [x0]
 	ldr	x0, [sp, 16]
@@ -946,7 +1111,7 @@ _ZNSt6vectorItSaItEE6resizeEm:
 	mov	x1, x0
 	ldr	x0, [sp, 24]
 	bl	_ZNSt6vectorItSaItEE15_M_erase_at_endEPt
-.L74:
+.L83:
 	nop
 	ldp	x29, x30, [sp], 32
 	.cfi_restore 30
@@ -954,14 +1119,14 @@ _ZNSt6vectorItSaItEE6resizeEm:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE7805:
+.LFE8375:
 	.size	_ZNSt6vectorItSaItEE6resizeEm, .-_ZNSt6vectorItSaItEE6resizeEm
 	.section	.text._ZNKSt6vectorItSaItEE4dataEv,"axG",@progbits,_ZNKSt6vectorItSaItEE4dataEv,comdat
 	.align	2
 	.weak	_ZNKSt6vectorItSaItEE4dataEv
 	.type	_ZNKSt6vectorItSaItEE4dataEv, %function
 _ZNKSt6vectorItSaItEE4dataEv:
-.LFB7806:
+.LFB8376:
 	.cfi_startproc
 	stp	x29, x30, [sp, -32]!
 	.cfi_def_cfa_offset 32
@@ -980,14 +1145,14 @@ _ZNKSt6vectorItSaItEE4dataEv:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE7806:
+.LFE8376:
 	.size	_ZNKSt6vectorItSaItEE4dataEv, .-_ZNKSt6vectorItSaItEE4dataEv
 	.section	.text._ZSt3minItET_St16initializer_listIS0_E,"axG",@progbits,_ZSt3minItET_St16initializer_listIS0_E,comdat
 	.align	2
 	.weak	_ZSt3minItET_St16initializer_listIS0_E
 	.type	_ZSt3minItET_St16initializer_listIS0_E, %function
 _ZSt3minItET_St16initializer_listIS0_E:
-.LFB7807:
+.LFB8378:
 	.cfi_startproc
 	stp	x29, x30, [sp, -64]!
 	.cfi_def_cfa_offset 64
@@ -1023,14 +1188,14 @@ _ZSt3minItET_St16initializer_listIS0_E:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE7807:
+.LFE8378:
 	.size	_ZSt3minItET_St16initializer_listIS0_E, .-_ZSt3minItET_St16initializer_listIS0_E
 	.section	.text._ZSt3maxItET_St16initializer_listIS0_E,"axG",@progbits,_ZSt3maxItET_St16initializer_listIS0_E,comdat
 	.align	2
 	.weak	_ZSt3maxItET_St16initializer_listIS0_E
 	.type	_ZSt3maxItET_St16initializer_listIS0_E, %function
 _ZSt3maxItET_St16initializer_listIS0_E:
-.LFB7808:
+.LFB8379:
 	.cfi_startproc
 	stp	x29, x30, [sp, -64]!
 	.cfi_def_cfa_offset 64
@@ -1066,14 +1231,14 @@ _ZSt3maxItET_St16initializer_listIS0_E:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE7808:
+.LFE8379:
 	.size	_ZSt3maxItET_St16initializer_listIS0_E, .-_ZSt3maxItET_St16initializer_listIS0_E
 	.section	.text._ZNSt6vectorItSaItEEixEm,"axG",@progbits,_ZNSt6vectorItSaItEEixEm,comdat
 	.align	2
 	.weak	_ZNSt6vectorItSaItEEixEm
 	.type	_ZNSt6vectorItSaItEEixEm, %function
 _ZNSt6vectorItSaItEEixEm:
-.LFB7809:
+.LFB8380:
 	.cfi_startproc
 	sub	sp, sp, #16
 	.cfi_def_cfa_offset 16
@@ -1088,14 +1253,14 @@ _ZNSt6vectorItSaItEEixEm:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE7809:
+.LFE8380:
 	.size	_ZNSt6vectorItSaItEEixEm, .-_ZNSt6vectorItSaItEEixEm
 	.section	.text._ZNKSt6vectorItSaItEEixEm,"axG",@progbits,_ZNKSt6vectorItSaItEEixEm,comdat
 	.align	2
 	.weak	_ZNKSt6vectorItSaItEEixEm
 	.type	_ZNKSt6vectorItSaItEEixEm, %function
 _ZNKSt6vectorItSaItEEixEm:
-.LFB7810:
+.LFB8381:
 	.cfi_startproc
 	sub	sp, sp, #16
 	.cfi_def_cfa_offset 16
@@ -1110,14 +1275,14 @@ _ZNKSt6vectorItSaItEEixEm:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE7810:
+.LFE8381:
 	.size	_ZNKSt6vectorItSaItEEixEm, .-_ZNKSt6vectorItSaItEEixEm
 	.section	.text._ZNKSt6vectorItSaItEE5beginEv,"axG",@progbits,_ZNKSt6vectorItSaItEE5beginEv,comdat
 	.align	2
 	.weak	_ZNKSt6vectorItSaItEE5beginEv
 	.type	_ZNKSt6vectorItSaItEE5beginEv, %function
 _ZNKSt6vectorItSaItEE5beginEv:
-.LFB7975:
+.LFB8555:
 	.cfi_startproc
 	sub	sp, sp, #48
 	.cfi_def_cfa_offset 48
@@ -1142,9 +1307,9 @@ _ZNKSt6vectorItSaItEE5beginEv:
 	ldr	x2, [x0]
 	subs	x3, x3, x2
 	mov	x2, 0
-	beq	.L87
+	beq	.L96
 	bl	__stack_chk_fail
-.L87:
+.L96:
 	mov	x0, x1
 	ldp	x29, x30, [sp, 32]
 	add	sp, sp, 48
@@ -1153,14 +1318,14 @@ _ZNKSt6vectorItSaItEE5beginEv:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE7975:
+.LFE8555:
 	.size	_ZNKSt6vectorItSaItEE5beginEv, .-_ZNKSt6vectorItSaItEE5beginEv
 	.section	.text._ZNKSt6vectorItSaItEE3endEv,"axG",@progbits,_ZNKSt6vectorItSaItEE3endEv,comdat
 	.align	2
 	.weak	_ZNKSt6vectorItSaItEE3endEv
 	.type	_ZNKSt6vectorItSaItEE3endEv, %function
 _ZNKSt6vectorItSaItEE3endEv:
-.LFB7976:
+.LFB8556:
 	.cfi_startproc
 	sub	sp, sp, #48
 	.cfi_def_cfa_offset 48
@@ -1186,9 +1351,9 @@ _ZNKSt6vectorItSaItEE3endEv:
 	ldr	x2, [x0]
 	subs	x3, x3, x2
 	mov	x2, 0
-	beq	.L90
+	beq	.L99
 	bl	__stack_chk_fail
-.L90:
+.L99:
 	mov	x0, x1
 	ldp	x29, x30, [sp, 32]
 	add	sp, sp, 48
@@ -1197,14 +1362,14 @@ _ZNKSt6vectorItSaItEE3endEv:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE7976:
+.LFE8556:
 	.size	_ZNKSt6vectorItSaItEE3endEv, .-_ZNKSt6vectorItSaItEE3endEv
 	.section	.text._ZN9__gnu_cxxeqIPKtSt6vectorItSaItEEEEbRKNS_17__normal_iteratorIT_T0_EESB_,"axG",@progbits,_ZN9__gnu_cxxeqIPKtSt6vectorItSaItEEEEbRKNS_17__normal_iteratorIT_T0_EESB_,comdat
 	.align	2
 	.weak	_ZN9__gnu_cxxeqIPKtSt6vectorItSaItEEEEbRKNS_17__normal_iteratorIT_T0_EESB_
 	.type	_ZN9__gnu_cxxeqIPKtSt6vectorItSaItEEEEbRKNS_17__normal_iteratorIT_T0_EESB_, %function
 _ZN9__gnu_cxxeqIPKtSt6vectorItSaItEEEEbRKNS_17__normal_iteratorIT_T0_EESB_:
-.LFB7977:
+.LFB8557:
 	.cfi_startproc
 	stp	x29, x30, [sp, -48]!
 	.cfi_def_cfa_offset 48
@@ -1232,14 +1397,14 @@ _ZN9__gnu_cxxeqIPKtSt6vectorItSaItEEEEbRKNS_17__normal_iteratorIT_T0_EESB_:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE7977:
+.LFE8557:
 	.size	_ZN9__gnu_cxxeqIPKtSt6vectorItSaItEEEEbRKNS_17__normal_iteratorIT_T0_EESB_, .-_ZN9__gnu_cxxeqIPKtSt6vectorItSaItEEEEbRKNS_17__normal_iteratorIT_T0_EESB_
 	.section	.text._ZSt3maxImERKT_S2_S2_,"axG",@progbits,_ZSt3maxImERKT_S2_S2_,comdat
 	.align	2
 	.weak	_ZSt3maxImERKT_S2_S2_
 	.type	_ZSt3maxImERKT_S2_S2_, %function
 _ZSt3maxImERKT_S2_S2_:
-.LFB7980:
+.LFB8560:
 	.cfi_startproc
 	sub	sp, sp, #16
 	.cfi_def_cfa_offset 16
@@ -1250,24 +1415,24 @@ _ZSt3maxImERKT_S2_S2_:
 	ldr	x0, [sp]
 	ldr	x0, [x0]
 	cmp	x1, x0
-	bcs	.L94
+	bcs	.L103
 	ldr	x0, [sp]
-	b	.L95
-.L94:
+	b	.L104
+.L103:
 	ldr	x0, [sp, 8]
-.L95:
+.L104:
 	add	sp, sp, 16
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE7980:
+.LFE8560:
 	.size	_ZSt3maxImERKT_S2_S2_, .-_ZSt3maxImERKT_S2_S2_
 	.section	.text._ZNKSt6vectorItSaItEE12_M_check_lenEmPKc,"axG",@progbits,_ZNKSt6vectorItSaItEE12_M_check_lenEmPKc,comdat
 	.align	2
 	.weak	_ZNKSt6vectorItSaItEE12_M_check_lenEmPKc
 	.type	_ZNKSt6vectorItSaItEE12_M_check_lenEmPKc, %function
 _ZNKSt6vectorItSaItEE12_M_check_lenEmPKc:
-.LFB7979:
+.LFB8559:
 	.cfi_startproc
 	sub	sp, sp, #96
 	.cfi_def_cfa_offset 96
@@ -1296,10 +1461,10 @@ _ZNKSt6vectorItSaItEE12_M_check_lenEmPKc:
 	cset	w0, cc
 	and	w0, w0, 255
 	cmp	w0, 0
-	beq	.L97
+	beq	.L106
 	ldr	x0, [sp, 8]
 	bl	_ZSt20__throw_length_errorPKc
-.L97:
+.L106:
 	ldr	x0, [sp, 24]
 	bl	_ZNKSt6vectorItSaItEE4sizeEv
 	mov	x19, x0
@@ -1317,20 +1482,20 @@ _ZNKSt6vectorItSaItEE12_M_check_lenEmPKc:
 	mov	x1, x0
 	ldr	x0, [sp, 48]
 	cmp	x0, x1
-	bcc	.L98
+	bcc	.L107
 	ldr	x0, [sp, 24]
 	bl	_ZNKSt6vectorItSaItEE8max_sizeEv
 	mov	x1, x0
 	ldr	x0, [sp, 48]
 	cmp	x0, x1
-	bls	.L99
-.L98:
+	bls	.L108
+.L107:
 	ldr	x0, [sp, 24]
 	bl	_ZNKSt6vectorItSaItEE8max_sizeEv
-	b	.L100
-.L99:
+	b	.L109
+.L108:
 	ldr	x0, [sp, 48]
-.L100:
+.L109:
 	mov	x1, x0
 	adrp	x0, :got:__stack_chk_guard
 	ldr	x0, [x0, :got_lo12:__stack_chk_guard]
@@ -1338,9 +1503,9 @@ _ZNKSt6vectorItSaItEE12_M_check_lenEmPKc:
 	ldr	x2, [x0]
 	subs	x3, x3, x2
 	mov	x2, 0
-	beq	.L102
+	beq	.L111
 	bl	__stack_chk_fail
-.L102:
+.L111:
 	mov	x0, x1
 	ldr	x19, [sp, 80]
 	ldp	x29, x30, [sp, 64]
@@ -1351,21 +1516,21 @@ _ZNKSt6vectorItSaItEE12_M_check_lenEmPKc:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE7979:
+.LFE8559:
 	.size	_ZNKSt6vectorItSaItEE12_M_check_lenEmPKc, .-_ZNKSt6vectorItSaItEE12_M_check_lenEmPKc
 	.section	.rodata
 	.align	3
-.LC2:
+.LC3:
 	.string	"vector::_M_default_append"
 	.section	.text._ZNSt6vectorItSaItEE17_M_default_appendEm,"axG",@progbits,_ZNSt6vectorItSaItEE17_M_default_appendEm,comdat
 	.align	2
 	.weak	_ZNSt6vectorItSaItEE17_M_default_appendEm
 	.type	_ZNSt6vectorItSaItEE17_M_default_appendEm, %function
 _ZNSt6vectorItSaItEE17_M_default_appendEm:
-.LFB7978:
+.LFB8558:
 	.cfi_startproc
 	.cfi_personality 0x9b,DW.ref.__gxx_personality_v0
-	.cfi_lsda 0x1b,.LLSDA7978
+	.cfi_lsda 0x1b,.LLSDA8558
 	stp	x29, x30, [sp, -96]!
 	.cfi_def_cfa_offset 96
 	.cfi_offset 29, -96
@@ -1377,7 +1542,7 @@ _ZNSt6vectorItSaItEE17_M_default_appendEm:
 	str	x1, [sp, 32]
 	ldr	x0, [sp, 32]
 	cmp	x0, 0
-	beq	.L114
+	beq	.L123
 	ldr	x0, [sp, 40]
 	bl	_ZNKSt6vectorItSaItEE4sizeEv
 	str	x0, [sp, 48]
@@ -1393,7 +1558,7 @@ _ZNSt6vectorItSaItEE17_M_default_appendEm:
 	mov	x1, x0
 	ldr	x0, [sp, 48]
 	cmp	x0, x1
-	bhi	.L105
+	bhi	.L114
 	ldr	x0, [sp, 40]
 	bl	_ZNKSt6vectorItSaItEE8max_sizeEv
 	mov	x1, x0
@@ -1401,18 +1566,18 @@ _ZNSt6vectorItSaItEE17_M_default_appendEm:
 	sub	x0, x1, x0
 	ldr	x1, [sp, 56]
 	cmp	x1, x0
-	bls	.L106
-.L105:
+	bls	.L115
+.L114:
 	mov	w0, 1
-	b	.L107
-.L106:
+	b	.L116
+.L115:
 	mov	w0, 0
-.L107:
+.L116:
 	cmp	w0, 0
 	ldr	x1, [sp, 56]
 	ldr	x0, [sp, 32]
 	cmp	x1, x0
-	bcc	.L109
+	bcc	.L118
 	ldr	x0, [sp, 40]
 	ldr	x19, [x0, 8]
 	ldr	x0, [sp, 40]
@@ -1425,16 +1590,16 @@ _ZNSt6vectorItSaItEE17_M_default_appendEm:
 	mov	x1, x0
 	ldr	x0, [sp, 40]
 	str	x1, [x0, 8]
-	b	.L114
-.L109:
+	b	.L123
+.L118:
 	ldr	x0, [sp, 40]
 	ldr	x0, [x0]
 	str	x0, [sp, 64]
 	ldr	x0, [sp, 40]
 	ldr	x0, [x0, 8]
 	str	x0, [sp, 72]
-	adrp	x0, .LC2
-	add	x2, x0, :lo12:.LC2
+	adrp	x0, .LC3
+	add	x2, x0, :lo12:.LC3
 	ldr	x1, [sp, 32]
 	ldr	x0, [sp, 40]
 	bl	_ZNKSt6vectorItSaItEE12_M_check_lenEmPKc
@@ -1492,8 +1657,8 @@ _ZNSt6vectorItSaItEE17_M_default_appendEm:
 	add	x1, x1, x0
 	ldr	x0, [sp, 40]
 	str	x1, [x0, 16]
-	b	.L114
-.L112:
+	b	.L123
+.L121:
 	bl	__cxa_begin_catch
 	ldr	x0, [sp, 40]
 	ldr	x2, [sp, 80]
@@ -1502,14 +1667,14 @@ _ZNSt6vectorItSaItEE17_M_default_appendEm:
 	bl	_ZNSt12_Vector_baseItSaItEE13_M_deallocateEPtm
 	bl	__cxa_rethrow
 .LEHE5:
-.L113:
+.L122:
 	mov	x19, x0
 	bl	__cxa_end_catch
 	mov	x0, x19
 .LEHB6:
 	bl	_Unwind_Resume
 .LEHE6:
-.L114:
+.L123:
 	nop
 	ldr	x19, [sp, 16]
 	ldp	x29, x30, [sp], 96
@@ -1519,44 +1684,44 @@ _ZNSt6vectorItSaItEE17_M_default_appendEm:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE7978:
+.LFE8558:
 	.section	.gcc_except_table
 	.align	2
-.LLSDA7978:
+.LLSDA8558:
 	.byte	0xff
 	.byte	0x9b
-	.uleb128 .LLSDATT7978-.LLSDATTD7978
-.LLSDATTD7978:
+	.uleb128 .LLSDATT8558-.LLSDATTD8558
+.LLSDATTD8558:
 	.byte	0x1
-	.uleb128 .LLSDACSE7978-.LLSDACSB7978
-.LLSDACSB7978:
-	.uleb128 .LEHB2-.LFB7978
+	.uleb128 .LLSDACSE8558-.LLSDACSB8558
+.LLSDACSB8558:
+	.uleb128 .LEHB2-.LFB8558
 	.uleb128 .LEHE2-.LEHB2
 	.uleb128 0
 	.uleb128 0
-	.uleb128 .LEHB3-.LFB7978
+	.uleb128 .LEHB3-.LFB8558
 	.uleb128 .LEHE3-.LEHB3
-	.uleb128 .L112-.LFB7978
+	.uleb128 .L121-.LFB8558
 	.uleb128 0x1
-	.uleb128 .LEHB4-.LFB7978
+	.uleb128 .LEHB4-.LFB8558
 	.uleb128 .LEHE4-.LEHB4
 	.uleb128 0
 	.uleb128 0
-	.uleb128 .LEHB5-.LFB7978
+	.uleb128 .LEHB5-.LFB8558
 	.uleb128 .LEHE5-.LEHB5
-	.uleb128 .L113-.LFB7978
+	.uleb128 .L122-.LFB8558
 	.uleb128 0
-	.uleb128 .LEHB6-.LFB7978
+	.uleb128 .LEHB6-.LFB8558
 	.uleb128 .LEHE6-.LEHB6
 	.uleb128 0
 	.uleb128 0
-.LLSDACSE7978:
+.LLSDACSE8558:
 	.byte	0x1
 	.byte	0
 	.align	2
 	.4byte	0
 
-.LLSDATT7978:
+.LLSDATT8558:
 	.section	.text._ZNSt6vectorItSaItEE17_M_default_appendEm,"axG",@progbits,_ZNSt6vectorItSaItEE17_M_default_appendEm,comdat
 	.size	_ZNSt6vectorItSaItEE17_M_default_appendEm, .-_ZNSt6vectorItSaItEE17_M_default_appendEm
 	.section	.text._ZNSt6vectorItSaItEE15_M_erase_at_endEPt,"axG",@progbits,_ZNSt6vectorItSaItEE15_M_erase_at_endEPt,comdat
@@ -1564,10 +1729,10 @@ _ZNSt6vectorItSaItEE17_M_default_appendEm:
 	.weak	_ZNSt6vectorItSaItEE15_M_erase_at_endEPt
 	.type	_ZNSt6vectorItSaItEE15_M_erase_at_endEPt, %function
 _ZNSt6vectorItSaItEE15_M_erase_at_endEPt:
-.LFB7985:
+.LFB8565:
 	.cfi_startproc
 	.cfi_personality 0x9b,DW.ref.__gxx_personality_v0
-	.cfi_lsda 0x1b,.LLSDA7985
+	.cfi_lsda 0x1b,.LLSDA8565
 	stp	x29, x30, [sp, -64]!
 	.cfi_def_cfa_offset 64
 	.cfi_offset 29, -64
@@ -1585,7 +1750,7 @@ _ZNSt6vectorItSaItEE15_M_erase_at_endEPt:
 	str	x0, [sp, 56]
 	ldr	x0, [sp, 56]
 	cmp	x0, 0
-	beq	.L117
+	beq	.L126
 	ldr	x0, [sp, 40]
 	ldr	x19, [x0, 8]
 	ldr	x0, [sp, 40]
@@ -1597,7 +1762,7 @@ _ZNSt6vectorItSaItEE15_M_erase_at_endEPt:
 	ldr	x0, [sp, 40]
 	ldr	x1, [sp, 32]
 	str	x1, [x0, 8]
-.L117:
+.L126:
 	nop
 	ldr	x19, [sp, 16]
 	ldp	x29, x30, [sp], 64
@@ -1607,15 +1772,15 @@ _ZNSt6vectorItSaItEE15_M_erase_at_endEPt:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE7985:
+.LFE8565:
 	.section	.gcc_except_table
-.LLSDA7985:
+.LLSDA8565:
 	.byte	0xff
 	.byte	0xff
 	.byte	0x1
-	.uleb128 .LLSDACSE7985-.LLSDACSB7985
-.LLSDACSB7985:
-.LLSDACSE7985:
+	.uleb128 .LLSDACSE8565-.LLSDACSB8565
+.LLSDACSB8565:
+.LLSDACSE8565:
 	.section	.text._ZNSt6vectorItSaItEE15_M_erase_at_endEPt,"axG",@progbits,_ZNSt6vectorItSaItEE15_M_erase_at_endEPt,comdat
 	.size	_ZNSt6vectorItSaItEE15_M_erase_at_endEPt, .-_ZNSt6vectorItSaItEE15_M_erase_at_endEPt
 	.section	.text._ZNKSt6vectorItSaItEE11_M_data_ptrItEEPT_S4_,"axG",@progbits,_ZNKSt6vectorItSaItEE11_M_data_ptrItEEPT_S4_,comdat
@@ -1623,7 +1788,7 @@ _ZNSt6vectorItSaItEE15_M_erase_at_endEPt:
 	.weak	_ZNKSt6vectorItSaItEE11_M_data_ptrItEEPT_S4_
 	.type	_ZNKSt6vectorItSaItEE11_M_data_ptrItEEPT_S4_, %function
 _ZNKSt6vectorItSaItEE11_M_data_ptrItEEPT_S4_:
-.LFB7986:
+.LFB8566:
 	.cfi_startproc
 	sub	sp, sp, #16
 	.cfi_def_cfa_offset 16
@@ -1634,14 +1799,14 @@ _ZNKSt6vectorItSaItEE11_M_data_ptrItEEPT_S4_:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE7986:
+.LFE8566:
 	.size	_ZNKSt6vectorItSaItEE11_M_data_ptrItEEPT_S4_, .-_ZNKSt6vectorItSaItEE11_M_data_ptrItEEPT_S4_
 	.section	.text._ZNKSt16initializer_listItE5beginEv,"axG",@progbits,_ZNKSt16initializer_listItE5beginEv,comdat
 	.align	2
 	.weak	_ZNKSt16initializer_listItE5beginEv
 	.type	_ZNKSt16initializer_listItE5beginEv, %function
 _ZNKSt16initializer_listItE5beginEv:
-.LFB7987:
+.LFB8568:
 	.cfi_startproc
 	sub	sp, sp, #16
 	.cfi_def_cfa_offset 16
@@ -1652,14 +1817,14 @@ _ZNKSt16initializer_listItE5beginEv:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE7987:
+.LFE8568:
 	.size	_ZNKSt16initializer_listItE5beginEv, .-_ZNKSt16initializer_listItE5beginEv
 	.section	.text._ZNKSt16initializer_listItE3endEv,"axG",@progbits,_ZNKSt16initializer_listItE3endEv,comdat
 	.align	2
 	.weak	_ZNKSt16initializer_listItE3endEv
 	.type	_ZNKSt16initializer_listItE3endEv, %function
 _ZNKSt16initializer_listItE3endEv:
-.LFB7988:
+.LFB8569:
 	.cfi_startproc
 	stp	x29, x30, [sp, -48]!
 	.cfi_def_cfa_offset 48
@@ -1684,14 +1849,14 @@ _ZNKSt16initializer_listItE3endEv:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE7988:
+.LFE8569:
 	.size	_ZNKSt16initializer_listItE3endEv, .-_ZNKSt16initializer_listItE3endEv
 	.section	.text._ZSt13__min_elementIPKtN9__gnu_cxx5__ops15_Iter_less_iterEET_S5_S5_T0_,"axG",@progbits,_ZSt13__min_elementIPKtN9__gnu_cxx5__ops15_Iter_less_iterEET_S5_S5_T0_,comdat
 	.align	2
 	.weak	_ZSt13__min_elementIPKtN9__gnu_cxx5__ops15_Iter_less_iterEET_S5_S5_T0_
 	.type	_ZSt13__min_elementIPKtN9__gnu_cxx5__ops15_Iter_less_iterEET_S5_S5_T0_, %function
 _ZSt13__min_elementIPKtN9__gnu_cxx5__ops15_Iter_less_iterEET_S5_S5_T0_:
-.LFB7989:
+.LFB8570:
 	.cfi_startproc
 	stp	x29, x30, [sp, -64]!
 	.cfi_def_cfa_offset 64
@@ -1704,24 +1869,24 @@ _ZSt13__min_elementIPKtN9__gnu_cxx5__ops15_Iter_less_iterEET_S5_S5_T0_:
 	ldr	x1, [sp, 40]
 	ldr	x0, [sp, 32]
 	cmp	x1, x0
-	bne	.L125
+	bne	.L134
 	ldr	x0, [sp, 40]
-	b	.L126
-.L125:
+	b	.L135
+.L134:
 	ldr	x0, [sp, 40]
 	str	x0, [sp, 56]
-	b	.L127
-.L129:
+	b	.L136
+.L138:
 	add	x0, sp, 24
 	ldr	x2, [sp, 56]
 	ldr	x1, [sp, 40]
 	bl	_ZNK9__gnu_cxx5__ops15_Iter_less_iterclIPKtS4_EEbT_T0_
 	and	w0, w0, 255
 	cmp	w0, 0
-	beq	.L127
+	beq	.L136
 	ldr	x0, [sp, 40]
 	str	x0, [sp, 56]
-.L127:
+.L136:
 	ldr	x0, [sp, 40]
 	add	x0, x0, 2
 	str	x0, [sp, 40]
@@ -1731,23 +1896,23 @@ _ZSt13__min_elementIPKtN9__gnu_cxx5__ops15_Iter_less_iterEET_S5_S5_T0_:
 	cset	w0, ne
 	and	w0, w0, 255
 	cmp	w0, 0
-	bne	.L129
+	bne	.L138
 	ldr	x0, [sp, 56]
-.L126:
+.L135:
 	ldp	x29, x30, [sp], 64
 	.cfi_restore 30
 	.cfi_restore 29
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE7989:
+.LFE8570:
 	.size	_ZSt13__min_elementIPKtN9__gnu_cxx5__ops15_Iter_less_iterEET_S5_S5_T0_, .-_ZSt13__min_elementIPKtN9__gnu_cxx5__ops15_Iter_less_iterEET_S5_S5_T0_
 	.section	.text._ZSt13__max_elementIPKtN9__gnu_cxx5__ops15_Iter_less_iterEET_S5_S5_T0_,"axG",@progbits,_ZSt13__max_elementIPKtN9__gnu_cxx5__ops15_Iter_less_iterEET_S5_S5_T0_,comdat
 	.align	2
 	.weak	_ZSt13__max_elementIPKtN9__gnu_cxx5__ops15_Iter_less_iterEET_S5_S5_T0_
 	.type	_ZSt13__max_elementIPKtN9__gnu_cxx5__ops15_Iter_less_iterEET_S5_S5_T0_, %function
 _ZSt13__max_elementIPKtN9__gnu_cxx5__ops15_Iter_less_iterEET_S5_S5_T0_:
-.LFB7990:
+.LFB8571:
 	.cfi_startproc
 	stp	x29, x30, [sp, -64]!
 	.cfi_def_cfa_offset 64
@@ -1760,24 +1925,24 @@ _ZSt13__max_elementIPKtN9__gnu_cxx5__ops15_Iter_less_iterEET_S5_S5_T0_:
 	ldr	x1, [sp, 40]
 	ldr	x0, [sp, 32]
 	cmp	x1, x0
-	bne	.L131
+	bne	.L140
 	ldr	x0, [sp, 40]
-	b	.L132
-.L131:
+	b	.L141
+.L140:
 	ldr	x0, [sp, 40]
 	str	x0, [sp, 56]
-	b	.L133
-.L135:
+	b	.L142
+.L144:
 	add	x0, sp, 24
 	ldr	x2, [sp, 40]
 	ldr	x1, [sp, 56]
 	bl	_ZNK9__gnu_cxx5__ops15_Iter_less_iterclIPKtS4_EEbT_T0_
 	and	w0, w0, 255
 	cmp	w0, 0
-	beq	.L133
+	beq	.L142
 	ldr	x0, [sp, 40]
 	str	x0, [sp, 56]
-.L133:
+.L142:
 	ldr	x0, [sp, 40]
 	add	x0, x0, 2
 	str	x0, [sp, 40]
@@ -1787,23 +1952,23 @@ _ZSt13__max_elementIPKtN9__gnu_cxx5__ops15_Iter_less_iterEET_S5_S5_T0_:
 	cset	w0, ne
 	and	w0, w0, 255
 	cmp	w0, 0
-	bne	.L135
+	bne	.L144
 	ldr	x0, [sp, 56]
-.L132:
+.L141:
 	ldp	x29, x30, [sp], 64
 	.cfi_restore 30
 	.cfi_restore 29
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE7990:
+.LFE8571:
 	.size	_ZSt13__max_elementIPKtN9__gnu_cxx5__ops15_Iter_less_iterEET_S5_S5_T0_, .-_ZSt13__max_elementIPKtN9__gnu_cxx5__ops15_Iter_less_iterEET_S5_S5_T0_
 	.section	.text._ZN9__gnu_cxx17__normal_iteratorIPKtSt6vectorItSaItEEEC2ERKS2_,"axG",@progbits,_ZN9__gnu_cxx17__normal_iteratorIPKtSt6vectorItSaItEEEC5ERKS2_,comdat
 	.align	2
 	.weak	_ZN9__gnu_cxx17__normal_iteratorIPKtSt6vectorItSaItEEEC2ERKS2_
 	.type	_ZN9__gnu_cxx17__normal_iteratorIPKtSt6vectorItSaItEEEC2ERKS2_, %function
 _ZN9__gnu_cxx17__normal_iteratorIPKtSt6vectorItSaItEEEC2ERKS2_:
-.LFB8101:
+.LFB8688:
 	.cfi_startproc
 	sub	sp, sp, #16
 	.cfi_def_cfa_offset 16
@@ -1818,7 +1983,7 @@ _ZN9__gnu_cxx17__normal_iteratorIPKtSt6vectorItSaItEEEC2ERKS2_:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8101:
+.LFE8688:
 	.size	_ZN9__gnu_cxx17__normal_iteratorIPKtSt6vectorItSaItEEEC2ERKS2_, .-_ZN9__gnu_cxx17__normal_iteratorIPKtSt6vectorItSaItEEEC2ERKS2_
 	.weak	_ZN9__gnu_cxx17__normal_iteratorIPKtSt6vectorItSaItEEEC1ERKS2_
 	.set	_ZN9__gnu_cxx17__normal_iteratorIPKtSt6vectorItSaItEEEC1ERKS2_,_ZN9__gnu_cxx17__normal_iteratorIPKtSt6vectorItSaItEEEC2ERKS2_
@@ -1827,7 +1992,7 @@ _ZN9__gnu_cxx17__normal_iteratorIPKtSt6vectorItSaItEEEC2ERKS2_:
 	.weak	_ZNK9__gnu_cxx17__normal_iteratorIPKtSt6vectorItSaItEEE4baseEv
 	.type	_ZNK9__gnu_cxx17__normal_iteratorIPKtSt6vectorItSaItEEE4baseEv, %function
 _ZNK9__gnu_cxx17__normal_iteratorIPKtSt6vectorItSaItEEE4baseEv:
-.LFB8103:
+.LFB8690:
 	.cfi_startproc
 	sub	sp, sp, #16
 	.cfi_def_cfa_offset 16
@@ -1837,14 +2002,14 @@ _ZNK9__gnu_cxx17__normal_iteratorIPKtSt6vectorItSaItEEE4baseEv:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8103:
+.LFE8690:
 	.size	_ZNK9__gnu_cxx17__normal_iteratorIPKtSt6vectorItSaItEEE4baseEv, .-_ZNK9__gnu_cxx17__normal_iteratorIPKtSt6vectorItSaItEEE4baseEv
 	.section	.text._ZNKSt6vectorItSaItEE8max_sizeEv,"axG",@progbits,_ZNKSt6vectorItSaItEE8max_sizeEv,comdat
 	.align	2
 	.weak	_ZNKSt6vectorItSaItEE8max_sizeEv
 	.type	_ZNKSt6vectorItSaItEE8max_sizeEv, %function
 _ZNKSt6vectorItSaItEE8max_sizeEv:
-.LFB8104:
+.LFB8691:
 	.cfi_startproc
 	stp	x29, x30, [sp, -32]!
 	.cfi_def_cfa_offset 32
@@ -1861,14 +2026,14 @@ _ZNKSt6vectorItSaItEE8max_sizeEv:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8104:
+.LFE8691:
 	.size	_ZNKSt6vectorItSaItEE8max_sizeEv, .-_ZNKSt6vectorItSaItEE8max_sizeEv
 	.section	.text._ZNSt12_Vector_baseItSaItEE19_M_get_Tp_allocatorEv,"axG",@progbits,_ZNSt12_Vector_baseItSaItEE19_M_get_Tp_allocatorEv,comdat
 	.align	2
 	.weak	_ZNSt12_Vector_baseItSaItEE19_M_get_Tp_allocatorEv
 	.type	_ZNSt12_Vector_baseItSaItEE19_M_get_Tp_allocatorEv, %function
 _ZNSt12_Vector_baseItSaItEE19_M_get_Tp_allocatorEv:
-.LFB8105:
+.LFB8692:
 	.cfi_startproc
 	sub	sp, sp, #16
 	.cfi_def_cfa_offset 16
@@ -1878,14 +2043,14 @@ _ZNSt12_Vector_baseItSaItEE19_M_get_Tp_allocatorEv:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8105:
+.LFE8692:
 	.size	_ZNSt12_Vector_baseItSaItEE19_M_get_Tp_allocatorEv, .-_ZNSt12_Vector_baseItSaItEE19_M_get_Tp_allocatorEv
 	.section	.text._ZSt27__uninitialized_default_n_aIPtmtET_S1_T0_RSaIT1_E,"axG",@progbits,_ZSt27__uninitialized_default_n_aIPtmtET_S1_T0_RSaIT1_E,comdat
 	.align	2
 	.weak	_ZSt27__uninitialized_default_n_aIPtmtET_S1_T0_RSaIT1_E
 	.type	_ZSt27__uninitialized_default_n_aIPtmtET_S1_T0_RSaIT1_E, %function
 _ZSt27__uninitialized_default_n_aIPtmtET_S1_T0_RSaIT1_E:
-.LFB8106:
+.LFB8693:
 	.cfi_startproc
 	stp	x29, x30, [sp, -48]!
 	.cfi_def_cfa_offset 48
@@ -1904,14 +2069,14 @@ _ZSt27__uninitialized_default_n_aIPtmtET_S1_T0_RSaIT1_E:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8106:
+.LFE8693:
 	.size	_ZSt27__uninitialized_default_n_aIPtmtET_S1_T0_RSaIT1_E, .-_ZSt27__uninitialized_default_n_aIPtmtET_S1_T0_RSaIT1_E
 	.section	.text._ZNSt12_Vector_baseItSaItEE11_M_allocateEm,"axG",@progbits,_ZNSt12_Vector_baseItSaItEE11_M_allocateEm,comdat
 	.align	2
 	.weak	_ZNSt12_Vector_baseItSaItEE11_M_allocateEm
 	.type	_ZNSt12_Vector_baseItSaItEE11_M_allocateEm, %function
 _ZNSt12_Vector_baseItSaItEE11_M_allocateEm:
-.LFB8107:
+.LFB8694:
 	.cfi_startproc
 	stp	x29, x30, [sp, -32]!
 	.cfi_def_cfa_offset 32
@@ -1922,28 +2087,28 @@ _ZNSt12_Vector_baseItSaItEE11_M_allocateEm:
 	str	x1, [sp, 16]
 	ldr	x0, [sp, 16]
 	cmp	x0, 0
-	beq	.L146
+	beq	.L155
 	ldr	x0, [sp, 24]
 	ldr	x1, [sp, 16]
 	bl	_ZNSt16allocator_traitsISaItEE8allocateERS0_m
-	b	.L148
-.L146:
+	b	.L157
+.L155:
 	mov	x0, 0
-.L148:
+.L157:
 	ldp	x29, x30, [sp], 32
 	.cfi_restore 30
 	.cfi_restore 29
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8107:
+.LFE8694:
 	.size	_ZNSt12_Vector_baseItSaItEE11_M_allocateEm, .-_ZNSt12_Vector_baseItSaItEE11_M_allocateEm
 	.section	.text._ZNSt12_Vector_baseItSaItEE13_M_deallocateEPtm,"axG",@progbits,_ZNSt12_Vector_baseItSaItEE13_M_deallocateEPtm,comdat
 	.align	2
 	.weak	_ZNSt12_Vector_baseItSaItEE13_M_deallocateEPtm
 	.type	_ZNSt12_Vector_baseItSaItEE13_M_deallocateEPtm, %function
 _ZNSt12_Vector_baseItSaItEE13_M_deallocateEPtm:
-.LFB8108:
+.LFB8695:
 	.cfi_startproc
 	stp	x29, x30, [sp, -48]!
 	.cfi_def_cfa_offset 48
@@ -1955,12 +2120,12 @@ _ZNSt12_Vector_baseItSaItEE13_M_deallocateEPtm:
 	str	x2, [sp, 24]
 	ldr	x0, [sp, 32]
 	cmp	x0, 0
-	beq	.L151
+	beq	.L160
 	ldr	x0, [sp, 40]
 	ldr	x2, [sp, 24]
 	ldr	x1, [sp, 32]
 	bl	_ZNSt16allocator_traitsISaItEE10deallocateERS0_Ptm
-.L151:
+.L160:
 	nop
 	ldp	x29, x30, [sp], 48
 	.cfi_restore 30
@@ -1968,14 +2133,14 @@ _ZNSt12_Vector_baseItSaItEE13_M_deallocateEPtm:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8108:
+.LFE8695:
 	.size	_ZNSt12_Vector_baseItSaItEE13_M_deallocateEPtm, .-_ZNSt12_Vector_baseItSaItEE13_M_deallocateEPtm
 	.section	.text._ZNSt6vectorItSaItEE11_S_relocateEPtS2_S2_RS0_,"axG",@progbits,_ZNSt6vectorItSaItEE11_S_relocateEPtS2_S2_RS0_,comdat
 	.align	2
 	.weak	_ZNSt6vectorItSaItEE11_S_relocateEPtS2_S2_RS0_
 	.type	_ZNSt6vectorItSaItEE11_S_relocateEPtS2_S2_RS0_, %function
 _ZNSt6vectorItSaItEE11_S_relocateEPtS2_S2_RS0_:
-.LFB8109:
+.LFB8696:
 	.cfi_startproc
 	stp	x29, x30, [sp, -48]!
 	.cfi_def_cfa_offset 48
@@ -1997,14 +2162,14 @@ _ZNSt6vectorItSaItEE11_S_relocateEPtS2_S2_RS0_:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8109:
+.LFE8696:
 	.size	_ZNSt6vectorItSaItEE11_S_relocateEPtS2_S2_RS0_, .-_ZNSt6vectorItSaItEE11_S_relocateEPtS2_S2_RS0_
 	.section	.text._ZSt8_DestroyIPttEvT_S1_RSaIT0_E,"axG",@progbits,_ZSt8_DestroyIPttEvT_S1_RSaIT0_E,comdat
 	.align	2
 	.weak	_ZSt8_DestroyIPttEvT_S1_RSaIT0_E
 	.type	_ZSt8_DestroyIPttEvT_S1_RSaIT0_E, %function
 _ZSt8_DestroyIPttEvT_S1_RSaIT0_E:
-.LFB8110:
+.LFB8697:
 	.cfi_startproc
 	stp	x29, x30, [sp, -48]!
 	.cfi_def_cfa_offset 48
@@ -2024,14 +2189,14 @@ _ZSt8_DestroyIPttEvT_S1_RSaIT0_E:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8110:
+.LFE8697:
 	.size	_ZSt8_DestroyIPttEvT_S1_RSaIT0_E, .-_ZSt8_DestroyIPttEvT_S1_RSaIT0_E
 	.section	.text._ZNKSt16initializer_listItE4sizeEv,"axG",@progbits,_ZNKSt16initializer_listItE4sizeEv,comdat
 	.align	2
 	.weak	_ZNKSt16initializer_listItE4sizeEv
 	.type	_ZNKSt16initializer_listItE4sizeEv, %function
 _ZNKSt16initializer_listItE4sizeEv:
-.LFB8111:
+.LFB8699:
 	.cfi_startproc
 	sub	sp, sp, #16
 	.cfi_def_cfa_offset 16
@@ -2042,14 +2207,14 @@ _ZNKSt16initializer_listItE4sizeEv:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8111:
+.LFE8699:
 	.size	_ZNKSt16initializer_listItE4sizeEv, .-_ZNKSt16initializer_listItE4sizeEv
 	.section	.text._ZNK9__gnu_cxx5__ops15_Iter_less_iterclIPKtS4_EEbT_T0_,"axG",@progbits,_ZNK9__gnu_cxx5__ops15_Iter_less_iterclIPKtS4_EEbT_T0_,comdat
 	.align	2
 	.weak	_ZNK9__gnu_cxx5__ops15_Iter_less_iterclIPKtS4_EEbT_T0_
 	.type	_ZNK9__gnu_cxx5__ops15_Iter_less_iterclIPKtS4_EEbT_T0_, %function
 _ZNK9__gnu_cxx5__ops15_Iter_less_iterclIPKtS4_EEbT_T0_:
-.LFB8112:
+.LFB8700:
 	.cfi_startproc
 	sub	sp, sp, #32
 	.cfi_def_cfa_offset 32
@@ -2067,14 +2232,14 @@ _ZNK9__gnu_cxx5__ops15_Iter_less_iterclIPKtS4_EEbT_T0_:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8112:
+.LFE8700:
 	.size	_ZNK9__gnu_cxx5__ops15_Iter_less_iterclIPKtS4_EEbT_T0_, .-_ZNK9__gnu_cxx5__ops15_Iter_less_iterclIPKtS4_EEbT_T0_
 	.section	.text._ZNSt16allocator_traitsISaItEE8max_sizeERKS0_,"axG",@progbits,_ZNSt16allocator_traitsISaItEE8max_sizeERKS0_,comdat
 	.align	2
 	.weak	_ZNSt16allocator_traitsISaItEE8max_sizeERKS0_
 	.type	_ZNSt16allocator_traitsISaItEE8max_sizeERKS0_, %function
 _ZNSt16allocator_traitsISaItEE8max_sizeERKS0_:
-.LFB8195:
+.LFB8788:
 	.cfi_startproc
 	sub	sp, sp, #16
 	.cfi_def_cfa_offset 16
@@ -2084,14 +2249,14 @@ _ZNSt16allocator_traitsISaItEE8max_sizeERKS0_:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8195:
+.LFE8788:
 	.size	_ZNSt16allocator_traitsISaItEE8max_sizeERKS0_, .-_ZNSt16allocator_traitsISaItEE8max_sizeERKS0_
 	.section	.text._ZNSt6vectorItSaItEE11_S_max_sizeERKS0_,"axG",@progbits,_ZNSt6vectorItSaItEE11_S_max_sizeERKS0_,comdat
 	.align	2
 	.weak	_ZNSt6vectorItSaItEE11_S_max_sizeERKS0_
 	.type	_ZNSt6vectorItSaItEE11_S_max_sizeERKS0_, %function
 _ZNSt6vectorItSaItEE11_S_max_sizeERKS0_:
-.LFB8194:
+.LFB8787:
 	.cfi_startproc
 	sub	sp, sp, #64
 	.cfi_def_cfa_offset 64
@@ -2121,9 +2286,9 @@ _ZNSt6vectorItSaItEE11_S_max_sizeERKS0_:
 	ldr	x2, [x0]
 	subs	x3, x3, x2
 	mov	x2, 0
-	beq	.L163
+	beq	.L172
 	bl	__stack_chk_fail
-.L163:
+.L172:
 	mov	x0, x1
 	ldp	x29, x30, [sp, 48]
 	add	sp, sp, 64
@@ -2132,14 +2297,14 @@ _ZNSt6vectorItSaItEE11_S_max_sizeERKS0_:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8194:
+.LFE8787:
 	.size	_ZNSt6vectorItSaItEE11_S_max_sizeERKS0_, .-_ZNSt6vectorItSaItEE11_S_max_sizeERKS0_
 	.section	.text._ZNKSt12_Vector_baseItSaItEE19_M_get_Tp_allocatorEv,"axG",@progbits,_ZNKSt12_Vector_baseItSaItEE19_M_get_Tp_allocatorEv,comdat
 	.align	2
 	.weak	_ZNKSt12_Vector_baseItSaItEE19_M_get_Tp_allocatorEv
 	.type	_ZNKSt12_Vector_baseItSaItEE19_M_get_Tp_allocatorEv, %function
 _ZNKSt12_Vector_baseItSaItEE19_M_get_Tp_allocatorEv:
-.LFB8196:
+.LFB8789:
 	.cfi_startproc
 	sub	sp, sp, #16
 	.cfi_def_cfa_offset 16
@@ -2149,14 +2314,14 @@ _ZNKSt12_Vector_baseItSaItEE19_M_get_Tp_allocatorEv:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8196:
+.LFE8789:
 	.size	_ZNKSt12_Vector_baseItSaItEE19_M_get_Tp_allocatorEv, .-_ZNKSt12_Vector_baseItSaItEE19_M_get_Tp_allocatorEv
 	.section	.text._ZSt25__uninitialized_default_nIPtmET_S1_T0_,"axG",@progbits,_ZSt25__uninitialized_default_nIPtmET_S1_T0_,comdat
 	.align	2
 	.weak	_ZSt25__uninitialized_default_nIPtmET_S1_T0_
 	.type	_ZSt25__uninitialized_default_nIPtmET_S1_T0_, %function
 _ZSt25__uninitialized_default_nIPtmET_S1_T0_:
-.LFB8197:
+.LFB8790:
 	.cfi_startproc
 	stp	x29, x30, [sp, -48]!
 	.cfi_def_cfa_offset 48
@@ -2168,33 +2333,33 @@ _ZSt25__uninitialized_default_nIPtmET_S1_T0_:
 	bl	_ZSt21is_constant_evaluatedv
 	and	w0, w0, 255
 	cmp	w0, 0
-	beq	.L167
+	beq	.L176
 	ldr	x1, [sp, 16]
 	ldr	x0, [sp, 24]
 	bl	_ZNSt27__uninitialized_default_n_1ILb0EE18__uninit_default_nIPtmEET_S3_T0_
-	b	.L168
-.L167:
+	b	.L177
+.L176:
 	mov	w0, 1
 	strb	w0, [sp, 47]
 	ldr	x1, [sp, 16]
 	ldr	x0, [sp, 24]
 	bl	_ZNSt27__uninitialized_default_n_1ILb1EE18__uninit_default_nIPtmEET_S3_T0_
 	nop
-.L168:
+.L177:
 	ldp	x29, x30, [sp], 48
 	.cfi_restore 30
 	.cfi_restore 29
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8197:
+.LFE8790:
 	.size	_ZSt25__uninitialized_default_nIPtmET_S1_T0_, .-_ZSt25__uninitialized_default_nIPtmET_S1_T0_
 	.section	.text._ZNSt16allocator_traitsISaItEE8allocateERS0_m,"axG",@progbits,_ZNSt16allocator_traitsISaItEE8allocateERS0_m,comdat
 	.align	2
 	.weak	_ZNSt16allocator_traitsISaItEE8allocateERS0_m
 	.type	_ZNSt16allocator_traitsISaItEE8allocateERS0_m, %function
 _ZNSt16allocator_traitsISaItEE8allocateERS0_m:
-.LFB8198:
+.LFB8791:
 	.cfi_startproc
 	sub	sp, sp, #64
 	.cfi_def_cfa_offset 64
@@ -2216,35 +2381,35 @@ _ZNSt16allocator_traitsISaItEE8allocateERS0_m:
 	bl	_ZSt23__is_constant_evaluatedv
 	and	w0, w0, 255
 	cmp	w0, 0
-	beq	.L170
+	beq	.L179
 	ldr	x0, [sp, 24]
 	mov	x1, 0
 	lsl	x2, x0, 1
 	lsr	x0, x0, 63
 	cmp	x0, 0
-	beq	.L171
+	beq	.L180
 	mov	x1, 1
-.L171:
+.L180:
 	mov	x0, x2
 	str	x0, [sp, 24]
 	mov	x0, x1
 	and	w0, w0, 1
 	and	w0, w0, 255
 	cmp	w0, 0
-	beq	.L173
+	beq	.L182
 	bl	_ZSt28__throw_bad_array_new_lengthv
-.L173:
+.L182:
 	ldr	x0, [sp, 24]
 	bl	_Znwm
-	b	.L174
-.L170:
+	b	.L183
+.L179:
 	ldr	x0, [sp, 24]
 	mov	x2, 0
 	mov	x1, x0
 	ldr	x0, [sp, 32]
 	bl	_ZNSt15__new_allocatorItE8allocateEmPKv
 	nop
-.L174:
+.L183:
 	mov	x1, x0
 	adrp	x0, :got:__stack_chk_guard
 	ldr	x0, [x0, :got_lo12:__stack_chk_guard]
@@ -2252,9 +2417,9 @@ _ZNSt16allocator_traitsISaItEE8allocateERS0_m:
 	ldr	x2, [x0]
 	subs	x3, x3, x2
 	mov	x2, 0
-	beq	.L176
+	beq	.L185
 	bl	__stack_chk_fail
-.L176:
+.L185:
 	mov	x0, x1
 	ldp	x29, x30, [sp, 48]
 	add	sp, sp, 64
@@ -2263,14 +2428,14 @@ _ZNSt16allocator_traitsISaItEE8allocateERS0_m:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8198:
+.LFE8791:
 	.size	_ZNSt16allocator_traitsISaItEE8allocateERS0_m, .-_ZNSt16allocator_traitsISaItEE8allocateERS0_m
 	.section	.text._ZNSt16allocator_traitsISaItEE10deallocateERS0_Ptm,"axG",@progbits,_ZNSt16allocator_traitsISaItEE10deallocateERS0_Ptm,comdat
 	.align	2
 	.weak	_ZNSt16allocator_traitsISaItEE10deallocateERS0_Ptm
 	.type	_ZNSt16allocator_traitsISaItEE10deallocateERS0_Ptm, %function
 _ZNSt16allocator_traitsISaItEE10deallocateERS0_Ptm:
-.LFB8199:
+.LFB8792:
 	.cfi_startproc
 	stp	x29, x30, [sp, -80]!
 	.cfi_def_cfa_offset 80
@@ -2289,17 +2454,17 @@ _ZNSt16allocator_traitsISaItEE10deallocateERS0_Ptm:
 	bl	_ZSt23__is_constant_evaluatedv
 	and	w0, w0, 255
 	cmp	w0, 0
-	beq	.L178
+	beq	.L187
 	ldr	x0, [sp, 64]
 	bl	_ZdlPv
-	b	.L179
-.L178:
+	b	.L188
+.L187:
 	ldr	x2, [sp, 72]
 	ldr	x1, [sp, 64]
 	ldr	x0, [sp, 56]
 	bl	_ZNSt15__new_allocatorItE10deallocateEPtm
 	nop
-.L179:
+.L188:
 	nop
 	ldp	x29, x30, [sp], 80
 	.cfi_restore 30
@@ -2307,14 +2472,14 @@ _ZNSt16allocator_traitsISaItEE10deallocateERS0_Ptm:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8199:
+.LFE8792:
 	.size	_ZNSt16allocator_traitsISaItEE10deallocateERS0_Ptm, .-_ZNSt16allocator_traitsISaItEE10deallocateERS0_Ptm
 	.section	.text._ZSt12__relocate_aIPtS0_SaItEET0_T_S3_S2_RT1_,"axG",@progbits,_ZSt12__relocate_aIPtS0_SaItEET0_T_S3_S2_RT1_,comdat
 	.align	2
 	.weak	_ZSt12__relocate_aIPtS0_SaItEET0_T_S3_S2_RT1_
 	.type	_ZSt12__relocate_aIPtS0_SaItEET0_T_S3_S2_RT1_, %function
 _ZSt12__relocate_aIPtS0_SaItEET0_T_S3_S2_RT1_:
-.LFB8200:
+.LFB8793:
 	.cfi_startproc
 	stp	x29, x30, [sp, -64]!
 	.cfi_def_cfa_offset 64
@@ -2350,14 +2515,14 @@ _ZSt12__relocate_aIPtS0_SaItEET0_T_S3_S2_RT1_:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8200:
+.LFE8793:
 	.size	_ZSt12__relocate_aIPtS0_SaItEET0_T_S3_S2_RT1_, .-_ZSt12__relocate_aIPtS0_SaItEET0_T_S3_S2_RT1_
 	.section	.text._ZSt8_DestroyIPtEvT_S1_,"axG",@progbits,_ZSt8_DestroyIPtEvT_S1_,comdat
 	.align	2
 	.weak	_ZSt8_DestroyIPtEvT_S1_
 	.type	_ZSt8_DestroyIPtEvT_S1_, %function
 _ZSt8_DestroyIPtEvT_S1_:
-.LFB8201:
+.LFB8794:
 	.cfi_startproc
 	stp	x29, x30, [sp, -32]!
 	.cfi_def_cfa_offset 32
@@ -2369,30 +2534,30 @@ _ZSt8_DestroyIPtEvT_S1_:
 	bl	_ZSt23__is_constant_evaluatedv
 	and	w0, w0, 255
 	cmp	w0, 0
-	beq	.L183
+	beq	.L192
 	ldr	x1, [sp, 16]
 	ldr	x0, [sp, 24]
 	bl	_ZNSt12_Destroy_auxILb0EE9__destroyIPtEEvT_S3_
-	b	.L182
-.L183:
+	b	.L191
+.L192:
 	ldr	x1, [sp, 16]
 	ldr	x0, [sp, 24]
 	bl	_ZNSt12_Destroy_auxILb1EE9__destroyIPtEEvT_S3_
-.L182:
+.L191:
 	ldp	x29, x30, [sp], 32
 	.cfi_restore 30
 	.cfi_restore 29
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8201:
+.LFE8794:
 	.size	_ZSt8_DestroyIPtEvT_S1_, .-_ZSt8_DestroyIPtEvT_S1_
 	.section	.text._ZSt3minImERKT_S2_S2_,"axG",@progbits,_ZSt3minImERKT_S2_S2_,comdat
 	.align	2
 	.weak	_ZSt3minImERKT_S2_S2_
 	.type	_ZSt3minImERKT_S2_S2_, %function
 _ZSt3minImERKT_S2_S2_:
-.LFB8238:
+.LFB8832:
 	.cfi_startproc
 	sub	sp, sp, #16
 	.cfi_def_cfa_offset 16
@@ -2403,24 +2568,24 @@ _ZSt3minImERKT_S2_S2_:
 	ldr	x0, [sp, 8]
 	ldr	x0, [x0]
 	cmp	x1, x0
-	bcs	.L186
+	bcs	.L195
 	ldr	x0, [sp]
-	b	.L187
-.L186:
+	b	.L196
+.L195:
 	ldr	x0, [sp, 8]
-.L187:
+.L196:
 	add	sp, sp, 16
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8238:
+.LFE8832:
 	.size	_ZSt3minImERKT_S2_S2_, .-_ZSt3minImERKT_S2_S2_
 	.section	.text._ZNSt27__uninitialized_default_n_1ILb0EE18__uninit_default_nIPtmEET_S3_T0_,"axG",@progbits,_ZNSt27__uninitialized_default_n_1ILb0EE18__uninit_default_nIPtmEET_S3_T0_,comdat
 	.align	2
 	.weak	_ZNSt27__uninitialized_default_n_1ILb0EE18__uninit_default_nIPtmEET_S3_T0_
 	.type	_ZNSt27__uninitialized_default_n_1ILb0EE18__uninit_default_nIPtmEET_S3_T0_, %function
 _ZNSt27__uninitialized_default_n_1ILb0EE18__uninit_default_nIPtmEET_S3_T0_:
-.LFB8239:
+.LFB8833:
 	.cfi_startproc
 	stp	x29, x30, [sp, -48]!
 	.cfi_def_cfa_offset 48
@@ -2431,8 +2596,8 @@ _ZNSt27__uninitialized_default_n_1ILb0EE18__uninit_default_nIPtmEET_S3_T0_:
 	str	x1, [sp, 16]
 	ldr	x0, [sp, 24]
 	str	x0, [sp, 40]
-	b	.L189
-.L190:
+	b	.L198
+.L199:
 	ldr	x0, [sp, 40]
 	bl	_ZSt11__addressofItEPT_RS0_
 	bl	_ZSt10_ConstructItJEEvPT_DpOT0_
@@ -2442,10 +2607,10 @@ _ZNSt27__uninitialized_default_n_1ILb0EE18__uninit_default_nIPtmEET_S3_T0_:
 	ldr	x0, [sp, 40]
 	add	x0, x0, 2
 	str	x0, [sp, 40]
-.L189:
+.L198:
 	ldr	x0, [sp, 16]
 	cmp	x0, 0
-	bne	.L190
+	bne	.L199
 	ldr	x0, [sp, 40]
 	ldp	x29, x30, [sp], 48
 	.cfi_restore 30
@@ -2453,14 +2618,14 @@ _ZNSt27__uninitialized_default_n_1ILb0EE18__uninit_default_nIPtmEET_S3_T0_:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8239:
+.LFE8833:
 	.size	_ZNSt27__uninitialized_default_n_1ILb0EE18__uninit_default_nIPtmEET_S3_T0_, .-_ZNSt27__uninitialized_default_n_1ILb0EE18__uninit_default_nIPtmEET_S3_T0_
 	.section	.text._ZNSt27__uninitialized_default_n_1ILb1EE18__uninit_default_nIPtmEET_S3_T0_,"axG",@progbits,_ZNSt27__uninitialized_default_n_1ILb1EE18__uninit_default_nIPtmEET_S3_T0_,comdat
 	.align	2
 	.weak	_ZNSt27__uninitialized_default_n_1ILb1EE18__uninit_default_nIPtmEET_S3_T0_
 	.type	_ZNSt27__uninitialized_default_n_1ILb1EE18__uninit_default_nIPtmEET_S3_T0_, %function
 _ZNSt27__uninitialized_default_n_1ILb1EE18__uninit_default_nIPtmEET_S3_T0_:
-.LFB8240:
+.LFB8834:
 	.cfi_startproc
 	stp	x29, x30, [sp, -48]!
 	.cfi_def_cfa_offset 48
@@ -2471,7 +2636,7 @@ _ZNSt27__uninitialized_default_n_1ILb1EE18__uninit_default_nIPtmEET_S3_T0_:
 	str	x1, [sp, 16]
 	ldr	x0, [sp, 16]
 	cmp	x0, 0
-	beq	.L193
+	beq	.L202
 	ldr	x0, [sp, 24]
 	bl	_ZSt11__addressofItEPT_RS0_
 	str	x0, [sp, 40]
@@ -2487,7 +2652,7 @@ _ZNSt27__uninitialized_default_n_1ILb1EE18__uninit_default_nIPtmEET_S3_T0_:
 	ldr	x0, [sp, 24]
 	bl	_ZSt6fill_nIPtmtET_S1_T0_RKT1_
 	str	x0, [sp, 24]
-.L193:
+.L202:
 	ldr	x0, [sp, 24]
 	ldp	x29, x30, [sp], 48
 	.cfi_restore 30
@@ -2495,14 +2660,14 @@ _ZNSt27__uninitialized_default_n_1ILb1EE18__uninit_default_nIPtmEET_S3_T0_:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8240:
+.LFE8834:
 	.size	_ZNSt27__uninitialized_default_n_1ILb1EE18__uninit_default_nIPtmEET_S3_T0_, .-_ZNSt27__uninitialized_default_n_1ILb1EE18__uninit_default_nIPtmEET_S3_T0_
 	.section	.text._ZSt12__niter_baseIPtET_S1_,"axG",@progbits,_ZSt12__niter_baseIPtET_S1_,comdat
 	.align	2
 	.weak	_ZSt12__niter_baseIPtET_S1_
 	.type	_ZSt12__niter_baseIPtET_S1_, %function
 _ZSt12__niter_baseIPtET_S1_:
-.LFB8243:
+.LFB8837:
 	.cfi_startproc
 	sub	sp, sp, #16
 	.cfi_def_cfa_offset 16
@@ -2512,14 +2677,14 @@ _ZSt12__niter_baseIPtET_S1_:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8243:
+.LFE8837:
 	.size	_ZSt12__niter_baseIPtET_S1_, .-_ZSt12__niter_baseIPtET_S1_
 	.section	.text._ZN9__gnu_cxx17__normal_iteratorIPtvEC2ERKS1_,"axG",@progbits,_ZN9__gnu_cxx17__normal_iteratorIPtvEC5ERKS1_,comdat
 	.align	2
 	.weak	_ZN9__gnu_cxx17__normal_iteratorIPtvEC2ERKS1_
 	.type	_ZN9__gnu_cxx17__normal_iteratorIPtvEC2ERKS1_, %function
 _ZN9__gnu_cxx17__normal_iteratorIPtvEC2ERKS1_:
-.LFB8246:
+.LFB8840:
 	.cfi_startproc
 	sub	sp, sp, #16
 	.cfi_def_cfa_offset 16
@@ -2534,7 +2699,7 @@ _ZN9__gnu_cxx17__normal_iteratorIPtvEC2ERKS1_:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8246:
+.LFE8840:
 	.size	_ZN9__gnu_cxx17__normal_iteratorIPtvEC2ERKS1_, .-_ZN9__gnu_cxx17__normal_iteratorIPtvEC2ERKS1_
 	.weak	_ZN9__gnu_cxx17__normal_iteratorIPtvEC1ERKS1_
 	.set	_ZN9__gnu_cxx17__normal_iteratorIPtvEC1ERKS1_,_ZN9__gnu_cxx17__normal_iteratorIPtvEC2ERKS1_
@@ -2543,7 +2708,7 @@ _ZN9__gnu_cxx17__normal_iteratorIPtvEC2ERKS1_:
 	.weak	_ZSt14__relocate_a_1IttENSt9enable_ifIXsrSt24__is_bitwise_relocatableIT_vE5valueEPS2_E4typeES4_S4_S4_RSaIT0_E
 	.type	_ZSt14__relocate_a_1IttENSt9enable_ifIXsrSt24__is_bitwise_relocatableIT_vE5valueEPS2_E4typeES4_S4_S4_RSaIT0_E, %function
 _ZSt14__relocate_a_1IttENSt9enable_ifIXsrSt24__is_bitwise_relocatableIT_vE5valueEPS2_E4typeES4_S4_S4_RSaIT0_E:
-.LFB8244:
+.LFB8838:
 	.cfi_startproc
 	sub	sp, sp, #80
 	.cfi_def_cfa_offset 80
@@ -2567,11 +2732,11 @@ _ZSt14__relocate_a_1IttENSt9enable_ifIXsrSt24__is_bitwise_relocatableIT_vE5value
 	str	x0, [sp, 48]
 	ldr	x0, [sp, 48]
 	cmp	x0, 0
-	ble	.L199
+	ble	.L208
 	bl	_ZSt21is_constant_evaluatedv
 	and	w0, w0, 255
 	cmp	w0, 0
-	beq	.L200
+	beq	.L209
 	add	x1, sp, 8
 	add	x0, sp, 40
 	bl	_ZN9__gnu_cxx17__normal_iteratorIPtvEC1ERKS1_
@@ -2584,8 +2749,8 @@ _ZSt14__relocate_a_1IttENSt9enable_ifIXsrSt24__is_bitwise_relocatableIT_vE5value
 	add	x0, sp, 40
 	bl	_ZNK9__gnu_cxx17__normal_iteratorIPtvE4baseEv
 	ldr	x0, [x0]
-	b	.L201
-.L200:
+	b	.L210
+.L209:
 	ldr	x3, [sp, 8]
 	ldr	x0, [sp, 48]
 	lsl	x0, x0, 1
@@ -2593,12 +2758,12 @@ _ZSt14__relocate_a_1IttENSt9enable_ifIXsrSt24__is_bitwise_relocatableIT_vE5value
 	ldr	x1, [sp, 24]
 	mov	x0, x3
 	bl	memmove
-.L199:
+.L208:
 	ldr	x1, [sp, 8]
 	ldr	x0, [sp, 48]
 	lsl	x0, x0, 1
 	add	x0, x1, x0
-.L201:
+.L210:
 	mov	x1, x0
 	adrp	x0, :got:__stack_chk_guard
 	ldr	x0, [x0, :got_lo12:__stack_chk_guard]
@@ -2606,9 +2771,9 @@ _ZSt14__relocate_a_1IttENSt9enable_ifIXsrSt24__is_bitwise_relocatableIT_vE5value
 	ldr	x2, [x0]
 	subs	x3, x3, x2
 	mov	x2, 0
-	beq	.L202
+	beq	.L211
 	bl	__stack_chk_fail
-.L202:
+.L211:
 	mov	x0, x1
 	ldp	x29, x30, [sp, 64]
 	add	sp, sp, 80
@@ -2617,14 +2782,14 @@ _ZSt14__relocate_a_1IttENSt9enable_ifIXsrSt24__is_bitwise_relocatableIT_vE5value
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8244:
+.LFE8838:
 	.size	_ZSt14__relocate_a_1IttENSt9enable_ifIXsrSt24__is_bitwise_relocatableIT_vE5valueEPS2_E4typeES4_S4_S4_RSaIT0_E, .-_ZSt14__relocate_a_1IttENSt9enable_ifIXsrSt24__is_bitwise_relocatableIT_vE5valueEPS2_E4typeES4_S4_S4_RSaIT0_E
 	.section	.text._ZNSt12_Destroy_auxILb0EE9__destroyIPtEEvT_S3_,"axG",@progbits,_ZNSt12_Destroy_auxILb0EE9__destroyIPtEEvT_S3_,comdat
 	.align	2
 	.weak	_ZNSt12_Destroy_auxILb0EE9__destroyIPtEEvT_S3_
 	.type	_ZNSt12_Destroy_auxILb0EE9__destroyIPtEEvT_S3_, %function
 _ZNSt12_Destroy_auxILb0EE9__destroyIPtEEvT_S3_:
-.LFB8248:
+.LFB8842:
 	.cfi_startproc
 	stp	x29, x30, [sp, -32]!
 	.cfi_def_cfa_offset 32
@@ -2633,19 +2798,19 @@ _ZNSt12_Destroy_auxILb0EE9__destroyIPtEEvT_S3_:
 	mov	x29, sp
 	str	x0, [sp, 24]
 	str	x1, [sp, 16]
-	b	.L204
-.L205:
+	b	.L213
+.L214:
 	ldr	x0, [sp, 24]
 	bl	_ZSt11__addressofItEPT_RS0_
 	bl	_ZSt8_DestroyItEvPT_
 	ldr	x0, [sp, 24]
 	add	x0, x0, 2
 	str	x0, [sp, 24]
-.L204:
+.L213:
 	ldr	x1, [sp, 24]
 	ldr	x0, [sp, 16]
 	cmp	x1, x0
-	bne	.L205
+	bne	.L214
 	nop
 	nop
 	ldp	x29, x30, [sp], 32
@@ -2654,14 +2819,14 @@ _ZNSt12_Destroy_auxILb0EE9__destroyIPtEEvT_S3_:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8248:
+.LFE8842:
 	.size	_ZNSt12_Destroy_auxILb0EE9__destroyIPtEEvT_S3_, .-_ZNSt12_Destroy_auxILb0EE9__destroyIPtEEvT_S3_
 	.section	.text._ZNSt12_Destroy_auxILb1EE9__destroyIPtEEvT_S3_,"axG",@progbits,_ZNSt12_Destroy_auxILb1EE9__destroyIPtEEvT_S3_,comdat
 	.align	2
 	.weak	_ZNSt12_Destroy_auxILb1EE9__destroyIPtEEvT_S3_
 	.type	_ZNSt12_Destroy_auxILb1EE9__destroyIPtEEvT_S3_, %function
 _ZNSt12_Destroy_auxILb1EE9__destroyIPtEEvT_S3_:
-.LFB8249:
+.LFB8843:
 	.cfi_startproc
 	sub	sp, sp, #16
 	.cfi_def_cfa_offset 16
@@ -2672,14 +2837,14 @@ _ZNSt12_Destroy_auxILb1EE9__destroyIPtEEvT_S3_:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8249:
+.LFE8843:
 	.size	_ZNSt12_Destroy_auxILb1EE9__destroyIPtEEvT_S3_, .-_ZNSt12_Destroy_auxILb1EE9__destroyIPtEEvT_S3_
 	.section	.text._ZSt11__addressofItEPT_RS0_,"axG",@progbits,_ZSt11__addressofItEPT_RS0_,comdat
 	.align	2
 	.weak	_ZSt11__addressofItEPT_RS0_
 	.type	_ZSt11__addressofItEPT_RS0_, %function
 _ZSt11__addressofItEPT_RS0_:
-.LFB8267:
+.LFB8862:
 	.cfi_startproc
 	sub	sp, sp, #16
 	.cfi_def_cfa_offset 16
@@ -2689,14 +2854,14 @@ _ZSt11__addressofItEPT_RS0_:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8267:
+.LFE8862:
 	.size	_ZSt11__addressofItEPT_RS0_, .-_ZSt11__addressofItEPT_RS0_
 	.section	.text._ZSt10_ConstructItJEEvPT_DpOT0_,"axG",@progbits,_ZSt10_ConstructItJEEvPT_DpOT0_,comdat
 	.align	2
 	.weak	_ZSt10_ConstructItJEEvPT_DpOT0_
 	.type	_ZSt10_ConstructItJEEvPT_DpOT0_, %function
 _ZSt10_ConstructItJEEvPT_DpOT0_:
-.LFB8268:
+.LFB8863:
 	.cfi_startproc
 	stp	x29, x30, [sp, -32]!
 	.cfi_def_cfa_offset 32
@@ -2707,31 +2872,31 @@ _ZSt10_ConstructItJEEvPT_DpOT0_:
 	bl	_ZSt23__is_constant_evaluatedv
 	and	w0, w0, 255
 	cmp	w0, 0
-	beq	.L210
+	beq	.L219
 	ldr	x0, [sp, 24]
 	bl	_ZSt12construct_atItJEEDTgsnwcvPvLi0E_T_pispcl7declvalIT0_EEEEPS1_DpOS2_
-	b	.L209
-.L210:
+	b	.L218
+.L219:
 	ldr	x0, [sp, 24]
 	mov	x1, x0
 	mov	x0, 2
 	bl	_ZnwmPv
 	strh	wzr, [x0]
-.L209:
+.L218:
 	ldp	x29, x30, [sp], 32
 	.cfi_restore 30
 	.cfi_restore 29
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8268:
+.LFE8863:
 	.size	_ZSt10_ConstructItJEEvPT_DpOT0_, .-_ZSt10_ConstructItJEEvPT_DpOT0_
 	.section	.text._ZSt6fill_nIPtmtET_S1_T0_RKT1_,"axG",@progbits,_ZSt6fill_nIPtmtET_S1_T0_RKT1_,comdat
 	.align	2
 	.weak	_ZSt6fill_nIPtmtET_S1_T0_RKT1_
 	.type	_ZSt6fill_nIPtmtET_S1_T0_RKT1_, %function
 _ZSt6fill_nIPtmtET_S1_T0_RKT1_:
-.LFB8269:
+.LFB8864:
 	.cfi_startproc
 	stp	x29, x30, [sp, -80]!
 	.cfi_def_cfa_offset 80
@@ -2768,14 +2933,14 @@ _ZSt6fill_nIPtmtET_S1_T0_RKT1_:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8269:
+.LFE8864:
 	.size	_ZSt6fill_nIPtmtET_S1_T0_RKT1_, .-_ZSt6fill_nIPtmtET_S1_T0_RKT1_
 	.section	.text._ZNSt15__new_allocatorItE8allocateEmPKv,"axG",@progbits,_ZNSt15__new_allocatorItE8allocateEmPKv,comdat
 	.align	2
 	.weak	_ZNSt15__new_allocatorItE8allocateEmPKv
 	.type	_ZNSt15__new_allocatorItE8allocateEmPKv, %function
 _ZNSt15__new_allocatorItE8allocateEmPKv:
-.LFB8270:
+.LFB8865:
 	.cfi_startproc
 	stp	x29, x30, [sp, -48]!
 	.cfi_def_cfa_offset 48
@@ -2797,14 +2962,14 @@ _ZNSt15__new_allocatorItE8allocateEmPKv:
 	cset	w0, ne
 	and	w0, w0, 255
 	cmp	w0, 0
-	beq	.L215
+	beq	.L224
 	ldr	x0, [sp, 32]
 	cmp	x0, 0
-	bge	.L216
+	bge	.L225
 	bl	_ZSt28__throw_bad_array_new_lengthv
-.L216:
+.L225:
 	bl	_ZSt17__throw_bad_allocv
-.L215:
+.L224:
 	ldr	x0, [sp, 32]
 	lsl	x0, x0, 1
 	bl	_Znwm
@@ -2815,14 +2980,14 @@ _ZNSt15__new_allocatorItE8allocateEmPKv:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8270:
+.LFE8865:
 	.size	_ZNSt15__new_allocatorItE8allocateEmPKv, .-_ZNSt15__new_allocatorItE8allocateEmPKv
 	.section	.text._ZNSt15__new_allocatorItE10deallocateEPtm,"axG",@progbits,_ZNSt15__new_allocatorItE10deallocateEPtm,comdat
 	.align	2
 	.weak	_ZNSt15__new_allocatorItE10deallocateEPtm
 	.type	_ZNSt15__new_allocatorItE10deallocateEPtm, %function
 _ZNSt15__new_allocatorItE10deallocateEPtm:
-.LFB8271:
+.LFB8866:
 	.cfi_startproc
 	stp	x29, x30, [sp, -48]!
 	.cfi_def_cfa_offset 48
@@ -2843,14 +3008,14 @@ _ZNSt15__new_allocatorItE10deallocateEPtm:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8271:
+.LFE8866:
 	.size	_ZNSt15__new_allocatorItE10deallocateEPtm, .-_ZNSt15__new_allocatorItE10deallocateEPtm
 	.section	.text._ZSt14__relocate_a_1IPtN9__gnu_cxx17__normal_iteratorIS0_vEESaItEET0_T_S6_S5_RT1_,"axG",@progbits,_ZSt14__relocate_a_1IPtN9__gnu_cxx17__normal_iteratorIS0_vEESaItEET0_T_S6_S5_RT1_,comdat
 	.align	2
 	.weak	_ZSt14__relocate_a_1IPtN9__gnu_cxx17__normal_iteratorIS0_vEESaItEET0_T_S6_S5_RT1_
 	.type	_ZSt14__relocate_a_1IPtN9__gnu_cxx17__normal_iteratorIS0_vEESaItEET0_T_S6_S5_RT1_, %function
 _ZSt14__relocate_a_1IPtN9__gnu_cxx17__normal_iteratorIS0_vEESaItEET0_T_S6_S5_RT1_:
-.LFB8272:
+.LFB8867:
 	.cfi_startproc
 	sub	sp, sp, #80
 	.cfi_def_cfa_offset 80
@@ -2871,8 +3036,8 @@ _ZSt14__relocate_a_1IPtN9__gnu_cxx17__normal_iteratorIS0_vEESaItEET0_T_S6_S5_RT1
 	mov	x1, 0
 	ldr	x0, [sp, 8]
 	str	x0, [sp, 32]
-	b	.L221
-.L222:
+	b	.L230
+.L231:
 	add	x0, sp, 32
 	bl	_ZNK9__gnu_cxx17__normal_iteratorIPtvEdeEv
 	bl	_ZSt11__addressofItEPT_RS0_
@@ -2888,11 +3053,11 @@ _ZSt14__relocate_a_1IPtN9__gnu_cxx17__normal_iteratorIS0_vEESaItEET0_T_S6_S5_RT1
 	str	x0, [sp, 24]
 	add	x0, sp, 32
 	bl	_ZN9__gnu_cxx17__normal_iteratorIPtvEppEv
-.L221:
+.L230:
 	ldr	x1, [sp, 24]
 	ldr	x0, [sp, 16]
 	cmp	x1, x0
-	bne	.L222
+	bne	.L231
 	ldr	x0, [sp, 32]
 	mov	x1, x0
 	adrp	x0, :got:__stack_chk_guard
@@ -2901,9 +3066,9 @@ _ZSt14__relocate_a_1IPtN9__gnu_cxx17__normal_iteratorIS0_vEESaItEET0_T_S6_S5_RT1
 	ldr	x2, [x0]
 	subs	x3, x3, x2
 	mov	x2, 0
-	beq	.L224
+	beq	.L233
 	bl	__stack_chk_fail
-.L224:
+.L233:
 	mov	x0, x1
 	ldr	x19, [sp, 64]
 	ldp	x29, x30, [sp, 48]
@@ -2914,14 +3079,14 @@ _ZSt14__relocate_a_1IPtN9__gnu_cxx17__normal_iteratorIS0_vEESaItEET0_T_S6_S5_RT1
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8272:
+.LFE8867:
 	.size	_ZSt14__relocate_a_1IPtN9__gnu_cxx17__normal_iteratorIS0_vEESaItEET0_T_S6_S5_RT1_, .-_ZSt14__relocate_a_1IPtN9__gnu_cxx17__normal_iteratorIS0_vEESaItEET0_T_S6_S5_RT1_
 	.section	.text._ZNK9__gnu_cxx17__normal_iteratorIPtvE4baseEv,"axG",@progbits,_ZNK9__gnu_cxx17__normal_iteratorIPtvE4baseEv,comdat
 	.align	2
 	.weak	_ZNK9__gnu_cxx17__normal_iteratorIPtvE4baseEv
 	.type	_ZNK9__gnu_cxx17__normal_iteratorIPtvE4baseEv, %function
 _ZNK9__gnu_cxx17__normal_iteratorIPtvE4baseEv:
-.LFB8273:
+.LFB8868:
 	.cfi_startproc
 	sub	sp, sp, #16
 	.cfi_def_cfa_offset 16
@@ -2931,14 +3096,14 @@ _ZNK9__gnu_cxx17__normal_iteratorIPtvE4baseEv:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8273:
+.LFE8868:
 	.size	_ZNK9__gnu_cxx17__normal_iteratorIPtvE4baseEv, .-_ZNK9__gnu_cxx17__normal_iteratorIPtvE4baseEv
 	.section	.text._ZSt8_DestroyItEvPT_,"axG",@progbits,_ZSt8_DestroyItEvPT_,comdat
 	.align	2
 	.weak	_ZSt8_DestroyItEvPT_
 	.type	_ZSt8_DestroyItEvPT_, %function
 _ZSt8_DestroyItEvPT_:
-.LFB8274:
+.LFB8869:
 	.cfi_startproc
 	stp	x29, x30, [sp, -32]!
 	.cfi_def_cfa_offset 32
@@ -2955,14 +3120,14 @@ _ZSt8_DestroyItEvPT_:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8274:
+.LFE8869:
 	.size	_ZSt8_DestroyItEvPT_, .-_ZSt8_DestroyItEvPT_
 	.section	.text._ZSt12construct_atItJEEDTgsnwcvPvLi0E_T_pispcl7declvalIT0_EEEEPS1_DpOS2_,"axG",@progbits,_ZSt12construct_atItJEEDTgsnwcvPvLi0E_T_pispcl7declvalIT0_EEEEPS1_DpOS2_,comdat
 	.align	2
 	.weak	_ZSt12construct_atItJEEDTgsnwcvPvLi0E_T_pispcl7declvalIT0_EEEEPS1_DpOS2_
 	.type	_ZSt12construct_atItJEEDTgsnwcvPvLi0E_T_pispcl7declvalIT0_EEEEPS1_DpOS2_, %function
 _ZSt12construct_atItJEEDTgsnwcvPvLi0E_T_pispcl7declvalIT0_EEEEPS1_DpOS2_:
-.LFB8284:
+.LFB8879:
 	.cfi_startproc
 	stp	x29, x30, [sp, -32]!
 	.cfi_def_cfa_offset 32
@@ -2981,14 +3146,14 @@ _ZSt12construct_atItJEEDTgsnwcvPvLi0E_T_pispcl7declvalIT0_EEEEPS1_DpOS2_:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8284:
+.LFE8879:
 	.size	_ZSt12construct_atItJEEDTgsnwcvPvLi0E_T_pispcl7declvalIT0_EEEEPS1_DpOS2_, .-_ZSt12construct_atItJEEDTgsnwcvPvLi0E_T_pispcl7declvalIT0_EEEEPS1_DpOS2_
 	.section	.text._ZSt19__iterator_categoryIPtENSt15iterator_traitsIT_E17iterator_categoryERKS2_,"axG",@progbits,_ZSt19__iterator_categoryIPtENSt15iterator_traitsIT_E17iterator_categoryERKS2_,comdat
 	.align	2
 	.weak	_ZSt19__iterator_categoryIPtENSt15iterator_traitsIT_E17iterator_categoryERKS2_
 	.type	_ZSt19__iterator_categoryIPtENSt15iterator_traitsIT_E17iterator_categoryERKS2_, %function
 _ZSt19__iterator_categoryIPtENSt15iterator_traitsIT_E17iterator_categoryERKS2_:
-.LFB8285:
+.LFB8880:
 	.cfi_startproc
 	sub	sp, sp, #16
 	.cfi_def_cfa_offset 16
@@ -2998,14 +3163,14 @@ _ZSt19__iterator_categoryIPtENSt15iterator_traitsIT_E17iterator_categoryERKS2_:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8285:
+.LFE8880:
 	.size	_ZSt19__iterator_categoryIPtENSt15iterator_traitsIT_E17iterator_categoryERKS2_, .-_ZSt19__iterator_categoryIPtENSt15iterator_traitsIT_E17iterator_categoryERKS2_
 	.section	.text._ZSt10__fill_n_aIPtmtET_S1_T0_RKT1_St26random_access_iterator_tag,"axG",@progbits,_ZSt10__fill_n_aIPtmtET_S1_T0_RKT1_St26random_access_iterator_tag,comdat
 	.align	2
 	.weak	_ZSt10__fill_n_aIPtmtET_S1_T0_RKT1_St26random_access_iterator_tag
 	.type	_ZSt10__fill_n_aIPtmtET_S1_T0_RKT1_St26random_access_iterator_tag, %function
 _ZSt10__fill_n_aIPtmtET_S1_T0_RKT1_St26random_access_iterator_tag:
-.LFB8286:
+.LFB8881:
 	.cfi_startproc
 	stp	x29, x30, [sp, -48]!
 	.cfi_def_cfa_offset 48
@@ -3018,10 +3183,10 @@ _ZSt10__fill_n_aIPtmtET_S1_T0_RKT1_St26random_access_iterator_tag:
 	strb	w3, [sp, 16]
 	ldr	x0, [sp, 32]
 	cmp	x0, 0
-	bne	.L233
+	bne	.L242
 	ldr	x0, [sp, 40]
-	b	.L234
-.L233:
+	b	.L243
+.L242:
 	ldr	x0, [sp, 32]
 	lsl	x0, x0, 1
 	ldr	x1, [sp, 40]
@@ -3034,21 +3199,21 @@ _ZSt10__fill_n_aIPtmtET_S1_T0_RKT1_St26random_access_iterator_tag:
 	lsl	x0, x0, 1
 	ldr	x1, [sp, 40]
 	add	x0, x1, x0
-.L234:
+.L243:
 	ldp	x29, x30, [sp], 48
 	.cfi_restore 30
 	.cfi_restore 29
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8286:
+.LFE8881:
 	.size	_ZSt10__fill_n_aIPtmtET_S1_T0_RKT1_St26random_access_iterator_tag, .-_ZSt10__fill_n_aIPtmtET_S1_T0_RKT1_St26random_access_iterator_tag
 	.section	.text._ZNKSt15__new_allocatorItE11_M_max_sizeEv,"axG",@progbits,_ZNKSt15__new_allocatorItE11_M_max_sizeEv,comdat
 	.align	2
 	.weak	_ZNKSt15__new_allocatorItE11_M_max_sizeEv
 	.type	_ZNKSt15__new_allocatorItE11_M_max_sizeEv, %function
 _ZNKSt15__new_allocatorItE11_M_max_sizeEv:
-.LFB8287:
+.LFB8882:
 	.cfi_startproc
 	sub	sp, sp, #16
 	.cfi_def_cfa_offset 16
@@ -3058,14 +3223,14 @@ _ZNKSt15__new_allocatorItE11_M_max_sizeEv:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8287:
+.LFE8882:
 	.size	_ZNKSt15__new_allocatorItE11_M_max_sizeEv, .-_ZNKSt15__new_allocatorItE11_M_max_sizeEv
 	.section	.text._ZN9__gnu_cxx17__normal_iteratorIPtvEppEv,"axG",@progbits,_ZN9__gnu_cxx17__normal_iteratorIPtvEppEv,comdat
 	.align	2
 	.weak	_ZN9__gnu_cxx17__normal_iteratorIPtvEppEv
 	.type	_ZN9__gnu_cxx17__normal_iteratorIPtvEppEv, %function
 _ZN9__gnu_cxx17__normal_iteratorIPtvEppEv:
-.LFB8288:
+.LFB8883:
 	.cfi_startproc
 	sub	sp, sp, #16
 	.cfi_def_cfa_offset 16
@@ -3080,14 +3245,14 @@ _ZN9__gnu_cxx17__normal_iteratorIPtvEppEv:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8288:
+.LFE8883:
 	.size	_ZN9__gnu_cxx17__normal_iteratorIPtvEppEv, .-_ZN9__gnu_cxx17__normal_iteratorIPtvEppEv
 	.section	.text._ZNK9__gnu_cxx17__normal_iteratorIPtvEdeEv,"axG",@progbits,_ZNK9__gnu_cxx17__normal_iteratorIPtvEdeEv,comdat
 	.align	2
 	.weak	_ZNK9__gnu_cxx17__normal_iteratorIPtvEdeEv
 	.type	_ZNK9__gnu_cxx17__normal_iteratorIPtvEdeEv, %function
 _ZNK9__gnu_cxx17__normal_iteratorIPtvEdeEv:
-.LFB8289:
+.LFB8884:
 	.cfi_startproc
 	sub	sp, sp, #16
 	.cfi_def_cfa_offset 16
@@ -3098,14 +3263,14 @@ _ZNK9__gnu_cxx17__normal_iteratorIPtvEdeEv:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8289:
+.LFE8884:
 	.size	_ZNK9__gnu_cxx17__normal_iteratorIPtvEdeEv, .-_ZNK9__gnu_cxx17__normal_iteratorIPtvEdeEv
 	.section	.text._ZSt19__relocate_object_aIttSaItEEvPT_PT0_RT1_,"axG",@progbits,_ZSt19__relocate_object_aIttSaItEEvPT_PT0_RT1_,comdat
 	.align	2
 	.weak	_ZSt19__relocate_object_aIttSaItEEvPT_PT0_RT1_
 	.type	_ZSt19__relocate_object_aIttSaItEEvPT_PT0_RT1_, %function
 _ZSt19__relocate_object_aIttSaItEEvPT_PT0_RT1_:
-.LFB8290:
+.LFB8885:
 	.cfi_startproc
 	stp	x29, x30, [sp, -48]!
 	.cfi_def_cfa_offset 48
@@ -3133,14 +3298,14 @@ _ZSt19__relocate_object_aIttSaItEEvPT_PT0_RT1_:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8290:
+.LFE8885:
 	.size	_ZSt19__relocate_object_aIttSaItEEvPT_PT0_RT1_, .-_ZSt19__relocate_object_aIttSaItEEvPT_PT0_RT1_
 	.section	.text._ZSt10destroy_atItEvPT_,"axG",@progbits,_ZSt10destroy_atItEvPT_,comdat
 	.align	2
 	.weak	_ZSt10destroy_atItEvPT_
 	.type	_ZSt10destroy_atItEvPT_, %function
 _ZSt10destroy_atItEvPT_:
-.LFB8291:
+.LFB8886:
 	.cfi_startproc
 	sub	sp, sp, #16
 	.cfi_def_cfa_offset 16
@@ -3150,14 +3315,14 @@ _ZSt10destroy_atItEvPT_:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8291:
+.LFE8886:
 	.size	_ZSt10destroy_atItEvPT_, .-_ZSt10destroy_atItEvPT_
 	.section	.text._ZSt8__fill_aIPttEvT_S1_RKT0_,"axG",@progbits,_ZSt8__fill_aIPttEvT_S1_RKT0_,comdat
 	.align	2
 	.weak	_ZSt8__fill_aIPttEvT_S1_RKT0_
 	.type	_ZSt8__fill_aIPttEvT_S1_RKT0_, %function
 _ZSt8__fill_aIPttEvT_S1_RKT0_:
-.LFB8292:
+.LFB8887:
 	.cfi_startproc
 	stp	x29, x30, [sp, -48]!
 	.cfi_def_cfa_offset 48
@@ -3178,14 +3343,14 @@ _ZSt8__fill_aIPttEvT_S1_RKT0_:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8292:
+.LFE8887:
 	.size	_ZSt8__fill_aIPttEvT_S1_RKT0_, .-_ZSt8__fill_aIPttEvT_S1_RKT0_
 	.section	.text._ZSt4moveIRtEONSt16remove_referenceIT_E4typeEOS2_,"axG",@progbits,_ZSt4moveIRtEONSt16remove_referenceIT_E4typeEOS2_,comdat
 	.align	2
 	.weak	_ZSt4moveIRtEONSt16remove_referenceIT_E4typeEOS2_
 	.type	_ZSt4moveIRtEONSt16remove_referenceIT_E4typeEOS2_, %function
 _ZSt4moveIRtEONSt16remove_referenceIT_E4typeEOS2_:
-.LFB8293:
+.LFB8888:
 	.cfi_startproc
 	sub	sp, sp, #16
 	.cfi_def_cfa_offset 16
@@ -3195,14 +3360,14 @@ _ZSt4moveIRtEONSt16remove_referenceIT_E4typeEOS2_:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8293:
+.LFE8888:
 	.size	_ZSt4moveIRtEONSt16remove_referenceIT_E4typeEOS2_, .-_ZSt4moveIRtEONSt16remove_referenceIT_E4typeEOS2_
 	.section	.text._ZNSt16allocator_traitsISaItEE9constructItJtEEEvRS0_PT_DpOT0_,"axG",@progbits,_ZNSt16allocator_traitsISaItEE9constructItJtEEEvRS0_PT_DpOT0_,comdat
 	.align	2
 	.weak	_ZNSt16allocator_traitsISaItEE9constructItJtEEEvRS0_PT_DpOT0_
 	.type	_ZNSt16allocator_traitsISaItEE9constructItJtEEEvRS0_PT_DpOT0_, %function
 _ZNSt16allocator_traitsISaItEE9constructItJtEEEvRS0_PT_DpOT0_:
-.LFB8294:
+.LFB8889:
 	.cfi_startproc
 	stp	x29, x30, [sp, -48]!
 	.cfi_def_cfa_offset 48
@@ -3224,14 +3389,14 @@ _ZNSt16allocator_traitsISaItEE9constructItJtEEEvRS0_PT_DpOT0_:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8294:
+.LFE8889:
 	.size	_ZNSt16allocator_traitsISaItEE9constructItJtEEEvRS0_PT_DpOT0_, .-_ZNSt16allocator_traitsISaItEE9constructItJtEEEvRS0_PT_DpOT0_
 	.section	.text._ZNSt16allocator_traitsISaItEE7destroyItEEvRS0_PT_,"axG",@progbits,_ZNSt16allocator_traitsISaItEE7destroyItEEvRS0_PT_,comdat
 	.align	2
 	.weak	_ZNSt16allocator_traitsISaItEE7destroyItEEvRS0_PT_
 	.type	_ZNSt16allocator_traitsISaItEE7destroyItEEvRS0_PT_, %function
 _ZNSt16allocator_traitsISaItEE7destroyItEEvRS0_PT_:
-.LFB8295:
+.LFB8890:
 	.cfi_startproc
 	stp	x29, x30, [sp, -32]!
 	.cfi_def_cfa_offset 32
@@ -3249,14 +3414,14 @@ _ZNSt16allocator_traitsISaItEE7destroyItEEvRS0_PT_:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8295:
+.LFE8890:
 	.size	_ZNSt16allocator_traitsISaItEE7destroyItEEvRS0_PT_, .-_ZNSt16allocator_traitsISaItEE7destroyItEEvRS0_PT_
 	.section	.text._ZSt9__fill_a1IPttEN9__gnu_cxx11__enable_ifIXsrSt11__is_scalarIT0_E7__valueEvE6__typeET_S8_RKS4_,"axG",@progbits,_ZSt9__fill_a1IPttEN9__gnu_cxx11__enable_ifIXsrSt11__is_scalarIT0_E7__valueEvE6__typeET_S8_RKS4_,comdat
 	.align	2
 	.weak	_ZSt9__fill_a1IPttEN9__gnu_cxx11__enable_ifIXsrSt11__is_scalarIT0_E7__valueEvE6__typeET_S8_RKS4_
 	.type	_ZSt9__fill_a1IPttEN9__gnu_cxx11__enable_ifIXsrSt11__is_scalarIT0_E7__valueEvE6__typeET_S8_RKS4_, %function
 _ZSt9__fill_a1IPttEN9__gnu_cxx11__enable_ifIXsrSt11__is_scalarIT0_E7__valueEvE6__typeET_S8_RKS4_:
-.LFB8296:
+.LFB8891:
 	.cfi_startproc
 	sub	sp, sp, #48
 	.cfi_def_cfa_offset 48
@@ -3266,33 +3431,33 @@ _ZSt9__fill_a1IPttEN9__gnu_cxx11__enable_ifIXsrSt11__is_scalarIT0_E7__valueEvE6_
 	ldr	x0, [sp, 8]
 	ldrh	w0, [x0]
 	strh	w0, [sp, 46]
-	b	.L249
-.L250:
+	b	.L258
+.L259:
 	ldr	x0, [sp, 24]
 	ldrh	w1, [sp, 46]
 	strh	w1, [x0]
 	ldr	x0, [sp, 24]
 	add	x0, x0, 2
 	str	x0, [sp, 24]
-.L249:
+.L258:
 	ldr	x1, [sp, 24]
 	ldr	x0, [sp, 16]
 	cmp	x1, x0
-	bne	.L250
+	bne	.L259
 	nop
 	nop
 	add	sp, sp, 48
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8296:
+.LFE8891:
 	.size	_ZSt9__fill_a1IPttEN9__gnu_cxx11__enable_ifIXsrSt11__is_scalarIT0_E7__valueEvE6__typeET_S8_RKS4_, .-_ZSt9__fill_a1IPttEN9__gnu_cxx11__enable_ifIXsrSt11__is_scalarIT0_E7__valueEvE6__typeET_S8_RKS4_
 	.section	.text._ZSt7forwardItEOT_RNSt16remove_referenceIS0_E4typeE,"axG",@progbits,_ZSt7forwardItEOT_RNSt16remove_referenceIS0_E4typeE,comdat
 	.align	2
 	.weak	_ZSt7forwardItEOT_RNSt16remove_referenceIS0_E4typeE
 	.type	_ZSt7forwardItEOT_RNSt16remove_referenceIS0_E4typeE, %function
 _ZSt7forwardItEOT_RNSt16remove_referenceIS0_E4typeE:
-.LFB8297:
+.LFB8892:
 	.cfi_startproc
 	sub	sp, sp, #16
 	.cfi_def_cfa_offset 16
@@ -3302,14 +3467,14 @@ _ZSt7forwardItEOT_RNSt16remove_referenceIS0_E4typeE:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8297:
+.LFE8892:
 	.size	_ZSt7forwardItEOT_RNSt16remove_referenceIS0_E4typeE, .-_ZSt7forwardItEOT_RNSt16remove_referenceIS0_E4typeE
 	.section	.text._ZSt12construct_atItJtEEDTgsnwcvPvLi0E_T_pispcl7declvalIT0_EEEEPS1_DpOS2_,"axG",@progbits,_ZSt12construct_atItJtEEDTgsnwcvPvLi0E_T_pispcl7declvalIT0_EEEEPS1_DpOS2_,comdat
 	.align	2
 	.weak	_ZSt12construct_atItJtEEDTgsnwcvPvLi0E_T_pispcl7declvalIT0_EEEEPS1_DpOS2_
 	.type	_ZSt12construct_atItJtEEDTgsnwcvPvLi0E_T_pispcl7declvalIT0_EEEEPS1_DpOS2_, %function
 _ZSt12construct_atItJtEEDTgsnwcvPvLi0E_T_pispcl7declvalIT0_EEEEPS1_DpOS2_:
-.LFB8298:
+.LFB8893:
 	.cfi_startproc
 	stp	x29, x30, [sp, -48]!
 	.cfi_def_cfa_offset 48
@@ -3338,7 +3503,7 @@ _ZSt12construct_atItJtEEDTgsnwcvPvLi0E_T_pispcl7declvalIT0_EEEEPS1_DpOS2_:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8298:
+.LFE8893:
 	.size	_ZSt12construct_atItJtEEDTgsnwcvPvLi0E_T_pispcl7declvalIT0_EEEEPS1_DpOS2_, .-_ZSt12construct_atItJtEEDTgsnwcvPvLi0E_T_pispcl7declvalIT0_EEEEPS1_DpOS2_
 	.weak	_ZTV11GrayWorldWB
 	.section	.data.rel.ro._ZTV11GrayWorldWB,"awG",@progbits,_ZTV11GrayWorldWB,comdat
@@ -3356,7 +3521,7 @@ _ZTV11GrayWorldWB:
 	.weak	_ZN11GrayWorldWBD2Ev
 	.type	_ZN11GrayWorldWBD2Ev, %function
 _ZN11GrayWorldWBD2Ev:
-.LFB8300:
+.LFB8895:
 	.cfi_startproc
 	stp	x29, x30, [sp, -32]!
 	.cfi_def_cfa_offset 32
@@ -3378,7 +3543,7 @@ _ZN11GrayWorldWBD2Ev:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8300:
+.LFE8895:
 	.size	_ZN11GrayWorldWBD2Ev, .-_ZN11GrayWorldWBD2Ev
 	.weak	_ZN11GrayWorldWBD1Ev
 	.set	_ZN11GrayWorldWBD1Ev,_ZN11GrayWorldWBD2Ev
@@ -3387,7 +3552,7 @@ _ZN11GrayWorldWBD2Ev:
 	.weak	_ZN11GrayWorldWBD0Ev
 	.type	_ZN11GrayWorldWBD0Ev, %function
 _ZN11GrayWorldWBD0Ev:
-.LFB8302:
+.LFB8897:
 	.cfi_startproc
 	stp	x29, x30, [sp, -32]!
 	.cfi_def_cfa_offset 32
@@ -3406,7 +3571,7 @@ _ZN11GrayWorldWBD0Ev:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE8302:
+.LFE8897:
 	.size	_ZN11GrayWorldWBD0Ev, .-_ZN11GrayWorldWBD0Ev
 	.weak	_ZTV17WhiteBalanceImage
 	.section	.data.rel.ro._ZTV17WhiteBalanceImage,"awG",@progbits,_ZTV17WhiteBalanceImage,comdat
@@ -3477,6 +3642,70 @@ _ZTI5Image:
 	.size	_ZTS5Image, 7
 _ZTS5Image:
 	.string	"5Image"
+	.text
+	.align	2
+	.type	_Z41__static_initialization_and_destruction_0ii, %function
+_Z41__static_initialization_and_destruction_0ii:
+.LFB8902:
+	.cfi_startproc
+	stp	x29, x30, [sp, -32]!
+	.cfi_def_cfa_offset 32
+	.cfi_offset 29, -32
+	.cfi_offset 30, -24
+	mov	x29, sp
+	str	w0, [sp, 28]
+	str	w1, [sp, 24]
+	ldr	w0, [sp, 28]
+	cmp	w0, 1
+	bne	.L268
+	ldr	w1, [sp, 24]
+	mov	w0, 65535
+	cmp	w1, w0
+	bne	.L268
+	adrp	x0, _ZStL8__ioinit
+	add	x0, x0, :lo12:_ZStL8__ioinit
+	bl	_ZNSt8ios_base4InitC1Ev
+	adrp	x0, __dso_handle
+	add	x2, x0, :lo12:__dso_handle
+	adrp	x0, _ZStL8__ioinit
+	add	x1, x0, :lo12:_ZStL8__ioinit
+	adrp	x0, :got:_ZNSt8ios_base4InitD1Ev
+	ldr	x0, [x0, :got_lo12:_ZNSt8ios_base4InitD1Ev]
+	bl	__cxa_atexit
+.L268:
+	nop
+	ldp	x29, x30, [sp], 32
+	.cfi_restore 30
+	.cfi_restore 29
+	.cfi_def_cfa_offset 0
+	ret
+	.cfi_endproc
+.LFE8902:
+	.size	_Z41__static_initialization_and_destruction_0ii, .-_Z41__static_initialization_and_destruction_0ii
+	.align	2
+	.type	_GLOBAL__sub_I_GrayWorldWB.cpp, %function
+_GLOBAL__sub_I_GrayWorldWB.cpp:
+.LFB8903:
+	.cfi_startproc
+	stp	x29, x30, [sp, -16]!
+	.cfi_def_cfa_offset 16
+	.cfi_offset 29, -16
+	.cfi_offset 30, -8
+	mov	x29, sp
+	mov	w1, 65535
+	mov	w0, 1
+	bl	_Z41__static_initialization_and_destruction_0ii
+	ldp	x29, x30, [sp], 16
+	.cfi_restore 30
+	.cfi_restore 29
+	.cfi_def_cfa_offset 0
+	ret
+	.cfi_endproc
+.LFE8903:
+	.size	_GLOBAL__sub_I_GrayWorldWB.cpp, .-_GLOBAL__sub_I_GrayWorldWB.cpp
+	.section	.init_array,"aw"
+	.align	3
+	.xword	_GLOBAL__sub_I_GrayWorldWB.cpp
 	.section	.rodata
 	.align	3
 .LC1:
@@ -3491,5 +3720,6 @@ _ZTS5Image:
 	.size	DW.ref.__gxx_personality_v0, 8
 DW.ref.__gxx_personality_v0:
 	.xword	__gxx_personality_v0
+	.hidden	__dso_handle
 	.ident	"GCC: (Ubuntu 12.4.0-2ubuntu1~24.04) 12.4.0"
 	.section	.note.GNU-stack,"",@progbits

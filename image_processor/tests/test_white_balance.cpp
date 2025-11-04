@@ -257,12 +257,10 @@ TEST_CASE("White Balance - performance on 5MP image")
     }
     std::cout << "Average time: " << total / 10 << " ms\n";
 
-    // בדיקה בסיסית של גודל
     CHECK(output.width == width);
     CHECK(output.height == height);
     CHECK(output.channels == 3);
 
-    // בדיקת ממוצע — האם האיזון שיפר את הפערים
     double avgR = 0, avgG = 0, avgB = 0;
     for (size_t i = 0; i < output.data.size(); i += 3)
     {
@@ -287,7 +285,6 @@ std::vector<uint16_t> createSyntheticScene(int width, int height)
     {
         for (int x = 0; x < width; ++x)
         {
-            // אזור שמאלי אדמדם, ימני כחול, מרכז ירקרק
             float fx = float(x) / width;
             float fy = float(y) / height;
 
@@ -319,7 +316,6 @@ TEST_CASE("White Balance - 12MP Realistic Scene Performance and Accuracy")
 
     GrayWorldWB proc;
 
-    // נמדוד כמה פעמים כדי לקבל ממוצע אמין
     const int iterations = 10;
     long long total_time = 0;
 
@@ -337,12 +333,10 @@ TEST_CASE("White Balance - 12MP Realistic Scene Performance and Accuracy")
     std::cout << "Average White Balance processing time: "
               << total_time / iterations << " ms\n";
 
-    // בדיקה בסיסית של גדלים
     CHECK(output.width == input.width);
     CHECK(output.height == input.height);
     CHECK(output.channels == 3);
 
-    // חישוב ממוצע לכל ערוץ אחרי איזון לבן
     double avgR = 0, avgG = 0, avgB = 0;
     for (size_t i = 0; i < output.data.size(); i += 3)
     {
@@ -360,7 +354,6 @@ TEST_CASE("White Balance - 12MP Realistic Scene Performance and Accuracy")
               << " G=" << avgG
               << " B=" << avgB << "\n";
 
-    // מאוזן = ההפרשים קטנים יחסית
     CHECK(std::abs(avgR - avgG) < 200);
     CHECK(std::abs(avgG - avgB) < 200);
 }

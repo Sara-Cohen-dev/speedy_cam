@@ -41233,7 +41233,7 @@ _ZL20DOCTEST_ANON_FUNC_16v:
 	add	x5, x0, :lo12:.LC55
 	adrp	x0, .LC485
 	add	x4, x0, :lo12:.LC485
-	mov	w3, 261
+	mov	w3, 260
 	adrp	x0, .LC478
 	add	x2, x0, :lo12:.LC478
 	mov	w1, 10
@@ -41294,7 +41294,7 @@ _ZL20DOCTEST_ANON_FUNC_16v:
 	add	x5, x0, :lo12:.LC55
 	adrp	x0, .LC486
 	add	x4, x0, :lo12:.LC486
-	mov	w3, 262
+	mov	w3, 261
 	adrp	x0, .LC478
 	add	x2, x0, :lo12:.LC478
 	mov	w1, 10
@@ -41355,7 +41355,7 @@ _ZL20DOCTEST_ANON_FUNC_16v:
 	add	x5, x0, :lo12:.LC55
 	adrp	x0, .LC480
 	add	x4, x0, :lo12:.LC480
-	mov	w3, 263
+	mov	w3, 262
 	adrp	x0, .LC478
 	add	x2, x0, :lo12:.LC478
 	mov	w1, 10
@@ -41512,7 +41512,7 @@ _ZL20DOCTEST_ANON_FUNC_16v:
 	add	x5, x0, :lo12:.LC55
 	adrp	x0, .LC490
 	add	x4, x0, :lo12:.LC490
-	mov	w3, 279
+	mov	w3, 277
 	adrp	x0, .LC478
 	add	x2, x0, :lo12:.LC478
 	mov	w1, 10
@@ -41579,7 +41579,7 @@ _ZL20DOCTEST_ANON_FUNC_16v:
 	add	x5, x0, :lo12:.LC55
 	adrp	x0, .LC491
 	add	x4, x0, :lo12:.LC491
-	mov	w3, 280
+	mov	w3, 278
 	adrp	x0, .LC478
 	add	x2, x0, :lo12:.LC478
 	mov	w1, 10
@@ -42373,7 +42373,7 @@ _ZL20DOCTEST_ANON_FUNC_18v:
 	add	x5, x0, :lo12:.LC55
 	adrp	x0, .LC477
 	add	x4, x0, :lo12:.LC477
-	mov	w3, 341
+	mov	w3, 336
 	adrp	x0, .LC478
 	add	x2, x0, :lo12:.LC478
 	mov	w1, 10
@@ -42435,7 +42435,7 @@ _ZL20DOCTEST_ANON_FUNC_18v:
 	add	x5, x0, :lo12:.LC55
 	adrp	x0, .LC479
 	add	x4, x0, :lo12:.LC479
-	mov	w3, 342
+	mov	w3, 337
 	adrp	x0, .LC478
 	add	x2, x0, :lo12:.LC478
 	mov	w1, 10
@@ -42497,7 +42497,7 @@ _ZL20DOCTEST_ANON_FUNC_18v:
 	add	x5, x0, :lo12:.LC55
 	adrp	x0, .LC480
 	add	x4, x0, :lo12:.LC480
-	mov	w3, 343
+	mov	w3, 338
 	adrp	x0, .LC478
 	add	x2, x0, :lo12:.LC478
 	mov	w1, 10
@@ -42654,7 +42654,7 @@ _ZL20DOCTEST_ANON_FUNC_18v:
 	add	x5, x0, :lo12:.LC55
 	adrp	x0, .LC495
 	add	x4, x0, :lo12:.LC495
-	mov	w3, 364
+	mov	w3, 357
 	adrp	x0, .LC478
 	add	x2, x0, :lo12:.LC478
 	mov	w1, 10
@@ -42721,7 +42721,7 @@ _ZL20DOCTEST_ANON_FUNC_18v:
 	add	x5, x0, :lo12:.LC55
 	adrp	x0, .LC496
 	add	x4, x0, :lo12:.LC496
-	mov	w3, 365
+	mov	w3, 358
 	adrp	x0, .LC478
 	add	x2, x0, :lo12:.LC478
 	mov	w1, 10
@@ -97598,7 +97598,7 @@ _Z41__static_initialization_and_destruction_0ii:
 	mov	w6, -1
 	mov	x5, x0
 	mov	x4, x19
-	mov	w3, 306
+	mov	w3, 303
 	adrp	x0, .LC478
 	add	x2, x0, :lo12:.LC478
 	adrp	x0, _ZL20DOCTEST_ANON_FUNC_18v
