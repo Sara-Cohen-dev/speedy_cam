@@ -26,73 +26,226 @@ void RGBDebayerImage::process(const Buffer& src, Buffer& dst)const {
     }
 }
 
+// הנחה: BGGR
+//  B G B G ...
+//  G R G R ...
+//  B G B G ...
+//  G R G R ...
+
 void RGBDebayerImage::processFast(const Buffer& src, Buffer& dst) const {
-    const int width  = src.width;
-    const int height = src.height;
+    const int W = src.width;
+    const int H = src.height;
 
-    // ודא שהפלט מתאים בגודל
-    dst.width    = width;
-    dst.height   = height;
+    dst.width = W;
+    dst.height = H;
     dst.channels = 3;
-    dst.data.resize(width * height * 3);
+    dst.data.resize(W * H * 3);
 
-    const auto& bayerData = src.data;
-    auto& rgbData = dst.data;
+    const uint16_t* __restrict in  = src.data.data();
+    uint16_t* __restrict out = dst.data.data();
 
-    for (int y = 0; y < height; ++y) {
-        for (int x = 0; x < width; ++x) {
-            const int bayerIdx = y * width + x;
-            const int rgbIdx   = bayerIdx * 3;
+    // ----- שוליים (שורה ראשונה/אחרונה, עמודה ראשונה/אחרונה) – סקלרי, קצר ומהיר -----
+    auto scalar_pixel = [&](int x, int y){
+        auto get = [&](int px, int py)->uint16_t{
+            px = std::min(std::max(px,0), W-1);
+            py = std::min(std::max(py,0), H-1);
+            return in[py*W + px];
+        };
+        const int idx = y*W + x;
+        const int o   = idx*3;
+        const bool ry = (y & 1)==0;
+        const bool cx = (x & 1)==0;
+        uint16_t r,g,b;
 
-            bool isRowEven = (y % 2 == 0);
-            bool isColEven = (x % 2 == 0);
+        if (ry && cx) { // BLUE
+            uint32_t rsum = (uint32_t)get(x-1,y-1) + get(x+1,y-1) + get(x-1,y+1) + get(x+1,y+1);
+            uint32_t gsum = (uint32_t)get(x-1,y)   + get(x+1,y)   + get(x,y-1)   + get(x,y+1);
+            r = (uint16_t)(rsum >> 2);
+            g = (uint16_t)(gsum >> 2);
+            b = get(x,y);
+        } else if (ry && !cx) { // GREEN (top row)
+            uint32_t rsum = (uint32_t)get(x-1,y-1) + get(x+1,y-1) + get(x-1,y+1) + get(x+1,y+1);
+            r = (uint16_t)(rsum >> 2);
+            g = get(x,y);
+            uint32_t bsum = (uint32_t)get(x,y-1) + get(x,y+1);
+            b = (uint16_t)(bsum >> 1);
+        } else if (!ry && cx) { // GREEN (bottom row)
+            uint32_t rsum = (uint32_t)get(x,y-1) + get(x,y+1);
+            r = (uint16_t)(rsum >> 1);
+            g = get(x,y);
+            uint32_t bsum = (uint32_t)get(x-1,y-1) + get(x+1,y-1) + get(x-1,y+1) + get(x+1,y+1);
+            b = (uint16_t)(bsum >> 2);
+        } else { // RED
+            r = get(x,y);
+            uint32_t gsum = (uint32_t)get(x-1,y) + get(x+1,y) + get(x,y-1) + get(x,y+1);
+            g = (uint16_t)(gsum >> 2);
+            uint32_t bsum = (uint32_t)get(x-1,y-1) + get(x+1,y-1) + get(x-1,y+1) + get(x+1,y+1);
+            b = (uint16_t)(bsum >> 2);
+        }
+        out[o+0] = r; out[o+1] = g; out[o+2] = b;
+    };
 
-            uint16_t r, g, b;
+    // שורה ראשונה/אחרונה
+    for (int x=0; x<W; ++x) { scalar_pixel(x, 0); scalar_pixel(x, H-1); }
+    // עמודה ראשונה/אחרונה
+    for (int y=1; y<H-1; ++y) { scalar_pixel(0, y); scalar_pixel(W-1, y); }
 
-            auto getBayerPixel = [&](int px, int py) -> uint16_t {
-                px = std::clamp(px, 0, width - 1);
-                py = std::clamp(py, 0, height - 1);
-                return bayerData[py * width + px];
-            };
+    // ----- Interior: 1..H-2 , 1..W-2 -----
+    // נאפשר ל-OpenMP לחלק שורות
+    #pragma omp parallel for schedule(static)
+    for (int y = 1; y < H-1; ++y) {
+        const uint16_t* row_m1 = in + (y-1)*W;
+        const uint16_t* row_0  = in + (y  )*W;
+        const uint16_t* row_p1 = in + (y+1)*W;
 
-            // עבור תבנית BGGR:
-            if (isRowEven && isColEven) {
-                // BLUE pixel
-                r = (getBayerPixel(x-1, y-1) + getBayerPixel(x+1, y-1) +
-                     getBayerPixel(x-1, y+1) + getBayerPixel(x+1, y+1)) / 4;
-                g = (getBayerPixel(x-1, y) + getBayerPixel(x+1, y) +
-                     getBayerPixel(x, y-1) + getBayerPixel(x, y+1)) / 4;
-                b = bayerData[bayerIdx];
-            } 
-            else if (isRowEven && !isColEven) {
-                // GREEN pixel (top row)
-                r = (getBayerPixel(x-1, y-1) + getBayerPixel(x+1, y-1) +
-                     getBayerPixel(x-1, y+1) + getBayerPixel(x+1, y+1)) / 4;
-                g = bayerData[bayerIdx];
-                b = (getBayerPixel(x, y-1) + getBayerPixel(x, y+1)) / 2;
-            } 
-            else if (!isRowEven && isColEven) {
-                // GREEN pixel (bottom row)
-                r = (getBayerPixel(x, y-1) + getBayerPixel(x, y+1)) / 2;
-                g = bayerData[bayerIdx];
-                b = (getBayerPixel(x-1, y-1) + getBayerPixel(x+1, y-1) +
-                     getBayerPixel(x-1, y+1) + getBayerPixel(x+1, y+1)) / 4;
-            } 
-            else {
-                // RED pixel
-                r = bayerData[bayerIdx];
-                g = (getBayerPixel(x-1, y) + getBayerPixel(x+1, y) +
-                     getBayerPixel(x, y-1) + getBayerPixel(x, y+1)) / 4;
-                b = (getBayerPixel(x-1, y-1) + getBayerPixel(x+1, y-1) +
-                     getBayerPixel(x-1, y+1) + getBayerPixel(x+1, y+1)) / 4;
+        uint16_t* out_row = out + (y*W*3);
+
+        const bool rowEven = ((y & 1)==0);
+
+        // נריץ שני מסלולים: עמודות זוגיות ואז אי-זוגיות (צעד 2)
+        // כדי להתחבר לפריטיות הצבעים בלי בדיקות תנאי בלב הלולאה.
+        // מסלול 1: עמודות זוגיות
+        {
+            int x = 1;
+            // מיושם חלקית עם NEON לרצפים – ואז זנב סקלרי
+#if defined(__ARM_NEON) || defined(__ARM_NEON__)
+            // נעבד בבלוקים של 8 פיקסלים (16-byte) כאשר אפשר
+            for (; x+7 < W-1; x += 8) {
+                // נטען שכנים אופקיים ואנכיים
+                // שימו לב: כאן אנו מדגימים בעיקר את GREEN סביב BLUE/RED
+                // עבור BGGR, בעמודות זוגיות:
+                //   אם rowEven: (x even) -> BLUE
+                //   אם !rowEven: (x even) -> GREEN(bottom-row)
+                uint16x8_t center = vld1q_u16(row_0 + x);
+
+                uint16x8_t l = vld1q_u16(row_0 + (x-1));
+                uint16x8_t r = vld1q_u16(row_0 + (x+1));
+                uint16x8_t u = vld1q_u16(row_m1 + x);
+                uint16x8_t d = vld1q_u16(row_p1 + x);
+
+                // g = avg(l, r, u, d) ~ vrhadd(vrhadd(l,r), vrhadd(u,d))
+                uint16x8_t lr = vrhaddq_u16(l, r); // (l+r)/2
+                uint16x8_t ud = vrhaddq_u16(u, d); // (u+d)/2
+                uint16x8_t g4 = vrhaddq_u16(lr, ud); // ((l+r)/2 + (u+d)/2)/2 = (l+r+u+d)/4
+
+                if (rowEven) {
+                    // עמודה זוגית ושורה זוגית -> BLUE
+                    // b = center
+                    // r = avg(diagonals) – נעשה סקלרי עבור הדיאגונליים (פחות טריוויאלי עם NEON)
+                    // נכתוב g ו-b בוקטור, r סקלרי בהמשך
+                    // נשמור g ו-b:
+                    // כתיבה: out[(y*W + (x+i))*3 + k]
+                    for (int i=0; i<8; ++i) {
+                        const int xi = x+i;
+                        const int o  = (y*W + xi)*3;
+                        // BLUE פיקסל
+                        uint32_t rsum = (uint32_t)row_m1[xi-1] + row_m1[xi+1] + row_p1[xi-1] + row_p1[xi+1];
+                        out[o+0] = (uint16_t)(rsum >> 2);             // r
+                        uint16_t tmp[8];                              // g
+                        vst1q_u16(tmp, g4);   
+                        out[o+1] = tmp[i];    
+                        out[o+2] = row_0[xi];                         // b
+                    }
+                } else {
+                    // עמודה זוגית ושורה אי-זוגית -> GREEN(bottom row)
+                    // g = center, r = avg(up,down), b = avg(diagonals)
+                    for (int i=0; i<8; ++i) {
+                        const int xi = x+i;
+                        const int o  = (y*W + xi)*3;
+                        uint32_t rsum = (uint32_t)row_m1[xi] + row_p1[xi];
+                        uint32_t bsum = (uint32_t)row_m1[xi-1] + row_m1[xi+1] + row_p1[xi-1] + row_p1[xi+1];
+                        out[o+0] = (uint16_t)(rsum >> 1); // r
+                        out[o+1] = row_0[xi];             // g
+                        out[o+2] = (uint16_t)(bsum >> 2); // b
+                    }
+                }
             }
+#endif
+            // זנב סקלרי לעמודות זוגיות/שארית
+            for (; x < W-1; x += 2) {
+                const int idx = y*W + x;
+                const int o   = idx*3;
+                if (rowEven) { // BLUE
+                    uint32_t rsum = (uint32_t)row_m1[x-1] + row_m1[x+1] + row_p1[x-1] + row_p1[x+1];
+                    uint32_t gsum = (uint32_t)row_0[x-1]  + row_0[x+1]  + row_m1[x]   + row_p1[x];
+                    out[o+0] = (uint16_t)(rsum >> 2);
+                    out[o+1] = (uint16_t)(gsum >> 2);
+                    out[o+2] = row_0[x];
+                } else { // GREEN (bottom row)
+                    uint32_t rsum = (uint32_t)row_m1[x] + row_p1[x];
+                    uint32_t bsum = (uint32_t)row_m1[x-1] + row_m1[x+1] + row_p1[x-1] + row_p1[x+1];
+                    out[o+0] = (uint16_t)(rsum >> 1);
+                    out[o+1] = row_0[x];
+                    out[o+2] = (uint16_t)(bsum >> 2);
+                }
+            }
+        }
 
-            rgbData[rgbIdx + 0] = r;
-            rgbData[rgbIdx + 1] = g;
-            rgbData[rgbIdx + 2] = b;
+        // מסלול 2: עמודות אי-זוגיות
+        {
+            int x = 2; // מתחילים מ-2 כדי לשמור על odd parity (2 -> even… לכן נתחיל מ-3 אם רוצים odd; אבל אנחנו ב-interior, אז 2 טוב ונזיז בהמשך)
+            // נתאים להתחיל ב- (start = 2 - ((2&1)==1) ? 1 : 0)
+            x = 1 + ((1 ^ (1)) ? 0 : 1); // פשוט נכריח odd:
+            x = 1; // odd
+#if defined(__ARM_NEON) || defined(__ARM_NEON__)
+            for (; x+7 < W-1; x += 8) {
+                uint16x8_t center = vld1q_u16(row_0 + x);
+                uint16x8_t l = vld1q_u16(row_0 + (x-1));
+                uint16x8_t r = vld1q_u16(row_0 + (x+1));
+                uint16x8_t u = vld1q_u16(row_m1 + x);
+                uint16x8_t d = vld1q_u16(row_p1 + x);
+
+                uint16x8_t lr = vrhaddq_u16(l, r);
+                uint16x8_t ud = vrhaddq_u16(u, d);
+                uint16x8_t g4 = vrhaddq_u16(lr, ud);
+
+                if (rowEven) {
+                    // עמודה odd ושורה even -> GREEN (top row)
+                    for (int i=0; i<8; ++i) {
+                        const int xi = x+i;
+                        const int o  = (y*W + xi)*3;
+                        uint32_t rsum = (uint32_t)row_m1[xi-1] + row_m1[xi+1] + row_p1[xi-1] + row_p1[xi+1];
+                        uint32_t bsum = (uint32_t)row_0[xi-1]  + row_0[xi+1]; // אנכי/אופקי בהתאם
+                        out[o+0] = (uint16_t)(rsum >> 2); // r
+                        out[o+1] = row_0[xi];            // g
+                        out[o+2] = (uint16_t)(bsum >> 1);// b
+                    }
+                } else {
+                    // עמודה odd ושורה odd -> RED
+                    for (int i=0; i<8; ++i) {
+                        const int xi = x+i;
+                        const int o  = (y*W + xi)*3;
+                        uint32_t gsum = (uint32_t)row_0[xi-1] + row_0[xi+1] + row_m1[xi] + row_p1[xi];
+                        uint32_t bsum = (uint32_t)row_m1[xi-1] + row_m1[xi+1] + row_p1[xi-1] + row_p1[xi+1];
+                        out[o+0] = row_0[xi];              // r
+                        out[o+1] = (uint16_t)(gsum >> 2);  // g
+                        out[o+2] = (uint16_t)(bsum >> 2);  // b
+                    }
+                }
+            }
+#endif
+            // זנב סקלרי לעמודות odd
+            for (; x < W-1; x += 2) {
+                const int idx = y*W + x;
+                const int o   = idx*3;
+                if (rowEven) { // GREEN (top row)
+                    uint32_t rsum = (uint32_t)row_m1[x-1] + row_m1[x+1] + row_p1[x-1] + row_p1[x+1];
+                    uint32_t bsum = (uint32_t)row_0[x-1]  + row_0[x+1];
+                    out[o+0] = (uint16_t)(rsum >> 2);
+                    out[o+1] = row_0[x];
+                    out[o+2] = (uint16_t)(bsum >> 1);
+                } else { // RED
+                    uint32_t gsum = (uint32_t)row_0[x-1] + row_0[x+1] + row_m1[x] + row_p1[x];
+                    uint32_t bsum = (uint32_t)row_m1[x-1] + row_m1[x+1] + row_p1[x-1] + row_p1[x+1];
+                    out[o+0] = row_0[x];
+                    out[o+1] = (uint16_t)(gsum >> 2);
+                    out[o+2] = (uint16_t)(bsum >> 2);
+                }
+            }
         }
     }
 }
+
 
 
 
