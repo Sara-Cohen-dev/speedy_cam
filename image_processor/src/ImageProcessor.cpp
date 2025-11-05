@@ -16,11 +16,11 @@ Buffer ImageProcessor::process(const InputBuffer& input) {
     }
 
     // Convert RAW 10-bit -> 16-bit
-    auto pixels16 = unpack10to16(input.data.data(), input.data.size(), input.width, input.height, true);
+   // auto pixels16 = unpack10to16(input.data.data(), input.data.size(), input.width, input.height, true);
 
     //  Create Mat
     cv::Mat mat(input.height, input.width, CV_16UC1);
-    std::memcpy(mat.data, pixels16.data(), input.width * input.height * sizeof(uint16_t));
+    std::memcpy(mat.data, input.data.data(), input.width * input.height * sizeof(uint16_t));
     mat_ = mat;
 
     //  Apply ROI
@@ -126,7 +126,6 @@ Buffer ImageProcessor::processRAW() {
 Buffer ImageProcessor::processDeBayer(DeBayerAlgorithm algo) {
     CV_Assert(mat_.channels() == 1);
     cv::Mat rgb(mat_.size(), CV_16UC3);
-
     if (algo == DeBayerAlgorithm::Fast)
         cv::demosaicing(mat_, rgb, cv::COLOR_BayerBG2BGR);
     else
