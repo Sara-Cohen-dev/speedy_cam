@@ -55,7 +55,7 @@ struct ImageParams {
 };
 
 // Types
-using InputType  = uint8_t;
+using InputType  = uint16_t;
 using OutputType = uint16_t;
 
 // Buffers

@@ -7,6 +7,8 @@ CXX         := $(CROSS_COMPILE)-g++-12
 CC          := $(CROSS_COMPILE)-gcc-12
 STRIP       := $(CROSS_COMPILE)-strip
 
+CFLAGS += -g -O0
+CXXFLAGS += -g -O0
 # CXXFLAGS    = -std=c++17 -O2 -g -pthread -fPIC -DUNIT_TEST --sysroot=$(SYSROOT)
  CXXFLAGS    = -std=c++17 -O2 -g -pthread -fPIC --sysroot=$(SYSROOT)
 
