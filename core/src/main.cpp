@@ -1,6 +1,6 @@
 #include "core.hpp"
 #include <iostream>
-#include <unistd.h> // בשביל sleep
+#include <unistd.h> 
 
 int main() {
     if (core_init() < 0) {
