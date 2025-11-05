@@ -5,23 +5,29 @@ on:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
+  workflow_dispatch: 
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-
       # Checkout repository
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # Setup SYSROOT (נניח שאת מעלת אותו כ-artifact או מ-GitHub release)
-      - name: Download SYSROOT
+      # Download SYSROOT artifact
+      - name: Download SYSROOT artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: sysroot
+          path: $HOME/SYSROOT
+
+      # Extract SYSROOT
+      - name: Extract SYSROOT
         run: |
           mkdir -p $HOME/SYSROOT
-          # לדוגמה: curl -L -o sysroot.tar.gz <url_to_sysroot>
-          # tar -xzf sysroot.tar.gz -C $HOME/SYSROOT
+          tar -xzf $HOME/SYSROOT/sysroot.tar.gz -C $HOME/SYSROOT
 
       # Install cross-compilation tools
       - name: Install cross-compilers
