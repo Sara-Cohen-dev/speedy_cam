@@ -11,21 +11,41 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    # Checkout the repository
-    - name: Checkout repository
-      uses: actions/checkout@v4
 
-    # Install dependencies for cross-compilation (example for Ubuntu)
-    - name: Install cross-compilers
-      run: |
-        sudo apt-get update
-        sudo apt-get install -y gcc-12-aarch64-linux-gnu g++-12-aarch64-linux-gnu cmake make
+      # Checkout repository
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
+      # Setup SYSROOT (נניח שאת מעלת אותו כ-artifact או מ-GitHub release)
+      - name: Download SYSROOT
+        run: |
+          mkdir -p $HOME/SYSROOT
+          # לדוגמה: curl -L -o sysroot.tar.gz <url_to_sysroot>
+          # tar -xzf sysroot.tar.gz -C $HOME/SYSROOT
 
-    # Configure CMake for the whole project
-    - name: Configure CMake
-      run: cmake -B build -S . -DCMAKE_TOOLCHAIN_FILE=toolchain.cmake
+      # Install cross-compilation tools
+      - name: Install cross-compilers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-12-aarch64-linux-gnu g++-12-aarch64-linux-gnu cmake make
 
-    # Build all targets (monitor, image_processor, ov5647_config)
-    - name: Build Project
-      run: cmake --build build -j$(nproc)
+      # Configure CMake with SYSROOT
+      - name: Configure CMake
+        run: |
+          cmake -B build -S . \
+            -DCMAKE_TOOLCHAIN_FILE=toolchain.cmake \
+            -DCMAKE_SYSROOT=$HOME/SYSROOT \
+            -DOpenCV_DIR=$HOME/SYSROOT/usr/lib/aarch64-linux-gnu/cmake/opencv4
+
+      # Build the project
+      - name: Build Project
+        run: cmake --build build -j$(nproc)
+
+      # Upload build artifacts
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: arm64-binaries
+          path: |
+            bin/*
+            lib/*
