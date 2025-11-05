@@ -1,82 +1,16 @@
 #include <iostream>
 #include <vector>
-#include <cstdint>
-#include <algorithm>
 #include <random>
-
-
-/**
- * Bilinear demosaicing for 16-bit RGGB Bayer pattern image.
- * 
- * @param bayerData The input 16-bit raw Bayer data (single channel).
- * @param rgbData The output 16-bit RGB data (three channels).
- * @param width The image width.
- * @param height The image height.
- */
-void bayerRGGBToRGB16Bit(const std::vector<uint16_t>& bayerData, std::vector<uint16_t>& rgbData, int width, int height) {
-    // Resize output buffer: width * height * 3 channels
-    rgbData.resize(width * height * 3);
-
-    for (int y = 0; y < height; ++y) {
-        for (int x = 0; x < width; ++x) {
-            int bayerIdx = y * width + x;
-            int rgbIdx = (y * width + x) * 3;
-
-            // Determine the pixel's position in the 2x2 RGGB grid
-            bool isRowEven = (y % 2 == 0);
-            bool isColEven = (x % 2 == 0);
-
-            uint16_t r, g, b;
-
-            // Clamp coordinates for safe neighbor access near edges
-            auto getBayerPixel = [&](int px, int py) -> uint16_t {
-                px = std::clamp(px, 0, width - 1);
-                py = std::clamp(py, 0, height - 1);
-                return bayerData[py * width + px];
-            };
-
-            if (isRowEven && isColEven) {
-                // RED pixel location (R G)
-                //                     (G B)
-                r = bayerData[bayerIdx];
-                g = (getBayerPixel(x-1, y) + getBayerPixel(x+1, y) + getBayerPixel(x, y-1) + getBayerPixel(x, y+1)) / 4;
-                b = (getBayerPixel(x-1, y-1) + getBayerPixel(x+1, y-1) + getBayerPixel(x-1, y+1) + getBayerPixel(x+1, y+1)) / 4;
-            } else if (isRowEven && !isColEven) {
-                // GREEN pixel location (R G)
-                //                          (G B)
-                r = (getBayerPixel(x-1, y) + getBayerPixel(x+1, y)) / 2;
-                g = bayerData[bayerIdx];
-                b = (getBayerPixel(x, y-1) + getBayerPixel(x, y+1)) / 2;
-            } else if (!isRowEven && isColEven) {
-                // GREEN pixel location (R G)
-                //                     (G B)
-                r = (getBayerPixel(x, y-1) + getBayerPixel(x, y+1)) / 2;
-                g = bayerData[bayerIdx];
-                b = (getBayerPixel(x-1, y) + getBayerPixel(x+1, y)) / 2;
-            } else {
-                // BLUE pixel location (R G)
-                //                          (G B)
-                r = (getBayerPixel(x-1, y-1) + getBayerPixel(x+1, y-1) + getBayerPixel(x-1, y+1) + getBayerPixel(x+1, y+1)) / 4;
-                g = (getBayerPixel(x-1, y) + getBayerPixel(x+1, y) + getBayerPixel(x, y-1) + getBayerPixel(x, y+1)) / 4;
-                b = bayerData[bayerIdx];
-            }
-            
-            // Assign RGB values to output buffer
-            rgbData[rgbIdx + 0] = r; // R
-            rgbData[rgbIdx + 1] = g; // G
-            rgbData[rgbIdx + 2] = b; // B
-        }
-    }
-}
-
 #include "images/RGBDebayerImage.hpp"
 #include <cmath>
 #include <thread>
 #include <cstddef>
 #include <vector>
-#include <cstdint>
 #include <limits>
 #include <cstring>
+#include <algorithm>
+#include <cstdint>
+#include "ImageTypes.hpp"
 #ifdef _OPENMP
   #include <omp.h>
 #endif
@@ -93,20 +27,73 @@ void RGBDebayerImage::process(const Buffer& src, Buffer& dst)const {
 }
 
 void RGBDebayerImage::processFast(const Buffer& src, Buffer& dst) const {
+    const int width  = src.width;
+    const int height = src.height;
 
-    const int W = src.width;
-    const int H = src.height;
-    
-    std::vector<uint16_t> bayerData(W * H);
-    std::mt19937 rng(42);
-    std::uniform_int_distribution<uint16_t> dist(0, 65535);
-    for (auto& px : bayerData) {
-        px = dist(rng);
+    // ודא שהפלט מתאים בגודל
+    dst.width    = width;
+    dst.height   = height;
+    dst.channels = 3;
+    dst.data.resize(width * height * 3);
+
+    const auto& bayerData = src.data;
+    auto& rgbData = dst.data;
+
+    for (int y = 0; y < height; ++y) {
+        for (int x = 0; x < width; ++x) {
+            const int bayerIdx = y * width + x;
+            const int rgbIdx   = bayerIdx * 3;
+
+            bool isRowEven = (y % 2 == 0);
+            bool isColEven = (x % 2 == 0);
+
+            uint16_t r, g, b;
+
+            auto getBayerPixel = [&](int px, int py) -> uint16_t {
+                px = std::clamp(px, 0, width - 1);
+                py = std::clamp(py, 0, height - 1);
+                return bayerData[py * width + px];
+            };
+
+            // עבור תבנית BGGR:
+            if (isRowEven && isColEven) {
+                // BLUE pixel
+                r = (getBayerPixel(x-1, y-1) + getBayerPixel(x+1, y-1) +
+                     getBayerPixel(x-1, y+1) + getBayerPixel(x+1, y+1)) / 4;
+                g = (getBayerPixel(x-1, y) + getBayerPixel(x+1, y) +
+                     getBayerPixel(x, y-1) + getBayerPixel(x, y+1)) / 4;
+                b = bayerData[bayerIdx];
+            } 
+            else if (isRowEven && !isColEven) {
+                // GREEN pixel (top row)
+                r = (getBayerPixel(x-1, y-1) + getBayerPixel(x+1, y-1) +
+                     getBayerPixel(x-1, y+1) + getBayerPixel(x+1, y+1)) / 4;
+                g = bayerData[bayerIdx];
+                b = (getBayerPixel(x, y-1) + getBayerPixel(x, y+1)) / 2;
+            } 
+            else if (!isRowEven && isColEven) {
+                // GREEN pixel (bottom row)
+                r = (getBayerPixel(x, y-1) + getBayerPixel(x, y+1)) / 2;
+                g = bayerData[bayerIdx];
+                b = (getBayerPixel(x-1, y-1) + getBayerPixel(x+1, y-1) +
+                     getBayerPixel(x-1, y+1) + getBayerPixel(x+1, y+1)) / 4;
+            } 
+            else {
+                // RED pixel
+                r = bayerData[bayerIdx];
+                g = (getBayerPixel(x-1, y) + getBayerPixel(x+1, y) +
+                     getBayerPixel(x, y-1) + getBayerPixel(x, y+1)) / 4;
+                b = (getBayerPixel(x-1, y-1) + getBayerPixel(x+1, y-1) +
+                     getBayerPixel(x-1, y+1) + getBayerPixel(x+1, y+1)) / 4;
+            }
+
+            rgbData[rgbIdx + 0] = r;
+            rgbData[rgbIdx + 1] = g;
+            rgbData[rgbIdx + 2] = b;
+        }
     }
-
-    std::vector<uint16_t> rgbData;
-    bayerRGGBToRGB16Bit(bayerData, rgbData, W, H);
 }
+
 
 
 
