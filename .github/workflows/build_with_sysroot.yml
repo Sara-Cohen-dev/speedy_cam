@@ -8,47 +8,22 @@ on:
   workflow_dispatch: 
 
 jobs:
-  upload-sysroot:
-    runs-on: ubuntu-latest
-    outputs:
-      artifact-path: ${{ steps.upload.outputs.artifact-path }}
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Upload SYSROOT
-        id: upload
-        uses: actions/upload-artifact@v4
-        with:
-          name: sysroot
-          path: $HOME/sysroot.tar.gz
-
   build:
     runs-on: ubuntu-latest
-    needs: upload-sysroot  
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
-      # Download the SYSROOT artifact from the previous job
-      - name: Download SYSROOT artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: sysroot
-          path: $HOME/SYSROOT
 
       - name: Extract SYSROOT
         run: |
           mkdir -p $HOME/SYSROOT
-          tar -xzf $HOME/SYSROOT/sysroot.tar.gz -C $HOME/SYSROOT
+          tar -xzf sysroot/sysroot.tar.gz -C $HOME/SYSROOT
 
-      # Install cross-compilation tools
       - name: Install cross-compilers
         run: |
           sudo apt-get update
           sudo apt-get install -y gcc-12-aarch64-linux-gnu g++-12-aarch64-linux-gnu cmake make
 
-      # Configure CMake with SYSROOT
       - name: Configure CMake
         run: |
           cmake -B build -S . \
@@ -56,11 +31,9 @@ jobs:
             -DCMAKE_SYSROOT=$HOME/SYSROOT \
             -DOpenCV_DIR=$HOME/SYSROOT/usr/lib/aarch64-linux-gnu/cmake/opencv4
 
-      # Build the project
       - name: Build Project
         run: cmake --build build -j$(nproc)
 
-      # Upload build artifacts
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
