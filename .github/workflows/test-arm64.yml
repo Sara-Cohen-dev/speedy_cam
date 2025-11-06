@@ -1,0 +1,26 @@
+name: Test on ARM64
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04-arm64
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: arm64-binaries
+          path: build/
+
+      - name: Set library path and run tests
+        run: |
+          chmod +x build/bin/*
+          export LD_LIBRARY_PATH=build/lib:$LD_LIBRARY_PATH
+          for test_bin in build/bin/*; do
+            echo "Running $test_bin"
+            "$test_bin" --report
+          done
