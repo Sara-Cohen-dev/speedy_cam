@@ -1,11 +1,13 @@
 name: Test on ARM64 via QEMU
 
 on:
-  workflow_run:
-    workflows: ["Build SpeedyCam with SYSROOT"]
-    types:
-      - success
-      
+  # workflow_run:
+  #   workflows: ["Build SpeedyCam with SYSROOT"]
+  #   types:
+  #     - success
+  workflow_dispatch: 
+
+
 jobs:
   test:
     runs-on: ubuntu-latest
