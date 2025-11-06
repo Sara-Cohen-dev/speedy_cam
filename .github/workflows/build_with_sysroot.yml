@@ -13,11 +13,14 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          lfs: true
 
       - name: Extract SYSROOT
         run: |
           mkdir -p $HOME/SYSROOT
-          tar -xzf sysroot/sysroot.tar.gz -C $HOME/SYSROOT
+          tar -xzf sysroot.tar.gz --strip-components=1 -C $HOME/SYSROOT
+
 
       - name: Install cross-compilers
         run: |
