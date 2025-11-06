@@ -1,0 +1,35 @@
+name: Test on ARM64 via QEMU
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install QEMU for ARM64
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-user-static binfmt-support
+
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: arm64-binaries
+          path: build/
+
+      - name: Set library path and run tests
+        run: |
+          chmod +x build/bin/*
+          export LD_LIBRARY_PATH=build/lib:$LD_LIBRARY_PATH
+          for test_bin in build/bin/*; do
+            echo "Running $test_bin"
+            qemu-aarch64 -L /usr/aarch64-linux-gnu "$test_bin" --report
+          done
