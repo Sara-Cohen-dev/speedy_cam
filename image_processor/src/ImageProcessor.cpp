@@ -1,5 +1,4 @@
 #include "ImageProcessor.hpp"
-#include <opencv2/xphoto.hpp>
 #include <stdexcept>
 #include <cstring>
 #include <cstdint>
@@ -139,51 +138,59 @@ Buffer ImageProcessor::processDeBayer(DeBayerAlgorithm algo) {
 Buffer ImageProcessor::processSingleChannel(ColorChannel channel) {
     CV_Assert(mat_.channels() == 1);
 
-    cv::Mat outMat(mat_.rows, mat_.cols, CV_16UC1, cv::Scalar(0));
+    cv::Mat mask(mat_.size(), CV_8UC1, cv::Scalar(0));
+    for (int y = 0; y < mat_.rows; ++y)
+     for (int x = 0; x < mat_.cols; ++x)
+        if ((channel == ColorChannel::RED   && y % 2 == 1 && x % 2 == 1) ||
+            (channel == ColorChannel::GREEN && ((y % 2 == 0 && x % 2 == 1) || (y % 2 == 1 && x % 2 == 0))) ||
+            (channel == ColorChannel::BLUE  && y % 2 == 0 && x % 2 == 0))
+            mask.at<uint8_t>(y, x) = 255;
 
-    for (int y = 0; y < mat_.rows; ++y) {
-        const uint16_t* src = mat_.ptr<uint16_t>(y);
-        uint16_t* dst       = outMat.ptr<uint16_t>(y);
-
-        for (int x = 0; x < mat_.cols; ++x) {
-            bool pickPixel = false;
-
-            switch(channel) {
-                case ColorChannel::RED:   pickPixel = (y % 2 == 1 && x % 2 == 1); break;
-                case ColorChannel::GREEN: pickPixel = (y % 2 == 0 && x % 2 == 1) || (y % 2 == 1 && x % 2 == 0); break;
-                case ColorChannel::BLUE:  pickPixel = (y % 2 == 0 && x % 2 == 0); break;
-            }
-
-            dst[x] = 0;             
-            if(pickPixel)
-              dst[x] = src[x];
-
-        }
-    }
+    cv::Mat outMat;
+    mat_.copyTo(outMat, mask);
 
     return matToBuffer(outMat);
 }
 
 // Color conversion
 Buffer ImageProcessor::processColorConversion(ColorFormat fmt) {
-    cv::Mat temp16;
+    cv::Mat temp16;       
+    cv::Mat tempBGR;   
 
     switch(fmt) {
-        case ColorFormat::YUV: {
-            cv::Mat tempBGR;
+
+        case ColorFormat::YUV:{
             cv::demosaicing(mat_, tempBGR, cv::COLOR_BayerBG2BGR);
             cv::cvtColor(tempBGR, temp16, cv::COLOR_BGR2YUV);
             break;
         }
-        case ColorFormat::Gray:
-            temp16.create(mat_.size(), CV_16UC1);  
+        
+        case ColorFormat::Gray: {
             cv::demosaicing(mat_, temp16, cv::COLOR_BayerBG2GRAY);
+            temp16.convertTo(temp16, CV_16U); 
             break;
+        }
+
+        case ColorFormat::Luv: {
+            cv::demosaicing(mat_, tempBGR, cv::COLOR_BayerBG2BGR);
+            tempBGR.convertTo(tempBGR, CV_8U, 1.0 / 65535.0);
+            cv::cvtColor(tempBGR, temp16, cv::COLOR_BGR2Luv);
+            break;
+        }
+
+        case ColorFormat::Lab: {
+            cv::demosaicing(mat_, tempBGR, cv::COLOR_BayerBG2BGR);
+            tempBGR.convertTo(tempBGR, CV_8U, 1.0 / 65535.0);
+            cv::cvtColor(tempBGR, temp16, cv::COLOR_BGR2Lab);
+            break;
+        }
+
         case ColorFormat::BGR:
-        default:
-            temp16.create(mat_.size(), CV_16UC3);
+        default: {
             cv::demosaicing(mat_, temp16, cv::COLOR_BayerBG2BGR);
+            temp16.convertTo(temp16, CV_16U);
             break;
+        }
     }
 
     return matToBuffer(temp16);
@@ -191,33 +198,61 @@ Buffer ImageProcessor::processColorConversion(ColorFormat fmt) {
 
 // Luminance extraction
 Buffer ImageProcessor::processLuminance() {
+    // Demosaic the raw Bayer image to 16-bit BGR
     cv::Mat bgr(mat_.size(), CV_16UC3);
     cv::demosaicing(mat_, bgr, cv::COLOR_BayerBG2BGR);
+
+    // Convert BGR to 8-bit float for Lab conversion (scale 0..1)
+    bgr.convertTo(bgr, CV_8U, 1.0 / 65535.0); 
+
+    // Convert BGR image to Lab color space
     cv::Mat lab;
-    bgr.convertTo(lab, CV_32F);
-    cv::cvtColor(lab, lab, cv::COLOR_BGR2Lab);
-    std::vector<cv::Mat> lab_ch;
-    cv::split(lab, lab_ch);
-    cv::Mat lum16;
-    lab_ch[0].convertTo(lum16, CV_16UC1);
-    return matToBuffer(lum16);
+    cv::cvtColor(bgr, lab, cv::COLOR_BGR2Lab);
+
+    // Extract the L (lightness / luminance) channel from Lab
+    cv::Mat lum;
+    cv::extractChannel(lab, lum, 0); // channel 0 = L
+
+    // Convert Luminance back to 16-bit unsigned if needed
+    lum.convertTo(lum, CV_16UC1, 65535.0);
+
+    return matToBuffer(lum);
 }
 
 // White balance
 Buffer ImageProcessor::processWhiteBalance() {
-    CV_Assert(mat_.channels() == 1);
-    cv::Mat bgr(mat_.size(), CV_16UC3);
-    cv::demosaicing(mat_, bgr, cv::COLOR_BayerBG2BGR);
+    
+    // Step 1: Convert to float for ratio calculation
+    cv::Mat img32f;
+    mat_.convertTo(img32f, CV_32F);
 
-    cv::Mat bgr32f;
-    bgr.convertTo(bgr32f, CV_32F);
+    // Step 2: Split into color channels
+    std::vector<cv::Mat> channels(3);
+    cv::split(img32f, channels);
 
-    cv::Mat wb32f;
-    cv::Ptr<cv::xphoto::SimpleWB> wbAlg = cv::xphoto::createSimpleWB();
-    wbAlg->balanceWhite(bgr32f, wb32f);
+    // Step 3: Compute per-channel means
+    double avgR = cv::mean(channels[2])[0];
+    double avgG = cv::mean(channels[1])[0];
+    double avgB = cv::mean(channels[0])[0];
+    double grayMean = (avgR + avgG + avgB) / 3.0;
 
-    cv::Mat wb16u;
-    wb32f.convertTo(wb16u, CV_16U);
+    // Step 4: Compute gain factors
+    double gainR = grayMean / avgR;
+    double gainG = grayMean / avgG;
+    double gainB = grayMean / avgB;
 
-    return matToBuffer(wb16u);
+    // Step 5: Apply gain factors
+    channels[2] *= gainR;
+    channels[1] *= gainG;
+    channels[0] *= gainB;
+
+    // Step 6: Merge channels back
+    cv::merge(channels, img32f);
+
+    // Step 7: Clamp values and convert back to 16-bit
+    cv::Mat balanced16;
+    cv::min(img32f, 65535.0, img32f);
+    img32f.convertTo(balanced16, CV_16U);
+
+    return matToBuffer(balanced16);
 }
