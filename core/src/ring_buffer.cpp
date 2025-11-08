@@ -34,21 +34,27 @@ void ring_destroy(Ring *q)
 void ring_push(Ring *q, v4l2cam_buffer_t *v)
 {
     const unsigned cap = (unsigned)(sizeof(q->data) / sizeof(q->data[0]));
+
     sem_wait(&q->free_slots);
+
     unsigned h = q->head.load(std::memory_order_relaxed);
     q->data[h % cap] = v;
     q->head.store(h + 1, std::memory_order_release);
+
     sem_post(&q->items);
 }
 
 v4l2cam_buffer_t *ring_pop(Ring *q)
 {
     const unsigned cap = (unsigned)(sizeof(q->data) / sizeof(q->data[0]));
+
     sem_wait(&q->items);
+
     unsigned t = q->tail.load(std::memory_order_relaxed);
     v4l2cam_buffer_t *v = q->data[t % cap];
     q->data[t % cap] = nullptr;
     q->tail.store(t + 1, std::memory_order_release);
+
     sem_post(&q->free_slots);
     return v;
 }
@@ -56,12 +62,15 @@ v4l2cam_buffer_t *ring_pop(Ring *q)
 bool ring_try_pop(Ring *q, v4l2cam_buffer_t **out)
 {
     const unsigned cap = (unsigned)(sizeof(q->data) / sizeof(q->data[0]));
+
     if (sem_trywait(&q->items) != 0)
         return false;
+
     unsigned t = q->tail.load(std::memory_order_relaxed);
     *out = q->data[t % cap];
     q->data[t % cap] = nullptr;
     q->tail.store(t + 1, std::memory_order_release);
+    
     sem_post(&q->free_slots);
     return true;
 }

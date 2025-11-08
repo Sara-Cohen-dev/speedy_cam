@@ -26,8 +26,6 @@ struct Ring
 
  bool ring_try_pop(Ring *q, v4l2cam_buffer_t **out);
 
-//לחשוב איפה לשים אותה ואולי אפשר לשנות לה את השם 
-//i think that i nedd to chane this function to generig function to every ring 
  void drain_done_queue(Ring *q);
 
 

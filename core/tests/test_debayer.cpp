@@ -1,5 +1,0 @@
-
-#include "ImageTypes.hpp"
-
-
-

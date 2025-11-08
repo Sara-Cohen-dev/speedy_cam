@@ -12,19 +12,20 @@
 static pthread_t g_cap_thread, g_proc_thread;
 
 // ===== Core API =====
-int core_init(void)
+int core_init(ImageFormat format ,ov5647_mode_t resolution)
 {
     std::printf("Core init...\n");
 
     if (ov5647_init() < 0)
         return -1;
-    if (ov5647_set_mode_resolution(OV5647_MODE_FULL_2592x1944) < 0)
+    if (ov5647_set_mode_resolution(resolution) < 0)
         return -1;
     if (ov5647_set_test_pattern(OV5647_TP_DISABLED) < 0)
         return -1;
 
+    g_cfg.mode=resolution;
     const char *dev = g_cfg.dev;
-    ov5647_mode_t mode = OV5647_MODE_FULL_2592x1944;
+    ov5647_mode_t mode = g_cfg.mode;
     uint32_t pixfmt = g_cfg.pixfmt;
     v4l2_field field = g_cfg.field;
     unsigned nbufs = g_cfg.nbufs;
@@ -35,7 +36,7 @@ int core_init(void)
     ImageParams params;
     params.colorFormat = ColorFormat::BGR;
     params.algo = DeBayerAlgorithm::Fast;
-    g_processor = new ImageProcessor(ImageFormat::RGB_DEBAYER, params);
+    g_processor = new ImageProcessor(format, params);
 
     ring_init(&g_ready_q);
     ring_init(&g_done_q);
@@ -75,7 +76,7 @@ int core_stop(void)
     return 0;
 }
 
-int core_close(void)
+int core_uninit(void)
 {
     std::printf("Core close...\n");
 
@@ -93,3 +94,5 @@ int core_close(void)
     
     return 0;
 }
+
+
