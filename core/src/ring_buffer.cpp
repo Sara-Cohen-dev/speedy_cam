@@ -14,12 +14,15 @@ void ring_init(Ring *q)
     q->tail.store(0, std::memory_order_relaxed);
 }
 
-void ring_destroy(Ring *q)
+int ring_destroy(Ring *q)
 {
-    sem_destroy(&q->free_slots);
-    sem_destroy(&q->items);
+    if(sem_destroy(&q->free_slots)<0)
+        return -1;
 
-    for (int i = 0; i < 16; i++)
+    if(sem_destroy(&q->items)<0)
+        return -1;
+
+    for (int i = 0; i < SIZE_DATA_RING; i++)
     {
         if (q->data[i])
         {
@@ -28,34 +31,40 @@ void ring_destroy(Ring *q)
             q->data[i] = nullptr;
         }
     }
+    return 0;
 }
 
 
-void ring_push(Ring *q, v4l2cam_buffer_t *v)
+int ring_push(Ring *q, v4l2cam_buffer_t *v)
 {
     const unsigned cap = (unsigned)(sizeof(q->data) / sizeof(q->data[0]));
 
-    sem_wait(&q->free_slots);
+    if(sem_wait(&q->free_slots)<0)
+        return -1;
 
     unsigned h = q->head.load(std::memory_order_relaxed);
     q->data[h % cap] = v;
     q->head.store(h + 1, std::memory_order_release);
 
-    sem_post(&q->items);
+    if(sem_post(&q->items)<0)
+        return -1;
+    return 0;
 }
 
 v4l2cam_buffer_t *ring_pop(Ring *q)
 {
     const unsigned cap = (unsigned)(sizeof(q->data) / sizeof(q->data[0]));
 
-    sem_wait(&q->items);
+    if((&q->items)<0)
+        return nullptr;
 
     unsigned t = q->tail.load(std::memory_order_relaxed);
     v4l2cam_buffer_t *v = q->data[t % cap];
     q->data[t % cap] = nullptr;
     q->tail.store(t + 1, std::memory_order_release);
 
-    sem_post(&q->free_slots);
+    if(sem_post(&q->free_slots)<0)
+        return nullptr;
     return v;
 }
 
@@ -70,8 +79,9 @@ bool ring_try_pop(Ring *q, v4l2cam_buffer_t **out)
     *out = q->data[t % cap];
     q->data[t % cap] = nullptr;
     q->tail.store(t + 1, std::memory_order_release);
-    
-    sem_post(&q->free_slots);
+
+    if(sem_post(&q->free_slots)<0)
+        return false;
     return true;
 }
 
