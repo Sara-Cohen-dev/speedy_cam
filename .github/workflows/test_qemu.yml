@@ -5,11 +5,12 @@ on:
     workflows: ["Build SpeedyCam with SYSROOT"]
     types:
       - success
-  workflow_dispatch: 
+  workflow_dispatch:
 
 jobs:
   test:
     runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_run' || github.event_name == 'workflow_dispatch'
 
     steps:
       - uses: actions/checkout@v4
