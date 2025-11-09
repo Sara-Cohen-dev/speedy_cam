@@ -73,49 +73,29 @@ inline std::vector<uint8_t> create10bitBayerPattern(int width, int height, uint1
     return buffer;
 }
 
-inline std::vector<uint16_t> create10bitRGBPattern16bit(int width, int height, uint16_t baseValue = 512) {
-    size_t numPixels = width * height;
-    std::vector<uint16_t> buffer(numPixels * 3); // 3 ערוצים: R,G,B
+inline std::vector<uint8_t> create10bitRGBPattern16bit(int width, int height, uint16_t baseValue = 512) {
+    size_t numPixels = width * height * 3; // 3  R,G,B
+    std::vector<uint16_t> temp(numPixels);
 
+    // Fill pattern
     for (int y = 0; y < height; ++y) {
         for (int x = 0; x < width; ++x) {
             size_t idx = (y * width + x) * 3;
 
             float valR = baseValue + 50.0f * std::sin(float(x) / 50.0f);
             float valG = baseValue + 50.0f * std::cos(float(y) / 60.0f);
-            float valB = baseValue + 50.0f * std::sin(float(x + y) / 70.0f);
+            float valB = baseValue + 50.0f * std::sin(float(x+y) / 70.0f);
 
-            buffer[idx + 0] = static_cast<uint16_t>(std::clamp(valR, 0.0f, 1023.0f));
-            buffer[idx + 1] = static_cast<uint16_t>(std::clamp(valG, 0.0f, 1023.0f));
-            buffer[idx + 2] = static_cast<uint16_t>(std::clamp(valB, 0.0f, 1023.0f));
+            temp[idx + 0] = static_cast<uint16_t>(std::clamp(valR, 0.0f, 1023.0f));
+            temp[idx + 1] = static_cast<uint16_t>(std::clamp(valG, 0.0f, 1023.0f));
+            temp[idx + 2] = static_cast<uint16_t>(std::clamp(valB, 0.0f, 1023.0f));
         }
     }
 
-    return buffer;
-}
-
-
-// Helper function: convert 10-bit packed to 16-bit
-inline std::vector<uint16_t> decode10bitBayerScaled(const std::vector<uint8_t>& packed, size_t numPixels) {
-    std::vector<uint16_t> out(numPixels);
-    size_t pix = 0;
-    size_t i = 0;
-
-    auto scale10to16 = [](uint16_t val) {
-        return static_cast<uint16_t>((val * 65535u + 511) / 1023u);
-    };
-
-    while (pix < numPixels && i + 3 < packed.size()) {
-        uint16_t p0 = packed[i] | ((packed[i+1] & 0x03) << 8);
-        uint16_t p1 = ((packed[i+1] >> 2) & 0x3F) | ((packed[i+2] & 0x0F) << 6);
-        uint16_t p2 = ((packed[i+2] >> 4) & 0x0F) | (packed[i+3] << 4);
-
-        if (pix < numPixels) out[pix++] = scale10to16(p0);
-        if (pix < numPixels) out[pix++] = scale10to16(p1);
-        if (pix < numPixels) out[pix++] = scale10to16(p2);
-
-        i += 4; // 4 bytes cover 3 pixels
+    std::vector<uint8_t> buffer8(numPixels);
+    for (size_t i = 0; i < numPixels; ++i) {
+        buffer8[i] = static_cast<uint8_t>(temp[i] >> 2); // 10-bit -> 8-bit
     }
 
-    return out;
+    return buffer8;
 }

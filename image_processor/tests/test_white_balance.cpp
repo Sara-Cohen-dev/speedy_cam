@@ -11,7 +11,7 @@
 // 5MP image with ROI
 TEST_CASE("White Balance - 5MP Bayer image (2592x1944) with ROI") {
     const int width = 2592, height = 1944;
-    auto bayer = create10bitRGBPattern16bit16bit(width, height, 512);
+    auto bayer = create10bitRGBPattern16bit(width, height, 512);
     InputBuffer input{bayer, width, height, 3};
 
     ROI roi{796, 472, 1000, 1000};
