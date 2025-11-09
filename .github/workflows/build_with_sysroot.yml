@@ -36,6 +36,10 @@ jobs:
           echo "Extracting SYSROOT..."
           tar -xzf $HOME/SYSROOT/sysroot.tar.gz -C $HOME/SYSROOT --strip-components=1
 
+          echo "Checking SYSROOT contents..."
+          find $HOME/SYSROOT -name ld-linux-aarch64.so.1
+          ls -lR $HOME/SYSROOT | head -n 50 
+
       - name: Install cross-compilers
         run: |
           sudo apt-get update
