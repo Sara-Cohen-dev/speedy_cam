@@ -36,9 +36,9 @@ jobs:
           echo "Extracting SYSROOT..."
           tar -xzf $HOME/SYSROOT/sysroot.tar.gz -C $HOME/SYSROOT --strip-components=1
 
-          echo "Checking SYSROOT contents..."
-          find $HOME/SYSROOT -name ld-linux-aarch64.so.1
-          ls -lR $HOME/SYSROOT | head -n 50 
+          # echo "Checking SYSROOT contents..."
+          # find $HOME/SYSROOT -name ld-linux-aarch64.so.1
+          # ls -lR $HOME/SYSROOT | head -n 50 
 
       - name: Install cross-compilers
         run: |
@@ -81,6 +81,13 @@ jobs:
         with:
           name: arm64-binaries
           path: build/
+
+      - name: Prepare SYSROOT for QEMU
+        run: |
+        # Create symlink so QEMU can find the loader
+          mkdir -p $HOME/SYSROOT/lib
+          ln -sf $HOME/SYSROOT/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1 $HOME/SYSROOT/lib/ld-linux-aarch64.so.1
+
 
       - name: Set library path and run tests
         run: |
