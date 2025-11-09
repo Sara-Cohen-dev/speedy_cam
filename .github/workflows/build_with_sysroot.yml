@@ -127,7 +127,7 @@ jobs:
       - name: Download build artifacts
         uses: actions/download-artifact@v4
         with:
-          name: arm64-binaries
+          name: arm64-binaries-for-test
           path: build/ 
 
       - name: Prepare SYSROOT for QEMU (Ensure loader is present)
