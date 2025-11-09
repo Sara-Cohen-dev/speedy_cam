@@ -42,4 +42,8 @@ add_executable(main
 )
 target_include_directories(main PRIVATE include src)
 target_link_libraries(main ov5647)
+set_target_properties(main PROPERTIES
+    BUILD_RPATH "\$ORIGIN/../lib" 
+)
+
 add_test(NAME main COMMAND main)
