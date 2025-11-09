@@ -12,8 +12,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    outputs:
-      artifact-path: ${{ steps.upload.outputs.artifact-path }}
+    # outputs:
+    #   artifact-path: ${{ steps.upload.outputs.artifact-path }}
 
     steps:
       - name: Checkout repository
@@ -51,42 +51,48 @@ jobs:
       - name: Build Project
         run: cmake --build build -j$(nproc)
 
-      - name: Upload build artifacts
+      - name: Upload Binaries and Libraries (For Test)
         id: upload
         uses: actions/upload-artifact@v4
         with:
-          name: arm64-binaries
+          name: arm64-binaries-for-test
           path: |
             bin/*
             lib/*
 
-  release_assets:
-    needs: build
-    runs-on: ubuntu-latest
-    
-    steps:
-      - name: Install ZIP utility
-        run: sudo apt-get update && sudo apt-get install -y zip
-        
-      - name: Download build artifacts
-        uses: actions/download-artifact@v4
-        with:
-          name: arm64-binaries
-          path: .
-          
-      - name: Create Zipped Libraries Artifact
-        run: |
-          cd lib
-          
-          zip -r ../libs.zip *.so *.so.* || true 
-          cd ..
-          ls -l libs.zip
-
-      - name: Upload Zipped Libraries
+      - name: Upload Libraries Only (For Distribution)
         uses: actions/upload-artifact@v4
         with:
-          name: arm64-libs-zip
-          path: libs.zip
+          name: arm64-libs-for-release
+          path: lib/
+
+  # release_assets:
+  #   needs: build
+  #   runs-on: ubuntu-latest
+    
+  #   steps:
+  #     - name: Install ZIP utility
+  #       run: sudo apt-get update && sudo apt-get install -y zip
+        
+  #     - name: Download build artifacts
+  #       uses: actions/download-artifact@v4
+  #       with:
+  #         name: arm64-binaries
+  #         path: .
+          
+  #     - name: Create Zipped Libraries Artifact
+  #       run: |
+  #         cd lib
+          
+  #         zip -r ../libs.zip *.so *.so.* || true 
+  #         cd ..
+  #         ls -l libs.zip
+
+  #     - name: Upload Zipped Libraries
+  #       uses: actions/upload-artifact@v4
+  #       with:
+  #         name: arm64-libs-zip
+  #         path: libs.zip
 
   test:
     needs: build
@@ -149,12 +155,12 @@ jobs:
           echo "Loader files inside SYSROOT:"
           find $HOME/SYSROOT -name ld-linux-aarch64.so.1
 
-      - name: Patch binaries with correct loader
-        run: |
-          # Ensure patchelf is installed (added to previous step)
-          for test_bin in build/bin/*; do
-            patchelf --set-interpreter /lib/ld-linux-aarch64.so.1 "$test_bin"
-          done
+      # - name: Patch binaries with correct loader
+      #   run: |
+      #     # Ensure patchelf is installed (added to previous step)
+      #     for test_bin in build/bin/*; do
+      #       patchelf --set-interpreter /lib/ld-linux-aarch64.so.1 "$test_bin"
+      #     done
 
       - name: Stage project libraries into SYSROOT and Create Symlinks
         run: |
@@ -182,14 +188,12 @@ jobs:
           # Note: The export LD_LIBRARY_PATH=build/lib:... in the shell is removed 
           # as it's confusing and incorrect for QEMU chroot.
           
-          # Debug: show which loader each binary expects
-          for test_bin in build/bin/*; do
-            echo "Checking loader for $test_bin"
-            readelf -l "$test_bin" | grep 'interpreter'
-          done
+          # # Debug: show which loader each binary expects
+          # for test_bin in build/bin/*; do
+          #   echo "Checking loader for $test_bin"
+          #   readelf -l "$test_bin" | grep 'interpreter'
+          # done
 
-          # The -E LD_LIBRARY_PATH flag tells the QEMU environment 
-          # where to look for shared libraries *inside the SYSROOT chroot*.
           for test_bin in build/bin/*; do
           
             if [[ "$(basename "$test_bin")" == "main" ]]; then
