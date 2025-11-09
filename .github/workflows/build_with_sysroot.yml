@@ -84,7 +84,7 @@ jobs:
 
       - name: Prepare SYSROOT for QEMU
         run: |
-        # Create symlink so QEMU can find the loader
+          # Create symlink so QEMU can find the loader
           mkdir -p $HOME/SYSROOT/lib
           ln -sf $HOME/SYSROOT/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1 $HOME/SYSROOT/lib/ld-linux-aarch64.so.1
 
