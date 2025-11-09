@@ -1,4 +1,4 @@
-name: Build and Test SpeedyCam on ARM64
+name: Build and Test build on ARM64
 
 on:
   push:
@@ -28,7 +28,7 @@ jobs:
           mkdir -p $HOME/SYSROOT
           echo "Downloading SYSROOT..."
           ASSET_URL=$(curl -s -H "Authorization: token $GH_TOKEN" \
-            https://api.github.com/repos/KamaTechOrg/SpeedyCam/releases/tags/v1.0 \
+            https://api.github.com/repos/KamaTechOrg/build/releases/tags/v1.0 \
             | jq -r '.assets[] | select(.name=="sysroot.tar.gz") | .url')
           curl -L -H "Authorization: token $GH_TOKEN" \
                -H "Accept: application/octet-stream" \
@@ -57,8 +57,8 @@ jobs:
         with:
           name: arm64-binaries
           path: |
-            SpeedyCam/bin
-            SpeedyCam/lib
+            build/bin
+            build/lib
 
   test:
     needs: build
@@ -77,13 +77,13 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: arm64-binaries
-          path: SpeedyCam
+          path: build
 
       - name: Set library path and run tests
         run: |
-          chmod +x SpeedyCam/bin/*
-          export LD_LIBRARY_PATH=SpeedyCam/lib:$LD_LIBRARY_PATH
-          for test_bin in SpeedyCam/bin/*; do
+          chmod +x build/bin/*
+          export LD_LIBRARY_PATH=build/lib:$LD_LIBRARY_PATH
+          for test_bin in build/bin/*; do
             echo "Running $test_bin"
             qemu-aarch64 -L /usr/aarch64-linux-gnu "$test_bin" --report
           done
