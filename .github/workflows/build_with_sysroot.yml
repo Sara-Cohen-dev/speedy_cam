@@ -57,8 +57,8 @@ jobs:
         with:
           name: arm64-binaries
           path: |
-            build/bin/*
-            build/lib/*
+            SpeedyCam/bin
+            SpeedyCam/lib
 
   test:
     needs: build
@@ -77,13 +77,13 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: arm64-binaries
-          path: build/
+          path: SpeedyCam
 
       - name: Set library path and run tests
         run: |
-          chmod +x build/bin/*
-          export LD_LIBRARY_PATH=build/lib:$LD_LIBRARY_PATH
-          for test_bin in build/bin/*; do
+          chmod +x SpeedyCam/bin/*
+          export LD_LIBRARY_PATH=SpeedyCam/lib:$LD_LIBRARY_PATH
+          for test_bin in SpeedyCam/bin/*; do
             echo "Running $test_bin"
             qemu-aarch64 -L /usr/aarch64-linux-gnu "$test_bin" --report
           done
