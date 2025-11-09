@@ -96,6 +96,13 @@ jobs:
           echo "Loader files inside SYSROOT:"
           find $HOME/SYSROOT -name ld-linux-aarch64.so.1
 
+
+      - name: Patch binaries with correct loader
+        run: |
+         for test_bin in build/bin/*; do
+          patchelf --set-interpreter $HOME/SYSROOT/lib/ld-linux-aarch64.so.1 "$test_bin"
+         done
+       
       - name: Set library path and run tests
         run: |
           chmod +x build/bin/*
