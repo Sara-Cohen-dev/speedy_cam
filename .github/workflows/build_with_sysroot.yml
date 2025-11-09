@@ -82,19 +82,27 @@ jobs:
           name: arm64-binaries
           path: build/
 
-      - name: Prepare SYSROOT for QEMU
+      - name: Prepare SYSROOT for QEMU (Improved)
         run: |
-          # Ensure lib folder exists
-          mkdir -p $HOME/SYSROOT/lib
-          
-          # Create symlink to the loader inside SYSROOT
-          if [ ! -f "$HOME/SYSROOT/lib/ld-linux-aarch64.so.1" ]; then
-            ln -sf $HOME/SYSROOT/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1 $HOME/SYSROOT/lib/ld-linux-aarch64.so.1
-          fi
-          
-          # Debug: list loader files
-          echo "Loader files inside SYSROOT:"
-          find $HOME/SYSROOT -name ld-linux-aarch64.so.1
+         # Ensure lib folder exists
+         mkdir -p $HOME/SYSROOT/lib
+    
+         # Define the source and target paths for the loader
+         SRC_LOADER=$HOME/SYSROOT/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1
+         TARGET_SYMLINK=$HOME/SYSROOT/lib/ld-linux-aarch64.so.1
+    
+         if [ -f "$SRC_LOADER" ] && [ ! -f "$TARGET_SYMLINK" ]; then
+          echo "Creating symlink for loader..."
+          # Create the symlink to the *actual* loader file
+          ln -sf $SRC_LOADER $TARGET_SYMLINK
+         elif [ ! -f "$SRC_LOADER" ]; then
+          echo "Error: Source loader file not found at $SRC_LOADER"
+          # Exit with error or use an alternative path based on your SYSROOT structure
+         fi
+    
+         # Debug: list loader files
+         echo "Loader files inside SYSROOT:"
+         find $HOME/SYSROOT -name ld-linux-aarch64.so.1
 
 
       - name: Patch binaries with correct loader
