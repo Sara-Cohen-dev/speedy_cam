@@ -116,7 +116,7 @@ jobs:
           
           # Run binaries via QEMU
           for test_bin in build/bin/*; do
-            qemu-aarch64-static -L $HOME/SYSROOT/lib/aarch64-linux-gnu "$test_bin" --report
+            qemu-aarch64-static -L $HOME/SYSROOT "$test_bin" --report
           done
 
 
