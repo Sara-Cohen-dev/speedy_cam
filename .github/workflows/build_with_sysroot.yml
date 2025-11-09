@@ -4,11 +4,9 @@ on:
   push:
     branches:
       - main
-      - add-build-workflows
   pull_request:
     branches:
       - main
-      - add-build-workflows
   workflow_dispatch:
 
 jobs:
@@ -27,12 +25,14 @@ jobs:
         run: |
           mkdir -p $HOME/SYSROOT
           echo "Downloading SYSROOT..."
+
           ASSET_URL=$(curl -s -H "Authorization: token $GH_TOKEN" \
             https://api.github.com/repos/KamaTechOrg/SpeedyCam/releases/tags/v1.0 \
             | jq -r '.assets[] | select(.name=="sysroot.tar.gz") | .url')
           curl -L -H "Authorization: token $GH_TOKEN" \
                -H "Accept: application/octet-stream" \
                "$ASSET_URL" -o $HOME/SYSROOT/sysroot.tar.gz
+
           echo "Extracting SYSROOT..."
           tar -xzf $HOME/SYSROOT/sysroot.tar.gz -C $HOME/SYSROOT --strip-components=1
 
@@ -56,7 +56,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: arm64-binaries
-          # FIX 1: Using bin/ and lib/ as the final output path is set in CMake
           path: |
             bin/*
             lib/*
@@ -75,12 +74,14 @@ jobs:
         run: |
           mkdir -p $HOME/SYSROOT
           echo "Downloading SYSROOT..."
+
           ASSET_URL=$(curl -s -H "Authorization: token $GH_TOKEN" \
             https://api.github.com/repos/KamaTechOrg/SpeedyCam/releases/tags/v1.0 \
             | jq -r '.assets[] | select(.name=="sysroot.tar.gz") | .url')
           curl -L -H "Authorization: token $GH_TOKEN" \
                -H "Accept: application/octet-stream" \
                "$ASSET_URL" -o $HOME/SYSROOT/sysroot.tar.gz
+
           echo "Extracting SYSROOT..."
           tar -xzf $HOME/SYSROOT/sysroot.tar.gz -C $HOME/SYSROOT --strip-components=1
 
@@ -127,7 +128,6 @@ jobs:
             patchelf --set-interpreter /lib/ld-linux-aarch64.so.1 "$test_bin"
           done
 
-      # --- FIX 2: Stage project libraries into SYSROOT and create symlink for libov5647.so.1 ---
       - name: Stage project libraries into SYSROOT and Create Symlinks
         run: |
           TARGET_LIB_PATH=$HOME/SYSROOT/usr/local/lib
@@ -137,7 +137,6 @@ jobs:
           # Copy the compiled libraries from the downloaded artifact
           cp build/lib/* "$TARGET_LIB_PATH"
 
-          # FIX 3: Create the required symlink libov5647.so.1 for the loader to find
           ACTUAL_SO=$(find "$TARGET_LIB_PATH" -maxdepth 1 -name "libov5647.so" -type f | head -n 1)
           
           if [[ -f "$ACTUAL_SO" ]]; then
@@ -148,7 +147,6 @@ jobs:
             echo "Warning: Base shared library (libov5647.so) not found to create symlink. Check if CMake created libov5647.so.1.0."
           fi
 
-      # --- FIX 4: Run tests with expanded LD_LIBRARY_PATH ---
       - name: Set library path and run tests
         run: |
           chmod +x build/bin/*
@@ -165,10 +163,6 @@ jobs:
           # The -E LD_LIBRARY_PATH flag tells the QEMU environment 
           # where to look for shared libraries *inside the SYSROOT chroot*.
           for test_bin in build/bin/*; do
-            if [[ "$(basename "$test_bin")" == "main" ]]; then
-              echo "Skipping main binary test."
-              continue
-            fi
 
             qemu-aarch64-static -L $HOME/SYSROOT \
                 -E LD_LIBRARY_PATH=/usr/local/lib:/usr/lib/aarch64-linux-gnu:/lib/aarch64-linux-gnu \
