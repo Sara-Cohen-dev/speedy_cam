@@ -1,4 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
+
 project(image_processor LANGUAGES C CXX)
 
 
@@ -18,7 +19,12 @@ set(CMAKE_EXE_LINKER_FLAGS
 )
 
 # find OpenCV from sysroot
-#find_package(OpenCV REQUIRED core imgproc highgui imgcodecs xphoto)
+# ===== הגדרות pkg-config ל-sysroot =====
+set(ENV{PKG_CONFIG_SYSROOT_DIR} "$ENV{HOME}/rpi-sysroot")
+set(ENV{PKG_CONFIG_LIBDIR} "$ENV{HOME}/rpi-sysroot/usr/lib/aarch64-linux-gnu/pkgconfig:$ENV{HOME}/rpi-sysroot/usr/share/pkgconfig")
+set(ENV{PKG_CONFIG_PATH} "$ENV{HOME}/rpi-sysroot/usr/lib/aarch64-linux-gnu/pkgconfig")
+
+find_package(OpenCV REQUIRED core imgproc highgui imgcodecs xphoto)
 
 include_directories(
     include
@@ -31,6 +37,12 @@ include_directories(
 # Output directories
 set(LIBRARY_OUTPUT_PATH ${CMAKE_SOURCE_DIR}/lib)
 set(EXECUTABLE_OUTPUT_PATH ${CMAKE_SOURCE_DIR}/bin)
+
+set(OpenMP_C_FLAGS "-fopenmp")
+set(OpenMP_CXX_FLAGS "-fopenmp")
+set(OpenMP_C_LIB_NAMES "gomp")
+set(OpenMP_CXX_LIB_NAMES "gomp")
+set(OpenMP_gomp_LIBRARY "$ENV{HOME}/rpi-sysroot/usr/lib/aarch64-linux-gnu/libgomp.so.1")
 
 #target library
 
@@ -45,6 +57,11 @@ target_link_libraries(image_processor PRIVATE ${OpenCV_LIBS})
 target_link_options(image_processor PRIVATE
     "-Wl,-rpath-link,${CMAKE_SYSROOT}/usr/lib/aarch64-linux-gnu"
 )
+
+find_package(OpenMP REQUIRED)
+if(OpenMP_CXX_FOUND)
+    target_link_libraries(image_processor PRIVATE OpenMP::OpenMP_CXX)
+endif()
 
 # tests file
 file(GLOB TEST_SOURCES "tests/*.cpp")

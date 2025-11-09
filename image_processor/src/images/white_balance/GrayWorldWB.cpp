@@ -6,9 +6,12 @@
 #include <algorithm>
 #include <arm_neon.h>
 #include <iostream>
+#include <omp.h>
 #include "GrayWorldWB.hpp"
 
+
 using namespace std;
+
 
 void GrayWorldWB::process(const Buffer &_src, Buffer &_dst) const
 {
@@ -18,6 +21,7 @@ void GrayWorldWB::process(const Buffer &_src, Buffer &_dst) const
   _dst.width = _src.width;
   _dst.height = _src.height;
   _dst.channels = _src.channels;
+posix_memalign((void**)&_dst.data, 32,  _dst.width  *  _dst.height *  _dst.channels * sizeof(uint16_t));
   _dst.data.resize(_src.data.size());
 
   // validation that the image is רציף
@@ -44,65 +48,103 @@ void GrayWorldWB::calculateChannelSums(uint64_t &sumB, uint64_t &sumG, uint64_t 
 {
   sumB = sumG = sumR = 0;
   uint32_t thresh65535 = static_cast<int>(round(thresh * 65535));
+  int i=0;
 
-#if defined(__ARM_NEON) || defined(__ARM_NEON__)
-  std::cout << "neon\n";
-  const int step = 3 * 4; // ארבעה פיקסלים
-  int i = 0;
+// #if defined(__ARM_NEON) || defined(__ARM_NEON__)
+//   std::cout << "neon new\n";
 
-  alignas(16) uint16_t tmp[12];
-  for (; i + step - 1 < src_len; i += step)
-  {
-    // 12 ערכי 16 ביט = 24 בתים
+//     uint16x8_t v65535  = vdupq_n_u16(65535);
+//     uint16x8_t vthresh = vdupq_n_u16(thresh65535);
 
-    // נטען 8 ערכים ראשונים (16 ביט)
-    uint16x8_t v1 = vld1q_u16(src_data + i);
-    // B0,G0,R0,B1,G1,R1,B2,G2
-    // נטען עוד 8 ערכים (אבל בפועל צריך רק עוד 4 כדי להשלים 12)
-    uint16x4_t v2 = vld1_u16(src_data + i + 8); // R2,B3,G3,R3,*,*,*,*
+//     uint64x2_t vSB = vdupq_n_u64(0);
+//     uint64x2_t vSG = vdupq_n_u64(0);
+//     uint64x2_t vSR = vdupq_n_u64(0);
 
-    // נשמור במערך זמני כדי להשתמש בלולאה הסקלרית בדיוק כמו בקוד SSE
-    vst1q_u16(tmp, v1); // tmp[0..7]
-    vst1_u16(tmp + 8, v2);
+//         for (int i = 0; i < src_len - 23; i += 24)
+//     {
+//         // טען 8 פיקסלים (24 ערכים = 8×3)
+//         uint16x8x3_t v_in = vld3q_u16(&src_data[i]);
+//         uint16x8_t vB = v_in.val[0];
+//         uint16x8_t vG = v_in.val[1];
+//         uint16x8_t vR = v_in.val[2];
 
-    for (int j = 0; j < 12; j += 3)
-    {
-      uint16_t b = tmp[j];
-      uint16_t g = tmp[j + 1];
-      uint16_t r = tmp[j + 2];
+//         // min / max
+//         uint16x8_t vmin = vminq_u16(vB, vminq_u16(vG, vR));
+//         uint16x8_t vmax = vmaxq_u16(vB, vmaxq_u16(vG, vR));
 
-      uint16_t minRGB = std::min({b, g, r});
-      uint16_t maxRGB = std::max({b, g, r});
-      uint32_t diff = static_cast<uint32_t>(maxRGB - minRGB);
-      if (diff * 65535u > thresh65535 * static_cast<uint32_t>(maxRGB))
-        continue;
+//         // |max-min| * 65535 > thresh * max ?
+//         uint16x8_t vdiff = vsubq_u16(vmax, vmin);
+//         uint16x8_t vlhs  = vmulq_u16(vdiff, v65535);
+//         uint16x8_t vrhs  = vmulq_u16(vthresh, vmax);
+//         uint16x8_t mask  = vmvnq_u16(vcgtq_u16(vlhs, vrhs));   // ‎0xFFFF‎ אם עומד בתנאי
 
-      sumB += b;
-      sumG += g;
-      sumR += r;
-    }
-  }
+//         // אפס ערכים שלא עומדים במסכה
+//         vB = vandq_u16(vB, mask);
+//         vG = vandq_u16(vG, mask);
+//         vR = vandq_u16(vR, mask);
 
-#else
-  int i = 0;
-#endif
+//         uint32x4_t vB1 = vmovl_u16(vget_low_u16(vB));
+//         uint32x4_t vB2 = vmovl_u16(vget_high_u16(vB));
+//         uint32x4_t vG1 = vmovl_u16(vget_low_u16(vG));
+//         uint32x4_t vG2 = vmovl_u16(vget_high_u16(vG));
+//         uint32x4_t vR1 = vmovl_u16(vget_low_u16(vR));
+//         uint32x4_t vR2 = vmovl_u16(vget_high_u16(vR));
 
-  for (; i < src_len; i += 3)
-  {
+//         uint64x2_t vtmp1, vtmp2;
+//         vtmp1 = vpaddlq_u32(vB1);
+//         vtmp2 = vpaddlq_u32(vB2);
+//         vSB = vaddq_u64(vSB, vaddq_u64(vtmp1, vtmp2));
+
+//         vtmp1 = vpaddlq_u32(vG1);
+//         vtmp2 = vpaddlq_u32(vG2);
+//         vSG = vaddq_u64(vSG, vaddq_u64(vtmp1, vtmp2));
+
+//         vtmp1 = vpaddlq_u32(vR1);
+//         vtmp2 = vpaddlq_u32(vR2);
+//         vSR = vaddq_u64(vSR, vaddq_u64(vtmp1, vtmp2));
+//     }
+
+
+    
+//   #endif
+
+//   for (; i < src_len; i += 3)
+//   {
+//     uint16_t b = src_data[i];
+//     uint16_t g = src_data[i + 1];
+//     uint16_t r = src_data[i + 2];
+
+//     uint16_t minRGB = std::min({b, g, r});
+//     uint16_t maxRGB = std::max({b, g, r});
+
+//     if ((maxRGB - minRGB) * 65535 > thresh65535 * maxRGB)
+//       continue;
+
+//     sumB += b;
+//     sumG += g;
+//     sumR += r;
+//   }
+
+
+for (; i < src_len; i += 3)
+{
     uint16_t b = src_data[i];
     uint16_t g = src_data[i + 1];
     uint16_t r = src_data[i + 2];
 
     uint16_t minRGB = std::min({b, g, r});
     uint16_t maxRGB = std::max({b, g, r});
+    // if ((maxRGB - minRGB) * 65535 > thresh65535 * maxRGB)
+    //     continue;
 
-    if ((maxRGB - minRGB) * 65535 > thresh65535 * maxRGB)
-      continue;
-
-    sumB += b;
-    sumG += g;
-    sumR += r;
-  }
+    // sumB += b;
+    // sumG += g;
+    // sumR += r;
+uint32_t keep = ((maxRGB - minRGB) * 65535 <= thresh65535 * maxRGB);
+sumB += b * keep;
+sumG += g * keep;
+sumR += r * keep;
+}
 }
 
 void GrayWorldWB::applyChannelGains(float gainB, float gainG, float gainR, const vector<uint16_t> &_src, vector<uint16_t> &_dst) const

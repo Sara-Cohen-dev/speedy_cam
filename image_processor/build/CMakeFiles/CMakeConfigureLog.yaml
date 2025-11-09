@@ -531,3 +531,75 @@ events:
       
       
 ...
+
+---
+events:
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/FindOpenMP.cmake:420 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/FindOpenMP.cmake:560 (_OPENMP_GET_SPEC_DATE)"
+      - "CMakeLists.txt:60 (find_package)"
+    description: "Detecting C OpenMP version"
+    directories:
+      source: "/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-aW7Xdv"
+      binary: "/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-aW7Xdv"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: "--sysroot=/home/sara/rpi-sysroot -L/home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu -L/home/sara/rpi-sysroot/lib/aarch64-linux-gnu -Wl,-rpath-link,/home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu -Wl,-rpath-link,/home/sara/rpi-sysroot/lib/aarch64-linux-gnu"
+      CMAKE_SYSROOT: "/home/sara/rpi-sysroot"
+    buildResult:
+      variable: "OpenMP_SPECTEST_C_"
+      cached: true
+      stdout: |
+        Change Dir: '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-aW7Xdv'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_c5a1c/fast
+        gmake[1]: Entering directory '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-aW7Xdv'
+        /usr/bin/gmake  -f CMakeFiles/cmTC_c5a1c.dir/build.make CMakeFiles/cmTC_c5a1c.dir/build
+        gmake[2]: Entering directory '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-aW7Xdv'
+        Building C object CMakeFiles/cmTC_c5a1c.dir/OpenMPCheckVersion.c.o
+        /usr/bin/aarch64-linux-gnu-gcc-12 --sysroot=/home/sara/rpi-sysroot   -fopenmp -o CMakeFiles/cmTC_c5a1c.dir/OpenMPCheckVersion.c.o -c /home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-aW7Xdv/OpenMPCheckVersion.c
+        Linking C executable cmTC_c5a1c
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_c5a1c.dir/link.txt --verbose=1
+        /usr/bin/aarch64-linux-gnu-gcc-12 --sysroot=/home/sara/rpi-sysroot  -fopenmp --sysroot=/home/sara/rpi-sysroot -L/home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu -L/home/sara/rpi-sysroot/lib/aarch64-linux-gnu -Wl,-rpath-link,/home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu -Wl,-rpath-link,/home/sara/rpi-sysroot/lib/aarch64-linux-gnu  CMakeFiles/cmTC_c5a1c.dir/OpenMPCheckVersion.c.o -o cmTC_c5a1c 
+        gmake[2]: Leaving directory '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-aW7Xdv'
+        gmake[1]: Leaving directory '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-aW7Xdv'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/FindOpenMP.cmake:420 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/FindOpenMP.cmake:560 (_OPENMP_GET_SPEC_DATE)"
+      - "CMakeLists.txt:60 (find_package)"
+    description: "Detecting CXX OpenMP version"
+    directories:
+      source: "/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-B29k83"
+      binary: "/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-B29k83"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: " -save-temps"
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: "--sysroot=/home/sara/rpi-sysroot -L/home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu -L/home/sara/rpi-sysroot/lib/aarch64-linux-gnu -Wl,-rpath-link,/home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu -Wl,-rpath-link,/home/sara/rpi-sysroot/lib/aarch64-linux-gnu"
+      CMAKE_SYSROOT: "/home/sara/rpi-sysroot"
+    buildResult:
+      variable: "OpenMP_SPECTEST_CXX_"
+      cached: true
+      stdout: |
+        Change Dir: '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-B29k83'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_89ef9/fast
+        gmake[1]: Entering directory '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-B29k83'
+        /usr/bin/gmake  -f CMakeFiles/cmTC_89ef9.dir/build.make CMakeFiles/cmTC_89ef9.dir/build
+        gmake[2]: Entering directory '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-B29k83'
+        Building CXX object CMakeFiles/cmTC_89ef9.dir/OpenMPCheckVersion.cpp.o
+        /usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot   -save-temps -fopenmp -std=gnu++20 -o CMakeFiles/cmTC_89ef9.dir/OpenMPCheckVersion.cpp.o -c /home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-B29k83/OpenMPCheckVersion.cpp
+        Linking CXX executable cmTC_89ef9
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_89ef9.dir/link.txt --verbose=1
+        /usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot  -save-temps -fopenmp --sysroot=/home/sara/rpi-sysroot -L/home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu -L/home/sara/rpi-sysroot/lib/aarch64-linux-gnu -Wl,-rpath-link,/home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu -Wl,-rpath-link,/home/sara/rpi-sysroot/lib/aarch64-linux-gnu  CMakeFiles/cmTC_89ef9.dir/OpenMPCheckVersion.cpp.o -o cmTC_89ef9 
+        gmake[2]: Leaving directory '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-B29k83'
+        gmake[1]: Leaving directory '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-B29k83'
+        
+      exitCode: 0
+...

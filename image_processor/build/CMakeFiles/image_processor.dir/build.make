@@ -204,6 +204,14 @@ image_processor_EXTERNAL_OBJECTS =
 /home/sara/projects/SpeedyCam/image_processor/lib/libimage_processor.so: CMakeFiles/image_processor.dir/src/images/WhiteBalanceImage.cpp.o
 /home/sara/projects/SpeedyCam/image_processor/lib/libimage_processor.so: CMakeFiles/image_processor.dir/src/images/white_balance/GrayWorldWB.cpp.o
 /home/sara/projects/SpeedyCam/image_processor/lib/libimage_processor.so: CMakeFiles/image_processor.dir/build.make
+/home/sara/projects/SpeedyCam/image_processor/lib/libimage_processor.so: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_highgui.so.4.6.0
+/home/sara/projects/SpeedyCam/image_processor/lib/libimage_processor.so: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_xphoto.so.4.6.0
+/home/sara/projects/SpeedyCam/image_processor/lib/libimage_processor.so: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_videoio.so.4.6.0
+/home/sara/projects/SpeedyCam/image_processor/lib/libimage_processor.so: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_imgcodecs.so.4.6.0
+/home/sara/projects/SpeedyCam/image_processor/lib/libimage_processor.so: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_photo.so.4.6.0
+/home/sara/projects/SpeedyCam/image_processor/lib/libimage_processor.so: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_imgproc.so.4.6.0
+/home/sara/projects/SpeedyCam/image_processor/lib/libimage_processor.so: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_core.so.4.6.0
+/home/sara/projects/SpeedyCam/image_processor/lib/libimage_processor.so: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libgomp.so.1
 /home/sara/projects/SpeedyCam/image_processor/lib/libimage_processor.so: CMakeFiles/image_processor.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Linking CXX shared library /home/sara/projects/SpeedyCam/image_processor/lib/libimage_processor.so"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/image_processor.dir/link.txt --verbose=$(VERBOSE)
