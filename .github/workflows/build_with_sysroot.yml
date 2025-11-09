@@ -126,7 +126,16 @@ jobs:
           for test_bin in build/bin/*; do
             patchelf --set-interpreter /lib/ld-linux-aarch64.so.1 "$test_bin"
           done
-        
+
+      - name: Stage project libraries into SYSROOT
+        run: |
+          # יצירת נתיב מוסכם בתוך ה-SYSROOT
+          TARGET_LIB_PATH=$HOME/SYSROOT/usr/local/lib
+          mkdir -p "$TARGET_LIB_PATH"
+          echo "Copying project libraries from build/lib to $TARGET_LIB_PATH"
+          # העתקת libov5647.so.1 וספריות אחרות
+          cp build/lib/* "$TARGET_LIB_PATH"
+
       - name: Set library path and run tests
         run: |
           chmod +x build/bin/*
@@ -137,8 +146,10 @@ jobs:
             echo "Checking loader for $test_bin"
             readelf -l "$test_bin" | grep 'interpreter'
           done
-          
-          # Run binaries via QEMU
+
+          # Run tests
           for test_bin in build/bin/*; do
-            qemu-aarch64-static -L $HOME/SYSROOT "$test_bin" --report
+            qemu-aarch64-static -L $HOME/SYSROOT \
+                -E LD_LIBRARY_PATH=/usr/local/lib:/usr/lib/aarch64-linux-gnu:/lib/aarch64-linux-gnu \
+                "$test_bin" --report
           done
