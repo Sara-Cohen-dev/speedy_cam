@@ -92,10 +92,38 @@ inline std::vector<uint8_t> create10bitRGBPattern16bit(int width, int height, ui
         }
     }
 
+    // המרה ל־uint8_t
     std::vector<uint8_t> buffer8(numPixels);
     for (size_t i = 0; i < numPixels; ++i) {
         buffer8[i] = static_cast<uint8_t>(temp[i] >> 2); // 10-bit -> 8-bit
     }
 
     return buffer8;
+}
+
+
+
+// Helper function: convert 10-bit packed to 16-bit
+inline std::vector<uint16_t> decode10bitBayerScaled(const std::vector<uint8_t>& packed, size_t numPixels) {
+    std::vector<uint16_t> out(numPixels);
+    size_t pix = 0;
+    size_t i = 0;
+
+    auto scale10to16 = [](uint16_t val) {
+        return static_cast<uint16_t>((val * 65535u + 511) / 1023u);
+    };
+
+    while (pix < numPixels && i + 3 < packed.size()) {
+        uint16_t p0 = packed[i] | ((packed[i+1] & 0x03) << 8);
+        uint16_t p1 = ((packed[i+1] >> 2) & 0x3F) | ((packed[i+2] & 0x0F) << 6);
+        uint16_t p2 = ((packed[i+2] >> 4) & 0x0F) | (packed[i+3] << 4);
+
+        if (pix < numPixels) out[pix++] = scale10to16(p0);
+        if (pix < numPixels) out[pix++] = scale10to16(p1);
+        if (pix < numPixels) out[pix++] = scale10to16(p2);
+
+        i += 4; // 4 bytes cover 3 pixels
+    }
+
+    return out;
 }
