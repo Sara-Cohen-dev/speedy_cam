@@ -60,6 +60,34 @@ jobs:
             bin/*
             lib/*
 
+release_assets:
+    needs: build
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Install ZIP utility
+        run: sudo apt-get update && sudo apt-get install -y zip
+        
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: arm64-binaries
+          path: .
+          
+      - name: Create Zipped Libraries Artifact
+        run: |
+          cd lib
+          
+          zip -r ../libs.zip *.so *.so.* || true 
+          cd ..
+          ls -l libs.zip
+
+      - name: Upload Zipped Libraries
+        uses: actions/upload-artifact@v4
+        with:
+          name: arm64-libs-zip
+          path: libs.zip
+
   test:
     needs: build
     runs-on: ubuntu-latest
@@ -163,6 +191,11 @@ jobs:
           # The -E LD_LIBRARY_PATH flag tells the QEMU environment 
           # where to look for shared libraries *inside the SYSROOT chroot*.
           for test_bin in build/bin/*; do
+          
+            if [[ "$(basename "$test_bin")" == "main" ]]; then
+              echo "Skipping main binary test."
+              continue
+            fi
 
             qemu-aarch64-static -L $HOME/SYSROOT \
                 -E LD_LIBRARY_PATH=/usr/local/lib:/usr/lib/aarch64-linux-gnu:/lib/aarch64-linux-gnu \
