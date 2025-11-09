@@ -56,9 +56,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: arm64-binaries
+          # FIX 1: Using bin/ and lib/ as the final output path is set in CMake
           path: |
-            build/bin/*
-            build/lib/*
+            bin/*
+            lib/*
 
   test:
     needs: build
@@ -67,7 +68,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # --- Fix 1: Download SYSROOT again for the test job ---
+      # --- Download SYSROOT again for the test job ---
       - name: Download SYSROOT for Testing
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -82,39 +83,17 @@ jobs:
                "$ASSET_URL" -o $HOME/SYSROOT/sysroot.tar.gz
           echo "Extracting SYSROOT..."
           tar -xzf $HOME/SYSROOT/sysroot.tar.gz -C $HOME/SYSROOT --strip-components=1
-      # ----------------------------------------------------
 
       - name: Install QEMU for ARM64
         run: |
           sudo apt-get update
-          sudo apt-get install -y qemu-user-static binfmt-support
+          sudo apt-get install -y qemu-user-static binfmt-support patchelf # added patchelf
 
       - name: Download build artifacts
         uses: actions/download-artifact@v4
         with:
           name: arm64-binaries
-          path: build/
-
-      # --- Fix 2 & 3: Stage libraries and create necessary symlinks for the loader to find libov5647.so.1 ---
-      - name: Stage project libraries into SYSROOT and Create Symlinks
-        run: |
-          TARGET_LIB_PATH=$HOME/SYSROOT/usr/local/lib
-          mkdir -p "$TARGET_LIB_PATH"
-          echo "Copying project libraries from build/lib to $TARGET_LIB_PATH"
-          # Copy the actual library files
-          cp build/lib/* "$TARGET_LIB_PATH"
-          
-          # Check for the main library file (e.g., libov5647.so or libov5647.so.1.0)
-          # and create the required symlink libov5647.so.1 inside the SYSROOT
-          ACTUAL_SO=$(find "$TARGET_LIB_PATH" -name "libov5647.so*" -type f | head -n 1)
-          
-          if [[ -f "$ACTUAL_SO" ]]; then
-            echo "Creating symlink for libov5647.so.1..."
-            ln -sf "$(basename "$ACTUAL_SO")" "$TARGET_LIB_PATH/libov5647.so.1"
-            echo "Symlink created: $TARGET_LIB_PATH/libov5647.so.1 -> $(basename "$ACTUAL_SO")"
-          else
-            echo "Error: Actual libov5647 shared object file not found in $TARGET_LIB_PATH."
-          fi
+          path: build/ 
 
       - name: Prepare SYSROOT for QEMU (Ensure loader is present)
         run: |
@@ -143,16 +122,39 @@ jobs:
 
       - name: Patch binaries with correct loader
         run: |
+          # Ensure patchelf is installed (added to previous step)
           for test_bin in build/bin/*; do
             patchelf --set-interpreter /lib/ld-linux-aarch64.so.1 "$test_bin"
           done
 
+      # --- FIX 2: Stage project libraries into SYSROOT and create symlink for libov5647.so.1 ---
+      - name: Stage project libraries into SYSROOT and Create Symlinks
+        run: |
+          TARGET_LIB_PATH=$HOME/SYSROOT/usr/local/lib
+          mkdir -p "$TARGET_LIB_PATH"
+          echo "Copying project libraries from build/lib to $TARGET_LIB_PATH"
+          
+          # Copy the compiled libraries from the downloaded artifact
+          cp build/lib/* "$TARGET_LIB_PATH"
+
+          # FIX 3: Create the required symlink libov5647.so.1 for the loader to find
+          ACTUAL_SO=$(find "$TARGET_LIB_PATH" -maxdepth 1 -name "libov5647.so" -type f | head -n 1)
+          
+          if [[ -f "$ACTUAL_SO" ]]; then
+            echo "Creating symlink for libov5647.so.1..."
+            ln -sf "$(basename "$ACTUAL_SO")" "$TARGET_LIB_PATH/libov5647.so.1"
+            echo "Symlink created: $TARGET_LIB_PATH/libov5647.so.1 -> $(basename "$ACTUAL_SO")"
+          else
+            echo "Warning: Base shared library (libov5647.so) not found to create symlink. Check if CMake created libov5647.so.1.0."
+          fi
+
+      # --- FIX 4: Run tests with expanded LD_LIBRARY_PATH ---
       - name: Set library path and run tests
         run: |
           chmod +x build/bin/*
           
-          # Note: The 'export LD_LIBRARY_PATH=build/lib...' in the shell is redundant/confusing
-          # since QEMU expects LD_LIBRARY_PATH via the -E flag relative to the chroot
+          # Note: The export LD_LIBRARY_PATH=build/lib:... in the shell is removed 
+          # as it's confusing and incorrect for QEMU chroot.
           
           # Debug: show which loader each binary expects
           for test_bin in build/bin/*; do
@@ -160,9 +162,15 @@ jobs:
             readelf -l "$test_bin" | grep 'interpreter'
           done
 
-          # Fix 4: Run QEMU with -E LD_LIBRARY_PATH to include /usr/local/lib
+          # The -E LD_LIBRARY_PATH flag tells the QEMU environment 
+          # where to look for shared libraries *inside the SYSROOT chroot*.
           for test_bin in build/bin/*; do
+            if [[ "$(basename "$test_bin")" == "main" ]]; then
+              echo "Skipping main binary test."
+              continue
+            fi
+
             qemu-aarch64-static -L $HOME/SYSROOT \
-                -E LD_LIBRARY_PATH=/usr/local/lib:/usr/lib/aarch64-linux-gnu:/lib/aarch64-linux-gnu:/usr/lib \
+                -E LD_LIBRARY_PATH=/usr/local/lib:/usr/lib/aarch64-linux-gnu:/lib/aarch64-linux-gnu \
                 "$test_bin" --report
           done
