@@ -84,5 +84,6 @@ jobs:
           export LD_LIBRARY_PATH=build/lib:$LD_LIBRARY_PATH
           for test_bin in build/bin/*; do
             echo "Running $test_bin"
-            qemu-aarch64 -L /usr/aarch64-linux-gnu "$test_bin" --report
+            qemu-aarch64-static -L /usr/aarch64-linux-gnu "$test_bin" --report
           done
+
