@@ -5,8 +5,8 @@ project(ov5647_config C)
 # Enable building shared libraries
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
-# Output directory
-set(LIBRARY_OUTPUT_PATH ${CMAKE_SOURCE_DIR}/../lib)
+# # Output directory
+# set(LIBRARY_OUTPUT_PATH ${CMAKE_SOURCE_DIR}/lib)
 
 # Cross-compilation toolchain settings
 set(CMAKE_C_COMPILER   aarch64-linux-gnu-gcc-12)

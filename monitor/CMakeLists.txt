@@ -10,11 +10,11 @@ set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 include_directories(include)
 
 # Output directories
-set(LIBRARY_OUTPUT_PATH ${CMAKE_SOURCE_DIR}/lib)
-set(EXECUTABLE_OUTPUT_PATH ${CMAKE_SOURCE_DIR}/bin)
+# set(LIBRARY_OUTPUT_PATH ${CMAKE_SOURCE_DIR}/lib)
+# set(EXECUTABLE_OUTPUT_PATH ${CMAKE_SOURCE_DIR}/bin)
 
 # shared library
-add_library(speedycam SHARED
+add_library(monitor SHARED
     src/StatsAggregator.cpp
     src/Logger.cpp
     src/MonitorInterface.cpp
