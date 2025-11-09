@@ -5,7 +5,9 @@ on:
     workflows: ["Build SpeedyCam with SYSROOT"]
     types:
       - success
-  workflow_dispatch:
+    branches:
+      - add-build-workflows
+
 
 jobs:
   test:
