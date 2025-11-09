@@ -93,13 +93,6 @@ test_luminance_EXTERNAL_OBJECTS =
 /home/sara/projects/SpeedyCam/image_processor/bin/test_luminance: CMakeFiles/test_luminance.dir/tests/test_luminance.cpp.o
 /home/sara/projects/SpeedyCam/image_processor/bin/test_luminance: CMakeFiles/test_luminance.dir/build.make
 /home/sara/projects/SpeedyCam/image_processor/bin/test_luminance: /home/sara/projects/SpeedyCam/image_processor/lib/libimage_processor.so
-/home/sara/projects/SpeedyCam/image_processor/bin/test_luminance: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_highgui.so.4.6.0
-/home/sara/projects/SpeedyCam/image_processor/bin/test_luminance: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_xphoto.so.4.6.0
-/home/sara/projects/SpeedyCam/image_processor/bin/test_luminance: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_videoio.so.4.6.0
-/home/sara/projects/SpeedyCam/image_processor/bin/test_luminance: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_imgcodecs.so.4.6.0
-/home/sara/projects/SpeedyCam/image_processor/bin/test_luminance: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_photo.so.4.6.0
-/home/sara/projects/SpeedyCam/image_processor/bin/test_luminance: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_imgproc.so.4.6.0
-/home/sara/projects/SpeedyCam/image_processor/bin/test_luminance: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_core.so.4.6.0
 /home/sara/projects/SpeedyCam/image_processor/bin/test_luminance: CMakeFiles/test_luminance.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable /home/sara/projects/SpeedyCam/image_processor/bin/test_luminance"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/test_luminance.dir/link.txt --verbose=$(VERBOSE)

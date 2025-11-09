@@ -93,13 +93,6 @@ test_white_balance_EXTERNAL_OBJECTS =
 /home/sara/projects/SpeedyCam/image_processor/bin/test_white_balance: CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.o
 /home/sara/projects/SpeedyCam/image_processor/bin/test_white_balance: CMakeFiles/test_white_balance.dir/build.make
 /home/sara/projects/SpeedyCam/image_processor/bin/test_white_balance: /home/sara/projects/SpeedyCam/image_processor/lib/libimage_processor.so
-/home/sara/projects/SpeedyCam/image_processor/bin/test_white_balance: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_highgui.so.4.6.0
-/home/sara/projects/SpeedyCam/image_processor/bin/test_white_balance: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_xphoto.so.4.6.0
-/home/sara/projects/SpeedyCam/image_processor/bin/test_white_balance: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_videoio.so.4.6.0
-/home/sara/projects/SpeedyCam/image_processor/bin/test_white_balance: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_imgcodecs.so.4.6.0
-/home/sara/projects/SpeedyCam/image_processor/bin/test_white_balance: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_photo.so.4.6.0
-/home/sara/projects/SpeedyCam/image_processor/bin/test_white_balance: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_imgproc.so.4.6.0
-/home/sara/projects/SpeedyCam/image_processor/bin/test_white_balance: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_core.so.4.6.0
 /home/sara/projects/SpeedyCam/image_processor/bin/test_white_balance: CMakeFiles/test_white_balance.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable /home/sara/projects/SpeedyCam/image_processor/bin/test_white_balance"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/test_white_balance.dir/link.txt --verbose=$(VERBOSE)

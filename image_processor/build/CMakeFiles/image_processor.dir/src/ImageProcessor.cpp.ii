@@ -68830,7 +68830,7 @@ private:
 
     void calculateChannelSums(uint64_t &sumB, uint64_t &sumG, uint64_t &sumR, const uint16_t *src_data, int src_len, float thresh) const;
 
-    void applyChannelGains(float gainB, float gainG, float gainR, const vector<uint16_t> & _src, vector<uint16_t> &_dst) const;
+    void applyChannelGains(float gainB, float gainG, float gainR, const uint16_t * _src, uint16_t *_dst,int size) const;
 
 
 public:

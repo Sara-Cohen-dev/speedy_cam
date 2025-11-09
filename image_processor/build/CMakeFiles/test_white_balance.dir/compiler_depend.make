@@ -14,106 +14,6 @@ CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.o: /home/sara/pro
   /home/sara/projects/SpeedyCam/image_processor/include/images/white_balance/GrayWorldWB.hpp \
   /home/sara/projects/SpeedyCam/image_processor/include/images/white_balance/WhiteBalanceImage.hpp \
   /home/sara/projects/SpeedyCam/image_processor/tests/testUtils.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/calib3d.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/affine.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/async.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/base.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/bufferpool.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/check.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/cuda.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/cuda.inl.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/cuda_types.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/cv_cpu_dispatch.h \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/cvdef.h \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/cvstd.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/cvstd.inl.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/cvstd_wrapper.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/fast_math.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/hal/interface.h \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/mat.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/mat.inl.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/matx.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/neon_utils.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/operations.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/optim.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/ovx.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/persistence.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/saturate.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/traits.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/types.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/utility.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/version.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/vsx_utils.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/dnn.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/dnn/dict.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/dnn/dnn.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/dnn/dnn.inl.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/dnn/layer.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/dnn/utils/inference_engine.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/dnn/version.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/features2d.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/all_indices.h \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/allocator.h \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/any.h \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/autotuned_index.h \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/composite_index.h \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/config.h \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/defines.h \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/dist.h \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/dynamic_bitset.h \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/flann_base.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/general.h \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/ground_truth.h \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/heap.h \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/hierarchical_clustering_index.h \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/index_testing.h \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/kdtree_index.h \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/kdtree_single_index.h \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/kmeans_index.h \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/linear_index.h \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/logger.h \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/lsh_index.h \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/lsh_table.h \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/matrix.h \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/miniflann.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/nn_index.h \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/params.h \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/random.h \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/result_set.h \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/sampling.h \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/saving.h \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/timer.h \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/highgui.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/imgcodecs.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/imgproc.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/imgproc/segmentation.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/ml.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/ml/ml.inl.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/objdetect.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/objdetect/detection_based_tracker.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/objdetect/face.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/opencv.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/opencv_modules.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/photo.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/stitching.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/stitching/detail/blenders.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/stitching/detail/camera.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/stitching/detail/exposure_compensate.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/stitching/detail/matchers.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/stitching/detail/motion_estimators.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/stitching/detail/seam_finders.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/stitching/detail/util.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/stitching/detail/util_inl.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/stitching/detail/warpers.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/stitching/detail/warpers_inl.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/stitching/warpers.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/video.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/video/background_segm.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/video/tracking.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/videoio.hpp \
-  /home/sara/rpi-sysroot/usr/include/opencv4/opencv2/xphoto/white_balance.hpp \
   /usr/aarch64-linux-gnu/include/alloca.h \
   /usr/aarch64-linux-gnu/include/asm-generic/bitsperlong.h \
   /usr/aarch64-linux-gnu/include/asm-generic/errno-base.h \
@@ -129,7 +29,6 @@ CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.o: /home/sara/pro
   /usr/aarch64-linux-gnu/include/asm/sve_context.h \
   /usr/aarch64-linux-gnu/include/asm/types.h \
   /usr/aarch64-linux-gnu/include/asm/unistd.h \
-  /usr/aarch64-linux-gnu/include/assert.h \
   /usr/aarch64-linux-gnu/include/bits/atomic_wide_counter.h \
   /usr/aarch64-linux-gnu/include/bits/byteswap.h \
   /usr/aarch64-linux-gnu/include/bits/confname.h \
@@ -252,7 +151,6 @@ CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.o: /home/sara/pro
   /usr/aarch64-linux-gnu/include/c++/12/aarch64-linux-gnu/bits/os_defines.h \
   /usr/aarch64-linux-gnu/include/c++/12/aarch64-linux-gnu/bits/time_members.h \
   /usr/aarch64-linux-gnu/include/c++/12/algorithm \
-  /usr/aarch64-linux-gnu/include/c++/12/array \
   /usr/aarch64-linux-gnu/include/c++/12/atomic \
   /usr/aarch64-linux-gnu/include/c++/12/backward/auto_ptr.h \
   /usr/aarch64-linux-gnu/include/c++/12/backward/binders.h \
@@ -277,7 +175,6 @@ CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.o: /home/sara/pro
   /usr/aarch64-linux-gnu/include/c++/12/bits/cpp_type_traits.h \
   /usr/aarch64-linux-gnu/include/c++/12/bits/cxxabi_forced.h \
   /usr/aarch64-linux-gnu/include/c++/12/bits/cxxabi_init_exception.h \
-  /usr/aarch64-linux-gnu/include/c++/12/bits/deque.tcc \
   /usr/aarch64-linux-gnu/include/c++/12/bits/enable_special_members.h \
   /usr/aarch64-linux-gnu/include/c++/12/bits/erase_if.h \
   /usr/aarch64-linux-gnu/include/c++/12/bits/exception.h \
@@ -293,7 +190,6 @@ CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.o: /home/sara/pro
   /usr/aarch64-linux-gnu/include/c++/12/bits/ios_base.h \
   /usr/aarch64-linux-gnu/include/c++/12/bits/istream.tcc \
   /usr/aarch64-linux-gnu/include/c++/12/bits/iterator_concepts.h \
-  /usr/aarch64-linux-gnu/include/c++/12/bits/list.tcc \
   /usr/aarch64-linux-gnu/include/c++/12/bits/locale_classes.h \
   /usr/aarch64-linux-gnu/include/c++/12/bits/locale_classes.tcc \
   /usr/aarch64-linux-gnu/include/c++/12/bits/locale_conv.h \
@@ -329,24 +225,20 @@ CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.o: /home/sara/pro
   /usr/aarch64-linux-gnu/include/c++/12/bits/specfun.h \
   /usr/aarch64-linux-gnu/include/c++/12/bits/sstream.tcc \
   /usr/aarch64-linux-gnu/include/c++/12/bits/std_abs.h \
-  /usr/aarch64-linux-gnu/include/c++/12/bits/std_function.h \
   /usr/aarch64-linux-gnu/include/c++/12/bits/std_mutex.h \
   /usr/aarch64-linux-gnu/include/c++/12/bits/stl_algo.h \
   /usr/aarch64-linux-gnu/include/c++/12/bits/stl_algobase.h \
   /usr/aarch64-linux-gnu/include/c++/12/bits/stl_bvector.h \
   /usr/aarch64-linux-gnu/include/c++/12/bits/stl_construct.h \
-  /usr/aarch64-linux-gnu/include/c++/12/bits/stl_deque.h \
   /usr/aarch64-linux-gnu/include/c++/12/bits/stl_function.h \
   /usr/aarch64-linux-gnu/include/c++/12/bits/stl_heap.h \
   /usr/aarch64-linux-gnu/include/c++/12/bits/stl_iterator.h \
   /usr/aarch64-linux-gnu/include/c++/12/bits/stl_iterator_base_funcs.h \
   /usr/aarch64-linux-gnu/include/c++/12/bits/stl_iterator_base_types.h \
-  /usr/aarch64-linux-gnu/include/c++/12/bits/stl_list.h \
   /usr/aarch64-linux-gnu/include/c++/12/bits/stl_map.h \
   /usr/aarch64-linux-gnu/include/c++/12/bits/stl_multimap.h \
   /usr/aarch64-linux-gnu/include/c++/12/bits/stl_multiset.h \
   /usr/aarch64-linux-gnu/include/c++/12/bits/stl_pair.h \
-  /usr/aarch64-linux-gnu/include/c++/12/bits/stl_queue.h \
   /usr/aarch64-linux-gnu/include/c++/12/bits/stl_raw_storage_iter.h \
   /usr/aarch64-linux-gnu/include/c++/12/bits/stl_relops.h \
   /usr/aarch64-linux-gnu/include/c++/12/bits/stl_set.h \
@@ -361,7 +253,6 @@ CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.o: /home/sara/pro
   /usr/aarch64-linux-gnu/include/c++/12/bits/uniform_int_dist.h \
   /usr/aarch64-linux-gnu/include/c++/12/bits/unique_lock.h \
   /usr/aarch64-linux-gnu/include/c++/12/bits/unique_ptr.h \
-  /usr/aarch64-linux-gnu/include/c++/12/bits/unordered_map.h \
   /usr/aarch64-linux-gnu/include/c++/12/bits/unordered_set.h \
   /usr/aarch64-linux-gnu/include/c++/12/bits/uses_allocator.h \
   /usr/aarch64-linux-gnu/include/c++/12/bits/uses_allocator_args.h \
@@ -375,10 +266,8 @@ CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.o: /home/sara/pro
   /usr/aarch64-linux-gnu/include/c++/12/clocale \
   /usr/aarch64-linux-gnu/include/c++/12/cmath \
   /usr/aarch64-linux-gnu/include/c++/12/compare \
-  /usr/aarch64-linux-gnu/include/c++/12/complex \
   /usr/aarch64-linux-gnu/include/c++/12/concepts \
   /usr/aarch64-linux-gnu/include/c++/12/csignal \
-  /usr/aarch64-linux-gnu/include/c++/12/cstddef \
   /usr/aarch64-linux-gnu/include/c++/12/cstdint \
   /usr/aarch64-linux-gnu/include/c++/12/cstdio \
   /usr/aarch64-linux-gnu/include/c++/12/cstdlib \
@@ -388,7 +277,6 @@ CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.o: /home/sara/pro
   /usr/aarch64-linux-gnu/include/c++/12/cwctype \
   /usr/aarch64-linux-gnu/include/c++/12/debug/assertions.h \
   /usr/aarch64-linux-gnu/include/c++/12/debug/debug.h \
-  /usr/aarch64-linux-gnu/include/c++/12/deque \
   /usr/aarch64-linux-gnu/include/c++/12/exception \
   /usr/aarch64-linux-gnu/include/c++/12/ext/aligned_buffer.h \
   /usr/aarch64-linux-gnu/include/c++/12/ext/alloc_traits.h \
@@ -398,7 +286,6 @@ CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.o: /home/sara/pro
   /usr/aarch64-linux-gnu/include/c++/12/ext/string_conversions.h \
   /usr/aarch64-linux-gnu/include/c++/12/ext/type_traits.h \
   /usr/aarch64-linux-gnu/include/c++/12/fstream \
-  /usr/aarch64-linux-gnu/include/c++/12/functional \
   /usr/aarch64-linux-gnu/include/c++/12/initializer_list \
   /usr/aarch64-linux-gnu/include/c++/12/iomanip \
   /usr/aarch64-linux-gnu/include/c++/12/ios \
@@ -406,10 +293,8 @@ CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.o: /home/sara/pro
   /usr/aarch64-linux-gnu/include/c++/12/iostream \
   /usr/aarch64-linux-gnu/include/c++/12/istream \
   /usr/aarch64-linux-gnu/include/c++/12/limits \
-  /usr/aarch64-linux-gnu/include/c++/12/list \
   /usr/aarch64-linux-gnu/include/c++/12/locale \
   /usr/aarch64-linux-gnu/include/c++/12/map \
-  /usr/aarch64-linux-gnu/include/c++/12/math.h \
   /usr/aarch64-linux-gnu/include/c++/12/memory \
   /usr/aarch64-linux-gnu/include/c++/12/mutex \
   /usr/aarch64-linux-gnu/include/c++/12/new \
@@ -420,12 +305,10 @@ CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.o: /home/sara/pro
   /usr/aarch64-linux-gnu/include/c++/12/pstl/glue_algorithm_defs.h \
   /usr/aarch64-linux-gnu/include/c++/12/pstl/glue_memory_defs.h \
   /usr/aarch64-linux-gnu/include/c++/12/pstl/pstl_config.h \
-  /usr/aarch64-linux-gnu/include/c++/12/queue \
   /usr/aarch64-linux-gnu/include/c++/12/ratio \
   /usr/aarch64-linux-gnu/include/c++/12/set \
   /usr/aarch64-linux-gnu/include/c++/12/sstream \
   /usr/aarch64-linux-gnu/include/c++/12/stdexcept \
-  /usr/aarch64-linux-gnu/include/c++/12/stdlib.h \
   /usr/aarch64-linux-gnu/include/c++/12/streambuf \
   /usr/aarch64-linux-gnu/include/c++/12/string \
   /usr/aarch64-linux-gnu/include/c++/12/string_view \
@@ -445,7 +328,6 @@ CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.o: /home/sara/pro
   /usr/aarch64-linux-gnu/include/c++/12/tuple \
   /usr/aarch64-linux-gnu/include/c++/12/type_traits \
   /usr/aarch64-linux-gnu/include/c++/12/typeinfo \
-  /usr/aarch64-linux-gnu/include/c++/12/unordered_map \
   /usr/aarch64-linux-gnu/include/c++/12/unordered_set \
   /usr/aarch64-linux-gnu/include/c++/12/utility \
   /usr/aarch64-linux-gnu/include/c++/12/vector \
@@ -489,9 +371,6 @@ CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.o: /home/sara/pro
   /usr/aarch64-linux-gnu/include/unistd.h \
   /usr/aarch64-linux-gnu/include/wchar.h \
   /usr/aarch64-linux-gnu/include/wctype.h \
-  /usr/lib/gcc-cross/aarch64-linux-gnu/12/include/arm_bf16.h \
-  /usr/lib/gcc-cross/aarch64-linux-gnu/12/include/arm_fp16.h \
-  /usr/lib/gcc-cross/aarch64-linux-gnu/12/include/arm_neon.h \
   /usr/lib/gcc-cross/aarch64-linux-gnu/12/include/float.h \
   /usr/lib/gcc-cross/aarch64-linux-gnu/12/include/limits.h \
   /usr/lib/gcc-cross/aarch64-linux-gnu/12/include/stdarg.h \
@@ -504,11 +383,11 @@ CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.o: /home/sara/pro
 
 /usr/lib/gcc-cross/aarch64-linux-gnu/12/include/stdarg.h:
 
-/usr/lib/gcc-cross/aarch64-linux-gnu/12/include/arm_neon.h:
+/usr/lib/gcc-cross/aarch64-linux-gnu/12/include/limits.h:
 
-/usr/lib/gcc-cross/aarch64-linux-gnu/12/include/arm_fp16.h:
+/usr/lib/gcc-cross/aarch64-linux-gnu/12/include/float.h:
 
-/usr/lib/gcc-cross/aarch64-linux-gnu/12/include/arm_bf16.h:
+/usr/aarch64-linux-gnu/include/wctype.h:
 
 /usr/aarch64-linux-gnu/include/wchar.h:
 
@@ -546,13 +425,23 @@ CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.o: /home/sara/pro
 
 /usr/aarch64-linux-gnu/include/errno.h:
 
+/usr/aarch64-linux-gnu/include/endian.h:
+
 /usr/aarch64-linux-gnu/include/c++/12/vector:
+
+/usr/aarch64-linux-gnu/include/c++/12/utility:
+
+/usr/aarch64-linux-gnu/include/c++/12/unordered_set:
+
+/usr/aarch64-linux-gnu/include/c++/12/typeinfo:
 
 /usr/aarch64-linux-gnu/include/linux/posix_types.h:
 
 /usr/aarch64-linux-gnu/include/c++/12/type_traits:
 
 /usr/aarch64-linux-gnu/include/c++/12/tuple:
+
+/usr/aarch64-linux-gnu/include/c++/12/tr1/riemann_zeta.tcc:
 
 /usr/aarch64-linux-gnu/include/c++/12/tr1/poly_laguerre.tcc:
 
@@ -574,7 +463,7 @@ CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.o: /home/sara/pro
 
 /usr/aarch64-linux-gnu/include/c++/12/sstream:
 
-/usr/aarch64-linux-gnu/include/c++/12/queue:
+/usr/aarch64-linux-gnu/include/c++/12/set:
 
 /usr/aarch64-linux-gnu/include/sys/syscall.h:
 
@@ -590,7 +479,9 @@ CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.o: /home/sara/pro
 
 /usr/aarch64-linux-gnu/include/c++/12/map:
 
-/usr/aarch64-linux-gnu/include/c++/12/list:
+/usr/aarch64-linux-gnu/include/features.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/locale:
 
 /usr/aarch64-linux-gnu/include/c++/12/limits:
 
@@ -603,6 +494,8 @@ CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.o: /home/sara/pro
 /usr/aarch64-linux-gnu/include/c++/12/ios:
 
 /usr/aarch64-linux-gnu/include/c++/12/iomanip:
+
+/usr/aarch64-linux-gnu/include/c++/12/fstream:
 
 /usr/aarch64-linux-gnu/include/c++/12/ext/concurrence.h:
 
@@ -620,9 +513,9 @@ CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.o: /home/sara/pro
 
 /usr/aarch64-linux-gnu/include/c++/12/cstring:
 
-/usr/aarch64-linux-gnu/include/c++/12/cstddef:
+/usr/aarch64-linux-gnu/include/c++/12/ext/aligned_buffer.h:
 
-/usr/aarch64-linux-gnu/include/c++/12/complex:
+/usr/aarch64-linux-gnu/include/c++/12/cstdlib:
 
 /usr/aarch64-linux-gnu/include/c++/12/compare:
 
@@ -638,277 +531,167 @@ CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.o: /home/sara/pro
 
 /usr/aarch64-linux-gnu/include/c++/12/chrono:
 
-/usr/aarch64-linux-gnu/include/c++/12/cerrno:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/unordered_set.h:
-
-/usr/aarch64-linux-gnu/include/endian.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/unordered_map.h:
-
-/usr/aarch64-linux-gnu/include/features-time64.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/unique_lock.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/csignal:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/uniform_int_dist.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/unordered_map:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/string_view.tcc:
-
-/usr/aarch64-linux-gnu/include/c++/12/ext/type_traits.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/streambuf_iterator.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/stl_vector.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/stl_uninitialized.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/stl_tree.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/stl_tempbuf.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/stl_set.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/stl_queue.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/stl_pair.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/stl_multiset.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/stl_list.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/stl_iterator.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/iostream:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/stl_function.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/stl_deque.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/stl_construct.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/stl_bvector.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/stl_algobase.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/stl_algo.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/std_function.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/sstream.tcc:
-
-/usr/aarch64-linux-gnu/include/c++/12/new:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/specfun.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/shared_ptr_base.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/ranges_util.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/ranges_uninitialized.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/ranges_cmp.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/tr1/exp_integral.tcc:
-
-/usr/aarch64-linux-gnu/include/c++/12/climits:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/range_access.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/quoted_string.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/postypes.h:
-
-/usr/aarch64-linux-gnu/include/linux/stddef.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/parse_numbers.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/ostream_insert.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/ostream.tcc:
-
-/usr/aarch64-linux-gnu/include/c++/12/ratio:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/nested_exception.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/tr1/modified_bessel_func.tcc:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/memoryfwd.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/tr1/special_function_util.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/max_size_type.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/locale_facets_nonio.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/locale_conv.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/hashtable_policy.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/hashtable.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/functional_hash.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/iterator_concepts.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/exception_defines.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/exception.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/system_error:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/erase_if.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/deque.tcc:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/concept_check.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/codecvt.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/chrono.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/cctype:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/basic_string.tcc:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/basic_string.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/basic_ios.tcc:
-
-/usr/aarch64-linux-gnu/include/linux/errno.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/atomic_wait.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/atomic_base.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/allocator.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/new_allocator.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/allocated_ptr.h:
-
-/usr/aarch64-linux-gnu/include/limits.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/alloc_traits.h:
-
-/usr/aarch64-linux-gnu/include/asm/posix_types.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/aarch64-linux-gnu/bits/cpu_defines.h:
-
-/usr/aarch64-linux-gnu/include/asm-generic/types.h:
-
-/usr/aarch64-linux-gnu/include/bits/procfs.h:
-
-/usr/aarch64-linux-gnu/include/asm-generic/posix_types.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/enable_special_members.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/config.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/stl_heap.h:
-
-/usr/aarch64-linux-gnu/include/asm-generic/bitsperlong.h:
-
-/usr/aarch64-linux-gnu/include/features.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/locale:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/video.hpp:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/calib3d.hpp:
-
 /usr/aarch64-linux-gnu/include/c++/12/cfloat:
 
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/stitching/warpers.hpp:
+/usr/aarch64-linux-gnu/include/c++/12/cerrno:
 
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/index_testing.h:
+/usr/aarch64-linux-gnu/include/bits/types/stack_t.h:
 
-/usr/aarch64-linux-gnu/include/c++/12/bits/align.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/features2d.hpp:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/stitching/detail/exposure_compensate.hpp:
-
-/usr/aarch64-linux-gnu/include/c++/12/aarch64-linux-gnu/bits/c++allocator.h:
-
-/usr/aarch64-linux-gnu/include/bits/signal_ext.h:
-
-/usr/lib/gcc-cross/aarch64-linux-gnu/12/include/limits.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/stitching/detail/blenders.hpp:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/photo.hpp:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/std_abs.h:
-
-/usr/aarch64-linux-gnu/include/bits/types/__fpos64_t.h:
-
-/usr/aarch64-linux-gnu/include/gnu/stubs-lp64.h:
-
-/usr/aarch64-linux-gnu/include/bits/typesizes.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/opencv_modules.hpp:
-
-/usr/aarch64-linux-gnu/include/c++/12/set:
-
-/usr/aarch64-linux-gnu/include/c++/12/functional:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/opencv.hpp:
+/usr/aarch64-linux-gnu/include/bits/fp-logb.h:
 
 /usr/aarch64-linux-gnu/include/signal.h:
 
 /usr/aarch64-linux-gnu/include/c++/12/bits/node_handle.h:
 
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/cuda.hpp:
+/usr/aarch64-linux-gnu/include/c++/12/ext/numeric_traits.h:
 
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/composite_index.h:
+/usr/aarch64-linux-gnu/include/c++/12/bits/stl_iterator_base_funcs.h:
 
-/usr/aarch64-linux-gnu/include/c++/12/ext/string_conversions.h:
+/usr/aarch64-linux-gnu/include/sys/procfs.h:
 
-/usr/aarch64-linux-gnu/include/c++/12/bits/shared_ptr_atomic.h:
+/usr/aarch64-linux-gnu/include/bits/types/struct_sched_param.h:
 
-/usr/aarch64-linux-gnu/include/bits/types/sigevent_t.h:
+/usr/aarch64-linux-gnu/include/c++/12/bits/stl_uninitialized.h:
 
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/objdetect.hpp:
+/usr/aarch64-linux-gnu/include/c++/12/ostream:
 
-/usr/aarch64-linux-gnu/include/asm-generic/int-ll64.h:
+/usr/aarch64-linux-gnu/include/bits/stdint-intn.h:
 
-/usr/aarch64-linux-gnu/include/asm/unistd.h:
+/usr/aarch64-linux-gnu/include/bits/stdint-uintn.h:
 
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/ml/ml.inl.hpp:
+/usr/aarch64-linux-gnu/include/sys/time.h:
 
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/hal/interface.h:
+/usr/aarch64-linux-gnu/include/c++/12/aarch64-linux-gnu/bits/error_constants.h:
 
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/ml.hpp:
+/usr/aarch64-linux-gnu/include/bits/types/locale_t.h:
 
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/imgproc/segmentation.hpp:
+/usr/aarch64-linux-gnu/include/bits/types/clockid_t.h:
 
-/usr/aarch64-linux-gnu/include/bits/math-vector.h:
+/usr/aarch64-linux-gnu/include/bits/types/struct_timespec.h:
 
-/usr/aarch64-linux-gnu/include/c++/12/deque:
+/usr/aarch64-linux-gnu/include/c++/12/tr1/modified_bessel_func.tcc:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/memoryfwd.h:
+
+/home/sara/projects/SpeedyCam/image_processor/tests/testUtils.hpp:
+
+/usr/aarch64-linux-gnu/include/bits/sigcontext.h:
+
+/usr/aarch64-linux-gnu/include/sys/select.h:
+
+/usr/aarch64-linux-gnu/include/bits/types/timer_t.h:
+
+/usr/aarch64-linux-gnu/include/bits/types/__sigval_t.h:
+
+/usr/aarch64-linux-gnu/include/bits/types/__fpos_t.h:
+
+/usr/aarch64-linux-gnu/include/bits/setjmp.h:
+
+/usr/aarch64-linux-gnu/include/bits/signum-arch.h:
+
+/usr/aarch64-linux-gnu/include/bits/types/struct___jmp_buf_tag.h:
+
+/usr/aarch64-linux-gnu/include/bits/time64.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/postypes.h:
+
+/usr/aarch64-linux-gnu/include/gnu/stubs-lp64.h:
+
+/usr/aarch64-linux-gnu/include/bits/typesizes.h:
+
+/home/sara/projects/SpeedyCam/image_processor/include/images/SingleChannelImage.hpp:
+
+/usr/aarch64-linux-gnu/include/bits/types.h:
+
+/usr/aarch64-linux-gnu/include/bits/syscall.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/quoted_string.h:
+
+/usr/aarch64-linux-gnu/include/features-time64.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/unique_lock.h:
+
+/usr/aarch64-linux-gnu/include/bits/struct_rwlock.h:
+
+/usr/aarch64-linux-gnu/include/bits/stdlib-float.h:
+
+/home/sara/projects/SpeedyCam/image_processor/include/Image.hpp:
 
 /usr/aarch64-linux-gnu/include/c++/12/cstdint:
 
 /usr/aarch64-linux-gnu/include/c++/12/bits/ranges_base.h:
 
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/stitching/detail/util_inl.hpp:
+/usr/aarch64-linux-gnu/include/bits/types/wint_t.h:
 
-/usr/aarch64-linux-gnu/include/bits/types/__sigset_t.h:
+/usr/aarch64-linux-gnu/include/asm/sigcontext.h:
 
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/xphoto/white_balance.hpp:
+/usr/aarch64-linux-gnu/include/bits/types/struct_timeval.h:
 
-/usr/aarch64-linux-gnu/include/wctype.h:
+/usr/aarch64-linux-gnu/include/bits/stdio_lim.h:
 
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/imgcodecs.hpp:
+/usr/aarch64-linux-gnu/include/c++/12/bits/basic_string.h:
+
+/usr/aarch64-linux-gnu/include/bits/siginfo-consts.h:
+
+/usr/aarch64-linux-gnu/include/bits/siginfo-consts-arch.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/utility.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/tr1/gamma.tcc:
+
+/usr/aarch64-linux-gnu/include/bits/siginfo-arch.h:
+
+/usr/aarch64-linux-gnu/include/bits/sigevent-consts.h:
 
 /usr/aarch64-linux-gnu/include/bits/sched.h:
 
-/usr/aarch64-linux-gnu/include/c++/12/utility:
+/usr/aarch64-linux-gnu/include/bits/pthread_stack_min-dynamic.h:
 
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/result_set.h:
+/usr/aarch64-linux-gnu/include/bits/types/struct_sigstack.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/exception.h:
+
+/usr/aarch64-linux-gnu/include/bits/procfs.h:
+
+/usr/aarch64-linux-gnu/include/asm-generic/types.h:
+
+/usr/aarch64-linux-gnu/include/bits/procfs-extra.h:
+
+/home/sara/projects/SpeedyCam/image_processor/include/images/white_balance/WhiteBalanceImage.hpp:
+
+/usr/aarch64-linux-gnu/include/c++/12/pstl/glue_algorithm_defs.h:
+
+/usr/aarch64-linux-gnu/include/bits/environments.h:
+
+/usr/aarch64-linux-gnu/include/bits/stdint-least.h:
+
+/usr/aarch64-linux-gnu/include/bits/uio_lim.h:
+
+/usr/aarch64-linux-gnu/include/bits/types/__FILE.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/iostream:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/stl_function.h:
+
+/usr/aarch64-linux-gnu/include/bits/sigstack.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/enable_special_members.h:
+
+/usr/aarch64-linux-gnu/include/gnu/stubs.h:
+
+/usr/aarch64-linux-gnu/include/bits/confname.h:
+
+/usr/aarch64-linux-gnu/include/bits/thread-shared-types.h:
+
+/usr/aarch64-linux-gnu/include/asm/posix_types.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/aarch64-linux-gnu/bits/cpu_defines.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/aarch64-linux-gnu/bits/gthr.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/initializer_list:
+
+/usr/aarch64-linux-gnu/include/asm/bitsperlong.h:
 
 /usr/aarch64-linux-gnu/include/c++/12/bits/uses_allocator.h:
 
@@ -916,537 +699,209 @@ CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.o: /home/sara/pro
 
 /usr/aarch64-linux-gnu/include/bits/types/struct_tm.h:
 
-/usr/aarch64-linux-gnu/include/c++/12/bits/shared_ptr.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/matrix.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/stl_iterator_base_types.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/linear_index.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/kdtree_single_index.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/kdtree_index.h:
-
-/usr/aarch64-linux-gnu/include/bits/setjmp.h:
-
-/usr/aarch64-linux-gnu/include/bits/signum-arch.h:
-
-/usr/aarch64-linux-gnu/include/bits/types/__fpos_t.h:
-
-/usr/aarch64-linux-gnu/include/asm/sigcontext.h:
-
-/usr/aarch64-linux-gnu/include/bits/types/wint_t.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/stl_multimap.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/hierarchical_clustering_index.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/ground_truth.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/general.h:
-
-/usr/aarch64-linux-gnu/include/unistd.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/move.h:
-
-/usr/aarch64-linux-gnu/include/bits/floatn.h:
-
-/home/sara/projects/SpeedyCam/image_processor/include/Image.hpp:
-
-/usr/aarch64-linux-gnu/include/bits/stdlib-float.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/dist.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/stitching.hpp:
-
-/usr/aarch64-linux-gnu/include/bits/fp-fast.h:
-
-/usr/aarch64-linux-gnu/include/bits/wchar.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/cvstd.inl.hpp:
-
-/usr/aarch64-linux-gnu/include/asm/types.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/cv_cpu_dispatch.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/lsh_index.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/utility.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/cuda_types.hpp:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/atomic_lockfree_defines.h:
-
-/home/sara/projects/SpeedyCam/image_processor/include/images/LuminanceExtractionImage.hpp:
-
-/usr/aarch64-linux-gnu/include/bits/mathcalls-narrow.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/aarch64-linux-gnu/bits/gthr-default.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/affine.hpp:
-
-/usr/aarch64-linux-gnu/include/bits/posix2_lim.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/cvstd.hpp:
-
-/usr/aarch64-linux-gnu/include/asm/sve_context.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/pstl/execution_defs.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/fstream.tcc:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/objdetect/face.hpp:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/locale_classes.tcc:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/video/tracking.hpp:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/base.hpp:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/video/background_segm.hpp:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/basic_ios.h:
-
-/home/sara/projects/SpeedyCam/image_processor/include/images/ColorConversionImage.hpp:
-
-/home/sara/projects/SpeedyCam/image_processor/include/images/SingleChannelImage.hpp:
-
-/home/sara/projects/SpeedyCam/image_processor/tests/testUtils.hpp:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/refwrap.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/random.h:
-
-/usr/aarch64-linux-gnu/include/bits/sigcontext.h:
-
-/home/sara/projects/SpeedyCam/image_processor/include/images/white_balance/GrayWorldWB.hpp:
-
-/usr/aarch64-linux-gnu/include/bits/sigaction.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/dnn/layer.hpp:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core.hpp:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/allocator.h:
-
-/usr/aarch64-linux-gnu/include/bits/getopt_posix.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/char_traits.h:
-
-/usr/aarch64-linux-gnu/include/bits/waitflags.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/optim.hpp:
-
-/home/sara/projects/SpeedyCam/image_processor/include/images/white_balance/WhiteBalanceImage.hpp:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/lsh_table.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/dnn/version.hpp:
-
-/usr/aarch64-linux-gnu/include/bits/types/cookie_io_functions_t.h:
-
-/home/sara/projects/SpeedyCam/image_processor/include/doctest.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/cvdef.h:
-
-/usr/lib/gcc-cross/aarch64-linux-gnu/12/include/stddef.h:
-
-/home/sara/projects/SpeedyCam/image_processor/include/ImageProcessor.hpp:
-
-/usr/aarch64-linux-gnu/include/asm/errno.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/uses_allocator_args.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/imgproc.hpp:
-
-/usr/aarch64-linux-gnu/include/bits/libm-simd-decl-stubs.h:
-
-/home/sara/projects/SpeedyCam/image_processor/include/images/RGBDebayerImage.hpp:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/vsx_utils.hpp:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/locale_classes.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/cvstd_wrapper.hpp:
-
-/usr/aarch64-linux-gnu/include/c++/12/math.h:
-
-/home/sara/projects/SpeedyCam/image_processor/include/images/RawBayerImage.hpp:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/stl_raw_storage_iter.h:
-
-/usr/aarch64-linux-gnu/include/asm-generic/errno.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/heap.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/ovx.hpp:
-
-/usr/aarch64-linux-gnu/include/c++/12/ext/aligned_buffer.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/cstdlib:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/cuda.inl.hpp:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/check.hpp:
-
-/usr/aarch64-linux-gnu/include/ctype.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/hash_bytes.h:
-
-/usr/aarch64-linux-gnu/include/asm-generic/unistd.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/streambuf.tcc:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/predefined_ops.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/mat.hpp:
-
-/usr/aarch64-linux-gnu/include/assert.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/aarch64-linux-gnu/bits/gthr.h:
-
-/usr/aarch64-linux-gnu/include/alloca.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/videoio.hpp:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/cxxabi_init_exception.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann.hpp:
-
-/usr/aarch64-linux-gnu/include/c++/12/initializer_list:
-
-/usr/aarch64-linux-gnu/include/asm/bitsperlong.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/defines.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/nn_index.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/operations.hpp:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/matx.hpp:
-
-/usr/aarch64-linux-gnu/include/c++/12/tr1/riemann_zeta.tcc:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/neon_utils.hpp:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/stitching/detail/util.hpp:
-
-/usr/aarch64-linux-gnu/include/bits/types/__FILE.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/saving.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/stitching/detail/warpers.hpp:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/stitching/detail/camera.hpp:
-
-/usr/aarch64-linux-gnu/include/bits/timesize.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/persistence.hpp:
-
-/usr/aarch64-linux-gnu/include/bits/sigstack.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/istream.tcc:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/types.hpp:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/bufferpool.hpp:
-
-/usr/aarch64-linux-gnu/include/bits/struct_mutex.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/stitching/detail/motion_estimators.hpp:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/locale_facets.tcc:
-
-/usr/aarch64-linux-gnu/include/bits/iscanonical.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/stitching/detail/warpers_inl.hpp:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/ios_base.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/all_indices.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/stl_relops.h:
-
-/usr/aarch64-linux-gnu/include/bits/libc-header-start.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/cxxabi_forced.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/aarch64-linux-gnu/bits/messages_members.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/ext/numeric_traits.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/stl_iterator_base_funcs.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/saturate.hpp:
-
-/usr/aarch64-linux-gnu/include/bits/local_lim.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/typeinfo:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/stitching/detail/seam_finders.hpp:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/kmeans_index.h:
-
-/usr/aarch64-linux-gnu/include/bits/locale.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/dnn/dict.hpp:
-
-/usr/lib/gcc-cross/aarch64-linux-gnu/12/include/float.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/dnn/dnn.inl.hpp:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/charconv.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/backward/binders.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/miniflann.hpp:
-
-/usr/aarch64-linux-gnu/include/c++/12/fstream:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/utility.hpp:
-
-/usr/aarch64-linux-gnu/include/c++/12/unordered_set:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/version.hpp:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/objdetect/detection_based_tracker.hpp:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/stitching/detail/matchers.hpp:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/dnn.hpp:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/dnn/dnn.hpp:
-
-/usr/aarch64-linux-gnu/include/c++/12/cstdio:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/functexcept.h:
-
-/usr/aarch64-linux-gnu/include/bits/types/__locale_t.h:
-
-/usr/aarch64-linux-gnu/include/bits/long-double.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/memory:
-
-/usr/aarch64-linux-gnu/include/c++/12/atomic:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/fast_math.hpp:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/any.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/locale_facets.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/autotuned_index.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/dnn/utils/inference_engine.hpp:
-
-/usr/aarch64-linux-gnu/include/c++/12/stdlib.h:
-
-/usr/aarch64-linux-gnu/include/bits/procfs-extra.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/ptr_traits.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/traits.hpp:
-
-/usr/aarch64-linux-gnu/include/bits/byteswap.h:
-
-/usr/aarch64-linux-gnu/include/gnu/stubs.h:
-
-/usr/aarch64-linux-gnu/include/bits/confname.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/highgui.hpp:
-
-/usr/aarch64-linux-gnu/include/bits/cpu-set.h:
-
-/usr/aarch64-linux-gnu/include/bits/wordsize.h:
-
-/usr/aarch64-linux-gnu/include/bits/endian.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/list.tcc:
-
-/usr/aarch64-linux-gnu/include/bits/sigstksz.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/pstl/glue_algorithm_defs.h:
-
-/usr/aarch64-linux-gnu/include/bits/environments.h:
-
-/usr/aarch64-linux-gnu/include/time.h:
-
-/usr/aarch64-linux-gnu/include/bits/flt-eval-method.h:
-
-/usr/aarch64-linux-gnu/include/bits/fp-logb.h:
-
-/usr/aarch64-linux-gnu/include/bits/types/stack_t.h:
-
-/usr/aarch64-linux-gnu/include/bits/getopt_core.h:
-
-/usr/aarch64-linux-gnu/include/bits/mathcalls-helper-functions.h:
-
-/usr/aarch64-linux-gnu/include/bits/mathcalls.h:
-
-/usr/aarch64-linux-gnu/include/bits/posix1_lim.h:
-
-/usr/aarch64-linux-gnu/include/bits/posix_opt.h:
-
-/usr/aarch64-linux-gnu/include/bits/procfs-id.h:
-
-/usr/aarch64-linux-gnu/include/bits/pthread_stack_min-dynamic.h:
-
-/usr/aarch64-linux-gnu/include/bits/types/struct_sigstack.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/std_mutex.h:
-
-/usr/aarch64-linux-gnu/include/bits/pthreadtypes-arch.h:
-
-/usr/aarch64-linux-gnu/include/bits/pthreadtypes.h:
-
-/usr/aarch64-linux-gnu/include/sys/ucontext.h:
-
-/usr/aarch64-linux-gnu/include/bits/uintn-identity.h:
-
-/usr/aarch64-linux-gnu/include/bits/atomic_wide_counter.h:
-
-/usr/aarch64-linux-gnu/include/bits/select.h:
-
-/usr/aarch64-linux-gnu/include/bits/sigevent-consts.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/tr1/gamma.tcc:
-
-/usr/aarch64-linux-gnu/include/bits/siginfo-arch.h:
-
-/usr/aarch64-linux-gnu/include/bits/siginfo-consts-arch.h:
-
-/usr/aarch64-linux-gnu/include/bits/siginfo-consts.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/logger.h:
-
-/usr/aarch64-linux-gnu/include/bits/signum-generic.h:
-
-/usr/aarch64-linux-gnu/include/bits/sigthread.h:
-
-/usr/aarch64-linux-gnu/include/bits/floatn-common.h:
-
-/usr/aarch64-linux-gnu/include/bits/ss_flags.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/ostream:
-
-/usr/aarch64-linux-gnu/include/bits/stdint-intn.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/vector.tcc:
-
-/home/sara/projects/SpeedyCam/image_processor/include/ImageTypes.hpp:
-
-/usr/aarch64-linux-gnu/include/bits/types/struct_itimerspec.h:
-
-/usr/aarch64-linux-gnu/include/bits/uio_lim.h:
-
-/usr/aarch64-linux-gnu/include/bits/stdint-least.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/dynamic_bitset.h:
-
-/usr/aarch64-linux-gnu/include/bits/stdint-uintn.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/stringfwd.h:
-
-/usr/aarch64-linux-gnu/include/bits/types/struct_FILE.h:
-
-/usr/aarch64-linux-gnu/include/bits/struct_rwlock.h:
-
-/usr/aarch64-linux-gnu/include/bits/syscall.h:
-
-/usr/aarch64-linux-gnu/include/bits/thread-shared-types.h:
-
-/usr/aarch64-linux-gnu/include/c++/12/bits/ranges_algobase.h:
-
-/usr/aarch64-linux-gnu/include/bits/time.h:
-
-/usr/aarch64-linux-gnu/include/bits/time64.h:
-
-/usr/aarch64-linux-gnu/include/bits/types/struct___jmp_buf_tag.h:
-
-/usr/aarch64-linux-gnu/include/bits/types.h:
+/usr/aarch64-linux-gnu/include/c++/12/bits/stl_vector.h:
 
 /usr/aarch64-linux-gnu/include/c++/12/debug/assertions.h:
 
 /usr/aarch64-linux-gnu/include/bits/types/__mbstate_t.h:
 
-/usr/aarch64-linux-gnu/include/sys/select.h:
+/usr/aarch64-linux-gnu/include/bits/getopt_posix.h:
 
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/async.hpp:
+/usr/aarch64-linux-gnu/include/bits/locale.h:
 
-/usr/aarch64-linux-gnu/include/bits/types/timer_t.h:
+/usr/aarch64-linux-gnu/include/c++/12/bits/stl_heap.h:
 
-/usr/aarch64-linux-gnu/include/bits/types/__sigval_t.h:
+/usr/aarch64-linux-gnu/include/asm-generic/bitsperlong.h:
 
-/usr/aarch64-linux-gnu/include/bits/types/clockid_t.h:
+/usr/aarch64-linux-gnu/include/bits/getopt_core.h:
 
-/usr/aarch64-linux-gnu/include/c++/12/bits/cpp_type_traits.h:
+/usr/aarch64-linux-gnu/include/c++/12/bits/unordered_set.h:
 
-/usr/aarch64-linux-gnu/include/bits/types/clock_t.h:
+/usr/aarch64-linux-gnu/include/bits/struct_mutex.h:
 
-/usr/aarch64-linux-gnu/include/bits/types/error_t.h:
+/usr/aarch64-linux-gnu/include/alloca.h:
 
-/usr/aarch64-linux-gnu/include/bits/types/locale_t.h:
+/home/sara/projects/SpeedyCam/image_processor/include/images/white_balance/GrayWorldWB.hpp:
 
-/usr/aarch64-linux-gnu/include/c++/12/bits/localefwd.h:
+/usr/aarch64-linux-gnu/include/bits/fp-fast.h:
 
-/usr/aarch64-linux-gnu/include/c++/12/bits/locale_facets_nonio.tcc:
+/usr/aarch64-linux-gnu/include/bits/wchar.h:
 
-/usr/aarch64-linux-gnu/include/bits/types/mbstate_t.h:
+/usr/aarch64-linux-gnu/include/bits/types/cookie_io_functions_t.h:
 
-/usr/aarch64-linux-gnu/include/sys/time.h:
+/home/sara/projects/SpeedyCam/image_processor/include/doctest.h:
 
-/usr/aarch64-linux-gnu/include/c++/12/aarch64-linux-gnu/bits/error_constants.h:
+/usr/aarch64-linux-gnu/include/c++/12/bits/stl_construct.h:
 
-/usr/aarch64-linux-gnu/include/bits/errno.h:
+/usr/aarch64-linux-gnu/include/bits/endian.h:
+
+/usr/aarch64-linux-gnu/include/bits/sigstksz.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/stl_multimap.h:
+
+/usr/aarch64-linux-gnu/include/sys/ucontext.h:
+
+/usr/aarch64-linux-gnu/include/bits/select.h:
+
+/usr/aarch64-linux-gnu/include/bits/atomic_wide_counter.h:
+
+/usr/aarch64-linux-gnu/include/bits/uintn-identity.h:
+
+/usr/aarch64-linux-gnu/include/bits/sigaction.h:
+
+/usr/aarch64-linux-gnu/include/bits/pthreadtypes.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/stl_iterator.h:
+
+/usr/aarch64-linux-gnu/include/linux/stddef.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/parse_numbers.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/stl_multiset.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/atomic_lockfree_defines.h:
+
+/home/sara/projects/SpeedyCam/image_processor/include/images/LuminanceExtractionImage.hpp:
+
+/usr/aarch64-linux-gnu/include/asm-generic/posix_types.h:
+
+/usr/aarch64-linux-gnu/include/bits/timesize.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/locale_facets.tcc:
+
+/usr/aarch64-linux-gnu/include/bits/iscanonical.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/cctype:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/basic_string.tcc:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/stl_raw_storage_iter.h:
+
+/usr/aarch64-linux-gnu/include/asm-generic/errno.h:
+
+/home/sara/projects/SpeedyCam/image_processor/include/images/RawBayerImage.hpp:
+
+/usr/aarch64-linux-gnu/include/bits/posix_opt.h:
+
+/usr/aarch64-linux-gnu/include/bits/ss_flags.h:
+
+/usr/aarch64-linux-gnu/include/bits/floatn-common.h:
+
+/usr/aarch64-linux-gnu/include/bits/byteswap.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/ptr_traits.h:
+
+/usr/aarch64-linux-gnu/include/bits/types/time_t.h:
+
+/usr/aarch64-linux-gnu/include/bits/types/sig_atomic_t.h:
 
 /usr/aarch64-linux-gnu/include/bits/timex.h:
 
 /usr/aarch64-linux-gnu/include/bits/types/FILE.h:
 
-/usr/aarch64-linux-gnu/include/bits/types/sig_atomic_t.h:
+/usr/aarch64-linux-gnu/include/bits/errno.h:
 
-/usr/aarch64-linux-gnu/include/c++/12/bits/stl_map.h:
+/usr/aarch64-linux-gnu/include/bits/cpu-set.h:
 
-/usr/aarch64-linux-gnu/include/bits/types/siginfo_t.h:
+/usr/aarch64-linux-gnu/include/bits/wordsize.h:
+
+/usr/aarch64-linux-gnu/include/bits/types/struct_FILE.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/stringfwd.h:
 
 /usr/aarch64-linux-gnu/include/bits/types/sigset_t.h:
 
-/usr/aarch64-linux-gnu/include/c++/12/aarch64-linux-gnu/bits/ctype_base.h:
+/usr/aarch64-linux-gnu/include/asm/types.h:
 
-/usr/aarch64-linux-gnu/include/bits/types/sigval_t.h:
+/usr/aarch64-linux-gnu/include/c++/12/bits/concept_check.h:
 
-/usr/aarch64-linux-gnu/include/sys/procfs.h:
+/usr/aarch64-linux-gnu/include/c++/12/ext/string_conversions.h:
 
-/usr/aarch64-linux-gnu/include/bits/types/struct_sched_param.h:
+/usr/aarch64-linux-gnu/include/bits/types/sigevent_t.h:
 
-/usr/aarch64-linux-gnu/include/bits/types/struct_timespec.h:
+/usr/aarch64-linux-gnu/include/c++/12/bits/shared_ptr_atomic.h:
 
-/usr/aarch64-linux-gnu/include/bits/stdio_lim.h:
+/usr/aarch64-linux-gnu/include/bits/local_lim.h:
 
-/usr/aarch64-linux-gnu/include/bits/types/struct_timeval.h:
+/usr/aarch64-linux-gnu/include/c++/12/memory:
 
-/usr/aarch64-linux-gnu/include/c++/12/bits/invoke.h:
+/usr/aarch64-linux-gnu/include/c++/12/atomic:
 
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/timer.h:
+/usr/aarch64-linux-gnu/include/bits/types/__sigset_t.h:
 
-/usr/aarch64-linux-gnu/include/c++/12/bit:
+/usr/aarch64-linux-gnu/include/c++/12/bits/locale_facets.h:
 
-/usr/aarch64-linux-gnu/include/bits/types/time_t.h:
+/usr/lib/gcc-cross/aarch64-linux-gnu/12/include/stddef.h:
+
+/usr/aarch64-linux-gnu/include/asm/errno.h:
+
+/home/sara/projects/SpeedyCam/image_processor/include/ImageProcessor.hpp:
+
+/usr/aarch64-linux-gnu/include/time.h:
+
+/usr/aarch64-linux-gnu/include/bits/flt-eval-method.h:
+
+/usr/aarch64-linux-gnu/include/bits/mathcalls-helper-functions.h:
+
+/usr/aarch64-linux-gnu/include/asm/sve_context.h:
+
+/usr/aarch64-linux-gnu/include/bits/libm-simd-decl-stubs.h:
+
+/home/sara/projects/SpeedyCam/image_processor/include/images/RGBDebayerImage.hpp:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/uses_allocator_args.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/basic_ios.h:
+
+/home/sara/projects/SpeedyCam/image_processor/include/images/ColorConversionImage.hpp:
+
+/usr/aarch64-linux-gnu/include/bits/posix1_lim.h:
+
+/usr/aarch64-linux-gnu/include/bits/mathcalls-narrow.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/aarch64-linux-gnu/bits/gthr-default.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/functional_hash.h:
+
+/usr/aarch64-linux-gnu/include/asm-generic/int-ll64.h:
+
+/usr/aarch64-linux-gnu/include/asm/unistd.h:
+
+/usr/aarch64-linux-gnu/include/bits/mathcalls.h:
+
+/usr/aarch64-linux-gnu/include/bits/posix2_lim.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/locale_facets_nonio.h:
+
+/usr/aarch64-linux-gnu/include/bits/sigthread.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/chrono.h:
+
+/usr/aarch64-linux-gnu/include/bits/signal_ext.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/ext/type_traits.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/streambuf_iterator.h:
+
+/usr/aarch64-linux-gnu/include/bits/math-vector.h:
+
+/usr/aarch64-linux-gnu/include/bits/signum-generic.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/aarch64-linux-gnu/bits/messages_members.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/cxxabi_forced.h:
+
+/usr/aarch64-linux-gnu/include/bits/procfs-id.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/char_traits.h:
+
+/usr/aarch64-linux-gnu/include/bits/waitflags.h:
 
 /usr/aarch64-linux-gnu/include/bits/waitstatus.h:
 
-/usr/aarch64-linux-gnu/include/c++/12/bits/ranges_algo.h:
+/usr/aarch64-linux-gnu/include/bits/types/siginfo_t.h:
 
-/usr/aarch64-linux-gnu/include/c++/12/bits/exception_ptr.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/sampling.h:
-
-/usr/aarch64-linux-gnu/include/bits/unistd_ext.h:
-
-/usr/aarch64-linux-gnu/include/bits/wctype-wchar.h:
-
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/flann_base.hpp:
+/usr/aarch64-linux-gnu/include/c++/12/bits/stl_map.h:
 
 /usr/aarch64-linux-gnu/include/bits/procfs-prregset.h:
 
@@ -1458,15 +913,29 @@ CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.o: /home/sara/pro
 
 /usr/aarch64-linux-gnu/include/c++/12/aarch64-linux-gnu/bits/basic_file.h:
 
+/usr/aarch64-linux-gnu/include/c++/12/aarch64-linux-gnu/bits/c++allocator.h:
+
 /usr/aarch64-linux-gnu/include/c++/12/aarch64-linux-gnu/bits/c++config.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/cxxabi_init_exception.h:
 
 /usr/aarch64-linux-gnu/include/c++/12/ctime:
 
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/core/mat.inl.hpp:
-
 /usr/aarch64-linux-gnu/include/c++/12/aarch64-linux-gnu/bits/c++io.h:
 
+/usr/aarch64-linux-gnu/include/c++/12/bits/locale_classes.h:
+
+/usr/aarch64-linux-gnu/include/bits/libc-header-start.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/stl_relops.h:
+
 /usr/aarch64-linux-gnu/include/c++/12/aarch64-linux-gnu/bits/c++locale.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/refwrap.h:
+
+/usr/aarch64-linux-gnu/include/bits/types/sigval_t.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/aarch64-linux-gnu/bits/ctype_base.h:
 
 /usr/aarch64-linux-gnu/include/stdc-predef.h:
 
@@ -1476,20 +945,188 @@ CMakeFiles/test_white_balance.dir/tests/test_white_balance.cpp.o: /home/sara/pro
 
 /usr/aarch64-linux-gnu/include/sys/single_threaded.h:
 
-/usr/aarch64-linux-gnu/include/asm-generic/errno-base.h:
-
 /home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp:
+
+/usr/aarch64-linux-gnu/include/asm-generic/errno-base.h:
 
 /usr/aarch64-linux-gnu/include/c++/12/aarch64-linux-gnu/bits/time_members.h:
 
 /usr/aarch64-linux-gnu/include/c++/12/algorithm:
 
-/usr/aarch64-linux-gnu/include/c++/12/array:
+/usr/aarch64-linux-gnu/include/c++/12/bits/stl_tree.h:
 
 /usr/aarch64-linux-gnu/include/c++/12/bits/unique_ptr.h:
 
-/home/sara/rpi-sysroot/usr/include/opencv4/opencv2/flann/params.h:
-
 /usr/aarch64-linux-gnu/include/c++/12/backward/auto_ptr.h:
 
+/usr/aarch64-linux-gnu/include/c++/12/bits/stl_set.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/charconv.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/backward/binders.h:
+
 /usr/aarch64-linux-gnu/include/c++/12/bits/algorithmfwd.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/align.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/new_allocator.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/allocated_ptr.h:
+
+/usr/aarch64-linux-gnu/include/limits.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/alloc_traits.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/allocator.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/atomic_base.h:
+
+/usr/aarch64-linux-gnu/include/linux/errno.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/atomic_wait.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/basic_ios.tcc:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/codecvt.h:
+
+/usr/aarch64-linux-gnu/include/bits/types/clock_t.h:
+
+/usr/aarch64-linux-gnu/include/bits/types/error_t.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/cpp_type_traits.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/system_error:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/erase_if.h:
+
+/usr/aarch64-linux-gnu/include/bits/pthreadtypes-arch.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/std_mutex.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/pstl/execution_defs.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/fstream.tcc:
+
+/usr/aarch64-linux-gnu/include/c++/12/cstdio:
+
+/usr/aarch64-linux-gnu/include/bits/types/__locale_t.h:
+
+/usr/aarch64-linux-gnu/include/bits/long-double.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/functexcept.h:
+
+/usr/aarch64-linux-gnu/include/ctype.h:
+
+/usr/aarch64-linux-gnu/include/asm-generic/unistd.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/hash_bytes.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/hashtable.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/hashtable_policy.h:
+
+/usr/aarch64-linux-gnu/include/unistd.h:
+
+/usr/aarch64-linux-gnu/include/bits/floatn.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/move.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bit:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/invoke.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/ios_base.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/istream.tcc:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/exception_defines.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/iterator_concepts.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/locale_classes.tcc:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/locale_conv.h:
+
+/usr/aarch64-linux-gnu/include/bits/types/mbstate_t.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/locale_facets_nonio.tcc:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/localefwd.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/tr1/special_function_util.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/max_size_type.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/ratio:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/nested_exception.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/exception_ptr.h:
+
+/usr/aarch64-linux-gnu/include/bits/unistd_ext.h:
+
+/usr/aarch64-linux-gnu/include/bits/wctype-wchar.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/ranges_algo.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/ostream.tcc:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/ostream_insert.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/tr1/exp_integral.tcc:
+
+/usr/aarch64-linux-gnu/include/c++/12/climits:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/range_access.h:
+
+/usr/aarch64-linux-gnu/include/bits/time.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/ranges_algobase.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/ranges_cmp.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/ranges_util.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/ranges_uninitialized.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/shared_ptr.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/shared_ptr_base.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/new:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/specfun.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/sstream.tcc:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/stl_bvector.h:
+
+/usr/aarch64-linux-gnu/include/bits/types/__fpos64_t.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/std_abs.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/csignal:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/uniform_int_dist.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/stl_algo.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/stl_algobase.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/stl_iterator_base_types.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/stl_pair.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/stl_tempbuf.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/predefined_ops.h:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/streambuf.tcc:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/string_view.tcc:
+
+/usr/aarch64-linux-gnu/include/bits/types/struct_itimerspec.h:
+
+/home/sara/projects/SpeedyCam/image_processor/include/ImageTypes.hpp:
+
+/usr/aarch64-linux-gnu/include/c++/12/bits/vector.tcc:

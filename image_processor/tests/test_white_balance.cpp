@@ -9,8 +9,6 @@
 #include <optional>
 #include "images/white_balance/WhiteBalanceImage.hpp"
 #include "images/white_balance/GrayWorldWB.hpp"
-#include <opencv2/opencv.hpp>
-#include <opencv2/xphoto/white_balance.hpp>
 #include <cstdlib>
 #include <memory>
 #include <stdexcept>
@@ -247,10 +245,11 @@ TEST_CASE("White Balance - performance on 5MP image")
     GrayWorldWB proc;
     auto start = std::chrono::high_resolution_clock::now();
 
-proc.process(input, output);  // הריצה שאת רוצה למדוד
+proc.process(input, output);  
 
 auto end = std::chrono::high_resolution_clock::now();
 double elapsed_ms = std::chrono::duration<double, std::milli>(end - start).count();
+
 
 std::cout << "Elapsed time: " << elapsed_ms << " ms\n";
 
@@ -275,102 +274,101 @@ std::cout << "Elapsed time: " << elapsed_ms << " ms\n";
     CHECK(std::abs(avgG - avgB) < 100);
  }
 
-// std::vector<uint16_t> createSyntheticScene(int width, int height)
-// {
-//     std::vector<uint16_t> img(width * height * 3);
-//     for (int y = 0; y < height; ++y)
-//     {
-//         for (int x = 0; x < width; ++x)
-//         {
-//             float fx = float(x) / width;
-//             float fy = float(y) / height;
-
-//             uint16_t R = static_cast<uint16_t>(500 + 300 * (1 - fx));
-//             uint16_t G = static_cast<uint16_t>(400 + 200 * std::sin(fy * 3.14f));
-//             uint16_t B = static_cast<uint16_t>(300 + 400 * fx);
-
-//             img[(y * width + x) * 3 + 0] = R;
-//             img[(y * width + x) * 3 + 1] = G;
-//             img[(y * width + x) * 3 + 2] = B;
-//         }
-//     }
-//     return img;
-// }
- TEST_CASE("White Balance - opencv")
+std::vector<uint16_t> createSyntheticScene(int width, int height)
 {
-     const int width = 2592;
-    const int height = 1944;
-    cv::Mat img(height, width, CV_16UC3);
-    cv::randu(img, cv::Scalar::all(0), cv::Scalar::all(65535));
-        auto start = std::chrono::high_resolution_clock::now();
+    std::vector<uint16_t> img(width * height * 3);
+    for (int y = 0; y < height; ++y)
+    {
+        for (int x = 0; x < width; ++x)
+        {
+            float fx = float(x) / width;
+            float fy = float(y) / height;
 
-    cv::Ptr<cv::xphoto::GrayworldWB> wb = cv::xphoto::createGrayworldWB();
-    cv::Mat balanced;
-    wb->balanceWhite(img, balanced);
+            uint16_t R = static_cast<uint16_t>(500 + 300 * (1 - fx));
+            uint16_t G = static_cast<uint16_t>(400 + 200 * std::sin(fy * 3.14f));
+            uint16_t B = static_cast<uint16_t>(300 + 400 * fx);
 
-    auto end = std::chrono::high_resolution_clock::now();
-    std::chrono::duration<double, std::milli> duration = end - start;
-
-    std::cout << "time: " << duration.count() << " ms" << std::endl;
-
-
+            img[(y * width + x) * 3 + 0] = R;
+            img[(y * width + x) * 3 + 1] = G;
+            img[(y * width + x) * 3 + 2] = B;
+        }
+    }
+    return img;
 }
-
-// TEST_CASE("White Balance - 12MP Realistic Scene Performance and Accuracy")
+//  TEST_CASE("White Balance - opencv")
 // {
-//     const int width = 4000; // 12MP = 4000x3000
-//     const int height = 3000;
-
-//     auto pixels = createSyntheticScene(width, height);
-
-//     Buffer input;
-//     Buffer output;
-//     input.width = width;
-//     input.height = height;
-//     input.channels = 3;
-//     input.data = std::move(pixels);
-
-//     GrayWorldWB proc;
-
-//     const int iterations = 10;
-//     long long total_time = 0;
-
-//     for (int i = 0; i < iterations; ++i)
-//     {
+//      const int width = 2592;
+//     const int height = 1944;
+//     cv::Mat img(height, width, CV_16UC3);
+//     cv::randu(img, cv::Scalar::all(0), cv::Scalar::all(65535));
 //         auto start = std::chrono::high_resolution_clock::now();
-//         proc.process(input, output);
-//         auto end = std::chrono::high_resolution_clock::now();
 
-//         auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
-//         total_time += duration;
-//         std::cout << "Iteration " << i + 1 << ": " << duration << " ms\n";
-//     }
+//     cv::Ptr<cv::xphoto::GrayworldWB> wb = cv::xphoto::createGrayworldWB();
+//     cv::Mat balanced;
+//     wb->balanceWhite(img, balanced);
 
-//     std::cout << "Average White Balance processing time: "
-//               << total_time / iterations << " ms\n";
+//     auto end = std::chrono::high_resolution_clock::now();
+//     std::chrono::duration<double, std::milli> duration = end - start;
 
-//     CHECK(output.width == input.width);
-//     CHECK(output.height == input.height);
-//     CHECK(output.channels == 3);
+//     std::cout << "time: " << duration.count() << " ms" << std::endl;
 
-//     double avgR = 0, avgG = 0, avgB = 0;
-//     for (size_t i = 0; i < output.data.size(); i += 3)
-//     {
-//         avgR += output.data[i];
-//         avgG += output.data[i + 1];
-//         avgB += output.data[i + 2];
-//     }
-
-//     size_t n = output.data.size() / 3;
-//     avgR /= n;
-//     avgG /= n;
-//     avgB /= n;
-
-//     std::cout << "Post-WB averages: R=" << avgR
-//               << " G=" << avgG
-//               << " B=" << avgB << "\n";
-
-//     CHECK(std::abs(avgR - avgG) < 200);
-//     CHECK(std::abs(avgG - avgB) < 200);
 // }
+
+TEST_CASE("White Balance - 12MP Realistic Scene Performance and Accuracy")
+{
+    const int width = 4000; // 12MP = 4000x3000
+    const int height = 3000;
+
+    auto pixels = createSyntheticScene(width, height);
+
+    Buffer input;
+    Buffer output;
+    input.width = width;
+    input.height = height;
+    input.channels = 3;
+    input.data = std::move(pixels);
+
+    GrayWorldWB proc;
+
+    const int iterations = 10;
+    long long total_time = 0;
+
+    for (int i = 0; i < iterations; ++i)
+    {
+        auto start = std::chrono::high_resolution_clock::now();
+        proc.process(input, output);
+        auto end = std::chrono::high_resolution_clock::now();
+
+        auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
+        total_time += duration;
+        std::cout << "Iteration " << i + 1 << ": " << duration << " ms\n";
+    }
+
+    std::cout << "Average White Balance processing time: "
+              << total_time / iterations << " ms\n";
+
+    CHECK(output.width == input.width);
+    CHECK(output.height == input.height);
+    CHECK(output.channels == 3);
+
+    double avgR = 0, avgG = 0, avgB = 0;
+    for (size_t i = 0; i < output.data.size(); i += 3)
+    {
+        avgR += output.data[i];
+        avgG += output.data[i + 1];
+        avgB += output.data[i + 2];
+    }
+
+    size_t n = output.data.size() / 3;
+    avgR /= n;
+    avgG /= n;
+    avgB /= n;
+
+    std::cout << "Post-WB averages: R=" << avgR
+              << " G=" << avgG
+              << " B=" << avgB << "\n";
+
+    CHECK(std::abs(avgR - avgG) < 200);
+    CHECK(std::abs(avgG - avgB) < 200);
+}
 

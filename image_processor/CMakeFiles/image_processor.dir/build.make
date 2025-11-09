@@ -204,13 +204,6 @@ lib/libimage_processor.so: CMakeFiles/image_processor.dir/src/images/SingleChann
 lib/libimage_processor.so: CMakeFiles/image_processor.dir/src/images/WhiteBalanceImage.cpp.o
 lib/libimage_processor.so: CMakeFiles/image_processor.dir/src/images/white_balance/GrayWorldWB.cpp.o
 lib/libimage_processor.so: CMakeFiles/image_processor.dir/build.make
-lib/libimage_processor.so: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_highgui.so.4.6.0
-lib/libimage_processor.so: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_xphoto.so.4.6.0
-lib/libimage_processor.so: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_videoio.so.4.6.0
-lib/libimage_processor.so: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_imgcodecs.so.4.6.0
-lib/libimage_processor.so: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_photo.so.4.6.0
-lib/libimage_processor.so: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_imgproc.so.4.6.0
-lib/libimage_processor.so: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_core.so.4.6.0
 lib/libimage_processor.so: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libgomp.so.1
 lib/libimage_processor.so: CMakeFiles/image_processor.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/sara/projects/SpeedyCam/image_processor/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Linking CXX shared library lib/libimage_processor.so"

@@ -15,6 +15,18 @@ set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
 set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY)
 
 
+set(COMMON_FLAGS "-O3 -pipe -march=armv8-a+simd -mtune=cortex-a53 -ffast-math -fomit-frame-pointer -ftree-vectorize -funsafe-math-optimizations")
 
+# נוסיף את הדגלים גם ל־C וגם ל־C++
+set(CMAKE_C_FLAGS_INIT   "${COMMON_FLAGS}")
+set(CMAKE_CXX_FLAGS_INIT "${COMMON_FLAGS} -fno-rtti -fno-exceptions")
+
+# קישורים עם sysroot
+set(CMAKE_EXE_LINKER_FLAGS_INIT   "--sysroot=${CMAKE_SYSROOT}")
+set(CMAKE_SHARED_LINKER_FLAGS_INIT "--sysroot=${CMAKE_SYSROOT}")
+
+# אופציונלי — אם את משתמשת ב־OpenMP
+set(OpenMP_C_FLAGS "-fopenmp")
+set(OpenMP_CXX_FLAGS "-fopenmp")
 
 
