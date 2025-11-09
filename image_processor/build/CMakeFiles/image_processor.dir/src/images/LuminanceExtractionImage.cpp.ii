@@ -23364,7 +23364,7 @@ public:
 
     virtual ~Image() = default;
 
-    virtual void process(const Buffer& src, Buffer& dst) const= 0 ;
+    virtual void process(const Buffer& src, Buffer& dst) const = 0;
 };
 # 3 "/home/sara/projects/SpeedyCam/image_processor/include/images/LuminanceExtractionImage.hpp" 2
 
@@ -23374,8 +23374,8 @@ public:
 
 
     void process(const Buffer& src, Buffer& dst ) const override;
-
 };
 # 2 "/home/sara/projects/SpeedyCam/image_processor/src/images/LuminanceExtractionImage.cpp" 2
 
-void LuminanceExtractionImage::process(const Buffer& src, Buffer& dst) const{}
+
+void LuminanceExtractionImage::process(const Buffer& src, Buffer& dst)const {}

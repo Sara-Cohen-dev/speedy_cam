@@ -370,7 +370,7 @@ CMakeFiles/test_image_processor.dir/tests/test_image_processor.cpp.o: \
  /home/sara/projects/SpeedyCam/image_processor/include/images/RGBDebayerImage.hpp \
  /home/sara/projects/SpeedyCam/image_processor/include/images/SingleChannelImage.hpp \
  /home/sara/projects/SpeedyCam/image_processor/include/images/ColorConversionImage.hpp \
+ /home/sara/projects/SpeedyCam/image_processor/include/images/LuminanceExtractionImage.hpp \
  /home/sara/projects/SpeedyCam/image_processor/include/images/white_balance/WhiteBalanceImage.hpp \
  /home/sara/projects/SpeedyCam/image_processor/include/images/white_balance/GrayWorldWB.hpp \
- /home/sara/projects/SpeedyCam/image_processor/include/images/LuminanceExtractionImage.hpp \
  /home/sara/projects/SpeedyCam/image_processor/tests/testUtils.hpp

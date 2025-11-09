@@ -270,7 +270,7 @@ _ZNK11GrayWorldWB7processERK11ImageBufferItERS1_:
 	bne	.L24
 	ldr	x0, [sp, 16]
 	bl	_ZNKSt6vectorItSaItEE4sizeEv
-	mov	x2, x0
+	lsr	x2, x0, 1
 	mov	x0, -6148914691236517206
 	movk	x0, 0xaaab, lsl 0
 	umulh	x0, x2, x0

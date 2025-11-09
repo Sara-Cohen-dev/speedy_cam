@@ -14,7 +14,6 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/sara/projects/SpeedyCam/image_processor/src/images/RGBDebayerImage.cpp" "CMakeFiles/image_processor.dir/src/images/RGBDebayerImage.cpp.o" "gcc" "CMakeFiles/image_processor.dir/src/images/RGBDebayerImage.cpp.o.d"
   "/home/sara/projects/SpeedyCam/image_processor/src/images/RawBayerImage.cpp" "CMakeFiles/image_processor.dir/src/images/RawBayerImage.cpp.o" "gcc" "CMakeFiles/image_processor.dir/src/images/RawBayerImage.cpp.o.d"
   "/home/sara/projects/SpeedyCam/image_processor/src/images/SingleChannelImage.cpp" "CMakeFiles/image_processor.dir/src/images/SingleChannelImage.cpp.o" "gcc" "CMakeFiles/image_processor.dir/src/images/SingleChannelImage.cpp.o.d"
-  "/home/sara/projects/SpeedyCam/image_processor/src/images/WhiteBalanceImage.cpp" "CMakeFiles/image_processor.dir/src/images/WhiteBalanceImage.cpp.o" "gcc" "CMakeFiles/image_processor.dir/src/images/WhiteBalanceImage.cpp.o.d"
   "/home/sara/projects/SpeedyCam/image_processor/src/images/white_balance/GrayWorldWB.cpp" "CMakeFiles/image_processor.dir/src/images/white_balance/GrayWorldWB.cpp.o" "gcc" "CMakeFiles/image_processor.dir/src/images/white_balance/GrayWorldWB.cpp.o.d"
   )
 

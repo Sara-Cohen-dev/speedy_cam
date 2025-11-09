@@ -111434,7 +111434,7 @@ public:
 
     virtual ~Image() = default;
 
-    virtual void process(const Buffer& src, Buffer& dst) const= 0 ;
+    virtual void process(const Buffer& src, Buffer& dst) const = 0;
 };
 # 6 "/home/sara/projects/SpeedyCam/image_processor/include/ImageProcessor.hpp" 2
 # 1 "/home/sara/projects/SpeedyCam/image_processor/include/images/RawBayerImage.hpp" 1
@@ -111447,7 +111447,6 @@ public:
 
 
     void process(const Buffer& src, Buffer& dst)const override;
-
 };
 # 7 "/home/sara/projects/SpeedyCam/image_processor/include/ImageProcessor.hpp" 2
 # 1 "/home/sara/projects/SpeedyCam/image_processor/include/images/RGBDebayerImage.hpp" 1
@@ -111481,7 +111480,6 @@ public:
 
 
     void process(const Buffer& src, Buffer& dst)const override;
-
 };
 # 9 "/home/sara/projects/SpeedyCam/image_processor/include/ImageProcessor.hpp" 2
 # 1 "/home/sara/projects/SpeedyCam/image_processor/include/images/ColorConversionImage.hpp" 1
@@ -111501,6 +111499,18 @@ public:
 
 };
 # 10 "/home/sara/projects/SpeedyCam/image_processor/include/ImageProcessor.hpp" 2
+# 1 "/home/sara/projects/SpeedyCam/image_processor/include/images/LuminanceExtractionImage.hpp" 1
+       
+
+
+class LuminanceExtractionImage : public Image {
+public:
+    explicit LuminanceExtractionImage() {}
+
+
+    void process(const Buffer& src, Buffer& dst ) const override;
+};
+# 11 "/home/sara/projects/SpeedyCam/image_processor/include/ImageProcessor.hpp" 2
 # 1 "/home/sara/projects/SpeedyCam/image_processor/include/images/white_balance/WhiteBalanceImage.hpp" 1
        
 
@@ -111511,10 +111521,10 @@ class WhiteBalanceImage : public Image {
 public:
     explicit WhiteBalanceImage() {}
 
-
    virtual void process(const Buffer& src, Buffer& dst) const=0;
+
 };
-# 11 "/home/sara/projects/SpeedyCam/image_processor/include/ImageProcessor.hpp" 2
+# 12 "/home/sara/projects/SpeedyCam/image_processor/include/ImageProcessor.hpp" 2
 # 1 "/home/sara/projects/SpeedyCam/image_processor/include/images/white_balance/GrayWorldWB.hpp" 1
        
 
@@ -111547,20 +111557,8 @@ public:
     void process(const Buffer & _src, Buffer & _dst) const override;
 
 };
-# 12 "/home/sara/projects/SpeedyCam/image_processor/include/ImageProcessor.hpp" 2
-# 1 "/home/sara/projects/SpeedyCam/image_processor/include/images/LuminanceExtractionImage.hpp" 1
-       
-
-
-class LuminanceExtractionImage : public Image {
-public:
-    explicit LuminanceExtractionImage() {}
-
-
-    void process(const Buffer& src, Buffer& dst ) const override;
-
-};
 # 13 "/home/sara/projects/SpeedyCam/image_processor/include/ImageProcessor.hpp" 2
+
 
 
 
@@ -111664,6 +111662,51 @@ inline std::vector<uint8_t> create10bitBayerPattern(int width, int height, uint1
     return buffer;
 }
 
+inline std::vector<uint8_t> create10bitRGBPattern(int width, int height, uint16_t baseValue = 512) {
+    size_t numPixels = width * height * 3;
+    std::vector<uint16_t> temp(numPixels);
+
+
+    for (int y = 0; y < height; ++y) {
+        for (int x = 0; x < width; ++x) {
+            size_t idx = (y * width + x) * 3;
+
+            float valR = baseValue + 50.0f * std::sin(float(x) / 50.0f);
+            float valG = baseValue + 50.0f * std::cos(float(y) / 60.0f);
+            float valB = baseValue + 50.0f * std::sin(float(x+y) / 70.0f);
+
+            temp[idx + 0] = static_cast<uint16_t>(std::clamp(valR, 0.0f, 1023.0f));
+            temp[idx + 1] = static_cast<uint16_t>(std::clamp(valG, 0.0f, 1023.0f));
+            temp[idx + 2] = static_cast<uint16_t>(std::clamp(valB, 0.0f, 1023.0f));
+        }
+    }
+
+
+    size_t numBytes = (numPixels * 10 + 7) / 8;
+    std::vector<uint8_t> buffer(numBytes, 0);
+
+    size_t pixelIndex = 0;
+    size_t byteIndex = 0;
+
+    while (pixelIndex < numPixels) {
+        uint16_t p0 = temp[pixelIndex++] & 0x3FF;
+        uint16_t p1 = (pixelIndex < numPixels) ? temp[pixelIndex++] & 0x3FF : 0;
+        uint16_t p2 = (pixelIndex < numPixels) ? temp[pixelIndex++] & 0x3FF : 0;
+
+        if (byteIndex + 3 >= numBytes) break;
+
+        buffer[byteIndex + 0] = p0 & 0xFF;
+        buffer[byteIndex + 1] = ((p0 >> 8) & 0x03) | ((p1 & 0x3F) << 2);
+        buffer[byteIndex + 2] = ((p1 >> 6) & 0x0F) | ((p2 & 0x0F) << 4);
+        buffer[byteIndex + 3] = (p2 >> 4) & 0xFF;
+
+        byteIndex += 4;
+    }
+
+    return buffer;
+}
+
+
 
 inline std::vector<uint16_t> decode10bitBayerScaled(const std::vector<uint8_t>& packed, size_t numPixels) {
     std::vector<uint16_t> out(numPixels);
@@ -111688,6 +111731,40 @@ inline std::vector<uint16_t> decode10bitBayerScaled(const std::vector<uint8_t>& 
 
     return out;
 }
+
+const int WIDTH = 2592;
+const int HEIGHT = 1944;
+const int N = 10;
+
+Buffer createTestBuffer() {
+    Buffer buf;
+    buf.width = WIDTH;
+    buf.height = HEIGHT;
+    buf.channels = 1;
+    buf.data.resize(WIDTH * HEIGHT);
+    for (int y = 0; y < HEIGHT; ++y)
+        for (int x = 0; x < WIDTH; ++x)
+            buf.data[y * WIDTH + x] = (x + y) % 1024;
+    return buf;
+}
+
+Buffer extractROI(const Buffer& src, const ROI& roi) {
+
+    Buffer dst;
+    dst.width = roi.width;
+    dst.height = roi.height;
+    dst.channels = src.channels;
+    dst.data.resize(dst.width * dst.height);
+
+    for (int y = 0; y < roi.height; ++y) {
+        const uint16_t* srcRow = src.data.data() + (roi.top + y) * src.width + roi.left;
+        uint16_t* dstRow = dst.data.data() + y * dst.width;
+        std::copy(srcRow, srcRow + roi.width, dstRow);
+    }
+
+    return dst;
+}
+ROI roi{796, 1000, 472, 944};
 # 6 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 2
 
 # 1 "/usr/aarch64-linux-gnu/include/c++/12/chrono" 1 3
@@ -113819,10 +113896,205 @@ namespace std __attribute__ ((__visibility__ ("default")))
        
 # 40 "/usr/aarch64-linux-gnu/include/c++/12/cstdlib" 3
 # 13 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 2
-# 172 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
 
-# 172 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
-static void DOCTEST_ANON_FUNC_14(); static const int DOCTEST_ANON_VAR_15 = doctest::detail::consume(&DOCTEST_ANON_VAR_15, doctest::detail::regTest( doctest::detail::TestCase( DOCTEST_ANON_FUNC_14, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 172, doctest_detail_test_suite_ns::getCurrentTestSuite()) * "simple white _balance")); static void DOCTEST_ANON_FUNC_14()
+
+
+
+
+
+# 18 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
+static void DOCTEST_ANON_FUNC_14(); static const int DOCTEST_ANON_VAR_15 = doctest::detail::consume(&DOCTEST_ANON_VAR_15, doctest::detail::regTest( doctest::detail::TestCase( DOCTEST_ANON_FUNC_14, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 18, doctest_detail_test_suite_ns::getCurrentTestSuite()) * "White Balance - 5MP Bayer image (2592x1944) with ROI")); static void DOCTEST_ANON_FUNC_14() {
+    const int width = 2592, height = 1944;
+    auto bayer = create10bitBayerPattern(width, height, 512);
+    InputBuffer input{bayer, width, height,3};
+    ROI roi{796, 472, 1000, 1000};
+    ImageProcessor proc(ImageFormat::WHITE_BALANCE, ImageParams{.roi = roi});
+
+    auto start = std::chrono::high_resolution_clock::now();
+    Buffer out = proc.process(input);
+    auto end = std::chrono::high_resolution_clock::now();
+
+    std::cout << "White Balance (5MP, ROI) processing time: "
+              << std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count()
+              << " ms\n";
+
+    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 33, "out.width == roi.width"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << out.width == roi.width); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
+# 33 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
+   5
+# 33 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
+   ); DOCTEST_RB.react(); (void)0 ; } while(false);
+    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 34, "out.height == roi.height"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << out.height == roi.height); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
+# 34 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
+   5
+# 34 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
+   ); DOCTEST_RB.react(); (void)0 ; } while(false);
+    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 35, "out.channels == 3"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << out.channels == 3); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
+# 35 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
+   5
+# 35 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
+   ); DOCTEST_RB.react(); (void)0 ; } while(false);
+}
+
+
+static void DOCTEST_ANON_FUNC_16(); static const int DOCTEST_ANON_VAR_17 = doctest::detail::consume(&DOCTEST_ANON_VAR_17, doctest::detail::regTest( doctest::detail::TestCase( DOCTEST_ANON_FUNC_16, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 39, doctest_detail_test_suite_ns::getCurrentTestSuite()) * "White Balance - 5MP Bayer image (2592x1944) no ROI")); static void DOCTEST_ANON_FUNC_16() {
+    const int width = 2592, height = 1944;
+    auto bayer = create10bitBayerPattern(width, height, 512);
+    InputBuffer input{bayer, width, height, 1};
+
+
+    ImageProcessor proc(ImageFormat::WHITE_BALANCE);
+
+    auto start = std::chrono::high_resolution_clock::now();
+    Buffer out = proc.process(input);
+    auto end = std::chrono::high_resolution_clock::now();
+
+    std::cout << "White Balance (5MP, no ROI) processing time: "
+              << std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count()
+              << " ms\n";
+
+    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 55, "out.width == width"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << out.width == width); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
+# 55 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
+   5
+# 55 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
+   ); DOCTEST_RB.react(); (void)0 ; } while(false);
+    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 56, "out.height == height"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << out.height == height); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
+# 56 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
+   5
+# 56 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
+   ); DOCTEST_RB.react(); (void)0 ; } while(false);
+    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 57, "out.channels == 3"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << out.channels == 3); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
+# 57 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
+   5
+# 57 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
+   ); DOCTEST_RB.react(); (void)0 ; } while(false);
+}
+
+
+static void DOCTEST_ANON_FUNC_18(); static const int DOCTEST_ANON_VAR_19 = doctest::detail::consume(&DOCTEST_ANON_VAR_19, doctest::detail::regTest( doctest::detail::TestCase( DOCTEST_ANON_FUNC_18, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 61, doctest_detail_test_suite_ns::getCurrentTestSuite()) * "White Balance - 1000x1000 Bayer image (no ROI)")); static void DOCTEST_ANON_FUNC_18() {
+    const int width = 1000, height = 1000;
+    auto bayer = create10bitBayerPattern(width, height, 512);
+    InputBuffer input{bayer, width, height, 3};
+
+
+    ImageProcessor proc(ImageFormat::WHITE_BALANCE);
+
+    auto start = std::chrono::high_resolution_clock::now();
+    Buffer out = proc.process(input);
+    auto end = std::chrono::high_resolution_clock::now();
+
+    std::cout << "White Balance (1000x1000, no ROI) processing time: "
+              << std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count()
+              << " ms\n";
+
+    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 77, "out.width == width"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << out.width == width); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
+# 77 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
+   5
+# 77 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
+   ); DOCTEST_RB.react(); (void)0 ; } while(false);
+    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 78, "out.height == height"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << out.height == height); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
+# 78 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
+   5
+# 78 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
+   ); DOCTEST_RB.react(); (void)0 ; } while(false);
+    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 79, "out.channels == 3"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << out.channels == 3); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
+# 79 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
+   5
+# 79 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
+   ); DOCTEST_RB.react(); (void)0 ; } while(false);
+}
+
+
+static void DOCTEST_ANON_FUNC_20(); static const int DOCTEST_ANON_VAR_21 = doctest::detail::consume(&DOCTEST_ANON_VAR_21, doctest::detail::regTest( doctest::detail::TestCase( DOCTEST_ANON_FUNC_20, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 83, doctest_detail_test_suite_ns::getCurrentTestSuite()) * "White Balance - 1000x1000 Bayer image (ROI=all)")); static void DOCTEST_ANON_FUNC_20() {
+    const int width = 1000, height = 1000;
+    auto bayer = create10bitBayerPattern(width, height, 512);
+    InputBuffer input{bayer, width, height, 3};
+
+
+    ROI roi{0, 0, width, height};
+    ImageProcessor proc(ImageFormat::WHITE_BALANCE, ImageParams{.roi = roi});
+
+    auto start = std::chrono::high_resolution_clock::now();
+    Buffer out = proc.process(input);
+    auto end = std::chrono::high_resolution_clock::now();
+
+    std::cout << "White Balance (1000x1000, ROI=all) processing time: "
+              << std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count()
+              << " ms\n";
+
+    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 100, "out.width == roi.width"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << out.width == roi.width); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
+# 100 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
+   5
+# 100 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
+   ); DOCTEST_RB.react(); (void)0 ; } while(false);
+    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 101, "out.height == roi.height"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << out.height == roi.height); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
+# 101 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
+   5
+# 101 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
+   ); DOCTEST_RB.react(); (void)0 ; } while(false);
+    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 102, "out.channels == 3"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << out.channels == 3); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
+# 102 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
+   5
+# 102 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
+   ); DOCTEST_RB.react(); (void)0 ; } while(false);
+}
+
+
+static void DOCTEST_ANON_FUNC_22(); static const int DOCTEST_ANON_VAR_23 = doctest::detail::consume(&DOCTEST_ANON_VAR_23, doctest::detail::regTest( doctest::detail::TestCase( DOCTEST_ANON_FUNC_22, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 106, doctest_detail_test_suite_ns::getCurrentTestSuite()) * "White Balance - 10 frames average processing time")); static void DOCTEST_ANON_FUNC_22() {
+    const int width = 2592, height = 1944, channels = 3;
+    const int numFrames = 10;
+
+    auto bayer = create10bitBayerPattern(width, height, 512);
+    InputBuffer input{bayer, width, height, channels};
+
+
+    ROI roi{796, 1000, 472, 944};
+
+    ImageProcessor procWithROI(ImageFormat::WHITE_BALANCE, ImageParams{.roi = roi});
+    long long totalTimeROI = 0;
+    for(int i=0; i<numFrames; ++i) {
+        auto start = std::chrono::high_resolution_clock::now();
+        Buffer out = procWithROI.process(input);
+        auto end = std::chrono::high_resolution_clock::now();
+        totalTimeROI += std::chrono::duration_cast<std::chrono::milliseconds>(end-start).count();
+
+        do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 124, "out.width == roi.width"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << out.width == roi.width); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
+# 124 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
+       5
+# 124 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
+       ); DOCTEST_RB.react(); (void)0 ; } while(false);
+        do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 125, "out.height == roi.height"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << out.height == roi.height); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
+# 125 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
+       5
+# 125 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
+       ); DOCTEST_RB.react(); (void)0 ; } while(false);
+    }
+    std::cout << "Average White Balance processing time with ROI: "
+              << totalTimeROI / static_cast<double>(numFrames) << " ms\n";
+
+    ImageProcessor procNoROI(ImageFormat::WHITE_BALANCE);
+    long long totalTimeNoROI = 0;
+    for(int i=0; i<numFrames; ++i) {
+        auto start = std::chrono::high_resolution_clock::now();
+        Buffer out = procNoROI.process(input);
+        auto end = std::chrono::high_resolution_clock::now();
+        totalTimeNoROI += std::chrono::duration_cast<std::chrono::milliseconds>(end-start).count();
+
+        do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 138, "out.width == width"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << out.width == width); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
+# 138 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
+       5
+# 138 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
+       ); DOCTEST_RB.react(); (void)0 ; } while(false);
+        do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 139, "out.height == height"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << out.height == height); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
+# 139 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
+       5
+# 139 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
+       ); DOCTEST_RB.react(); (void)0 ; } while(false);
+    }
+    std::cout << "Average White Balance processing time without ROI: "
+              << totalTimeNoROI / static_cast<double>(numFrames) << " ms\n";
+}
+# 177 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
+static void DOCTEST_ANON_FUNC_24(); static const int DOCTEST_ANON_VAR_25 = doctest::detail::consume(&DOCTEST_ANON_VAR_25, doctest::detail::regTest( doctest::detail::TestCase( DOCTEST_ANON_FUNC_24, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 177, doctest_detail_test_suite_ns::getCurrentTestSuite()) * "simple white _balance")); static void DOCTEST_ANON_FUNC_24()
 {
     std::vector<uint16_t> pixels = {
         800, 200, 200,
@@ -113846,20 +114118,20 @@ static void DOCTEST_ANON_FUNC_14(); static const int DOCTEST_ANON_VAR_15 = docte
     std::chrono::duration<double, std::milli> duration = end - start;
     std::cout << "White balance processing time: " << duration << " µs" << std::endl;
 
-    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 196, "output.width == input.width"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << output.width == input.width); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
-# 196 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
+    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 201, "output.width == input.width"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << output.width == input.width); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
+# 201 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
    5
-# 196 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
+# 201 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
    ); DOCTEST_RB.react(); (void)0 ; } while(false);
-    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 197, "output.height == input.height"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << output.height == input.height); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
-# 197 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
+    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 202, "output.height == input.height"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << output.height == input.height); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
+# 202 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
    5
-# 197 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
+# 202 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
    ); DOCTEST_RB.react(); (void)0 ; } while(false);
-    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 198, "output.channels == 3"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << output.channels == 3); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
-# 198 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
+    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 203, "output.channels == 3"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << output.channels == 3); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
+# 203 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
    5
-# 198 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
+# 203 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
    ); DOCTEST_RB.react(); (void)0 ; } while(false);
 
     double avgR = 0, avgG = 0, avgB = 0;
@@ -113873,15 +114145,15 @@ static void DOCTEST_ANON_FUNC_14(); static const int DOCTEST_ANON_VAR_15 = docte
     avgG /= (output.data.size() / 3);
     avgB /= (output.data.size() / 3);
 
-    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 211, "std::abs(avgR - avgG) < 50"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << std::abs(avgR - avgG) < 50); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
-# 211 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
+    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 216, "std::abs(avgR - avgG) < 50"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << std::abs(avgR - avgG) < 50); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
+# 216 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
    5
-# 211 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
+# 216 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
    ); DOCTEST_RB.react(); (void)0 ; } while(false);
-    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 212, "std::abs(avgG - avgB) < 50"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << std::abs(avgG - avgB) < 50); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
-# 212 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
+    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 217, "std::abs(avgG - avgB) < 50"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << std::abs(avgG - avgB) < 50); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
+# 217 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
    5
-# 212 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
+# 217 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
    ); DOCTEST_RB.react(); (void)0 ; } while(false);
 }
 
@@ -113901,7 +114173,7 @@ std::vector<uint16_t> createSyntheticRGB(int width, int height)
     return img;
 }
 
-static void DOCTEST_ANON_FUNC_16(); static const int DOCTEST_ANON_VAR_17 = doctest::detail::consume(&DOCTEST_ANON_VAR_17, doctest::detail::regTest( doctest::detail::TestCase( DOCTEST_ANON_FUNC_16, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 231, doctest_detail_test_suite_ns::getCurrentTestSuite()) * "White Balance - performance on 5MP image")); static void DOCTEST_ANON_FUNC_16()
+static void DOCTEST_ANON_FUNC_26(); static const int DOCTEST_ANON_VAR_27 = doctest::detail::consume(&DOCTEST_ANON_VAR_27, doctest::detail::regTest( doctest::detail::TestCase( DOCTEST_ANON_FUNC_26, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 236, doctest_detail_test_suite_ns::getCurrentTestSuite()) * "White Balance - performance on 5MP image")); static void DOCTEST_ANON_FUNC_26()
 {
     const int width = 2592;
     const int height = 1944;
@@ -113926,20 +114198,20 @@ double elapsed_ms = std::chrono::duration<double, std::milli>(end - start).count
 
 std::cout << "Elapsed time: " << elapsed_ms << " ms\n";
 
-    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 256, "output.width == width"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << output.width == width); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
-# 256 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
+    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 261, "output.width == width"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << output.width == width); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
+# 261 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
    5
-# 256 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
+# 261 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
    ); DOCTEST_RB.react(); (void)0 ; } while(false);
-    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 257, "output.height == height"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << output.height == height); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
-# 257 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
+    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 262, "output.height == height"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << output.height == height); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
+# 262 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
    5
-# 257 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
+# 262 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
    ); DOCTEST_RB.react(); (void)0 ; } while(false);
-    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 258, "output.channels == 3"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << output.channels == 3); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
-# 258 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
+    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 263, "output.channels == 3"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << output.channels == 3); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
+# 263 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
    5
-# 258 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
+# 263 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
    ); DOCTEST_RB.react(); (void)0 ; } while(false);
 
     double avgR = 0, avgG = 0, avgB = 0;
@@ -113955,15 +114227,15 @@ std::cout << "Elapsed time: " << elapsed_ms << " ms\n";
     avgB /= n;
 
     std::cout << "Averages after WB: R=" << avgR << " G=" << avgG << " B=" << avgB << "\n";
-    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 273, "std::abs(avgR - avgG) < 100"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << std::abs(avgR - avgG) < 100); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
-# 273 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
+    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 278, "std::abs(avgR - avgG) < 100"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << std::abs(avgR - avgG) < 100); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
+# 278 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
    5
-# 273 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
+# 278 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
    ); DOCTEST_RB.react(); (void)0 ; } while(false);
-    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 274, "std::abs(avgG - avgB) < 100"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << std::abs(avgG - avgB) < 100); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
-# 274 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
+    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 279, "std::abs(avgG - avgB) < 100"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << std::abs(avgG - avgB) < 100); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
+# 279 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
    5
-# 274 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
+# 279 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
    ); DOCTEST_RB.react(); (void)0 ; } while(false);
  }
 
@@ -113988,8 +114260,8 @@ std::vector<uint16_t> createSyntheticScene(int width, int height)
     }
     return img;
 }
-# 317 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
-static void DOCTEST_ANON_FUNC_18(); static const int DOCTEST_ANON_VAR_19 = doctest::detail::consume(&DOCTEST_ANON_VAR_19, doctest::detail::regTest( doctest::detail::TestCase( DOCTEST_ANON_FUNC_18, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 317, doctest_detail_test_suite_ns::getCurrentTestSuite()) * "White Balance - 12MP Realistic Scene Performance and Accuracy")); static void DOCTEST_ANON_FUNC_18()
+# 322 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
+static void DOCTEST_ANON_FUNC_28(); static const int DOCTEST_ANON_VAR_29 = doctest::detail::consume(&DOCTEST_ANON_VAR_29, doctest::detail::regTest( doctest::detail::TestCase( DOCTEST_ANON_FUNC_28, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 322, doctest_detail_test_suite_ns::getCurrentTestSuite()) * "White Balance - 12MP Realistic Scene Performance and Accuracy")); static void DOCTEST_ANON_FUNC_28()
 {
     const int width = 4000;
     const int height = 3000;
@@ -114022,20 +114294,20 @@ static void DOCTEST_ANON_FUNC_18(); static const int DOCTEST_ANON_VAR_19 = docte
     std::cout << "Average White Balance processing time: "
               << total_time / iterations << " ms\n";
 
-    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 350, "output.width == input.width"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << output.width == input.width); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
-# 350 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
+    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 355, "output.width == input.width"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << output.width == input.width); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
+# 355 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
    5
-# 350 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
+# 355 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
    ); DOCTEST_RB.react(); (void)0 ; } while(false);
-    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 351, "output.height == input.height"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << output.height == input.height); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
-# 351 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
+    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 356, "output.height == input.height"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << output.height == input.height); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
+# 356 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
    5
-# 351 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
+# 356 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
    ); DOCTEST_RB.react(); (void)0 ; } while(false);
-    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 352, "output.channels == 3"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << output.channels == 3); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
-# 352 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
+    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 357, "output.channels == 3"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << output.channels == 3); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
+# 357 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
    5
-# 352 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
+# 357 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
    ); DOCTEST_RB.react(); (void)0 ; } while(false);
 
     double avgR = 0, avgG = 0, avgB = 0;
@@ -114055,14 +114327,14 @@ static void DOCTEST_ANON_FUNC_18(); static const int DOCTEST_ANON_VAR_19 = docte
               << " G=" << avgG
               << " B=" << avgB << "\n";
 
-    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 371, "std::abs(avgR - avgG) < 200"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << std::abs(avgR - avgG) < 200); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
-# 371 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
+    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 376, "std::abs(avgR - avgG) < 200"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << std::abs(avgR - avgG) < 200); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
+# 376 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
    5
-# 371 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
+# 376 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
    ); DOCTEST_RB.react(); (void)0 ; } while(false);
-    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 372, "std::abs(avgG - avgB) < 200"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << std::abs(avgG - avgB) < 200); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
-# 372 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
+    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp", 377, "std::abs(avgG - avgB) < 200"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << std::abs(avgG - avgB) < 200); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
+# 377 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp" 3
    5
-# 372 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
+# 377 "/home/sara/projects/SpeedyCam/image_processor/tests/test_white_balance.cpp"
    ); DOCTEST_RB.react(); (void)0 ; } while(false);
 }

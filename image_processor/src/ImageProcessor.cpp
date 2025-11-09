@@ -27,7 +27,7 @@ void ImageProcessor::setFormat(ImageFormat format,ImageParams params)
             img_ = std::make_unique<ColorConversionImage>(params.colorFormat); 
             break;
         case ImageFormat::WHITE_BALANCE:    
-            img_ = std::make_unique</*WhiteBalanceImage*/GrayWorldWB>(); 
+            img_ = std::make_unique<GrayWorldWB>(); 
             break;
         case ImageFormat::LUMINANCE_EXTRACTION: 
             img_ = std::make_unique<LuminanceExtractionImage>(); 
@@ -45,6 +45,7 @@ Buffer ImageProcessor::process(const InputBuffer& input) {
     buffer_.data = std::move(pixels16);
     buffer_.width = input.width;
     buffer_.height = input.height;
+    buffer_.channels=input.channels;
 
     // Apply ROI
     applyROI();
@@ -55,9 +56,7 @@ Buffer ImageProcessor::process(const InputBuffer& input) {
 }
 
 void ImageProcessor::applyROI() {
-    if (!roi_) {
-        return;
-    }
+    if (!roi_) return;
 
     ROI r = *roi_;
     if (r.left < 0 || r.top < 0 ||
@@ -65,6 +64,9 @@ void ImageProcessor::applyROI() {
         r.top + r.height > buffer_.height) {
         throw std::runtime_error("ROI out of bounds!");
     }
+
+    // if ROI is full image, nothing to do
+    if (r.width == buffer_.width && r.height == buffer_.height) return;
 
     std::vector<uint16_t> newData(r.width * r.height);
 

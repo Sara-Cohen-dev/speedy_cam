@@ -58179,7 +58179,7 @@ public:
 
     virtual ~Image() = default;
 
-    virtual void process(const Buffer& src, Buffer& dst) const= 0 ;
+    virtual void process(const Buffer& src, Buffer& dst) const = 0;
 };
 # 6 "/home/sara/projects/SpeedyCam/image_processor/include/ImageProcessor.hpp" 2
 # 1 "/home/sara/projects/SpeedyCam/image_processor/include/images/RawBayerImage.hpp" 1
@@ -58192,7 +58192,6 @@ public:
 
 
     void process(const Buffer& src, Buffer& dst)const override;
-
 };
 # 7 "/home/sara/projects/SpeedyCam/image_processor/include/ImageProcessor.hpp" 2
 # 1 "/home/sara/projects/SpeedyCam/image_processor/include/images/RGBDebayerImage.hpp" 1
@@ -58226,7 +58225,6 @@ public:
 
 
     void process(const Buffer& src, Buffer& dst)const override;
-
 };
 # 9 "/home/sara/projects/SpeedyCam/image_processor/include/ImageProcessor.hpp" 2
 # 1 "/home/sara/projects/SpeedyCam/image_processor/include/images/ColorConversionImage.hpp" 1
@@ -58246,6 +58244,18 @@ public:
 
 };
 # 10 "/home/sara/projects/SpeedyCam/image_processor/include/ImageProcessor.hpp" 2
+# 1 "/home/sara/projects/SpeedyCam/image_processor/include/images/LuminanceExtractionImage.hpp" 1
+       
+
+
+class LuminanceExtractionImage : public Image {
+public:
+    explicit LuminanceExtractionImage() {}
+
+
+    void process(const Buffer& src, Buffer& dst ) const override;
+};
+# 11 "/home/sara/projects/SpeedyCam/image_processor/include/ImageProcessor.hpp" 2
 # 1 "/home/sara/projects/SpeedyCam/image_processor/include/images/white_balance/WhiteBalanceImage.hpp" 1
        
 
@@ -68808,10 +68818,10 @@ class WhiteBalanceImage : public Image {
 public:
     explicit WhiteBalanceImage() {}
 
-
    virtual void process(const Buffer& src, Buffer& dst) const=0;
+
 };
-# 11 "/home/sara/projects/SpeedyCam/image_processor/include/ImageProcessor.hpp" 2
+# 12 "/home/sara/projects/SpeedyCam/image_processor/include/ImageProcessor.hpp" 2
 # 1 "/home/sara/projects/SpeedyCam/image_processor/include/images/white_balance/GrayWorldWB.hpp" 1
        
 
@@ -68844,20 +68854,8 @@ public:
     void process(const Buffer & _src, Buffer & _dst) const override;
 
 };
-# 12 "/home/sara/projects/SpeedyCam/image_processor/include/ImageProcessor.hpp" 2
-# 1 "/home/sara/projects/SpeedyCam/image_processor/include/images/LuminanceExtractionImage.hpp" 1
-       
-
-
-class LuminanceExtractionImage : public Image {
-public:
-    explicit LuminanceExtractionImage() {}
-
-
-    void process(const Buffer& src, Buffer& dst ) const override;
-
-};
 # 13 "/home/sara/projects/SpeedyCam/image_processor/include/ImageProcessor.hpp" 2
+
 
 
 
@@ -69381,7 +69379,7 @@ void ImageProcessor::setFormat(ImageFormat format,ImageParams params)
             img_ = std::make_unique<ColorConversionImage>(params.colorFormat);
             break;
         case ImageFormat::WHITE_BALANCE:
-            img_ = std::make_unique< GrayWorldWB>();
+            img_ = std::make_unique<GrayWorldWB>();
             break;
         case ImageFormat::LUMINANCE_EXTRACTION:
             img_ = std::make_unique<LuminanceExtractionImage>();
@@ -69399,6 +69397,7 @@ Buffer ImageProcessor::process(const InputBuffer& input) {
     buffer_.data = std::move(pixels16);
     buffer_.width = input.width;
     buffer_.height = input.height;
+    buffer_.channels=input.channels;
 
 
     applyROI();
@@ -69409,9 +69408,7 @@ Buffer ImageProcessor::process(const InputBuffer& input) {
 }
 
 void ImageProcessor::applyROI() {
-    if (!roi_) {
-        return;
-    }
+    if (!roi_) return;
 
     ROI r = *roi_;
     if (r.left < 0 || r.top < 0 ||
@@ -69419,6 +69416,9 @@ void ImageProcessor::applyROI() {
         r.top + r.height > buffer_.height) {
         throw std::runtime_error("ROI out of bounds!");
     }
+
+
+    if (r.width == buffer_.width && r.height == buffer_.height) return;
 
     std::vector<uint16_t> newData(r.width * r.height);
 

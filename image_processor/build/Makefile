@@ -387,30 +387,6 @@ src/images/SingleChannelImage.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/image_processor.dir/build.make CMakeFiles/image_processor.dir/src/images/SingleChannelImage.cpp.s
 .PHONY : src/images/SingleChannelImage.cpp.s
 
-src/images/WhiteBalanceImage.o: src/images/WhiteBalanceImage.cpp.o
-.PHONY : src/images/WhiteBalanceImage.o
-
-# target to build an object file
-src/images/WhiteBalanceImage.cpp.o:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/image_processor.dir/build.make CMakeFiles/image_processor.dir/src/images/WhiteBalanceImage.cpp.o
-.PHONY : src/images/WhiteBalanceImage.cpp.o
-
-src/images/WhiteBalanceImage.i: src/images/WhiteBalanceImage.cpp.i
-.PHONY : src/images/WhiteBalanceImage.i
-
-# target to preprocess a source file
-src/images/WhiteBalanceImage.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/image_processor.dir/build.make CMakeFiles/image_processor.dir/src/images/WhiteBalanceImage.cpp.i
-.PHONY : src/images/WhiteBalanceImage.cpp.i
-
-src/images/WhiteBalanceImage.s: src/images/WhiteBalanceImage.cpp.s
-.PHONY : src/images/WhiteBalanceImage.s
-
-# target to generate assembly for a file
-src/images/WhiteBalanceImage.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles/image_processor.dir/build.make CMakeFiles/image_processor.dir/src/images/WhiteBalanceImage.cpp.s
-.PHONY : src/images/WhiteBalanceImage.cpp.s
-
 src/images/white_balance/GrayWorldWB.o: src/images/white_balance/GrayWorldWB.cpp.o
 .PHONY : src/images/white_balance/GrayWorldWB.o
 
@@ -663,9 +639,6 @@ help:
 	@echo "... src/images/SingleChannelImage.o"
 	@echo "... src/images/SingleChannelImage.i"
 	@echo "... src/images/SingleChannelImage.s"
-	@echo "... src/images/WhiteBalanceImage.o"
-	@echo "... src/images/WhiteBalanceImage.i"
-	@echo "... src/images/WhiteBalanceImage.s"
 	@echo "... src/images/white_balance/GrayWorldWB.o"
 	@echo "... src/images/white_balance/GrayWorldWB.i"
 	@echo "... src/images/white_balance/GrayWorldWB.s"

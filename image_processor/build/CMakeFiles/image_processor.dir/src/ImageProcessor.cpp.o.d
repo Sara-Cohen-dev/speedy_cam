@@ -250,6 +250,7 @@ CMakeFiles/image_processor.dir/src/ImageProcessor.cpp.o: \
  /home/sara/projects/SpeedyCam/image_processor/include/images/RGBDebayerImage.hpp \
  /home/sara/projects/SpeedyCam/image_processor/include/images/SingleChannelImage.hpp \
  /home/sara/projects/SpeedyCam/image_processor/include/images/ColorConversionImage.hpp \
+ /home/sara/projects/SpeedyCam/image_processor/include/images/LuminanceExtractionImage.hpp \
  /home/sara/projects/SpeedyCam/image_processor/include/images/white_balance/WhiteBalanceImage.hpp \
  /usr/aarch64-linux-gnu/include/c++/12/algorithm \
  /usr/aarch64-linux-gnu/include/c++/12/bits/stl_algo.h \
@@ -260,7 +261,6 @@ CMakeFiles/image_processor.dir/src/ImageProcessor.cpp.o: \
  /usr/aarch64-linux-gnu/include/c++/12/bits/ranges_util.h \
  /usr/aarch64-linux-gnu/include/c++/12/pstl/glue_algorithm_defs.h \
  /home/sara/projects/SpeedyCam/image_processor/include/images/white_balance/GrayWorldWB.hpp \
- /home/sara/projects/SpeedyCam/image_processor/include/images/LuminanceExtractionImage.hpp \
  /usr/aarch64-linux-gnu/include/c++/12/cstring \
  /usr/aarch64-linux-gnu/include/string.h \
  /usr/aarch64-linux-gnu/include/strings.h

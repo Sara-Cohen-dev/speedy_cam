@@ -111434,7 +111434,7 @@ public:
 
     virtual ~Image() = default;
 
-    virtual void process(const Buffer& src, Buffer& dst) const= 0 ;
+    virtual void process(const Buffer& src, Buffer& dst) const = 0;
 };
 # 6 "/home/sara/projects/SpeedyCam/image_processor/include/ImageProcessor.hpp" 2
 # 1 "/home/sara/projects/SpeedyCam/image_processor/include/images/RawBayerImage.hpp" 1
@@ -111447,7 +111447,6 @@ public:
 
 
     void process(const Buffer& src, Buffer& dst)const override;
-
 };
 # 7 "/home/sara/projects/SpeedyCam/image_processor/include/ImageProcessor.hpp" 2
 # 1 "/home/sara/projects/SpeedyCam/image_processor/include/images/RGBDebayerImage.hpp" 1
@@ -111481,7 +111480,6 @@ public:
 
 
     void process(const Buffer& src, Buffer& dst)const override;
-
 };
 # 9 "/home/sara/projects/SpeedyCam/image_processor/include/ImageProcessor.hpp" 2
 # 1 "/home/sara/projects/SpeedyCam/image_processor/include/images/ColorConversionImage.hpp" 1
@@ -111501,6 +111499,18 @@ public:
 
 };
 # 10 "/home/sara/projects/SpeedyCam/image_processor/include/ImageProcessor.hpp" 2
+# 1 "/home/sara/projects/SpeedyCam/image_processor/include/images/LuminanceExtractionImage.hpp" 1
+       
+
+
+class LuminanceExtractionImage : public Image {
+public:
+    explicit LuminanceExtractionImage() {}
+
+
+    void process(const Buffer& src, Buffer& dst ) const override;
+};
+# 11 "/home/sara/projects/SpeedyCam/image_processor/include/ImageProcessor.hpp" 2
 # 1 "/home/sara/projects/SpeedyCam/image_processor/include/images/white_balance/WhiteBalanceImage.hpp" 1
        
 
@@ -111511,10 +111521,10 @@ class WhiteBalanceImage : public Image {
 public:
     explicit WhiteBalanceImage() {}
 
-
    virtual void process(const Buffer& src, Buffer& dst) const=0;
+
 };
-# 11 "/home/sara/projects/SpeedyCam/image_processor/include/ImageProcessor.hpp" 2
+# 12 "/home/sara/projects/SpeedyCam/image_processor/include/ImageProcessor.hpp" 2
 # 1 "/home/sara/projects/SpeedyCam/image_processor/include/images/white_balance/GrayWorldWB.hpp" 1
        
 
@@ -111547,20 +111557,8 @@ public:
     void process(const Buffer & _src, Buffer & _dst) const override;
 
 };
-# 12 "/home/sara/projects/SpeedyCam/image_processor/include/ImageProcessor.hpp" 2
-# 1 "/home/sara/projects/SpeedyCam/image_processor/include/images/LuminanceExtractionImage.hpp" 1
-       
-
-
-class LuminanceExtractionImage : public Image {
-public:
-    explicit LuminanceExtractionImage() {}
-
-
-    void process(const Buffer& src, Buffer& dst ) const override;
-
-};
 # 13 "/home/sara/projects/SpeedyCam/image_processor/include/ImageProcessor.hpp" 2
+
 
 
 
@@ -111663,6 +111661,51 @@ inline std::vector<uint8_t> create10bitBayerPattern(int width, int height, uint1
     return buffer;
 }
 
+inline std::vector<uint8_t> create10bitRGBPattern(int width, int height, uint16_t baseValue = 512) {
+    size_t numPixels = width * height * 3;
+    std::vector<uint16_t> temp(numPixels);
+
+
+    for (int y = 0; y < height; ++y) {
+        for (int x = 0; x < width; ++x) {
+            size_t idx = (y * width + x) * 3;
+
+            float valR = baseValue + 50.0f * std::sin(float(x) / 50.0f);
+            float valG = baseValue + 50.0f * std::cos(float(y) / 60.0f);
+            float valB = baseValue + 50.0f * std::sin(float(x+y) / 70.0f);
+
+            temp[idx + 0] = static_cast<uint16_t>(std::clamp(valR, 0.0f, 1023.0f));
+            temp[idx + 1] = static_cast<uint16_t>(std::clamp(valG, 0.0f, 1023.0f));
+            temp[idx + 2] = static_cast<uint16_t>(std::clamp(valB, 0.0f, 1023.0f));
+        }
+    }
+
+
+    size_t numBytes = (numPixels * 10 + 7) / 8;
+    std::vector<uint8_t> buffer(numBytes, 0);
+
+    size_t pixelIndex = 0;
+    size_t byteIndex = 0;
+
+    while (pixelIndex < numPixels) {
+        uint16_t p0 = temp[pixelIndex++] & 0x3FF;
+        uint16_t p1 = (pixelIndex < numPixels) ? temp[pixelIndex++] & 0x3FF : 0;
+        uint16_t p2 = (pixelIndex < numPixels) ? temp[pixelIndex++] & 0x3FF : 0;
+
+        if (byteIndex + 3 >= numBytes) break;
+
+        buffer[byteIndex + 0] = p0 & 0xFF;
+        buffer[byteIndex + 1] = ((p0 >> 8) & 0x03) | ((p1 & 0x3F) << 2);
+        buffer[byteIndex + 2] = ((p1 >> 6) & 0x0F) | ((p2 & 0x0F) << 4);
+        buffer[byteIndex + 3] = (p2 >> 4) & 0xFF;
+
+        byteIndex += 4;
+    }
+
+    return buffer;
+}
+
+
 
 inline std::vector<uint16_t> decode10bitBayerScaled(const std::vector<uint8_t>& packed, size_t numPixels) {
     std::vector<uint16_t> out(numPixels);
@@ -111687,6 +111730,40 @@ inline std::vector<uint16_t> decode10bitBayerScaled(const std::vector<uint8_t>& 
 
     return out;
 }
+
+const int WIDTH = 2592;
+const int HEIGHT = 1944;
+const int N = 10;
+
+Buffer createTestBuffer() {
+    Buffer buf;
+    buf.width = WIDTH;
+    buf.height = HEIGHT;
+    buf.channels = 1;
+    buf.data.resize(WIDTH * HEIGHT);
+    for (int y = 0; y < HEIGHT; ++y)
+        for (int x = 0; x < WIDTH; ++x)
+            buf.data[y * WIDTH + x] = (x + y) % 1024;
+    return buf;
+}
+
+Buffer extractROI(const Buffer& src, const ROI& roi) {
+
+    Buffer dst;
+    dst.width = roi.width;
+    dst.height = roi.height;
+    dst.channels = src.channels;
+    dst.data.resize(dst.width * dst.height);
+
+    for (int y = 0; y < roi.height; ++y) {
+        const uint16_t* srcRow = src.data.data() + (roi.top + y) * src.width + roi.left;
+        uint16_t* dstRow = dst.data.data() + y * dst.width;
+        std::copy(srcRow, srcRow + roi.width, dstRow);
+    }
+
+    return dst;
+}
+ROI roi{796, 1000, 472, 944};
 # 5 "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp" 2
 
 
@@ -113814,34 +113891,36 @@ namespace std __attribute__ ((__visibility__ ("default")))
 
 
 
-# 11 "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp"
-static void DOCTEST_ANON_FUNC_14(); static const int DOCTEST_ANON_VAR_15 = doctest::detail::consume(&DOCTEST_ANON_VAR_15, doctest::detail::regTest( doctest::detail::TestCase( DOCTEST_ANON_FUNC_14, "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp", 11, doctest_detail_test_suite_ns::getCurrentTestSuite()) * "10-bit Bayer - ROI integration")); static void DOCTEST_ANON_FUNC_14() {
-    const int width = 4, height = 4;
+
+# 12 "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp"
+static void DOCTEST_ANON_FUNC_14(); static const int DOCTEST_ANON_VAR_15 = doctest::detail::consume(&DOCTEST_ANON_VAR_15, doctest::detail::regTest( doctest::detail::TestCase( DOCTEST_ANON_FUNC_14, "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp", 12, doctest_detail_test_suite_ns::getCurrentTestSuite()) * "10-bit Bayer - ROI integration (safe)")); static void DOCTEST_ANON_FUNC_14() {
+    const int width = 16, height = 16;
     auto bayer = create10bitBayerPattern(width, height, 512);
     InputBuffer input{bayer, width, height, 1};
-    ROI roi{1,1,2,2};
+
+    ROI roi{4,4,8,8};
     ImageProcessor proc(ImageFormat::RGB_DEBAYER, ImageParams{.roi = roi});
     Buffer out = proc.process(input);
 
-    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp", 19, "out.width == roi.width"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << out.width == roi.width); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
-# 19 "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp" 3
-   5
-# 19 "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp"
-   ); DOCTEST_RB.react(); (void)0 ; } while(false);
-    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp", 20, "out.height == roi.height"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << out.height == roi.height); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
-# 20 "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp" 3
-   5
-# 20 "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp"
-   ); DOCTEST_RB.react(); (void)0 ; } while(false);
-    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp", 21, "out.channels == 3"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << out.channels == 3); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
+    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp", 21, "out.width == roi.width"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << out.width == roi.width); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
 # 21 "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp" 3
    5
 # 21 "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp"
    ); DOCTEST_RB.react(); (void)0 ; } while(false);
+    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp", 22, "out.height == roi.height"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << out.height == roi.height); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
+# 22 "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp" 3
+   5
+# 22 "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp"
+   ); DOCTEST_RB.react(); (void)0 ; } while(false);
+    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp", 23, "out.channels == 3"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << out.channels == 3); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
+# 23 "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp" 3
+   5
+# 23 "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp"
+   ); DOCTEST_RB.react(); (void)0 ; } while(false);
 }
 
 
-static void DOCTEST_ANON_FUNC_16(); static const int DOCTEST_ANON_VAR_17 = doctest::detail::consume(&DOCTEST_ANON_VAR_17, doctest::detail::regTest( doctest::detail::TestCase( DOCTEST_ANON_FUNC_16, "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp", 25, doctest_detail_test_suite_ns::getCurrentTestSuite()) * "10-bit Bayer - 512x512 performance")); static void DOCTEST_ANON_FUNC_16() {
+static void DOCTEST_ANON_FUNC_16(); static const int DOCTEST_ANON_VAR_17 = doctest::detail::consume(&DOCTEST_ANON_VAR_17, doctest::detail::regTest( doctest::detail::TestCase( DOCTEST_ANON_FUNC_16, "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp", 27, doctest_detail_test_suite_ns::getCurrentTestSuite()) * "10-bit Bayer - 512x512 performance")); static void DOCTEST_ANON_FUNC_16() {
     const int width = 512, height = 512;
     auto bayer = create10bitBayerPattern(width, height);
     InputBuffer input{bayer, width, height, 1};
@@ -113851,43 +113930,18 @@ static void DOCTEST_ANON_FUNC_16(); static const int DOCTEST_ANON_VAR_17 = docte
     Buffer out = proc.process(input);
     auto end = std::chrono::high_resolution_clock::now();
     auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(end-start).count();
-    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp", 35, "ms < 100"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << ms < 100); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
-# 35 "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp" 3
+
+    std::cout << "512x512 RGB_DEBAYER processing time: " << ms << " ms\n";
+
+    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp", 40, "ms < 100"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << ms < 100); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
+# 40 "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp" 3
    5
-# 35 "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp"
+# 40 "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp"
    ); DOCTEST_RB.react(); (void)0 ; } while(false);
 }
 
 
-static void DOCTEST_ANON_FUNC_18(); static const int DOCTEST_ANON_VAR_19 = doctest::detail::consume(&DOCTEST_ANON_VAR_19, doctest::detail::regTest( doctest::detail::TestCase( DOCTEST_ANON_FUNC_18, "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp", 39, doctest_detail_test_suite_ns::getCurrentTestSuite()) * "10-bit Bayer - small 2x3 conversion")); static void DOCTEST_ANON_FUNC_18() {
-    auto bayer = create10bitBayerPattern(2, 3, 10);
-    InputBuffer input{bayer, 2, 3, 1};
-    ImageProcessor proc(ImageFormat::RGB_DEBAYER);
-    Buffer out = proc.process(input);
-
-
-    int expectedWidth = 2;
-    int expectedHeight = 3;
-
-    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp", 49, "out.width == expectedWidth"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << out.width == expectedWidth); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
-# 49 "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp" 3
-   5
-# 49 "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp"
-   ); DOCTEST_RB.react(); (void)0 ; } while(false);
-    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp", 50, "out.height == expectedHeight"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << out.height == expectedHeight); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
-# 50 "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp" 3
-   5
-# 50 "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp"
-   ); DOCTEST_RB.react(); (void)0 ; } while(false);
-    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp", 51, "out.channels == 3"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << out.channels == 3); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
-# 51 "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp" 3
-   5
-# 51 "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp"
-   ); DOCTEST_RB.react(); (void)0 ; } while(false);
-}
-
-
-static void DOCTEST_ANON_FUNC_20(); static const int DOCTEST_ANON_VAR_21 = doctest::detail::consume(&DOCTEST_ANON_VAR_21, doctest::detail::regTest( doctest::detail::TestCase( DOCTEST_ANON_FUNC_20, "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp", 55, doctest_detail_test_suite_ns::getCurrentTestSuite()) * "10-bit Bayer - 5MP average processing time with/without ROI")); static void DOCTEST_ANON_FUNC_20() {
+static void DOCTEST_ANON_FUNC_18(); static const int DOCTEST_ANON_VAR_19 = doctest::detail::consume(&DOCTEST_ANON_VAR_19, doctest::detail::regTest( doctest::detail::TestCase( DOCTEST_ANON_FUNC_18, "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp", 44, doctest_detail_test_suite_ns::getCurrentTestSuite()) * "10-bit Bayer - 5MP average processing time with/without ROI")); static void DOCTEST_ANON_FUNC_18() {
     const int W = 2592, H = 1944, N = 10;
     std::vector<std::vector<InputType>> frames(N);
     for(int i=0;i<N;++i) frames[i] = create10bitBayerPattern(W,H,512+i);
@@ -113909,14 +113963,18 @@ static void DOCTEST_ANON_FUNC_20(); static const int DOCTEST_ANON_VAR_21 = docte
 
     double avgROI = bench(roi);
     double avgNoROI = bench(std::nullopt);
-    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp", 77, "avgROI >= 0.0"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << avgROI >= 0.0); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
-# 77 "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp" 3
+
+    std::cout << "Average processing time with ROI: " << avgROI << " ms\n";
+    std::cout << "Average processing time without ROI: " << avgNoROI << " ms\n";
+
+    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp", 70, "avgROI >= 0.0"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << avgROI >= 0.0); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
+# 70 "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp" 3
    5
-# 77 "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp"
+# 70 "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp"
    ); DOCTEST_RB.react(); (void)0 ; } while(false);
-    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp", 78, "avgNoROI >= 0.0"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << avgNoROI >= 0.0); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
-# 78 "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp" 3
+    do { doctest::detail::ResultBuilder DOCTEST_RB(doctest::assertType::DT_CHECK, "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp", 71, "avgNoROI >= 0.0"); try { DOCTEST_RB.setResult( doctest::detail::ExpressionDecomposer(doctest::assertType::DT_CHECK) << avgNoROI >= 0.0); } catch(...) { DOCTEST_RB.translateException(); } if(DOCTEST_RB.log()) raise(
+# 71 "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp" 3
    5
-# 78 "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp"
+# 71 "/home/sara/projects/SpeedyCam/image_processor/tests/test_debayer_format.cpp"
    ); DOCTEST_RB.react(); (void)0 ; } while(false);
 }

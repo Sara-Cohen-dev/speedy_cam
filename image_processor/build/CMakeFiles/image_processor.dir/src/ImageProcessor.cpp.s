@@ -220,12 +220,43 @@ _ZN20ColorConversionImageC2E11ColorFormat:
 	.size	_ZN20ColorConversionImageC2E11ColorFormat, .-_ZN20ColorConversionImageC2E11ColorFormat
 	.weak	_ZN20ColorConversionImageC1E11ColorFormat
 	.set	_ZN20ColorConversionImageC1E11ColorFormat,_ZN20ColorConversionImageC2E11ColorFormat
+	.section	.text._ZN24LuminanceExtractionImageC2Ev,"axG",@progbits,_ZN24LuminanceExtractionImageC5Ev,comdat
+	.align	2
+	.weak	_ZN24LuminanceExtractionImageC2Ev
+	.type	_ZN24LuminanceExtractionImageC2Ev, %function
+_ZN24LuminanceExtractionImageC2Ev:
+.LFB3603:
+	.cfi_startproc
+	stp	x29, x30, [sp, -32]!
+	.cfi_def_cfa_offset 32
+	.cfi_offset 29, -32
+	.cfi_offset 30, -24
+	mov	x29, sp
+	str	x0, [sp, 24]
+	ldr	x0, [sp, 24]
+	bl	_ZN5ImageC2Ev
+	adrp	x0, :got:_ZTV24LuminanceExtractionImage
+	ldr	x0, [x0, :got_lo12:_ZTV24LuminanceExtractionImage]
+	add	x1, x0, 16
+	ldr	x0, [sp, 24]
+	str	x1, [x0]
+	nop
+	ldp	x29, x30, [sp], 32
+	.cfi_restore 30
+	.cfi_restore 29
+	.cfi_def_cfa_offset 0
+	ret
+	.cfi_endproc
+.LFE3603:
+	.size	_ZN24LuminanceExtractionImageC2Ev, .-_ZN24LuminanceExtractionImageC2Ev
+	.weak	_ZN24LuminanceExtractionImageC1Ev
+	.set	_ZN24LuminanceExtractionImageC1Ev,_ZN24LuminanceExtractionImageC2Ev
 	.section	.text._ZN17WhiteBalanceImageC2Ev,"axG",@progbits,_ZN17WhiteBalanceImageC5Ev,comdat
 	.align	2
 	.weak	_ZN17WhiteBalanceImageC2Ev
 	.type	_ZN17WhiteBalanceImageC2Ev, %function
 _ZN17WhiteBalanceImageC2Ev:
-.LFB4043:
+.LFB4046:
 	.cfi_startproc
 	stp	x29, x30, [sp, -32]!
 	.cfi_def_cfa_offset 32
@@ -247,7 +278,7 @@ _ZN17WhiteBalanceImageC2Ev:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE4043:
+.LFE4046:
 	.size	_ZN17WhiteBalanceImageC2Ev, .-_ZN17WhiteBalanceImageC2Ev
 	.weak	_ZN17WhiteBalanceImageC1Ev
 	.set	_ZN17WhiteBalanceImageC1Ev,_ZN17WhiteBalanceImageC2Ev
@@ -256,7 +287,7 @@ _ZN17WhiteBalanceImageC2Ev:
 	.weak	_ZN11GrayWorldWBC2Ev
 	.type	_ZN11GrayWorldWBC2Ev, %function
 _ZN11GrayWorldWBC2Ev:
-.LFB4050:
+.LFB4053:
 	.cfi_startproc
 	stp	x29, x30, [sp, -32]!
 	.cfi_def_cfa_offset 32
@@ -283,41 +314,10 @@ _ZN11GrayWorldWBC2Ev:
 	.cfi_def_cfa_offset 0
 	ret
 	.cfi_endproc
-.LFE4050:
+.LFE4053:
 	.size	_ZN11GrayWorldWBC2Ev, .-_ZN11GrayWorldWBC2Ev
 	.weak	_ZN11GrayWorldWBC1Ev
 	.set	_ZN11GrayWorldWBC1Ev,_ZN11GrayWorldWBC2Ev
-	.section	.text._ZN24LuminanceExtractionImageC2Ev,"axG",@progbits,_ZN24LuminanceExtractionImageC5Ev,comdat
-	.align	2
-	.weak	_ZN24LuminanceExtractionImageC2Ev
-	.type	_ZN24LuminanceExtractionImageC2Ev, %function
-_ZN24LuminanceExtractionImageC2Ev:
-.LFB4055:
-	.cfi_startproc
-	stp	x29, x30, [sp, -32]!
-	.cfi_def_cfa_offset 32
-	.cfi_offset 29, -32
-	.cfi_offset 30, -24
-	mov	x29, sp
-	str	x0, [sp, 24]
-	ldr	x0, [sp, 24]
-	bl	_ZN5ImageC2Ev
-	adrp	x0, :got:_ZTV24LuminanceExtractionImage
-	ldr	x0, [x0, :got_lo12:_ZTV24LuminanceExtractionImage]
-	add	x1, x0, 16
-	ldr	x0, [sp, 24]
-	str	x1, [x0]
-	nop
-	ldp	x29, x30, [sp], 32
-	.cfi_restore 30
-	.cfi_restore 29
-	.cfi_def_cfa_offset 0
-	ret
-	.cfi_endproc
-.LFE4055:
-	.size	_ZN24LuminanceExtractionImageC2Ev, .-_ZN24LuminanceExtractionImageC2Ev
-	.weak	_ZN24LuminanceExtractionImageC1Ev
-	.set	_ZN24LuminanceExtractionImageC1Ev,_ZN24LuminanceExtractionImageC2Ev
 	.section	.text._ZNSt12_Vector_baseItSaItEE12_Vector_implD2Ev,"axG",@progbits,_ZNSt12_Vector_baseItSaItEE12_Vector_implD5Ev,comdat
 	.align	2
 	.weak	_ZNSt12_Vector_baseItSaItEE12_Vector_implD2Ev
@@ -942,6 +942,10 @@ _ZN14ImageProcessor7processERK11ImageBufferIhE:
 	ldr	w1, [x0, 28]
 	ldr	x0, [sp, 8]
 	str	w1, [x0, 60]
+	ldr	x0, [sp]
+	ldr	w1, [x0, 32]
+	ldr	x0, [sp, 8]
+	str	w1, [x0, 64]
 	ldr	x0, [sp, 8]
 .LEHB7:
 	bl	_ZN14ImageProcessor8applyROIEv
@@ -1072,10 +1076,7 @@ _ZN14ImageProcessor8applyROIEv:
 	eor	w0, w0, 1
 	and	w0, w0, 255
 	cmp	w0, 0
-	beq	.L59
-	nop
-	b	.L58
-.L59:
+	bne	.L72
 	ldr	x0, [sp, 8]
 	add	x0, x0, 12
 	bl	_ZNRSt8optionalI3ROIEdeEv
@@ -1121,6 +1122,17 @@ _ZN14ImageProcessor8applyROIEv:
 .LEHE11:
 .L62:
 	ldr	w1, [sp, 56]
+	ldr	x0, [sp, 8]
+	ldr	w0, [x0, 56]
+	cmp	w1, w0
+	bne	.L63
+	ldr	w1, [sp, 60]
+	ldr	x0, [sp, 8]
+	ldr	w0, [x0, 60]
+	cmp	w1, w0
+	beq	.L73
+.L63:
+	ldr	w1, [sp, 56]
 	ldr	w0, [sp, 60]
 	mul	w0, w1, w0
 	sxtw	x19, w0
@@ -1136,8 +1148,8 @@ _ZN14ImageProcessor8applyROIEv:
 	add	x0, sp, 24
 	bl	_ZNSaItED1Ev
 	str	wzr, [sp, 28]
-	b	.L63
-.L64:
+	b	.L64
+.L65:
 	ldr	x0, [sp, 8]
 	add	x0, x0, 32
 	bl	_ZNSt6vectorItSaItEE4dataEv
@@ -1175,11 +1187,11 @@ _ZN14ImageProcessor8applyROIEv:
 	ldr	w0, [sp, 28]
 	add	w0, w0, 1
 	str	w0, [sp, 28]
-.L63:
+.L64:
 	ldr	w0, [sp, 60]
 	ldr	w1, [sp, 28]
 	cmp	w1, w0
-	blt	.L64
+	blt	.L65
 	add	x0, sp, 64
 	bl	_ZSt4moveIRSt6vectorItSaItEEEONSt16remove_referenceIT_E4typeEOS5_
 	mov	x1, x0
@@ -1195,20 +1207,25 @@ _ZN14ImageProcessor8applyROIEv:
 	add	x0, sp, 64
 	bl	_ZNSt6vectorItSaItEED1Ev
 	b	.L58
-.L68:
+.L70:
 	mov	x20, x0
 	mov	x0, x19
 	bl	__cxa_free_exception
 	mov	x0, x20
 .LEHB13:
 	bl	_Unwind_Resume
-.L69:
+.L71:
 	mov	x19, x0
 	add	x0, sp, 24
 	bl	_ZNSaItED1Ev
 	mov	x0, x19
 	bl	_Unwind_Resume
 .LEHE13:
+.L72:
+	nop
+	b	.L58
+.L73:
+	nop
 .L58:
 	adrp	x0, :got:__stack_chk_guard
 	ldr	x0, [x0, :got_lo12:__stack_chk_guard]
@@ -1216,9 +1233,9 @@ _ZN14ImageProcessor8applyROIEv:
 	ldr	x1, [x0]
 	subs	x2, x2, x1
 	mov	x1, 0
-	beq	.L67
+	beq	.L69
 	bl	__stack_chk_fail
-.L67:
+.L69:
 	ldp	x19, x20, [sp, 112]
 	ldp	x29, x30, [sp, 96]
 	add	sp, sp, 128
@@ -1239,7 +1256,7 @@ _ZN14ImageProcessor8applyROIEv:
 .LLSDACSB4161:
 	.uleb128 .LEHB10-.LFB4161
 	.uleb128 .LEHE10-.LEHB10
-	.uleb128 .L68-.LFB4161
+	.uleb128 .L70-.LFB4161
 	.uleb128 0
 	.uleb128 .LEHB11-.LFB4161
 	.uleb128 .LEHE11-.LEHB11
@@ -1247,7 +1264,7 @@ _ZN14ImageProcessor8applyROIEv:
 	.uleb128 0
 	.uleb128 .LEHB12-.LFB4161
 	.uleb128 .LEHE12-.LEHB12
-	.uleb128 .L69-.LFB4161
+	.uleb128 .L71-.LFB4161
 	.uleb128 0
 	.uleb128 .LEHB13-.LFB4161
 	.uleb128 .LEHE13-.LEHB13
@@ -1334,8 +1351,8 @@ _ZN14ImageProcessor12unpack10to16EPKhmiib:
 	bl	_ZNSaItED1Ev
 	str	xzr, [sp, 88]
 	str	xzr, [sp, 96]
-	b	.L73
-.L83:
+	b	.L77
+.L87:
 	str	wzr, [sp, 56]
 	mov	x0, 4
 	str	x0, [sp, 72]
@@ -1349,8 +1366,8 @@ _ZN14ImageProcessor12unpack10to16EPKhmiib:
 	ldr	x0, [x0]
 	str	w0, [sp, 68]
 	str	wzr, [sp, 60]
-	b	.L74
-.L75:
+	b	.L78
+.L79:
 	ldrsw	x1, [sp, 60]
 	ldr	x0, [sp, 88]
 	add	x0, x1, x0
@@ -1367,14 +1384,14 @@ _ZN14ImageProcessor12unpack10to16EPKhmiib:
 	ldr	w0, [sp, 60]
 	add	w0, w0, 1
 	str	w0, [sp, 60]
-.L74:
+.L78:
 	ldr	w1, [sp, 60]
 	ldr	w0, [sp, 68]
 	cmp	w1, w0
-	blt	.L75
+	blt	.L79
 	str	wzr, [sp, 64]
-	b	.L76
-.L80:
+	b	.L80
+.L84:
 	ldr	w0, [sp, 64]
 	ldr	w1, [sp, 56]
 	lsr	w0, w1, w0
@@ -1383,12 +1400,12 @@ _ZN14ImageProcessor12unpack10to16EPKhmiib:
 	strh	w0, [sp, 54]
 	ldrb	w0, [sp, 15]
 	cmp	w0, 0
-	beq	.L77
+	beq	.L81
 	add	x0, sp, 48
 	ldrh	w1, [sp, 54]
 	bl	_ZZN14ImageProcessor12unpack10to16EPKhmiibENKUltE_clEt
 	strh	w0, [sp, 54]
-.L77:
+.L81:
 	ldrh	w20, [sp, 54]
 	ldr	x0, [sp, 96]
 	add	x1, x0, 1
@@ -1401,50 +1418,50 @@ _ZN14ImageProcessor12unpack10to16EPKhmiib:
 	ldr	w0, [sp, 64]
 	add	w0, w0, 10
 	str	w0, [sp, 64]
-.L76:
+.L80:
 	ldr	w0, [sp, 64]
 	add	w1, w0, 9
 	ldr	w0, [sp, 68]
 	lsl	w0, w0, 3
 	cmp	w1, w0
-	bge	.L78
+	bge	.L82
 	mov	x0, x19
 	bl	_ZNKSt6vectorItSaItEE4sizeEv
 	mov	x1, x0
 	ldr	x0, [sp, 96]
 	cmp	x0, x1
-	bcs	.L78
+	bcs	.L82
 	mov	w0, 1
-	b	.L79
-.L78:
+	b	.L83
+.L82:
 	mov	w0, 0
-.L79:
+.L83:
 	cmp	w0, 0
-	bne	.L80
+	bne	.L84
 	ldrsw	x0, [sp, 68]
 	ldr	x1, [sp, 88]
 	add	x0, x1, x0
 	str	x0, [sp, 88]
-.L73:
+.L77:
 	mov	x0, x19
 	bl	_ZNKSt6vectorItSaItEE4sizeEv
 	mov	x1, x0
 	ldr	x0, [sp, 96]
 	cmp	x0, x1
-	bcs	.L81
+	bcs	.L85
 	ldr	x1, [sp, 88]
 	ldr	x0, [sp, 24]
 	cmp	x1, x0
-	bcs	.L81
+	bcs	.L85
 	mov	w0, 1
-	b	.L82
-.L81:
+	b	.L86
+.L85:
 	mov	w0, 0
-.L82:
+.L86:
 	cmp	w0, 0
-	bne	.L83
-	b	.L88
-.L87:
+	bne	.L87
+	b	.L92
+.L91:
 	mov	x19, x0
 	add	x0, sp, 72
 	bl	_ZNSaItED1Ev
@@ -1452,16 +1469,16 @@ _ZN14ImageProcessor12unpack10to16EPKhmiib:
 .LEHB15:
 	bl	_Unwind_Resume
 .LEHE15:
-.L88:
+.L92:
 	adrp	x0, :got:__stack_chk_guard
 	ldr	x0, [x0, :got_lo12:__stack_chk_guard]
 	ldr	x2, [sp, 104]
 	ldr	x1, [x0]
 	subs	x2, x2, x1
 	mov	x1, 0
-	beq	.L86
+	beq	.L90
 	bl	__stack_chk_fail
-.L86:
+.L90:
 	mov	x0, x19
 	ldp	x19, x20, [sp, 128]
 	ldp	x29, x30, [sp, 112]
@@ -1483,7 +1500,7 @@ _ZN14ImageProcessor12unpack10to16EPKhmiib:
 .LLSDACSB4162:
 	.uleb128 .LEHB14-.LFB4162
 	.uleb128 .LEHE14-.LEHB14
-	.uleb128 .L87-.LFB4162
+	.uleb128 .L91-.LFB4162
 	.uleb128 0
 	.uleb128 .LEHB15-.LFB4162
 	.uleb128 .LEHE15-.LEHB15
@@ -1593,7 +1610,7 @@ _ZNSt10unique_ptrI5ImageSt14default_deleteIS0_EED2Ev:
 	ldr	x0, [sp, 56]
 	ldr	x0, [x0]
 	cmp	x0, 0
-	beq	.L93
+	beq	.L97
 	ldr	x0, [sp, 40]
 	bl	_ZNSt10unique_ptrI5ImageSt14default_deleteIS0_EE11get_deleterEv
 	mov	x19, x0
@@ -1603,7 +1620,7 @@ _ZNSt10unique_ptrI5ImageSt14default_deleteIS0_EED2Ev:
 	mov	x1, x0
 	mov	x0, x19
 	bl	_ZNKSt14default_deleteI5ImageEclEPS0_
-.L93:
+.L97:
 	ldr	x0, [sp, 56]
 	str	xzr, [x0]
 	nop
@@ -1797,7 +1814,7 @@ _ZNSt10unique_ptrI13RawBayerImageSt14default_deleteIS0_EED2Ev:
 	ldr	x0, [sp, 56]
 	ldr	x0, [x0]
 	cmp	x0, 0
-	beq	.L100
+	beq	.L104
 	ldr	x0, [sp, 40]
 	bl	_ZNSt10unique_ptrI13RawBayerImageSt14default_deleteIS0_EE11get_deleterEv
 	mov	x19, x0
@@ -1807,7 +1824,7 @@ _ZNSt10unique_ptrI13RawBayerImageSt14default_deleteIS0_EED2Ev:
 	mov	x1, x0
 	mov	x0, x19
 	bl	_ZNKSt14default_deleteI13RawBayerImageEclEPS0_
-.L100:
+.L104:
 	ldr	x0, [sp, 56]
 	str	xzr, [x0]
 	nop
@@ -1864,9 +1881,9 @@ _ZNSt10unique_ptrI5ImageSt14default_deleteIS0_EEaSI13RawBayerImageS1_IS5_EEENSt9
 	ldr	x2, [x0]
 	subs	x3, x3, x2
 	mov	x2, 0
-	beq	.L103
+	beq	.L107
 	bl	__stack_chk_fail
-.L103:
+.L107:
 	mov	x0, x1
 	ldp	x29, x30, [sp, 32]
 	add	sp, sp, 48
@@ -1939,7 +1956,7 @@ _ZNSt10unique_ptrI15RGBDebayerImageSt14default_deleteIS0_EED2Ev:
 	ldr	x0, [sp, 56]
 	ldr	x0, [x0]
 	cmp	x0, 0
-	beq	.L107
+	beq	.L111
 	ldr	x0, [sp, 40]
 	bl	_ZNSt10unique_ptrI15RGBDebayerImageSt14default_deleteIS0_EE11get_deleterEv
 	mov	x19, x0
@@ -1949,7 +1966,7 @@ _ZNSt10unique_ptrI15RGBDebayerImageSt14default_deleteIS0_EED2Ev:
 	mov	x1, x0
 	mov	x0, x19
 	bl	_ZNKSt14default_deleteI15RGBDebayerImageEclEPS0_
-.L107:
+.L111:
 	ldr	x0, [sp, 56]
 	str	xzr, [x0]
 	nop
@@ -2006,9 +2023,9 @@ _ZNSt10unique_ptrI5ImageSt14default_deleteIS0_EEaSI15RGBDebayerImageS1_IS5_EEENS
 	ldr	x2, [x0]
 	subs	x3, x3, x2
 	mov	x2, 0
-	beq	.L110
+	beq	.L114
 	bl	__stack_chk_fail
-.L110:
+.L114:
 	mov	x0, x1
 	ldp	x29, x30, [sp, 32]
 	add	sp, sp, 48
@@ -2081,7 +2098,7 @@ _ZNSt10unique_ptrI18SingleChannelImageSt14default_deleteIS0_EED2Ev:
 	ldr	x0, [sp, 56]
 	ldr	x0, [x0]
 	cmp	x0, 0
-	beq	.L114
+	beq	.L118
 	ldr	x0, [sp, 40]
 	bl	_ZNSt10unique_ptrI18SingleChannelImageSt14default_deleteIS0_EE11get_deleterEv
 	mov	x19, x0
@@ -2091,7 +2108,7 @@ _ZNSt10unique_ptrI18SingleChannelImageSt14default_deleteIS0_EED2Ev:
 	mov	x1, x0
 	mov	x0, x19
 	bl	_ZNKSt14default_deleteI18SingleChannelImageEclEPS0_
-.L114:
+.L118:
 	ldr	x0, [sp, 56]
 	str	xzr, [x0]
 	nop
@@ -2148,9 +2165,9 @@ _ZNSt10unique_ptrI5ImageSt14default_deleteIS0_EEaSI18SingleChannelImageS1_IS5_EE
 	ldr	x2, [x0]
 	subs	x3, x3, x2
 	mov	x2, 0
-	beq	.L117
+	beq	.L121
 	bl	__stack_chk_fail
-.L117:
+.L121:
 	mov	x0, x1
 	ldp	x29, x30, [sp, 32]
 	add	sp, sp, 48
@@ -2223,7 +2240,7 @@ _ZNSt10unique_ptrI20ColorConversionImageSt14default_deleteIS0_EED2Ev:
 	ldr	x0, [sp, 56]
 	ldr	x0, [x0]
 	cmp	x0, 0
-	beq	.L121
+	beq	.L125
 	ldr	x0, [sp, 40]
 	bl	_ZNSt10unique_ptrI20ColorConversionImageSt14default_deleteIS0_EE11get_deleterEv
 	mov	x19, x0
@@ -2233,7 +2250,7 @@ _ZNSt10unique_ptrI20ColorConversionImageSt14default_deleteIS0_EED2Ev:
 	mov	x1, x0
 	mov	x0, x19
 	bl	_ZNKSt14default_deleteI20ColorConversionImageEclEPS0_
-.L121:
+.L125:
 	ldr	x0, [sp, 56]
 	str	xzr, [x0]
 	nop
@@ -2290,9 +2307,9 @@ _ZNSt10unique_ptrI5ImageSt14default_deleteIS0_EEaSI20ColorConversionImageS1_IS5_
 	ldr	x2, [x0]
 	subs	x3, x3, x2
 	mov	x2, 0
-	beq	.L124
+	beq	.L128
 	bl	__stack_chk_fail
-.L124:
+.L128:
 	mov	x0, x1
 	ldp	x29, x30, [sp, 32]
 	add	sp, sp, 48
@@ -2360,7 +2377,7 @@ _ZNSt10unique_ptrI11GrayWorldWBSt14default_deleteIS0_EED2Ev:
 	ldr	x0, [sp, 56]
 	ldr	x0, [x0]
 	cmp	x0, 0
-	beq	.L128
+	beq	.L132
 	ldr	x0, [sp, 40]
 	bl	_ZNSt10unique_ptrI11GrayWorldWBSt14default_deleteIS0_EE11get_deleterEv
 	mov	x19, x0
@@ -2370,7 +2387,7 @@ _ZNSt10unique_ptrI11GrayWorldWBSt14default_deleteIS0_EED2Ev:
 	mov	x1, x0
 	mov	x0, x19
 	bl	_ZNKSt14default_deleteI11GrayWorldWBEclEPS0_
-.L128:
+.L132:
 	ldr	x0, [sp, 56]
 	str	xzr, [x0]
 	nop
@@ -2427,9 +2444,9 @@ _ZNSt10unique_ptrI5ImageSt14default_deleteIS0_EEaSI11GrayWorldWBS1_IS5_EEENSt9en
 	ldr	x2, [x0]
 	subs	x3, x3, x2
 	mov	x2, 0
-	beq	.L131
+	beq	.L135
 	bl	__stack_chk_fail
-.L131:
+.L135:
 	mov	x0, x1
 	ldp	x29, x30, [sp, 32]
 	add	sp, sp, 48
@@ -2497,7 +2514,7 @@ _ZNSt10unique_ptrI24LuminanceExtractionImageSt14default_deleteIS0_EED2Ev:
 	ldr	x0, [sp, 56]
 	ldr	x0, [x0]
 	cmp	x0, 0
-	beq	.L135
+	beq	.L139
 	ldr	x0, [sp, 40]
 	bl	_ZNSt10unique_ptrI24LuminanceExtractionImageSt14default_deleteIS0_EE11get_deleterEv
 	mov	x19, x0
@@ -2507,7 +2524,7 @@ _ZNSt10unique_ptrI24LuminanceExtractionImageSt14default_deleteIS0_EED2Ev:
 	mov	x1, x0
 	mov	x0, x19
 	bl	_ZNKSt14default_deleteI24LuminanceExtractionImageEclEPS0_
-.L135:
+.L139:
 	ldr	x0, [sp, 56]
 	str	xzr, [x0]
 	nop
@@ -2564,9 +2581,9 @@ _ZNSt10unique_ptrI5ImageSt14default_deleteIS0_EEaSI24LuminanceExtractionImageS1_
 	ldr	x2, [x0]
 	subs	x3, x3, x2
 	mov	x2, 0
-	beq	.L138
+	beq	.L142
 	bl	__stack_chk_fail
-.L138:
+.L142:
 	mov	x0, x1
 	ldp	x29, x30, [sp, 32]
 	add	sp, sp, 48
@@ -2613,9 +2630,9 @@ _ZNKSt6vectorIhSaIhEE5emptyEv:
 	ldr	x2, [x0]
 	subs	x3, x3, x2
 	mov	x2, 0
-	beq	.L141
+	beq	.L145
 	bl	__stack_chk_fail
-.L141:
+.L145:
 	mov	w0, w1
 	ldp	x29, x30, [sp, 48]
 	add	sp, sp, 64
@@ -2829,8 +2846,8 @@ _ZNSt6vectorItSaItEEC2EmRKS0_:
 .LEHB17:
 	bl	_ZNSt6vectorItSaItEE21_M_default_initializeEm
 .LEHE17:
-	b	.L159
-.L158:
+	b	.L163
+.L162:
 	mov	x19, x0
 	ldr	x0, [sp, 56]
 	bl	_ZNSt12_Vector_baseItSaItEED2Ev
@@ -2838,7 +2855,7 @@ _ZNSt6vectorItSaItEEC2EmRKS0_:
 .LEHB18:
 	bl	_Unwind_Resume
 .LEHE18:
-.L159:
+.L163:
 	ldr	x19, [sp, 16]
 	ldp	x29, x30, [sp], 64
 	.cfi_restore 30
@@ -2861,7 +2878,7 @@ _ZNSt6vectorItSaItEEC2EmRKS0_:
 	.uleb128 0
 	.uleb128 .LEHB17-.LFB4561
 	.uleb128 .LEHE17-.LEHB17
-	.uleb128 .L158-.LFB4561
+	.uleb128 .L162-.LFB4561
 	.uleb128 0
 	.uleb128 .LEHB18-.LFB4561
 	.uleb128 .LEHE18-.LEHB18
@@ -2934,8 +2951,8 @@ _ZNSt6vectorItSaItEEC2EmRKtRKS0_:
 .LEHB20:
 	bl	_ZNSt6vectorItSaItEE18_M_fill_initializeEmRKt
 .LEHE20:
-	b	.L165
-.L164:
+	b	.L169
+.L168:
 	mov	x19, x0
 	ldr	x0, [sp, 56]
 	bl	_ZNSt12_Vector_baseItSaItEED2Ev
@@ -2943,7 +2960,7 @@ _ZNSt6vectorItSaItEEC2EmRKtRKS0_:
 .LEHB21:
 	bl	_Unwind_Resume
 .LEHE21:
-.L165:
+.L169:
 	ldr	x19, [sp, 16]
 	ldp	x29, x30, [sp], 64
 	.cfi_restore 30
@@ -2966,7 +2983,7 @@ _ZNSt6vectorItSaItEEC2EmRKtRKS0_:
 	.uleb128 0
 	.uleb128 .LEHB20-.LFB4565
 	.uleb128 .LEHE20-.LEHB20
-	.uleb128 .L164-.LFB4565
+	.uleb128 .L168-.LFB4565
 	.uleb128 0
 	.uleb128 .LEHB21-.LFB4565
 	.uleb128 .LEHE21-.LEHB21
@@ -3015,12 +3032,12 @@ _ZSt3minImERKT_S2_S2_:
 	ldr	x0, [sp, 8]
 	ldr	x0, [x0]
 	cmp	x1, x0
-	bcs	.L169
+	bcs	.L173
 	ldr	x0, [sp]
-	b	.L170
-.L169:
+	b	.L174
+.L173:
 	ldr	x0, [sp, 8]
-.L170:
+.L174:
 	add	sp, sp, 16
 	.cfi_def_cfa_offset 0
 	ret
@@ -3165,12 +3182,12 @@ _ZNKSt14default_deleteI5ImageEclEPS0_:
 	str	x1, [sp, 16]
 	ldr	x0, [sp, 16]
 	cmp	x0, 0
-	beq	.L182
+	beq	.L186
 	ldr	x1, [x0]
 	add	x1, x1, 8
 	ldr	x1, [x1]
 	blr	x1
-.L182:
+.L186:
 	nop
 	ldp	x29, x30, [sp], 32
 	.cfi_restore 30
@@ -3197,12 +3214,12 @@ _ZNSt12_Vector_baseItSaItEE13_M_deallocateEPtm:
 	str	x2, [sp, 24]
 	ldr	x0, [sp, 32]
 	cmp	x0, 0
-	beq	.L185
+	beq	.L189
 	ldr	x0, [sp, 40]
 	ldr	x2, [sp, 24]
 	ldr	x1, [sp, 32]
 	bl	_ZNSt16allocator_traitsISaItEE10deallocateERS0_Ptm
-.L185:
+.L189:
 	nop
 	ldp	x29, x30, [sp], 48
 	.cfi_restore 30
@@ -3391,12 +3408,12 @@ _ZNKSt14default_deleteI13RawBayerImageEclEPS0_:
 	str	x1, [sp, 16]
 	ldr	x0, [sp, 16]
 	cmp	x0, 0
-	beq	.L199
+	beq	.L203
 	ldr	x1, [x0]
 	add	x1, x1, 8
 	ldr	x1, [x1]
 	blr	x1
-.L199:
+.L203:
 	nop
 	ldp	x29, x30, [sp], 32
 	.cfi_restore 30
@@ -3652,12 +3669,12 @@ _ZNKSt14default_deleteI15RGBDebayerImageEclEPS0_:
 	str	x1, [sp, 16]
 	ldr	x0, [sp, 16]
 	cmp	x0, 0
-	beq	.L218
+	beq	.L222
 	ldr	x1, [x0]
 	add	x1, x1, 8
 	ldr	x1, [x1]
 	blr	x1
-.L218:
+.L222:
 	nop
 	ldp	x29, x30, [sp], 32
 	.cfi_restore 30
@@ -3879,12 +3896,12 @@ _ZNKSt14default_deleteI18SingleChannelImageEclEPS0_:
 	str	x1, [sp, 16]
 	ldr	x0, [sp, 16]
 	cmp	x0, 0
-	beq	.L236
+	beq	.L240
 	ldr	x1, [x0]
 	add	x1, x1, 8
 	ldr	x1, [x1]
 	blr	x1
-.L236:
+.L240:
 	nop
 	ldp	x29, x30, [sp], 32
 	.cfi_restore 30
@@ -4106,12 +4123,12 @@ _ZNKSt14default_deleteI20ColorConversionImageEclEPS0_:
 	str	x1, [sp, 16]
 	ldr	x0, [sp, 16]
 	cmp	x0, 0
-	beq	.L254
+	beq	.L258
 	ldr	x1, [x0]
 	add	x1, x1, 8
 	ldr	x1, [x1]
 	blr	x1
-.L254:
+.L258:
 	nop
 	ldp	x29, x30, [sp], 32
 	.cfi_restore 30
@@ -4316,12 +4333,12 @@ _ZNKSt14default_deleteI11GrayWorldWBEclEPS0_:
 	str	x1, [sp, 16]
 	ldr	x0, [sp, 16]
 	cmp	x0, 0
-	beq	.L270
+	beq	.L274
 	ldr	x1, [x0]
 	add	x1, x1, 8
 	ldr	x1, [x1]
 	blr	x1
-.L270:
+.L274:
 	nop
 	ldp	x29, x30, [sp], 32
 	.cfi_restore 30
@@ -4526,12 +4543,12 @@ _ZNKSt14default_deleteI24LuminanceExtractionImageEclEPS0_:
 	str	x1, [sp, 16]
 	ldr	x0, [sp, 16]
 	cmp	x0, 0
-	beq	.L286
+	beq	.L290
 	ldr	x1, [x0]
 	add	x1, x1, 8
 	ldr	x1, [x1]
 	blr	x1
-.L286:
+.L290:
 	nop
 	ldp	x29, x30, [sp], 32
 	.cfi_restore 30
@@ -4631,9 +4648,9 @@ _ZNKSt6vectorIhSaIhEE5beginEv:
 	ldr	x2, [x0]
 	subs	x3, x3, x2
 	mov	x2, 0
-	beq	.L294
+	beq	.L298
 	bl	__stack_chk_fail
-.L294:
+.L298:
 	mov	x0, x1
 	ldp	x29, x30, [sp, 32]
 	add	sp, sp, 48
@@ -4675,9 +4692,9 @@ _ZNKSt6vectorIhSaIhEE3endEv:
 	ldr	x2, [x0]
 	subs	x3, x3, x2
 	mov	x2, 0
-	beq	.L297
+	beq	.L301
 	bl	__stack_chk_fail
-.L297:
+.L301:
 	mov	x0, x1
 	ldp	x29, x30, [sp, 32]
 	add	sp, sp, 48
@@ -4795,9 +4812,9 @@ _ZNSt6vectorItSaItEE14_M_move_assignEOS1_St17integral_constantIbLb1EE:
 	ldr	x1, [x0]
 	subs	x2, x2, x1
 	mov	x1, 0
-	beq	.L303
+	beq	.L307
 	bl	__stack_chk_fail
-.L303:
+.L307:
 	ldr	x19, [sp, 96]
 	ldp	x29, x30, [sp, 80]
 	add	sp, sp, 112
@@ -4894,19 +4911,19 @@ _ZNSt19_Optional_base_implI3ROISt14_Optional_baseIS0_Lb1ELb1EEE6_M_getEv:
 	bl	_ZSt23__is_constant_evaluatedv
 	and	w0, w0, 255
 	cmp	w0, 0
-	beq	.L310
+	beq	.L314
 	ldr	x0, [sp, 24]
 	bl	_ZNKSt19_Optional_base_implI3ROISt14_Optional_baseIS0_Lb1ELb1EEE13_M_is_engagedEv
 	and	w0, w0, 255
 	eor	w0, w0, 1
 	and	w0, w0, 255
 	cmp	w0, 0
-	beq	.L310
+	beq	.L314
 	mov	w0, 1
-	b	.L311
-.L310:
+	b	.L315
+.L314:
 	mov	w0, 0
-.L311:
+.L315:
 	cmp	w0, 0
 	ldr	x0, [sp, 24]
 	bl	_ZNSt22_Optional_payload_baseI3ROIE6_M_getEv
@@ -4957,11 +4974,11 @@ _ZNSt6vectorItSaItEE17_S_check_init_lenEmRKS0_:
 	add	x0, sp, 16
 	bl	_ZNSaItED1Ev
 	cmp	w19, 0
-	beq	.L315
+	beq	.L319
 	adrp	x0, .LC3
 	add	x0, x0, :lo12:.LC3
 	bl	_ZSt20__throw_length_errorPKc
-.L315:
+.L319:
 	ldr	x0, [sp, 8]
 	mov	x1, x0
 	adrp	x0, :got:__stack_chk_guard
@@ -4970,9 +4987,9 @@ _ZNSt6vectorItSaItEE17_S_check_init_lenEmRKS0_:
 	ldr	x2, [x0]
 	subs	x3, x3, x2
 	mov	x2, 0
-	beq	.L317
+	beq	.L321
 	bl	__stack_chk_fail
-.L317:
+.L321:
 	mov	x0, x1
 	ldr	x19, [sp, 48]
 	ldp	x29, x30, [sp, 32]
@@ -5012,8 +5029,8 @@ _ZNSt12_Vector_baseItSaItEEC2EmRKS0_:
 .LEHB22:
 	bl	_ZNSt12_Vector_baseItSaItEE17_M_create_storageEm
 .LEHE22:
-	b	.L321
-.L320:
+	b	.L325
+.L324:
 	mov	x19, x0
 	ldr	x0, [sp, 56]
 	bl	_ZNSt12_Vector_baseItSaItEE12_Vector_implD1Ev
@@ -5021,7 +5038,7 @@ _ZNSt12_Vector_baseItSaItEEC2EmRKS0_:
 .LEHB23:
 	bl	_Unwind_Resume
 .LEHE23:
-.L321:
+.L325:
 	ldr	x19, [sp, 16]
 	ldp	x29, x30, [sp], 64
 	.cfi_restore 30
@@ -5040,7 +5057,7 @@ _ZNSt12_Vector_baseItSaItEEC2EmRKS0_:
 .LLSDACSB4862:
 	.uleb128 .LEHB22-.LFB4862
 	.uleb128 .LEHE22-.LEHB22
-	.uleb128 .L320-.LFB4862
+	.uleb128 .L324-.LFB4862
 	.uleb128 0
 	.uleb128 .LEHB23-.LFB4862
 	.uleb128 .LEHE23-.LEHB23
@@ -5245,17 +5262,17 @@ _ZNSt16allocator_traitsISaItEE10deallocateERS0_Ptm:
 	bl	_ZSt23__is_constant_evaluatedv
 	and	w0, w0, 255
 	cmp	w0, 0
-	beq	.L332
+	beq	.L336
 	ldr	x0, [sp, 64]
 	bl	_ZdlPv
-	b	.L333
-.L332:
+	b	.L337
+.L336:
 	ldr	x2, [sp, 72]
 	ldr	x1, [sp, 64]
 	ldr	x0, [sp, 56]
 	bl	_ZNSt15__new_allocatorItE10deallocateEPtm
 	nop
-.L333:
+.L337:
 	nop
 	ldp	x29, x30, [sp], 80
 	.cfi_restore 30
@@ -5282,16 +5299,16 @@ _ZSt8_DestroyIPtEvT_S1_:
 	bl	_ZSt23__is_constant_evaluatedv
 	and	w0, w0, 255
 	cmp	w0, 0
-	beq	.L335
+	beq	.L339
 	ldr	x1, [sp, 16]
 	ldr	x0, [sp, 24]
 	bl	_ZNSt12_Destroy_auxILb0EE9__destroyIPtEEvT_S3_
-	b	.L334
-.L335:
+	b	.L338
+.L339:
 	ldr	x1, [sp, 16]
 	ldr	x0, [sp, 24]
 	bl	_ZNSt12_Destroy_auxILb1EE9__destroyIPtEEvT_S3_
-.L334:
+.L338:
 	ldp	x29, x30, [sp], 32
 	.cfi_restore 30
 	.cfi_restore 29
@@ -5407,12 +5424,12 @@ _ZNSt15__uniq_ptr_implI5ImageSt14default_deleteIS0_EE5resetEPS0_:
 	str	x19, [x0]
 	ldr	x0, [sp, 56]
 	cmp	x0, 0
-	beq	.L344
+	beq	.L348
 	ldr	x0, [sp, 40]
 	bl	_ZNSt15__uniq_ptr_implI5ImageSt14default_deleteIS0_EE10_M_deleterEv
 	ldr	x1, [sp, 56]
 	bl	_ZNKSt14default_deleteI5ImageEclEPS0_
-.L344:
+.L348:
 	nop
 	ldr	x19, [sp, 16]
 	ldp	x29, x30, [sp], 64
@@ -6144,9 +6161,9 @@ _ZNSt12_Vector_baseItSaItEE17_Vector_impl_data12_M_swap_dataERS2_:
 	ldr	x1, [x0]
 	subs	x2, x2, x1
 	mov	x1, 0
-	beq	.L389
+	beq	.L393
 	bl	__stack_chk_fail
-.L389:
+.L393:
 	ldp	x29, x30, [sp, 48]
 	add	sp, sp, 64
 	.cfi_restore 29
@@ -6294,9 +6311,9 @@ _ZNSt6vectorItSaItEE11_S_max_sizeERKS0_:
 	ldr	x2, [x0]
 	subs	x3, x3, x2
 	mov	x2, 0
-	beq	.L400
+	beq	.L404
 	bl	__stack_chk_fail
-.L400:
+.L404:
 	mov	x0, x1
 	ldp	x29, x30, [sp, 48]
 	add	sp, sp, 64
@@ -6422,19 +6439,19 @@ _ZSt24__uninitialized_fill_n_aIPtmttET_S1_T0_RKT1_RSaIT2_E:
 	bl	_ZSt21is_constant_evaluatedv
 	and	w0, w0, 255
 	cmp	w0, 0
-	beq	.L406
+	beq	.L410
 	ldr	x2, [sp, 24]
 	ldr	x1, [sp, 32]
 	ldr	x0, [sp, 40]
 	bl	_ZSt18__do_uninit_fill_nIPtmtET_S1_T0_RKT1_
-	b	.L407
-.L406:
+	b	.L411
+.L410:
 	ldr	x2, [sp, 24]
 	ldr	x1, [sp, 32]
 	ldr	x0, [sp, 40]
 	bl	_ZSt20uninitialized_fill_nIPtmtET_S1_T0_RKT1_
 	nop
-.L407:
+.L411:
 	ldp	x29, x30, [sp], 48
 	.cfi_restore 30
 	.cfi_restore 29
@@ -6550,19 +6567,19 @@ _ZNSt12_Destroy_auxILb0EE9__destroyIPtEEvT_S3_:
 	mov	x29, sp
 	str	x0, [sp, 24]
 	str	x1, [sp, 16]
-	b	.L415
-.L416:
+	b	.L419
+.L420:
 	ldr	x0, [sp, 24]
 	bl	_ZSt11__addressofItEPT_RS0_
 	bl	_ZSt8_DestroyItEvPT_
 	ldr	x0, [sp, 24]
 	add	x0, x0, 2
 	str	x0, [sp, 24]
-.L415:
+.L419:
 	ldr	x1, [sp, 24]
 	ldr	x0, [sp, 16]
 	cmp	x1, x0
-	bne	.L416
+	bne	.L420
 	nop
 	nop
 	ldp	x29, x30, [sp], 32
@@ -7220,14 +7237,14 @@ _ZNSt12_Vector_baseItSaItEE11_M_allocateEm:
 	str	x1, [sp, 16]
 	ldr	x0, [sp, 16]
 	cmp	x0, 0
-	beq	.L457
+	beq	.L461
 	ldr	x0, [sp, 24]
 	ldr	x1, [sp, 16]
 	bl	_ZNSt16allocator_traitsISaItEE8allocateERS0_m
-	b	.L459
-.L457:
+	b	.L463
+.L461:
 	mov	x0, 0
-.L459:
+.L463:
 	ldp	x29, x30, [sp], 32
 	.cfi_restore 30
 	.cfi_restore 29
@@ -7253,19 +7270,19 @@ _ZSt25__uninitialized_default_nIPtmET_S1_T0_:
 	bl	_ZSt21is_constant_evaluatedv
 	and	w0, w0, 255
 	cmp	w0, 0
-	beq	.L461
+	beq	.L465
 	ldr	x1, [sp, 16]
 	ldr	x0, [sp, 24]
 	bl	_ZNSt27__uninitialized_default_n_1ILb0EE18__uninit_default_nIPtmEET_S3_T0_
-	b	.L462
-.L461:
+	b	.L466
+.L465:
 	mov	w0, 1
 	strb	w0, [sp, 47]
 	ldr	x1, [sp, 16]
 	ldr	x0, [sp, 24]
 	bl	_ZNSt27__uninitialized_default_n_1ILb1EE18__uninit_default_nIPtmEET_S3_T0_
 	nop
-.L462:
+.L466:
 	ldp	x29, x30, [sp], 48
 	.cfi_restore 30
 	.cfi_restore 29
@@ -7291,8 +7308,8 @@ _ZSt18__do_uninit_fill_nIPtmtET_S1_T0_RKT1_:
 	str	x2, [sp, 24]
 	ldr	x0, [sp, 40]
 	str	x0, [sp, 56]
-	b	.L464
-.L465:
+	b	.L468
+.L469:
 	ldr	x0, [sp, 56]
 	bl	_ZSt11__addressofItEPT_RS0_
 	ldr	x1, [sp, 24]
@@ -7303,10 +7320,10 @@ _ZSt18__do_uninit_fill_nIPtmtET_S1_T0_RKT1_:
 	ldr	x0, [sp, 56]
 	add	x0, x0, 2
 	str	x0, [sp, 56]
-.L464:
+.L468:
 	ldr	x0, [sp, 32]
 	cmp	x0, 0
-	bne	.L465
+	bne	.L469
 	ldr	x0, [sp, 56]
 	ldp	x29, x30, [sp], 64
 	.cfi_restore 30
@@ -7973,35 +7990,35 @@ _ZNSt16allocator_traitsISaItEE8allocateERS0_m:
 	bl	_ZSt23__is_constant_evaluatedv
 	and	w0, w0, 255
 	cmp	w0, 0
-	beq	.L512
+	beq	.L516
 	ldr	x0, [sp, 24]
 	mov	x1, 0
 	lsl	x2, x0, 1
 	lsr	x0, x0, 63
 	cmp	x0, 0
-	beq	.L513
+	beq	.L517
 	mov	x1, 1
-.L513:
+.L517:
 	mov	x0, x2
 	str	x0, [sp, 24]
 	mov	x0, x1
 	and	w0, w0, 1
 	and	w0, w0, 255
 	cmp	w0, 0
-	beq	.L515
+	beq	.L519
 	bl	_ZSt28__throw_bad_array_new_lengthv
-.L515:
+.L519:
 	ldr	x0, [sp, 24]
 	bl	_Znwm
-	b	.L516
-.L512:
+	b	.L520
+.L516:
 	ldr	x0, [sp, 24]
 	mov	x2, 0
 	mov	x1, x0
 	ldr	x0, [sp, 32]
 	bl	_ZNSt15__new_allocatorItE8allocateEmPKv
 	nop
-.L516:
+.L520:
 	mov	x1, x0
 	adrp	x0, :got:__stack_chk_guard
 	ldr	x0, [x0, :got_lo12:__stack_chk_guard]
@@ -8009,9 +8026,9 @@ _ZNSt16allocator_traitsISaItEE8allocateERS0_m:
 	ldr	x2, [x0]
 	subs	x3, x3, x2
 	mov	x2, 0
-	beq	.L518
+	beq	.L522
 	bl	__stack_chk_fail
-.L518:
+.L522:
 	mov	x0, x1
 	ldp	x29, x30, [sp, 48]
 	add	sp, sp, 64
@@ -8038,8 +8055,8 @@ _ZNSt27__uninitialized_default_n_1ILb0EE18__uninit_default_nIPtmEET_S3_T0_:
 	str	x1, [sp, 16]
 	ldr	x0, [sp, 24]
 	str	x0, [sp, 40]
-	b	.L520
-.L521:
+	b	.L524
+.L525:
 	ldr	x0, [sp, 40]
 	bl	_ZSt11__addressofItEPT_RS0_
 	bl	_ZSt10_ConstructItJEEvPT_DpOT0_
@@ -8049,10 +8066,10 @@ _ZNSt27__uninitialized_default_n_1ILb0EE18__uninit_default_nIPtmEET_S3_T0_:
 	ldr	x0, [sp, 40]
 	add	x0, x0, 2
 	str	x0, [sp, 40]
-.L520:
+.L524:
 	ldr	x0, [sp, 16]
 	cmp	x0, 0
-	bne	.L521
+	bne	.L525
 	ldr	x0, [sp, 40]
 	ldp	x29, x30, [sp], 48
 	.cfi_restore 30
@@ -8078,7 +8095,7 @@ _ZNSt27__uninitialized_default_n_1ILb1EE18__uninit_default_nIPtmEET_S3_T0_:
 	str	x1, [sp, 16]
 	ldr	x0, [sp, 16]
 	cmp	x0, 0
-	beq	.L524
+	beq	.L528
 	ldr	x0, [sp, 24]
 	bl	_ZSt11__addressofItEPT_RS0_
 	str	x0, [sp, 40]
@@ -8094,7 +8111,7 @@ _ZNSt27__uninitialized_default_n_1ILb1EE18__uninit_default_nIPtmEET_S3_T0_:
 	ldr	x0, [sp, 24]
 	bl	_ZSt6fill_nIPtmtET_S1_T0_RKT1_
 	str	x0, [sp, 24]
-.L524:
+.L528:
 	ldr	x0, [sp, 24]
 	ldp	x29, x30, [sp], 48
 	.cfi_restore 30
@@ -8123,14 +8140,14 @@ _ZSt10_ConstructItJRKtEEvPT_DpOT0_:
 	bl	_ZSt23__is_constant_evaluatedv
 	and	w0, w0, 255
 	cmp	w0, 0
-	beq	.L527
+	beq	.L531
 	ldr	x0, [sp, 32]
 	bl	_ZSt7forwardIRKtEOT_RNSt16remove_referenceIS2_E4typeE
 	mov	x1, x0
 	ldr	x0, [sp, 40]
 	bl	_ZSt12construct_atItJRKtEEDTgsnwcvPvLi0E_T_pispcl7declvalIT0_EEEEPS3_DpOS4_
-	b	.L526
-.L527:
+	b	.L530
+.L531:
 	ldr	x0, [sp, 40]
 	mov	x1, x0
 	mov	x0, 2
@@ -8140,7 +8157,7 @@ _ZSt10_ConstructItJRKtEEvPT_DpOT0_:
 	bl	_ZSt7forwardIRKtEOT_RNSt16remove_referenceIS2_E4typeE
 	ldrh	w0, [x0]
 	strh	w0, [x19]
-.L526:
+.L530:
 	ldr	x19, [sp, 16]
 	ldp	x29, x30, [sp], 48
 	.cfi_restore 30
@@ -8796,17 +8813,17 @@ _ZSt10_ConstructItJEEvPT_DpOT0_:
 	bl	_ZSt23__is_constant_evaluatedv
 	and	w0, w0, 255
 	cmp	w0, 0
-	beq	.L575
+	beq	.L579
 	ldr	x0, [sp, 24]
 	bl	_ZSt12construct_atItJEEDTgsnwcvPvLi0E_T_pispcl7declvalIT0_EEEEPS1_DpOS2_
-	b	.L574
-.L575:
+	b	.L578
+.L579:
 	ldr	x0, [sp, 24]
 	mov	x1, x0
 	mov	x0, 2
 	bl	_ZnwmPv
 	strh	wzr, [x0]
-.L574:
+.L578:
 	ldp	x29, x30, [sp], 32
 	.cfi_restore 30
 	.cfi_restore 29
@@ -9189,14 +9206,14 @@ _ZNSt15__new_allocatorItE8allocateEmPKv:
 	cset	w0, ne
 	and	w0, w0, 255
 	cmp	w0, 0
-	beq	.L606
+	beq	.L610
 	ldr	x0, [sp, 32]
 	cmp	x0, 0
-	bge	.L607
+	bge	.L611
 	bl	_ZSt28__throw_bad_array_new_lengthv
-.L607:
+.L611:
 	bl	_ZSt17__throw_bad_allocv
-.L606:
+.L610:
 	ldr	x0, [sp, 32]
 	lsl	x0, x0, 1
 	bl	_Znwm
@@ -9270,10 +9287,10 @@ _ZSt10__fill_n_aIPtmtET_S1_T0_RKT1_St26random_access_iterator_tag:
 	strb	w3, [sp, 16]
 	ldr	x0, [sp, 32]
 	cmp	x0, 0
-	bne	.L614
+	bne	.L618
 	ldr	x0, [sp, 40]
-	b	.L615
-.L614:
+	b	.L619
+.L618:
 	ldr	x0, [sp, 32]
 	lsl	x0, x0, 1
 	ldr	x1, [sp, 40]
@@ -9286,7 +9303,7 @@ _ZSt10__fill_n_aIPtmtET_S1_T0_RKT1_St26random_access_iterator_tag:
 	lsl	x0, x0, 1
 	ldr	x1, [sp, 40]
 	add	x0, x1, x0
-.L615:
+.L619:
 	ldp	x29, x30, [sp], 48
 	.cfi_restore 30
 	.cfi_restore 29
@@ -9355,19 +9372,19 @@ _ZSt9__fill_a1IPttEN9__gnu_cxx11__enable_ifIXsrSt11__is_scalarIT0_E7__valueEvE6_
 	ldr	x0, [sp, 8]
 	ldrh	w0, [x0]
 	strh	w0, [sp, 46]
-	b	.L620
-.L621:
+	b	.L624
+.L625:
 	ldr	x0, [sp, 24]
 	ldrh	w1, [sp, 46]
 	strh	w1, [x0]
 	ldr	x0, [sp, 24]
 	add	x0, x0, 2
 	str	x0, [sp, 24]
-.L620:
+.L624:
 	ldr	x1, [sp, 24]
 	ldr	x0, [sp, 16]
 	cmp	x1, x0
-	bne	.L621
+	bne	.L625
 	nop
 	nop
 	add	sp, sp, 48

@@ -13,12 +13,9 @@
 
 using namespace std;
 
-
-
-
 void GrayWorldWB::process(const Buffer &_src, Buffer &_dst) const
 {
-  if (_src.data.empty() || _src.channels != 3 || _src.data.size() % 3 != 0)
+  if (_src.data.empty() || _src.channels != 3 ||( _src.data.size()/2) % 3 != 0)
     throw std::invalid_argument("GrayWorldWB::whiteBalance: Invalid input image");
 
   _dst.width = _src.width;

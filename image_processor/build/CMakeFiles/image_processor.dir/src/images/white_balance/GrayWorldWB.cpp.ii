@@ -100618,7 +100618,7 @@ public:
 
     virtual ~Image() = default;
 
-    virtual void process(const Buffer& src, Buffer& dst) const= 0 ;
+    virtual void process(const Buffer& src, Buffer& dst) const = 0;
 };
 # 3 "/home/sara/projects/SpeedyCam/image_processor/include/images/white_balance/WhiteBalanceImage.hpp" 2
 
@@ -100628,8 +100628,8 @@ class WhiteBalanceImage : public Image {
 public:
     explicit WhiteBalanceImage() {}
 
-
    virtual void process(const Buffer& src, Buffer& dst) const=0;
+
 };
 # 3 "/home/sara/projects/SpeedyCam/image_processor/include/images/white_balance/GrayWorldWB.hpp" 2
 
@@ -100671,15 +100671,13 @@ using namespace std;
 
 void GrayWorldWB::process(const Buffer &_src, Buffer &_dst) const
 {
-  if (_src.data.empty() || _src.channels != 3 || _src.data.size() % 3 != 0)
+  if (_src.data.empty() || _src.channels != 3 ||( _src.data.size()/2) % 3 != 0)
     throw std::invalid_argument("GrayWorldWB::whiteBalance: Invalid input image");
 
   _dst.width = _src.width;
   _dst.height = _src.height;
   _dst.channels = _src.channels;
   _dst.data.resize(_src.data.size());
-
-
 
   int N = _src.width * _src.height, N3 = N * 3;
 
@@ -100820,7 +100818,7 @@ void GrayWorldWB::applyChannelGains(float gainB, float gainG, float gainR, const
 
 
          
-# 169 "/home/sara/projects/SpeedyCam/image_processor/src/images/white_balance/GrayWorldWB.cpp"
+# 167 "/home/sara/projects/SpeedyCam/image_processor/src/images/white_balance/GrayWorldWB.cpp"
 #pragma omp parallel for schedule(static,256)
   for (int i=0; i < N3; i += 3)
   {

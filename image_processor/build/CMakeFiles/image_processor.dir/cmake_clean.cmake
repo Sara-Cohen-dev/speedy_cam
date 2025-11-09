@@ -13,8 +13,6 @@ file(REMOVE_RECURSE
   "CMakeFiles/image_processor.dir/src/images/RawBayerImage.cpp.o.d"
   "CMakeFiles/image_processor.dir/src/images/SingleChannelImage.cpp.o"
   "CMakeFiles/image_processor.dir/src/images/SingleChannelImage.cpp.o.d"
-  "CMakeFiles/image_processor.dir/src/images/WhiteBalanceImage.cpp.o"
-  "CMakeFiles/image_processor.dir/src/images/WhiteBalanceImage.cpp.o.d"
   "CMakeFiles/image_processor.dir/src/images/white_balance/GrayWorldWB.cpp.o"
   "CMakeFiles/image_processor.dir/src/images/white_balance/GrayWorldWB.cpp.o.d"
 )

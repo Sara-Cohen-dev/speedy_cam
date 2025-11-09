@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/aarch64-linux-gnu-g++-12
 CXX_DEFINES = -Dimage_processor_EXPORTS
 
-CXX_INCLUDES = -I/home/sara/projects/SpeedyCam/image_processor/include -I/home/sara/projects/SpeedyCam/image_processor/include/images -I/home/sara/projects/SpeedyCam/image_processor/include/images/white_balance
+CXX_INCLUDES = -I/home/sara/projects/SpeedyCam/image_processor/include -I/home/sara/projects/SpeedyCam/image_processor/include/images -I/home/sara/projects/SpeedyCam/image_processor/include/images/white_balance -isystem /home/sara/rpi-sysroot/usr/include/opencv4
 
 CXX_FLAGS =  -save-temps -std=gnu++20 -fPIC -fopenmp
 

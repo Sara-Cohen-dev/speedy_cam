@@ -370,7 +370,8 @@ CMakeFiles/test_single_channel.dir/tests/test_single_channel.cpp.o: \
  /home/sara/projects/SpeedyCam/image_processor/include/images/RGBDebayerImage.hpp \
  /home/sara/projects/SpeedyCam/image_processor/include/images/SingleChannelImage.hpp \
  /home/sara/projects/SpeedyCam/image_processor/include/images/ColorConversionImage.hpp \
+ /home/sara/projects/SpeedyCam/image_processor/include/images/LuminanceExtractionImage.hpp \
  /home/sara/projects/SpeedyCam/image_processor/include/images/white_balance/WhiteBalanceImage.hpp \
  /home/sara/projects/SpeedyCam/image_processor/include/images/white_balance/GrayWorldWB.hpp \
- /home/sara/projects/SpeedyCam/image_processor/include/images/LuminanceExtractionImage.hpp \
- /home/sara/projects/SpeedyCam/image_processor/tests/testUtils.hpp
+ /home/sara/projects/SpeedyCam/image_processor/tests/testUtils.hpp \
+ /usr/aarch64-linux-gnu/include/c++/12/chrono

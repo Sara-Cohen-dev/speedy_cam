@@ -23364,7 +23364,7 @@ public:
 
     virtual ~Image() = default;
 
-    virtual void process(const Buffer& src, Buffer& dst) const= 0 ;
+    virtual void process(const Buffer& src, Buffer& dst) const = 0;
 };
 # 3 "/home/sara/projects/SpeedyCam/image_processor/include/images/ColorConversionImage.hpp" 2
 
@@ -23381,5 +23381,6 @@ public:
 
 };
 # 2 "/home/sara/projects/SpeedyCam/image_processor/src/images/ColorConversionImage.cpp" 2
+
 
 void ColorConversionImage::process(const Buffer& src, Buffer& dst) const {}

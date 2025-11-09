@@ -6,5 +6,5 @@ CXX_DEFINES =
 
 CXX_INCLUDES = -I/home/sara/projects/SpeedyCam/image_processor/include -I/home/sara/projects/SpeedyCam/image_processor/include/images -I/home/sara/projects/SpeedyCam/image_processor/include/images/white_balance
 
-CXX_FLAGS =  -save-temps -std=gnu++20 -O3 -march=armv8-a+simd -mtune=cortex-a53 -ffast-math -funsafe-math-optimizations -ftree-vectorize -fomit-frame-pointer
+CXX_FLAGS = -O3 -pipe -march=armv8-a+simd -mtune=cortex-a53 -ffast-math -fomit-frame-pointer -ftree-vectorize -funsafe-math-optimizations -fno-rtti -fno-exceptions -save-temps -D_GLIBCXX_USE_CXX11_ABI=0 -fopenmp -funroll-loops -std=gnu++20 -O3 -march=armv8-a+simd -mtune=cortex-a53 -ffast-math -funsafe-math-optimizations -ftree-vectorize -fomit-frame-pointer
 
