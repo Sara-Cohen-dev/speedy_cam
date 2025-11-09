@@ -36,10 +36,6 @@ jobs:
           echo "Extracting SYSROOT..."
           tar -xzf $HOME/SYSROOT/sysroot.tar.gz -C $HOME/SYSROOT --strip-components=1
 
-          # echo "Checking SYSROOT contents..."
-          # find $HOME/SYSROOT -name ld-linux-aarch64.so.1
-          # ls -lR $HOME/SYSROOT | head -n 50 
-
       - name: Install cross-compilers
         run: |
           sudo apt-get update
@@ -71,6 +67,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # --- הוספת שלב הורדת SYSROOT ל-Job ה-TEST ---
+      - name: Download SYSROOT for Testing
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p $HOME/SYSROOT
+          echo "Downloading SYSROOT..."
+          ASSET_URL=$(curl -s -H "Authorization: token $GH_TOKEN" \
+            https://api.github.com/repos/KamaTechOrg/SpeedyCam/releases/tags/v1.0 \
+            | jq -r '.assets[] | select(.name=="sysroot.tar.gz") | .url')
+          curl -L -H "Authorization: token $GH_TOKEN" \
+               -H "Accept: application/octet-stream" \
+               "$ASSET_URL" -o $HOME/SYSROOT/sysroot.tar.gz
+          echo "Extracting SYSROOT..."
+          tar -xzf $HOME/SYSROOT/sysroot.tar.gz -C $HOME/SYSROOT --strip-components=1
+
+      # ----------------------------------------------------
+
       - name: Install QEMU for ARM64
         run: |
           sudo apt-get update
@@ -82,35 +96,37 @@ jobs:
           name: arm64-binaries
           path: build/
 
-      - name: Prepare SYSROOT for QEMU (Improved)
+      - name: Prepare SYSROOT for QEMU (Ensure loader is present)
         run: |
-         # Ensure lib folder exists
-         mkdir -p $HOME/SYSROOT/lib
-    
-         # Define the source and target paths for the loader
-         SRC_LOADER=$HOME/SYSROOT/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1
-         TARGET_SYMLINK=$HOME/SYSROOT/lib/ld-linux-aarch64.so.1
-    
-         if [ -f "$SRC_LOADER" ] && [ ! -f "$TARGET_SYMLINK" ]; then
-          echo "Creating symlink for loader..."
-          # Create the symlink to the *actual* loader file
-          ln -sf $SRC_LOADER $TARGET_SYMLINK
-         elif [ ! -f "$SRC_LOADER" ]; then
-          echo "Error: Source loader file not found at $SRC_LOADER"
-          # Exit with error or use an alternative path based on your SYSROOT structure
-         fi
-    
-         # Debug: list loader files
-         echo "Loader files inside SYSROOT:"
-         find $HOME/SYSROOT -name ld-linux-aarch64.so.1
-
+          # 1. Search for the actual loader file inside SYSROOT
+          ACTUAL_LOADER_PATH=$(find $HOME/SYSROOT -name ld-linux-aarch64.so.1 -print -quit)
+          
+          if [ -z "$ACTUAL_LOADER_PATH" ]; then
+            echo "Error: ld-linux-aarch64.so.1 not found anywhere in SYSROOT."
+            exit 1
+          fi
+          
+          echo "Found actual loader at: $ACTUAL_LOADER_PATH"
+          
+          # 2. Create the required symlink: /lib/ld-linux-aarch64.so.1 (relative to QEMU chroot)
+          TARGET_SYMLINK=$HOME/SYSROOT/lib/ld-linux-aarch64.so.1
+          mkdir -p $HOME/SYSROOT/lib
+          
+          if [ ! -f "$TARGET_SYMLINK" ]; then
+            echo "Creating symlink for QEMU access at $TARGET_SYMLINK"
+            # Creating symlink pointing from $HOME/SYSROOT/lib/ld-linux-aarch64.so.1 to ACTUAL_LOADER_PATH
+            ln -sf "$ACTUAL_LOADER_PATH" "$TARGET_SYMLINK"
+          fi
+          
+          echo "Loader files inside SYSROOT:"
+          find $HOME/SYSROOT -name ld-linux-aarch64.so.1
 
       - name: Patch binaries with correct loader
         run: |
-         for test_bin in build/bin/*; do
+          for test_bin in build/bin/*; do
             patchelf --set-interpreter /lib/ld-linux-aarch64.so.1 "$test_bin"
-         done
-       
+          done
+        
       - name: Set library path and run tests
         run: |
           chmod +x build/bin/*
@@ -126,5 +142,3 @@ jobs:
           for test_bin in build/bin/*; do
             qemu-aarch64-static -L $HOME/SYSROOT "$test_bin" --report
           done
-
-
