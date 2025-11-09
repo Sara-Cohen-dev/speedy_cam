@@ -60,7 +60,7 @@ jobs:
             bin/*
             lib/*
 
-release_assets:
+  release_assets:
     needs: build
     runs-on: ubuntu-latest
     
