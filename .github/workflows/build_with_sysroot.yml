@@ -84,17 +84,33 @@ jobs:
 
       - name: Prepare SYSROOT for QEMU
         run: |
-          # Create symlink so QEMU can find the loader
+          # Ensure lib folder exists
           mkdir -p $HOME/SYSROOT/lib
-          ln -sf $HOME/SYSROOT/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1 $HOME/SYSROOT/lib/ld-linux-aarch64.so.1
-
+          
+          # Create symlink to the loader inside SYSROOT
+          if [ ! -f "$HOME/SYSROOT/lib/ld-linux-aarch64.so.1" ]; then
+            ln -sf $HOME/SYSROOT/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1 $HOME/SYSROOT/lib/ld-linux-aarch64.so.1
+          fi
+          
+          # Debug: list loader files
+          echo "Loader files inside SYSROOT:"
+          find $HOME/SYSROOT -name ld-linux-aarch64.so.1
 
       - name: Set library path and run tests
         run: |
           chmod +x build/bin/*
           export LD_LIBRARY_PATH=build/lib:$LD_LIBRARY_PATH
+          
+          # Debug: show which loader each binary expects
+          for test_bin in build/bin/*; do
+            echo "Checking loader for $test_bin"
+            readelf -l "$test_bin" | grep 'interpreter'
+          done
+          
+          # Run binaries via QEMU
           for test_bin in build/bin/*; do
             echo "Running $test_bin"
             qemu-aarch64-static -L $HOME/SYSROOT "$test_bin" --report
           done
+
 
