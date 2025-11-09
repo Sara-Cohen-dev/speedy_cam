@@ -25,6 +25,9 @@ jobs:
         with:
           name: arm64-binaries
           path: build/
+          repository: ${{ github.repository }}
+          run-id: ${{ github.event.workflow_run.id }}
+
 
       - name: Set library path and run tests
         run: |
