@@ -22,7 +22,7 @@ Buffer ImageProcessor::process(const InputBuffer& input) {
     int channels = 1; // default
     if (format_ == ImageFormat::WHITE_BALANCE || 
         format_ == ImageFormat::COLOR_CONVERSION || 
-        format_ == ImageFormat::LUMINANCE) {
+        format_ == ImageFormat::LUMINANCE_EXTRACTION) {
         channels = 3;
     }
 
