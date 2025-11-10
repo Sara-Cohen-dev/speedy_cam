@@ -73,7 +73,9 @@ jobs:
         with:
           name: arm64-binaries-for-test
           path: |
-            build/bin/* build/lib/* - name: Upload Libraries Only (For Distribution)
+            build/bin/* build/lib/* 
+            
+      - name: Upload Libraries Only (For Distribution)
         uses: actions/upload-artifact@v4
         with:
           name: arm64-libs-for-release
