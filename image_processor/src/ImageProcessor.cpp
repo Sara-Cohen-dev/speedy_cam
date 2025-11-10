@@ -18,10 +18,10 @@ Buffer ImageProcessor::process(const InputBuffer& input) {
     // Convert RAW 10-bit -> 16-bit
     // auto pixels16 = unpack10to16(input.data.data(), input.data.size(), input.width, input.height, true);
 
-        //  Create Mat
-    int channels = 1; // default
+    //  Create Mat
+    int channels = 1; 
     if (format_ == ImageFormat::WHITE_BALANCE || 
-        format_ == ImageFormat::COLOR_CONVERSION || 
+        // format_ == ImageFormat::COLOR_CONVERSION || 
         format_ == ImageFormat::LUMINANCE_EXTRACTION) {
         channels = 3;
     }

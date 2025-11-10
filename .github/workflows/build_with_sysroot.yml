@@ -104,7 +104,7 @@ jobs:
           name: arm64-binaries-for-test
           path: build/ 
 
-      - name: Stage project libraries into SYSROOT and Create Symlinks
+      - name: Stage project libraries into SYSROOT 
         run: |
           TARGET_LIB_PATH=$HOME/SYSROOT/usr/local/lib
           mkdir -p "$TARGET_LIB_PATH"
@@ -113,7 +113,7 @@ jobs:
           # Copy the compiled libraries from the downloaded artifact
           cp build/lib/* "$TARGET_LIB_PATH"
   
-      - name: Set library path and run tests
+      - name: Run tests
         run: |
           chmod +x build/bin/*
 
