@@ -4,126 +4,46 @@
 #include <cmath>
 #include <algorithm>
 
-// 10-bit packed Bayer buffer (uniform value)
-inline std::vector<uint8_t> create10bitBayerBuffer(int width, int height, uint16_t fillValue = 512) {
-    size_t numPixels = width * height;
-    size_t numBytes  = (numPixels * 10 + 7) / 8; // round up to bytes
-    std::vector<uint8_t> buffer(numBytes, 0);
+inline std::vector<uint16_t> create16bitRGBPattern(int width, int height, uint16_t baseValue = 512) {
+    size_t numPixels = width * height * 3;
+    std::vector<uint16_t> buffer(numPixels);
 
-    size_t bitPos = 0;
-
-    for (size_t i = 0; i < numPixels; ++i) {
-        uint16_t val = fillValue & 0x3FF; // 10-bit mask
-
-        size_t bytePos = bitPos / 8;
-        size_t bitOffset = bitPos % 8;
-
-        buffer[bytePos] |= (val << bitOffset) & 0xFF;
-        if (bitOffset > 6) {
-            buffer[bytePos + 1] |= (val >> (8 - bitOffset)) & 0xFF;
-            if (bitOffset == 7) {
-                buffer[bytePos + 2] |= (val >> 1) & 0xFF;
-            }
-        } else if (bitOffset + 10 > 8) {
-            buffer[bytePos + 1] |= (val >> (8 - bitOffset)) & 0xFF;
-        }
-
-        bitPos += 10;
-    }
-
-    return buffer;
-}
-
-
-// 10-bit packed Bayer buffer (patterned)
-inline std::vector<uint8_t> create10bitBayerPattern(int width, int height, uint16_t baseValue = 512) {
-    size_t numPixels = width * height;
-    std::vector<uint16_t> temp(numPixels);
-
-    // Fill pattern (sin/cos)
-    for (int y = 0; y < height; ++y) {
-        for (int x = 0; x < width; ++x) {
-            float val = baseValue + 50.0f * std::sin((float)x / 50.0f) * std::cos((float)y / 50.0f);
-            val = std::clamp(val, 0.0f, 1023.0f);
-            temp[y * width + x] = static_cast<uint16_t>(val);
-        }
-    }
-
-    size_t numBytes = (numPixels * 10 + 7) / 8;
-    std::vector<uint8_t> buffer(numBytes, 0);
-
-    size_t pixelIndex = 0;
-    size_t byteIndex  = 0;
-
-    while (pixelIndex < numPixels) {
-        uint16_t p0 = temp[pixelIndex++] & 0x3FF;
-        uint16_t p1 = (pixelIndex < numPixels) ? temp[pixelIndex++] & 0x3FF : 0;
-        uint16_t p2 = (pixelIndex < numPixels) ? temp[pixelIndex++] & 0x3FF : 0;
-
-        if (byteIndex + 3 >= numBytes) break;
-
-        buffer[byteIndex + 0] = p0 & 0xFF;
-        buffer[byteIndex + 1] = ((p0 >> 8) & 0x03) | ((p1 & 0x3F) << 2);
-        buffer[byteIndex + 2] = ((p1 >> 6) & 0x0F) | ((p2 & 0x0F) << 4);
-        buffer[byteIndex + 3] = (p2 >> 4) & 0xFF;
-
-        byteIndex += 4;
-    }
-
-    return buffer;
-}
-
-inline std::vector<uint8_t> create10bitRGBPattern16bit(int width, int height, uint16_t baseValue = 512) {
-    size_t numPixels = width * height * 3; // 3  R,G,B
-    std::vector<uint16_t> temp(numPixels);
-
-    // Fill pattern
     for (int y = 0; y < height; ++y) {
         for (int x = 0; x < width; ++x) {
             size_t idx = (y * width + x) * 3;
 
-            float valR = baseValue + 50.0f * std::sin(float(x) / 50.0f);
-            float valG = baseValue + 50.0f * std::cos(float(y) / 60.0f);
-            float valB = baseValue + 50.0f * std::sin(float(x+y) / 70.0f);
+            float r = baseValue + 50.0f * std::sin(float(x) / 50.0f);
+            float g = baseValue + 50.0f * std::cos(float(y) / 60.0f);
+            float b = baseValue + 50.0f * std::sin(float(x + y) / 70.0f);
 
-            temp[idx + 0] = static_cast<uint16_t>(std::clamp(valR, 0.0f, 1023.0f));
-            temp[idx + 1] = static_cast<uint16_t>(std::clamp(valG, 0.0f, 1023.0f));
-            temp[idx + 2] = static_cast<uint16_t>(std::clamp(valB, 0.0f, 1023.0f));
+            buffer[idx + 0] = static_cast<uint16_t>(std::clamp(r, 0.0f, 65535.0f));
+            buffer[idx + 1] = static_cast<uint16_t>(std::clamp(g, 0.0f, 65535.0f));
+            buffer[idx + 2] = static_cast<uint16_t>(std::clamp(b, 0.0f, 65535.0f));
         }
     }
 
-    // המרה ל־uint8_t
-    std::vector<uint8_t> buffer8(numPixels);
-    for (size_t i = 0; i < numPixels; ++i) {
-        buffer8[i] = static_cast<uint8_t>(temp[i] >> 2); // 10-bit -> 8-bit
-    }
-
-    return buffer8;
+    return buffer;
 }
 
 
+inline std::vector<uint16_t> create16bitBayerBGGR(int width, int height, uint16_t baseValue = 512) {
+    std::vector<uint16_t> buffer(width * height);
 
-// Helper function: convert 10-bit packed to 16-bit
-inline std::vector<uint16_t> decode10bitBayerScaled(const std::vector<uint8_t>& packed, size_t numPixels) {
-    std::vector<uint16_t> out(numPixels);
-    size_t pix = 0;
-    size_t i = 0;
-
-    auto scale10to16 = [](uint16_t val) {
-        return static_cast<uint16_t>((val * 65535u + 511) / 1023u);
+    // scale 10-bit -> 16-bit
+    auto scale10to16 = [](uint16_t val10) {
+        return static_cast<uint16_t>((val10 * 65535u + 511) / 1023u);
     };
 
-    while (pix < numPixels && i + 3 < packed.size()) {
-        uint16_t p0 = packed[i] | ((packed[i+1] & 0x03) << 8);
-        uint16_t p1 = ((packed[i+1] >> 2) & 0x3F) | ((packed[i+2] & 0x0F) << 6);
-        uint16_t p2 = ((packed[i+2] >> 4) & 0x0F) | (packed[i+3] << 4);
+    for (int y = 0; y < height; ++y) {
+        for (int x = 0; x < width; ++x) {
+            uint16_t val10;
 
-        if (pix < numPixels) out[pix++] = scale10to16(p0);
-        if (pix < numPixels) out[pix++] = scale10to16(p1);
-        if (pix < numPixels) out[pix++] = scale10to16(p2);
+            float pattern = baseValue + 50.0f * std::sin(x / 50.0f) * std::cos(y / 50.0f);
+            val10 = static_cast<uint16_t>(std::clamp(pattern, 0.0f, 1023.0f));
 
-        i += 4; // 4 bytes cover 3 pixels
+            buffer[y * width + x] = scale10to16(val10);
+        }
     }
 
-    return out;
+    return buffer;
 }
