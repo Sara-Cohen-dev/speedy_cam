@@ -26,7 +26,7 @@ Buffer ImageProcessor::process(const InputBuffer& input) {
         channels = 3;
     }
 
-    cv::Mat mat(input.height, input.width, CV_MAKETYPE(CV_16U, channels), input.data());
+    cv::Mat mat(input.height, input.width, CV_MAKETYPE(CV_16U, channels), input.data.data());
     std::memcpy(mat.data, input.data.data(), input.width * input.height * sizeof(uint16_t));
     mat_ = mat;
 
