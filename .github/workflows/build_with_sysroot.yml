@@ -52,6 +52,11 @@ jobs:
           # חילוץ לתיקייה החדשה
           tar -xzf ${{ runner.temp }}/SYSROOT_CACHE/sysroot.tar.gz -C ${{ runner.temp }}/SYSROOT_CACHE --strip-components=1
 
+      - name: Debug OpenCV path
+        run: |
+         echo "Searching for OpenCVConfig.cmake..."
+         find ${{ runner.temp }}/SYSROOT_CACHE -name "OpenCVConfig.cmake" | head -n 10
+
       - name: Install cross-compilers
         run: |
           sudo apt-get update
@@ -74,7 +79,7 @@ jobs:
           name: arm64-binaries-for-test
           path: |
             build/bin/* build/lib/* 
-            
+
       - name: Upload Libraries Only (For Distribution)
         uses: actions/upload-artifact@v4
         with:
