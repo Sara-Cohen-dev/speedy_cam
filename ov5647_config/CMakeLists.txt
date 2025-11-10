@@ -19,8 +19,6 @@ file(GLOB SRC_FILES src/*.c)
 add_library(ov5647 SHARED ${SRC_FILES})
 set_target_properties(ov5647 PROPERTIES
     OUTPUT_NAME "ov5647"
-    VERSION 1.0
-    SOVERSION 1
 )
 
 # Include directories
