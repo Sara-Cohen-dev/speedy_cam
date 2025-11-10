@@ -15,14 +15,11 @@ Buffer ImageProcessor::process(const InputBuffer& input) {
         throw std::runtime_error("Invalid input buffer!");
     }
 
-    // Convert RAW 10-bit -> 16-bit
-    // auto pixels16 = unpack10to16(input.data.data(), input.data.size(), input.width, input.height, true);
-
     //  Create Mat
     int channels = 1; 
-    if (format_ == ImageFormat::WHITE_BALANCE ) {
-        // format_ == ImageFormat::COLOR_CONVERSION || 
-        // format_ == ImageFormat::LUMINANCE_EXTRACTION) {
+    if (format_ == ImageFormat::WHITE_BALANCE ||
+        format_ == ImageFormat::COLOR_CONVERSION || 
+        format_ == ImageFormat::LUMINANCE_EXTRACTION) {
         channels = 3;
     }
 
@@ -71,43 +68,6 @@ cv::Mat ImageProcessor::applyROI() {
     }
     cv::Rect rect(r.left, r.top, r.width, r.height);
     return mat_(rect);
-}
-
-// 10-bit -> 16-bit unpack
-std::vector<uint16_t> ImageProcessor::unpack10to16(
-    const uint8_t* in,
-    size_t lenBytes,
-    int width,
-    int height,
-    bool scaleToFull16bit)
-{
-    size_t pixelCount = width * height;
-    std::vector<uint16_t> out(pixelCount, 0);
-
-    auto scale10to16 = [](uint16_t val) -> uint16_t {
-        return static_cast<uint16_t>((static_cast<uint32_t>(val) * 65535u + 511) / 1023u);
-    };
-
-    size_t inPos = 0;
-    size_t outPos = 0;
-
-    while (outPos < pixelCount && inPos < lenBytes) {
-        uint32_t buf = 0;
-        int bytesLeft = std::min<size_t>(4, lenBytes - inPos);
-        for (int i = 0; i < bytesLeft; ++i) {
-            buf |= static_cast<uint32_t>(in[inPos + i]) << (8 * i);
-        }
-
-        for (int shift = 0; shift + 10 <= bytesLeft * 8 && outPos < pixelCount; shift += 10) {
-            uint16_t pix = static_cast<uint16_t>((buf >> shift) & 0x3FF);
-            if (scaleToFull16bit) pix = scale10to16(pix);
-            out[outPos++] = pix;
-        }
-
-        inPos += bytesLeft;
-    }
-
-    return out;
 }
 
 // Mat → Buffer
@@ -162,69 +122,48 @@ Buffer ImageProcessor::processSingleChannel(ColorChannel channel) {
 
 // Color conversion
 Buffer ImageProcessor::processColorConversion(ColorFormat fmt) {
-    cv::Mat temp16;       
-    cv::Mat tempBGR;   
+    cv::Mat temp, tmp8U;
 
     switch(fmt) {
-
-        case ColorFormat::YUV:{
-            cv::demosaicing(mat_, tempBGR, cv::COLOR_BayerBG2BGR);
-            cv::cvtColor(tempBGR, temp16, cv::COLOR_BGR2YUV);
+        case ColorFormat::YUV: {
+            cv::cvtColor(mat_, temp, cv::COLOR_RGB2YUV);
             break;
         }
-        
+
         case ColorFormat::Gray: {
-            cv::demosaicing(mat_, temp16, cv::COLOR_BayerBG2GRAY);
-            temp16.convertTo(temp16, CV_16U); 
+            cv::cvtColor(mat_, temp, cv::COLOR_RGB2GRAY);
+            temp.convertTo(temp, CV_16U);  
             break;
         }
 
         case ColorFormat::Luv: {
-            cv::demosaicing(mat_, tempBGR, cv::COLOR_BayerBG2BGR);
-            tempBGR.convertTo(tempBGR, CV_8U, 1.0 / 65535.0);
-            cv::cvtColor(tempBGR, temp16, cv::COLOR_BGR2Luv);
+            mat_.convertTo(tmp8U, CV_8U, 1.0 / 256.0); 
+            cv::cvtColor(tmp8U, temp, cv::COLOR_RGB2Luv);
             break;
         }
 
         case ColorFormat::Lab: {
-            cv::demosaicing(mat_, tempBGR, cv::COLOR_BayerBG2BGR);
-            tempBGR.convertTo(tempBGR, CV_8U, 1.0 / 65535.0);
-            cv::cvtColor(tempBGR, temp16, cv::COLOR_BGR2Lab);
+            mat_.convertTo(tmp8U, CV_8U, 1.0 / 256.0); 
+            cv::cvtColor(tmp8U, temp, cv::COLOR_RGB2Lab);
             break;
         }
 
         case ColorFormat::BGR:
         default: {
-            cv::demosaicing(mat_, temp16, cv::COLOR_BayerBG2BGR);
-            temp16.convertTo(temp16, CV_16U);
+            cv::cvtColor(mat_, temp, cv::COLOR_RGB2BGR);
             break;
         }
     }
 
-    return matToBuffer(temp16);
+    return matToBuffer(temp);
 }
 
 // Luminance extraction
-Buffer ImageProcessor::processLuminance() {
-    // Demosaic the raw Bayer image to 16-bit BGR
-    cv::Mat bgr(mat_.size(), CV_16UC3);
-    cv::demosaicing(mat_, bgr, cv::COLOR_BayerBG2BGR);
-
-    // Convert BGR to 8-bit float for Lab conversion (scale 0..1)
-    bgr.convertTo(bgr, CV_8U, 1.0 / 65535.0); 
-
-    // Convert BGR image to Lab color space
-    cv::Mat lab;
-    cv::cvtColor(bgr, lab, cv::COLOR_BGR2Lab);
-
-    // Extract the L (lightness / luminance) channel from Lab
-    cv::Mat lum;
-    cv::extractChannel(lab, lum, 0); // channel 0 = L
-
-    // Convert Luminance back to 16-bit unsigned if needed
-    lum.convertTo(lum, CV_16UC1, 65535.0);
-
-    return matToBuffer(lum);
+Buffer ImageProcessor::extractLuminance() {
+    cv::Mat gray;
+    cv::cvtColor(mat_, gray, cv::COLOR_RGB2GRAY);  
+    gray.convertTo(gray, CV_16U); 
+    return matToBuffer(gray);
 }
 
 // White balance

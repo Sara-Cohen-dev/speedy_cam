@@ -20,7 +20,7 @@ TEST_CASE("Color Conversion - 10 frames average processing time (with and withou
         ImageProcessor proc(ImageFormat::COLOR_CONVERSION, ImageParams{.roi = r});
         long long totalUs = 0;
         for(int i=0;i<numFrames;++i){
-            InputBuffer input{frames[i], width, height, 1};
+            InputBuffer input{frames[i], width, height, 3};
             auto t0 = std::chrono::high_resolution_clock::now();
             Buffer out = proc.process(input);  
             auto t1 = std::chrono::high_resolution_clock::now();
@@ -50,7 +50,7 @@ TEST_CASE("Color Conversion – avg time over 10 varying frames (with & without 
         ImageProcessor proc(ImageFormat::COLOR_CONVERSION, ImageParams{.roi = r});
         long long totalUs = 0;
         for(int i=0;i<numFrames;++i){
-            InputBuffer input{frames[i], width, height, 1};
+            InputBuffer input{frames[i], width, height, 3};
             auto t0 = std::chrono::high_resolution_clock::now();
             Buffer out = proc.process(input);
             auto t1 = std::chrono::high_resolution_clock::now();
@@ -85,7 +85,7 @@ TEST_CASE("Color Conversion - benchmark for all color formats (with and without 
         ImageProcessor proc(ImageFormat::COLOR_CONVERSION, params);
 
         for(int i=0;i<numFrames;++i){
-            InputBuffer input{frames[i], width, height, 1};
+            InputBuffer input{frames[i], width, height, 3};
 
             auto t0 = std::chrono::high_resolution_clock::now();
             Buffer out= proc.process(input);
@@ -121,7 +121,7 @@ TEST_CASE("Color Conversion - single run for each color format (with and without
     ROI roi{796, 1000, 472, 944};
 
     auto runOnce = [&](std::optional<ROI> r, ColorFormat format){
-        InputBuffer input{frame, width, height, 1};
+        InputBuffer input{frame, width, height, 3};
 
         ImageParams params;
         params.colorFormat = format;
