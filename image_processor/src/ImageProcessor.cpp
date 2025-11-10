@@ -20,9 +20,9 @@ Buffer ImageProcessor::process(const InputBuffer& input) {
 
     //  Create Mat
     int channels = 1; 
-    if (format_ == ImageFormat::WHITE_BALANCE || 
+    if (format_ == ImageFormat::WHITE_BALANCE ) {
         // format_ == ImageFormat::COLOR_CONVERSION || 
-        format_ == ImageFormat::LUMINANCE_EXTRACTION) {
+        // format_ == ImageFormat::LUMINANCE_EXTRACTION) {
         channels = 3;
     }
 
