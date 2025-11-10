@@ -159,7 +159,7 @@ Buffer ImageProcessor::processColorConversion(ColorFormat fmt) {
 }
 
 // Luminance extraction
-Buffer ImageProcessor::extractLuminance() {
+Buffer ImageProcessor::processLuminance() {
     cv::Mat gray;
     cv::cvtColor(mat_, gray, cv::COLOR_RGB2GRAY);  
     gray.convertTo(gray, CV_16U); 
