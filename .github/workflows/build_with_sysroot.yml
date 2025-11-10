@@ -22,11 +22,12 @@ jobs:
       - name: Install dependencies (jq for API parsing)
         run: sudo apt-get update && sudo apt-get install -y jq
 
+      # 🛠️ תיקון Caching: מעבר לנתיב יציב יותר
       - name: Restore SYSROOT from Cache
         id: cache-sysroot
         uses: actions/cache@v4
         with:
-          path: $HOME/SYSROOT
+          path: ${{ runner.temp }}/SYSROOT_CACHE # שימוש בנתיב ה-temp של ה-runner
           key: ${{ runner.os }}-sysroot-v1.0
           restore-keys: |
             ${{ runner.os }}-sysroot-v1.0-
@@ -36,7 +37,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          mkdir -p $HOME/SYSROOT
+          mkdir -p ${{ runner.temp }}/SYSROOT_CACHE # יצירת התיקייה בנתיב החדש
           echo "Cache miss. Downloading SYSROOT..."
 
           ASSET_URL=$(curl -s -H "Authorization: token $GH_TOKEN" \
@@ -45,10 +46,11 @@ jobs:
           
           curl -L -H "Authorization: token $GH_TOKEN" \
                -H "Accept: application/octet-stream" \
-               "$ASSET_URL" -o $HOME/SYSROOT/sysroot.tar.gz
+               "$ASSET_URL" -o ${{ runner.temp }}/SYSROOT_CACHE/sysroot.tar.gz
 
           echo "Extracting SYSROOT..."
-          tar -xzf $HOME/SYSROOT/sysroot.tar.gz -C $HOME/SYSROOT --strip-components=1
+          # חילוץ לתיקייה החדשה
+          tar -xzf ${{ runner.temp }}/SYSROOT_CACHE/sysroot.tar.gz -C ${{ runner.temp }}/SYSROOT_CACHE --strip-components=1
 
       - name: Install cross-compilers
         run: |
@@ -59,26 +61,23 @@ jobs:
         run: |
           cmake -B build -S . \
             -DCMAKE_TOOLCHAIN_FILE=toolchain.cmake \
-            -DCMAKE_SYSROOT=$HOME/SYSROOT \
-            -DOpenCV_DIR=$HOME/SYSROOT/usr/lib/aarch64-linux-gnu/cmake/opencv4
+            -DCMAKE_SYSROOT=${{ runner.temp }}/SYSROOT_CACHE \
+            -DOpenCV_DIR=${{ runner.temp }}/SYSROOT_CACHE/usr/lib/aarch64-linux-gnu/cmake/opencv4
 
       - name: Build Project
         run: cmake --build build -j$(nproc)
 
+      # 🛠️ תיקון: שימוש בנתיבי build/bin/* ו-build/lib/* להעלאת Artifacts
       - name: Upload Binaries and Libraries (For Test)
-        id: upload
         uses: actions/upload-artifact@v4
         with:
           name: arm64-binaries-for-test
           path: |
-            bin/*
-            lib/*
-
-      - name: Upload Libraries Only (For Distribution)
+            build/bin/* build/lib/* - name: Upload Libraries Only (For Distribution)
         uses: actions/upload-artifact@v4
         with:
           name: arm64-libs-for-release
-          path: lib/
+          path: build/lib/
 
 
   test:
@@ -88,10 +87,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # 🛠️ תיקון: שימוש בנתיב החדש כדי לשחזר את ה-Cache
       - name: Restore SYSROOT from Cache
         uses: actions/cache@v4
         with:
-          path: $HOME/SYSROOT
+          path: ${{ runner.temp }}/SYSROOT_CACHE 
           key: ${{ runner.os }}-sysroot-v1.0
           restore-keys: |
             ${{ runner.os }}-sysroot-v1.0-
@@ -110,13 +110,14 @@ jobs:
 
       - name: Stage project libraries into SYSROOT 
         run: |
-          TARGET_LIB_PATH=$HOME/SYSROOT/usr/local/lib
+          # הנתיב בתוך QEMU נשאר /usr/local/lib
+          TARGET_LIB_PATH=${{ runner.temp }}/SYSROOT_CACHE/usr/local/lib
           mkdir -p "$TARGET_LIB_PATH"
           echo "Copying project libraries from build/lib to $TARGET_LIB_PATH"
           
           # Copy the compiled libraries from the downloaded artifact
           cp build/lib/* "$TARGET_LIB_PATH"
-  
+ 
       - name: Run tests
         run: |
           chmod +x build/bin/*
@@ -128,7 +129,8 @@ jobs:
               continue
             fi
 
-            qemu-aarch64-static -L $HOME/SYSROOT \
+            # הגדרת ה-SYSROOT באמצעות הנתיב החדש
+            qemu-aarch64-static -L ${{ runner.temp }}/SYSROOT_CACHE \
                 -E LD_LIBRARY_PATH=/usr/local/lib:/usr/lib/aarch64-linux-gnu:/lib/aarch64-linux-gnu \
                 "$test_bin" --report
           done
