@@ -21,7 +21,7 @@ TEST_CASE("Luminance Extraction - 10 frames average processing time (with and wi
         ImageProcessor proc(ImageFormat::LUMINANCE_EXTRACTION, ImageParams{.roi = r});
         long long totalMs = 0;
         for(int i=0;i<numFrames;++i){
-            InputBuffer input{frames[i], width, height, 1};
+            InputBuffer input{frames[i], width, height, 3};
             auto t0 = std::chrono::high_resolution_clock::now();
             Buffer out = proc.process(input);
             auto t1 = std::chrono::high_resolution_clock::now();
