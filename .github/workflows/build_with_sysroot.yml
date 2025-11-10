@@ -4,9 +4,11 @@ on:
   push:
     branches:
       - main
+      - add-build-workflows
   pull_request:
     branches:
       - main
+      - add-build-workflows
   workflow_dispatch:
 
 jobs:
