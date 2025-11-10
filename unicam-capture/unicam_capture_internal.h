@@ -1,9 +1,10 @@
 #pragma once
+
 #include "unicam_capture.h"
 
 typedef struct v4l2cam_buffer_internal {
     v4l2cam_buffer_t k;  
-    int index;           
+     unsigned int index;           
 } v4l2cam_buffer_internal_t;
 
 typedef struct v4l2cam_ctx {
