@@ -19,7 +19,6 @@ set(COMMON_FLAGS "-O3 -pipe -march=armv8-a+simd -mtune=cortex-a53 -ffast-math -f
 
 # נוסיף את הדגלים גם ל־C וגם ל־C++
 set(CMAKE_C_FLAGS_INIT   "${COMMON_FLAGS}")
-set(CMAKE_CXX_FLAGS_INIT "${COMMON_FLAGS} -fno-rtti -fno-exceptions")
 
 # קישורים עם sysroot
 set(CMAKE_EXE_LINKER_FLAGS_INIT   "--sysroot=${CMAKE_SYSROOT}")

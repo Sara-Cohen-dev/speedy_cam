@@ -1,12 +1,17 @@
 cmake_minimum_required(VERSION 3.16)
 
-project(image_processor LANGUAGES C CXX)
+set(CMAKE_C_FLAGS   "${CMAKE_C_FLAGS}   -D_ISOC23_SOURCE=0")
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -D_ISOC23_SOURCE=0")
 
+project(image_processor LANGUAGES C CXX)
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} --sysroot=${CMAKE_SYSROOT}")
+set(CMAKE_C_FLAGS   "${CMAKE_C_FLAGS}   --sysroot=${CMAKE_SYSROOT}")
 
 # C++20
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -save-temps")
+# set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -save-temps")
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fexceptions")
 #set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O3 -march=native -ftree-vectorize -fopt-info-vec-optimized")
 # if(CMAKE_SYSTEM_PROCESSOR MATCHES "aarch64")
 #     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O3 -march=armv8-a -ftree-vectorize -fopt-info-vec-optimized")
@@ -17,7 +22,17 @@ set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -save-temps")
 set(CMAKE_EXE_LINKER_FLAGS
     "--sysroot=$ENV{HOME}/rpi-sysroot -L$ENV{HOME}/rpi-sysroot/usr/lib/aarch64-linux-gnu -L$ENV{HOME}/rpi-sysroot/lib/aarch64-linux-gnu -Wl,-rpath-link,$ENV{HOME}/rpi-sysroot/usr/lib/aarch64-linux-gnu -Wl,-rpath-link,$ENV{HOME}/rpi-sysroot/lib/aarch64-linux-gnu"
 )
-
+if(CMAKE_SYSTEM_PROCESSOR MATCHES "aarch64")
+    add_compile_options(
+        -O3
+        -march=armv8-a+simd
+        -mtune=cortex-a53
+        -ffast-math
+        -funsafe-math-optimizations
+        -ftree-vectorize
+        -fomit-frame-pointer
+    )
+endif()
 # find OpenCV from sysroot
 # ===== הגדרות pkg-config ל-sysroot =====
 set(ENV{PKG_CONFIG_SYSROOT_DIR} "$ENV{HOME}/rpi-sysroot")

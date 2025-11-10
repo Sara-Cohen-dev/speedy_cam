@@ -93,6 +93,13 @@ test_color_conversion_EXTERNAL_OBJECTS =
 bin/test_color_conversion: CMakeFiles/test_color_conversion.dir/tests/test_color_conversion.cpp.o
 bin/test_color_conversion: CMakeFiles/test_color_conversion.dir/build.make
 bin/test_color_conversion: lib/libimage_processor.so
+bin/test_color_conversion: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_highgui.so.4.6.0
+bin/test_color_conversion: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_xphoto.so.4.6.0
+bin/test_color_conversion: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_videoio.so.4.6.0
+bin/test_color_conversion: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_imgcodecs.so.4.6.0
+bin/test_color_conversion: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_photo.so.4.6.0
+bin/test_color_conversion: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_imgproc.so.4.6.0
+bin/test_color_conversion: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_core.so.4.6.0
 bin/test_color_conversion: CMakeFiles/test_color_conversion.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/sara/projects/SpeedyCam/image_processor/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable bin/test_color_conversion"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/test_color_conversion.dir/link.txt --verbose=$(VERBOSE)

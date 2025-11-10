@@ -3,6 +3,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/image_processor.dir/src/ImageProcessor.cpp.o.d"
   "CMakeFiles/image_processor.dir/src/images/ColorConversionImage.cpp.o"
   "CMakeFiles/image_processor.dir/src/images/ColorConversionImage.cpp.o.d"
+  "CMakeFiles/image_processor.dir/src/images/DebayerWhiteBalance.cpp.o"
+  "CMakeFiles/image_processor.dir/src/images/DebayerWhiteBalance.cpp.o.d"
   "CMakeFiles/image_processor.dir/src/images/LuminanceExtractionImage.cpp.o"
   "CMakeFiles/image_processor.dir/src/images/LuminanceExtractionImage.cpp.o.d"
   "CMakeFiles/image_processor.dir/src/images/RGBDebayerImage.cpp.o"

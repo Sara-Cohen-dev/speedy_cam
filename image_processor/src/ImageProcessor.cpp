@@ -27,7 +27,7 @@ void ImageProcessor::setFormat(ImageFormat format,ImageParams params)
             img_ = std::make_unique<ColorConversionImage>(params.colorFormat); 
             break;
         case ImageFormat::WHITE_BALANCE:    
-            img_ = std::make_unique<GrayWorldWB>(); 
+            img_ = std::make_unique<DebayerWhiteBalance>(); 
             break;
         case ImageFormat::LUMINANCE_EXTRACTION: 
             img_ = std::make_unique<LuminanceExtractionImage>(); 

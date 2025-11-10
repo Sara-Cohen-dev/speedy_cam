@@ -10,6 +10,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/sara/projects/SpeedyCam/image_processor/src/ImageProcessor.cpp" "CMakeFiles/image_processor.dir/src/ImageProcessor.cpp.o" "gcc" "CMakeFiles/image_processor.dir/src/ImageProcessor.cpp.o.d"
   "/home/sara/projects/SpeedyCam/image_processor/src/images/ColorConversionImage.cpp" "CMakeFiles/image_processor.dir/src/images/ColorConversionImage.cpp.o" "gcc" "CMakeFiles/image_processor.dir/src/images/ColorConversionImage.cpp.o.d"
+  "/home/sara/projects/SpeedyCam/image_processor/src/images/DebayerWhiteBalance.cpp" "CMakeFiles/image_processor.dir/src/images/DebayerWhiteBalance.cpp.o" "gcc" "CMakeFiles/image_processor.dir/src/images/DebayerWhiteBalance.cpp.o.d"
   "/home/sara/projects/SpeedyCam/image_processor/src/images/LuminanceExtractionImage.cpp" "CMakeFiles/image_processor.dir/src/images/LuminanceExtractionImage.cpp.o" "gcc" "CMakeFiles/image_processor.dir/src/images/LuminanceExtractionImage.cpp.o.d"
   "/home/sara/projects/SpeedyCam/image_processor/src/images/RGBDebayerImage.cpp" "CMakeFiles/image_processor.dir/src/images/RGBDebayerImage.cpp.o" "gcc" "CMakeFiles/image_processor.dir/src/images/RGBDebayerImage.cpp.o.d"
   "/home/sara/projects/SpeedyCam/image_processor/src/images/RawBayerImage.cpp" "CMakeFiles/image_processor.dir/src/images/RawBayerImage.cpp.o" "gcc" "CMakeFiles/image_processor.dir/src/images/RawBayerImage.cpp.o.d"

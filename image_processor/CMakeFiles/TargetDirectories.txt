@@ -7,5 +7,6 @@
 /home/sara/projects/SpeedyCam/image_processor/CMakeFiles/test_raw.dir
 /home/sara/projects/SpeedyCam/image_processor/CMakeFiles/test_single_channel.dir
 /home/sara/projects/SpeedyCam/image_processor/CMakeFiles/test_white_balance.dir
+/home/sara/projects/SpeedyCam/image_processor/CMakeFiles/test.dir
 /home/sara/projects/SpeedyCam/image_processor/CMakeFiles/edit_cache.dir
 /home/sara/projects/SpeedyCam/image_processor/CMakeFiles/rebuild_cache.dir

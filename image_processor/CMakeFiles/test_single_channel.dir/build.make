@@ -93,6 +93,13 @@ test_single_channel_EXTERNAL_OBJECTS =
 bin/test_single_channel: CMakeFiles/test_single_channel.dir/tests/test_single_channel.cpp.o
 bin/test_single_channel: CMakeFiles/test_single_channel.dir/build.make
 bin/test_single_channel: lib/libimage_processor.so
+bin/test_single_channel: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_highgui.so.4.6.0
+bin/test_single_channel: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_xphoto.so.4.6.0
+bin/test_single_channel: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_videoio.so.4.6.0
+bin/test_single_channel: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_imgcodecs.so.4.6.0
+bin/test_single_channel: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_photo.so.4.6.0
+bin/test_single_channel: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_imgproc.so.4.6.0
+bin/test_single_channel: /home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/libopencv_core.so.4.6.0
 bin/test_single_channel: CMakeFiles/test_single_channel.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/sara/projects/SpeedyCam/image_processor/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable bin/test_single_channel"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/test_single_channel.dir/link.txt --verbose=$(VERBOSE)
