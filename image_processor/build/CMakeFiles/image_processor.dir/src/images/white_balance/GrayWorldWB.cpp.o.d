@@ -103,6 +103,8 @@ CMakeFiles/image_processor.dir/src/images/white_balance/GrayWorldWB.cpp.o: \
  /usr/aarch64-linux-gnu/include/bits/types/__sigset_t.h \
  /usr/aarch64-linux-gnu/include/bits/types/struct_timeval.h \
  /usr/aarch64-linux-gnu/include/bits/types/struct_timespec.h \
+ /usr/aarch64-linux-gnu/include/bits/select2.h \
+ /usr/aarch64-linux-gnu/include/bits/select-decl.h \
  /usr/aarch64-linux-gnu/include/bits/pthreadtypes.h \
  /usr/aarch64-linux-gnu/include/bits/thread-shared-types.h \
  /usr/aarch64-linux-gnu/include/bits/pthreadtypes-arch.h \
@@ -110,7 +112,9 @@ CMakeFiles/image_processor.dir/src/images/white_balance/GrayWorldWB.cpp.o: \
  /usr/aarch64-linux-gnu/include/bits/struct_mutex.h \
  /usr/aarch64-linux-gnu/include/bits/struct_rwlock.h \
  /usr/aarch64-linux-gnu/include/alloca.h \
+ /usr/aarch64-linux-gnu/include/bits/stdlib-bsearch.h \
  /usr/aarch64-linux-gnu/include/bits/stdlib-float.h \
+ /usr/aarch64-linux-gnu/include/bits/stdlib.h \
  /usr/aarch64-linux-gnu/include/c++/12/bits/specfun.h \
  /usr/aarch64-linux-gnu/include/c++/12/limits \
  /usr/aarch64-linux-gnu/include/c++/12/tr1/gamma.tcc \
@@ -143,6 +147,8 @@ CMakeFiles/image_processor.dir/src/images/white_balance/GrayWorldWB.cpp.o: \
  /usr/aarch64-linux-gnu/include/bits/types/__mbstate_t.h \
  /usr/aarch64-linux-gnu/include/bits/types/__FILE.h \
  /usr/aarch64-linux-gnu/include/bits/types/FILE.h \
+ /usr/aarch64-linux-gnu/include/bits/wchar2-decl.h \
+ /usr/aarch64-linux-gnu/include/bits/wchar2.h \
  /usr/aarch64-linux-gnu/include/c++/12/cstdint \
  /usr/aarch64-linux-gnu/include/c++/12/bits/localefwd.h \
  /usr/aarch64-linux-gnu/include/c++/12/aarch64-linux-gnu/bits/c++locale.h \
@@ -169,6 +175,9 @@ CMakeFiles/image_processor.dir/src/images/white_balance/GrayWorldWB.cpp.o: \
  /usr/aarch64-linux-gnu/include/bits/types/struct_FILE.h \
  /usr/aarch64-linux-gnu/include/bits/types/cookie_io_functions_t.h \
  /usr/aarch64-linux-gnu/include/bits/stdio_lim.h \
+ /usr/aarch64-linux-gnu/include/bits/stdio2-decl.h \
+ /usr/aarch64-linux-gnu/include/bits/stdio.h \
+ /usr/aarch64-linux-gnu/include/bits/stdio2.h \
  /usr/aarch64-linux-gnu/include/c++/12/cerrno \
  /usr/aarch64-linux-gnu/include/errno.h \
  /usr/aarch64-linux-gnu/include/bits/errno.h \
@@ -238,6 +247,8 @@ CMakeFiles/image_processor.dir/src/images/white_balance/GrayWorldWB.cpp.o: \
  /usr/aarch64-linux-gnu/include/c++/12/cstring \
  /usr/aarch64-linux-gnu/include/string.h \
  /usr/aarch64-linux-gnu/include/strings.h \
+ /usr/aarch64-linux-gnu/include/bits/strings_fortified.h \
+ /usr/aarch64-linux-gnu/include/bits/string_fortified.h \
  /home/sara/projects/SpeedyCam/image_processor/include/images/white_balance/GrayWorldWB.hpp \
  /home/sara/projects/SpeedyCam/image_processor/include/images/white_balance/WhiteBalanceImage.hpp \
  /home/sara/projects/SpeedyCam/image_processor/include/Image.hpp \

@@ -291,6 +291,30 @@ src/images/ColorConversionImage.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/image_processor.dir/build.make CMakeFiles/image_processor.dir/src/images/ColorConversionImage.cpp.s
 .PHONY : src/images/ColorConversionImage.cpp.s
 
+src/images/DebayerWhiteBalance.o: src/images/DebayerWhiteBalance.cpp.o
+.PHONY : src/images/DebayerWhiteBalance.o
+
+# target to build an object file
+src/images/DebayerWhiteBalance.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/image_processor.dir/build.make CMakeFiles/image_processor.dir/src/images/DebayerWhiteBalance.cpp.o
+.PHONY : src/images/DebayerWhiteBalance.cpp.o
+
+src/images/DebayerWhiteBalance.i: src/images/DebayerWhiteBalance.cpp.i
+.PHONY : src/images/DebayerWhiteBalance.i
+
+# target to preprocess a source file
+src/images/DebayerWhiteBalance.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/image_processor.dir/build.make CMakeFiles/image_processor.dir/src/images/DebayerWhiteBalance.cpp.i
+.PHONY : src/images/DebayerWhiteBalance.cpp.i
+
+src/images/DebayerWhiteBalance.s: src/images/DebayerWhiteBalance.cpp.s
+.PHONY : src/images/DebayerWhiteBalance.s
+
+# target to generate assembly for a file
+src/images/DebayerWhiteBalance.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/image_processor.dir/build.make CMakeFiles/image_processor.dir/src/images/DebayerWhiteBalance.cpp.s
+.PHONY : src/images/DebayerWhiteBalance.cpp.s
+
 src/images/LuminanceExtractionImage.o: src/images/LuminanceExtractionImage.cpp.o
 .PHONY : src/images/LuminanceExtractionImage.o
 
@@ -627,6 +651,9 @@ help:
 	@echo "... src/images/ColorConversionImage.o"
 	@echo "... src/images/ColorConversionImage.i"
 	@echo "... src/images/ColorConversionImage.s"
+	@echo "... src/images/DebayerWhiteBalance.o"
+	@echo "... src/images/DebayerWhiteBalance.i"
+	@echo "... src/images/DebayerWhiteBalance.s"
 	@echo "... src/images/LuminanceExtractionImage.o"
 	@echo "... src/images/LuminanceExtractionImage.i"
 	@echo "... src/images/LuminanceExtractionImage.s"

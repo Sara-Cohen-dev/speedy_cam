@@ -6,5 +6,5 @@ CXX_DEFINES = -Dimage_processor_EXPORTS
 
 CXX_INCLUDES = -I/home/sara/projects/SpeedyCam/image_processor/include -I/home/sara/projects/SpeedyCam/image_processor/include/images -I/home/sara/projects/SpeedyCam/image_processor/include/images/white_balance -isystem /home/sara/rpi-sysroot/usr/include/opencv4
 
-CXX_FLAGS =  -save-temps -std=gnu++20 -fPIC -fopenmp
+CXX_FLAGS =  -D_ISOC23_SOURCE=0 --sysroot=/home/sara/rpi-sysroot -fexceptions -std=gnu++20 -fPIC -O3 -march=armv8-a+simd -mtune=cortex-a53 -ffast-math -funsafe-math-optimizations -ftree-vectorize -fomit-frame-pointer -fopenmp
 

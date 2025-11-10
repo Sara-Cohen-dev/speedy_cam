@@ -87,6 +87,8 @@ CMakeFiles/image_processor.dir/src/ImageProcessor.cpp.o: \
  /usr/aarch64-linux-gnu/include/bits/types/FILE.h \
  /usr/aarch64-linux-gnu/include/bits/types/locale_t.h \
  /usr/aarch64-linux-gnu/include/bits/types/__locale_t.h \
+ /usr/aarch64-linux-gnu/include/bits/wchar2-decl.h \
+ /usr/aarch64-linux-gnu/include/bits/wchar2.h \
  /usr/aarch64-linux-gnu/include/c++/12/exception \
  /usr/aarch64-linux-gnu/include/c++/12/bits/exception_ptr.h \
  /usr/aarch64-linux-gnu/include/c++/12/bits/cxxabi_init_exception.h \
@@ -160,8 +162,12 @@ CMakeFiles/image_processor.dir/src/ImageProcessor.cpp.o: \
  /usr/aarch64-linux-gnu/include/sys/select.h \
  /usr/aarch64-linux-gnu/include/bits/select.h \
  /usr/aarch64-linux-gnu/include/bits/types/sigset_t.h \
+ /usr/aarch64-linux-gnu/include/bits/select2.h \
+ /usr/aarch64-linux-gnu/include/bits/select-decl.h \
  /usr/aarch64-linux-gnu/include/alloca.h \
+ /usr/aarch64-linux-gnu/include/bits/stdlib-bsearch.h \
  /usr/aarch64-linux-gnu/include/bits/stdlib-float.h \
+ /usr/aarch64-linux-gnu/include/bits/stdlib.h \
  /usr/aarch64-linux-gnu/include/c++/12/bits/std_abs.h \
  /usr/aarch64-linux-gnu/include/c++/12/cstdio \
  /usr/aarch64-linux-gnu/include/stdio.h \
@@ -170,6 +176,9 @@ CMakeFiles/image_processor.dir/src/ImageProcessor.cpp.o: \
  /usr/aarch64-linux-gnu/include/bits/types/struct_FILE.h \
  /usr/aarch64-linux-gnu/include/bits/types/cookie_io_functions_t.h \
  /usr/aarch64-linux-gnu/include/bits/stdio_lim.h \
+ /usr/aarch64-linux-gnu/include/bits/stdio2-decl.h \
+ /usr/aarch64-linux-gnu/include/bits/stdio.h \
+ /usr/aarch64-linux-gnu/include/bits/stdio2.h \
  /usr/aarch64-linux-gnu/include/c++/12/cerrno \
  /usr/aarch64-linux-gnu/include/errno.h \
  /usr/aarch64-linux-gnu/include/bits/errno.h \
@@ -222,6 +231,8 @@ CMakeFiles/image_processor.dir/src/ImageProcessor.cpp.o: \
  /usr/aarch64-linux-gnu/include/bits/confname.h \
  /usr/aarch64-linux-gnu/include/bits/getopt_posix.h \
  /usr/aarch64-linux-gnu/include/bits/getopt_core.h \
+ /usr/aarch64-linux-gnu/include/bits/unistd.h \
+ /usr/aarch64-linux-gnu/include/bits/unistd-decl.h \
  /usr/aarch64-linux-gnu/include/bits/unistd_ext.h \
  /usr/aarch64-linux-gnu/include/linux/close_range.h \
  /usr/aarch64-linux-gnu/include/syscall.h \
@@ -251,7 +262,12 @@ CMakeFiles/image_processor.dir/src/ImageProcessor.cpp.o: \
  /home/sara/projects/SpeedyCam/image_processor/include/images/SingleChannelImage.hpp \
  /home/sara/projects/SpeedyCam/image_processor/include/images/ColorConversionImage.hpp \
  /home/sara/projects/SpeedyCam/image_processor/include/images/LuminanceExtractionImage.hpp \
- /home/sara/projects/SpeedyCam/image_processor/include/images/white_balance/WhiteBalanceImage.hpp \
+ /home/sara/projects/SpeedyCam/image_processor/include/images/DebayerWhiteBalance.hpp \
+ /usr/aarch64-linux-gnu/include/c++/12/cstring \
+ /usr/aarch64-linux-gnu/include/string.h \
+ /usr/aarch64-linux-gnu/include/strings.h \
+ /usr/aarch64-linux-gnu/include/bits/strings_fortified.h \
+ /usr/aarch64-linux-gnu/include/bits/string_fortified.h \
  /usr/aarch64-linux-gnu/include/c++/12/algorithm \
  /usr/aarch64-linux-gnu/include/c++/12/bits/stl_algo.h \
  /usr/aarch64-linux-gnu/include/c++/12/bits/algorithmfwd.h \
@@ -259,8 +275,4 @@ CMakeFiles/image_processor.dir/src/ImageProcessor.cpp.o: \
  /usr/aarch64-linux-gnu/include/c++/12/bits/uniform_int_dist.h \
  /usr/aarch64-linux-gnu/include/c++/12/bits/ranges_algo.h \
  /usr/aarch64-linux-gnu/include/c++/12/bits/ranges_util.h \
- /usr/aarch64-linux-gnu/include/c++/12/pstl/glue_algorithm_defs.h \
- /home/sara/projects/SpeedyCam/image_processor/include/images/white_balance/GrayWorldWB.hpp \
- /usr/aarch64-linux-gnu/include/c++/12/cstring \
- /usr/aarch64-linux-gnu/include/string.h \
- /usr/aarch64-linux-gnu/include/strings.h
+ /usr/aarch64-linux-gnu/include/c++/12/pstl/glue_algorithm_defs.h

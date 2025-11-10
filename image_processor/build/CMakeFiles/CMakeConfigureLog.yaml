@@ -4,21 +4,22 @@ events:
   -
     kind: "message-v1"
     backtrace:
-      - "/usr/share/cmake-3.28/Modules/CMakeDetermineSystem.cmake:233 (message)"
-      - "CMakeLists.txt:2 (project)"
+      - "/usr/share/cmake-3.28/Modules/CMakeDetermineSystem.cmake:228 (message)"
+      - "CMakeLists.txt:6 (project)"
     message: |
-      The system is: Linux - 5.10.102.1-microsoft-standard-WSL2 - x86_64
+      The target system is: Linux -  - aarch64
+      The host system is: Linux - 5.10.102.1-microsoft-standard-WSL2 - x86_64
   -
     kind: "message-v1"
     backtrace:
       - "/usr/share/cmake-3.28/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
       - "/usr/share/cmake-3.28/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
       - "/usr/share/cmake-3.28/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
-      - "CMakeLists.txt:2 (project)"
+      - "CMakeLists.txt:6 (project)"
     message: |
       Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
       Compiler: /usr/bin/aarch64-linux-gnu-gcc-12 
-      Build flags: 
+      Build flags: -D_ISOC23_SOURCE=0
       Id flags:  
       
       The output was:
@@ -36,11 +37,11 @@ events:
       - "/usr/share/cmake-3.28/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
       - "/usr/share/cmake-3.28/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
       - "/usr/share/cmake-3.28/Modules/CMakeDetermineCXXCompiler.cmake:126 (CMAKE_DETERMINE_COMPILER_ID)"
-      - "CMakeLists.txt:2 (project)"
+      - "CMakeLists.txt:6 (project)"
     message: |
       Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.
       Compiler: /usr/bin/aarch64-linux-gnu-g++-12 
-      Build flags: 
+      Build flags: -D_ISOC23_SOURCE=0
       Id flags:  
       
       The output was:
@@ -57,28 +58,28 @@ events:
     backtrace:
       - "/usr/share/cmake-3.28/Modules/CMakeDetermineCompilerABI.cmake:57 (try_compile)"
       - "/usr/share/cmake-3.28/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
-      - "CMakeLists.txt:2 (project)"
+      - "CMakeLists.txt:6 (project)"
     checks:
       - "Detecting C compiler ABI info"
     directories:
-      source: "/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-OmvQDD"
-      binary: "/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-OmvQDD"
+      source: "/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-VPOw6I"
+      binary: "/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-VPOw6I"
     cmakeVariables:
-      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS: "   -D_ISOC23_SOURCE=0"
       CMAKE_C_FLAGS_DEBUG: "-g"
-      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_EXE_LINKER_FLAGS: "--sysroot=/home/sara/rpi-sysroot"
       CMAKE_SYSROOT: "/home/sara/rpi-sysroot"
     buildResult:
       variable: "CMAKE_C_ABI_COMPILED"
       cached: true
       stdout: |
-        Change Dir: '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-OmvQDD'
+        Change Dir: '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-VPOw6I'
         
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_2f0f5/fast
-        /usr/bin/gmake  -f CMakeFiles/cmTC_2f0f5.dir/build.make CMakeFiles/cmTC_2f0f5.dir/build
-        gmake[1]: Entering directory '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-OmvQDD'
-        Building C object CMakeFiles/cmTC_2f0f5.dir/CMakeCCompilerABI.c.o
-        /usr/bin/aarch64-linux-gnu-gcc-12 --sysroot=/home/sara/rpi-sysroot   -v -o CMakeFiles/cmTC_2f0f5.dir/CMakeCCompilerABI.c.o -c /usr/share/cmake-3.28/Modules/CMakeCCompilerABI.c
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_7fb78/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_7fb78.dir/build.make CMakeFiles/cmTC_7fb78.dir/build
+        gmake[1]: Entering directory '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-VPOw6I'
+        Building C object CMakeFiles/cmTC_7fb78.dir/CMakeCCompilerABI.c.o
+        /usr/bin/aarch64-linux-gnu-gcc-12 --sysroot=/home/sara/rpi-sysroot   -D_ISOC23_SOURCE=0    -v -o CMakeFiles/cmTC_7fb78.dir/CMakeCCompilerABI.c.o -c /usr/share/cmake-3.28/Modules/CMakeCCompilerABI.c
         Using built-in specs.
         COLLECT_GCC=/usr/bin/aarch64-linux-gnu-gcc-12
         Target: aarch64-linux-gnu
@@ -86,8 +87,8 @@ events:
         Thread model: posix
         Supported LTO compression algorithms: zlib zstd
         gcc version 12.4.0 (Ubuntu 12.4.0-2ubuntu1~24.04) 
-        COLLECT_GCC_OPTIONS='--sysroot=/home/sara/rpi-sysroot' '-v' '-o' 'CMakeFiles/cmTC_2f0f5.dir/CMakeCCompilerABI.c.o' '-c' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_2f0f5.dir/'
-         /usr/lib/gcc-cross/aarch64-linux-gnu/12/cc1 -quiet -v -imultiarch aarch64-linux-gnu -isysroot /home/sara/rpi-sysroot /usr/share/cmake-3.28/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_2f0f5.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mlittle-endian -mabi=lp64 -version -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -o /tmp/cc1GM0Ph.s
+        COLLECT_GCC_OPTIONS='--sysroot=/home/sara/rpi-sysroot' '-D' '_ISOC23_SOURCE=0' '-v' '-o' 'CMakeFiles/cmTC_7fb78.dir/CMakeCCompilerABI.c.o' '-c' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_7fb78.dir/'
+         /usr/lib/gcc-cross/aarch64-linux-gnu/12/cc1 -quiet -v -imultiarch aarch64-linux-gnu -isysroot /home/sara/rpi-sysroot -D _ISOC23_SOURCE=0 /usr/share/cmake-3.28/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_7fb78.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mlittle-endian -mabi=lp64 -version -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -o /tmp/ccvcCP0M.s
         GNU C17 (Ubuntu 12.4.0-2ubuntu1~24.04) version 12.4.0 (aarch64-linux-gnu)
         	compiled by GNU C version 12.4.0, GMP version 6.3.0, MPFR version 4.2.1, MPC version 1.3.1, isl version isl-0.26-GMP
         
@@ -106,15 +107,15 @@ events:
         
         GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
         Compiler executable checksum: 5e6dbe08dc83c3f8b76f1e8ae1d8533c
-        COLLECT_GCC_OPTIONS='--sysroot=/home/sara/rpi-sysroot' '-v' '-o' 'CMakeFiles/cmTC_2f0f5.dir/CMakeCCompilerABI.c.o' '-c' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_2f0f5.dir/'
-         /usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/bin/as -v -EL -mabi=lp64 -o CMakeFiles/cmTC_2f0f5.dir/CMakeCCompilerABI.c.o /tmp/cc1GM0Ph.s
+        COLLECT_GCC_OPTIONS='--sysroot=/home/sara/rpi-sysroot' '-D' '_ISOC23_SOURCE=0' '-v' '-o' 'CMakeFiles/cmTC_7fb78.dir/CMakeCCompilerABI.c.o' '-c' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_7fb78.dir/'
+         /usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/bin/as -v -EL -mabi=lp64 -o CMakeFiles/cmTC_7fb78.dir/CMakeCCompilerABI.c.o /tmp/ccvcCP0M.s
         GNU assembler version 2.42 (aarch64-linux-gnu) using BFD version (GNU Binutils for Ubuntu) 2.42
         COMPILER_PATH=/usr/lib/gcc-cross/aarch64-linux-gnu/12/:/usr/lib/gcc-cross/aarch64-linux-gnu/12/:/usr/lib/gcc-cross/aarch64-linux-gnu/:/usr/lib/gcc-cross/aarch64-linux-gnu/12/:/usr/lib/gcc-cross/aarch64-linux-gnu/:/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/bin/
         LIBRARY_PATH=/usr/lib/gcc-cross/aarch64-linux-gnu/12/:/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib/:/home/sara/rpi-sysroot/lib/aarch64-linux-gnu/:/home/sara/rpi-sysroot/lib/../lib/:/home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/:/home/sara/rpi-sysroot/usr/lib/../lib/:/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/:/home/sara/rpi-sysroot/lib/:/home/sara/rpi-sysroot/usr/lib/
-        COLLECT_GCC_OPTIONS='--sysroot=/home/sara/rpi-sysroot' '-v' '-o' 'CMakeFiles/cmTC_2f0f5.dir/CMakeCCompilerABI.c.o' '-c' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_2f0f5.dir/CMakeCCompilerABI.c.'
-        Linking C executable cmTC_2f0f5
-        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_2f0f5.dir/link.txt --verbose=1
-        /usr/bin/aarch64-linux-gnu-gcc-12 --sysroot=/home/sara/rpi-sysroot  -v CMakeFiles/cmTC_2f0f5.dir/CMakeCCompilerABI.c.o -o cmTC_2f0f5 
+        COLLECT_GCC_OPTIONS='--sysroot=/home/sara/rpi-sysroot' '-D' '_ISOC23_SOURCE=0' '-v' '-o' 'CMakeFiles/cmTC_7fb78.dir/CMakeCCompilerABI.c.o' '-c' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_7fb78.dir/CMakeCCompilerABI.c.'
+        Linking C executable cmTC_7fb78
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_7fb78.dir/link.txt --verbose=1
+        /usr/bin/aarch64-linux-gnu-gcc-12 --sysroot=/home/sara/rpi-sysroot    -D_ISOC23_SOURCE=0  --sysroot=/home/sara/rpi-sysroot -v CMakeFiles/cmTC_7fb78.dir/CMakeCCompilerABI.c.o -o cmTC_7fb78 
         Using built-in specs.
         COLLECT_GCC=/usr/bin/aarch64-linux-gnu-gcc-12
         COLLECT_LTO_WRAPPER=/usr/lib/gcc-cross/aarch64-linux-gnu/12/lto-wrapper
@@ -125,10 +126,10 @@ events:
         gcc version 12.4.0 (Ubuntu 12.4.0-2ubuntu1~24.04) 
         COMPILER_PATH=/usr/lib/gcc-cross/aarch64-linux-gnu/12/:/usr/lib/gcc-cross/aarch64-linux-gnu/12/:/usr/lib/gcc-cross/aarch64-linux-gnu/:/usr/lib/gcc-cross/aarch64-linux-gnu/12/:/usr/lib/gcc-cross/aarch64-linux-gnu/:/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/bin/
         LIBRARY_PATH=/usr/lib/gcc-cross/aarch64-linux-gnu/12/:/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib/:/home/sara/rpi-sysroot/lib/aarch64-linux-gnu/:/home/sara/rpi-sysroot/lib/../lib/:/home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/:/home/sara/rpi-sysroot/usr/lib/../lib/:/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/:/home/sara/rpi-sysroot/lib/:/home/sara/rpi-sysroot/usr/lib/
-        COLLECT_GCC_OPTIONS='--sysroot=/home/sara/rpi-sysroot' '-v' '-o' 'cmTC_2f0f5' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'cmTC_2f0f5.'
-         /usr/lib/gcc-cross/aarch64-linux-gnu/12/collect2 -plugin /usr/lib/gcc-cross/aarch64-linux-gnu/12/liblto_plugin.so -plugin-opt=/usr/lib/gcc-cross/aarch64-linux-gnu/12/lto-wrapper -plugin-opt=-fresolution=/tmp/cc0FaOfc.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --sysroot=/home/sara/rpi-sysroot --build-id --eh-frame-hdr --hash-style=gnu --as-needed -dynamic-linker /lib/ld-linux-aarch64.so.1 -X -EL -maarch64linux --fix-cortex-a53-843419 -pie -z now -z relro -o cmTC_2f0f5 /usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib/Scrt1.o /usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib/crti.o /usr/lib/gcc-cross/aarch64-linux-gnu/12/crtbeginS.o -L/usr/lib/gcc-cross/aarch64-linux-gnu/12 -L/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib -L/home/sara/rpi-sysroot/lib/aarch64-linux-gnu -L/home/sara/rpi-sysroot/lib/../lib -L/home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu -L/home/sara/rpi-sysroot/usr/lib/../lib -L/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib -L/home/sara/rpi-sysroot/lib -L/home/sara/rpi-sysroot/usr/lib CMakeFiles/cmTC_2f0f5.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc-cross/aarch64-linux-gnu/12/crtendS.o /usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib/crtn.o
-        COLLECT_GCC_OPTIONS='--sysroot=/home/sara/rpi-sysroot' '-v' '-o' 'cmTC_2f0f5' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'cmTC_2f0f5.'
-        gmake[1]: Leaving directory '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-OmvQDD'
+        COLLECT_GCC_OPTIONS='--sysroot=/home/sara/rpi-sysroot' '-D' '_ISOC23_SOURCE=0' '--sysroot=/home/sara/rpi-sysroot' '-v' '-o' 'cmTC_7fb78' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'cmTC_7fb78.'
+         /usr/lib/gcc-cross/aarch64-linux-gnu/12/collect2 -plugin /usr/lib/gcc-cross/aarch64-linux-gnu/12/liblto_plugin.so -plugin-opt=/usr/lib/gcc-cross/aarch64-linux-gnu/12/lto-wrapper -plugin-opt=-fresolution=/tmp/ccRz2h1B.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --sysroot=/home/sara/rpi-sysroot --build-id --eh-frame-hdr --hash-style=gnu --as-needed -dynamic-linker /lib/ld-linux-aarch64.so.1 -X -EL -maarch64linux --fix-cortex-a53-843419 -pie -z now -z relro -o cmTC_7fb78 /usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib/Scrt1.o /usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib/crti.o /usr/lib/gcc-cross/aarch64-linux-gnu/12/crtbeginS.o -L/usr/lib/gcc-cross/aarch64-linux-gnu/12 -L/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib -L/home/sara/rpi-sysroot/lib/aarch64-linux-gnu -L/home/sara/rpi-sysroot/lib/../lib -L/home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu -L/home/sara/rpi-sysroot/usr/lib/../lib -L/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib -L/home/sara/rpi-sysroot/lib -L/home/sara/rpi-sysroot/usr/lib CMakeFiles/cmTC_7fb78.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc-cross/aarch64-linux-gnu/12/crtendS.o /usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib/crtn.o
+        COLLECT_GCC_OPTIONS='--sysroot=/home/sara/rpi-sysroot' '-D' '_ISOC23_SOURCE=0' '--sysroot=/home/sara/rpi-sysroot' '-v' '-o' 'cmTC_7fb78' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'cmTC_7fb78.'
+        gmake[1]: Leaving directory '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-VPOw6I'
         
       exitCode: 0
   -
@@ -136,7 +137,7 @@ events:
     backtrace:
       - "/usr/share/cmake-3.28/Modules/CMakeDetermineCompilerABI.cmake:127 (message)"
       - "/usr/share/cmake-3.28/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
-      - "CMakeLists.txt:2 (project)"
+      - "CMakeLists.txt:6 (project)"
     message: |
       Parsed C implicit include dir info: rv=done
         found start of include info
@@ -158,17 +159,17 @@ events:
     backtrace:
       - "/usr/share/cmake-3.28/Modules/CMakeDetermineCompilerABI.cmake:159 (message)"
       - "/usr/share/cmake-3.28/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
-      - "CMakeLists.txt:2 (project)"
+      - "CMakeLists.txt:6 (project)"
     message: |
       Parsed C implicit link information:
         link line regex: [^( *|.*[/\\])(aarch64-linux-gnu-ld|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
-        ignore line: [Change Dir: '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-OmvQDD']
+        ignore line: [Change Dir: '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-VPOw6I']
         ignore line: []
-        ignore line: [Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_2f0f5/fast]
-        ignore line: [/usr/bin/gmake  -f CMakeFiles/cmTC_2f0f5.dir/build.make CMakeFiles/cmTC_2f0f5.dir/build]
-        ignore line: [gmake[1]: Entering directory '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-OmvQDD']
-        ignore line: [Building C object CMakeFiles/cmTC_2f0f5.dir/CMakeCCompilerABI.c.o]
-        ignore line: [/usr/bin/aarch64-linux-gnu-gcc-12 --sysroot=/home/sara/rpi-sysroot   -v -o CMakeFiles/cmTC_2f0f5.dir/CMakeCCompilerABI.c.o -c /usr/share/cmake-3.28/Modules/CMakeCCompilerABI.c]
+        ignore line: [Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_7fb78/fast]
+        ignore line: [/usr/bin/gmake  -f CMakeFiles/cmTC_7fb78.dir/build.make CMakeFiles/cmTC_7fb78.dir/build]
+        ignore line: [gmake[1]: Entering directory '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-VPOw6I']
+        ignore line: [Building C object CMakeFiles/cmTC_7fb78.dir/CMakeCCompilerABI.c.o]
+        ignore line: [/usr/bin/aarch64-linux-gnu-gcc-12 --sysroot=/home/sara/rpi-sysroot   -D_ISOC23_SOURCE=0    -v -o CMakeFiles/cmTC_7fb78.dir/CMakeCCompilerABI.c.o -c /usr/share/cmake-3.28/Modules/CMakeCCompilerABI.c]
         ignore line: [Using built-in specs.]
         ignore line: [COLLECT_GCC=/usr/bin/aarch64-linux-gnu-gcc-12]
         ignore line: [Target: aarch64-linux-gnu]
@@ -176,8 +177,8 @@ events:
         ignore line: [Thread model: posix]
         ignore line: [Supported LTO compression algorithms: zlib zstd]
         ignore line: [gcc version 12.4.0 (Ubuntu 12.4.0-2ubuntu1~24.04) ]
-        ignore line: [COLLECT_GCC_OPTIONS='--sysroot=/home/sara/rpi-sysroot' '-v' '-o' 'CMakeFiles/cmTC_2f0f5.dir/CMakeCCompilerABI.c.o' '-c' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_2f0f5.dir/']
-        ignore line: [ /usr/lib/gcc-cross/aarch64-linux-gnu/12/cc1 -quiet -v -imultiarch aarch64-linux-gnu -isysroot /home/sara/rpi-sysroot /usr/share/cmake-3.28/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_2f0f5.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mlittle-endian -mabi=lp64 -version -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -o /tmp/cc1GM0Ph.s]
+        ignore line: [COLLECT_GCC_OPTIONS='--sysroot=/home/sara/rpi-sysroot' '-D' '_ISOC23_SOURCE=0' '-v' '-o' 'CMakeFiles/cmTC_7fb78.dir/CMakeCCompilerABI.c.o' '-c' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_7fb78.dir/']
+        ignore line: [ /usr/lib/gcc-cross/aarch64-linux-gnu/12/cc1 -quiet -v -imultiarch aarch64-linux-gnu -isysroot /home/sara/rpi-sysroot -D _ISOC23_SOURCE=0 /usr/share/cmake-3.28/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_7fb78.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mlittle-endian -mabi=lp64 -version -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -o /tmp/ccvcCP0M.s]
         ignore line: [GNU C17 (Ubuntu 12.4.0-2ubuntu1~24.04) version 12.4.0 (aarch64-linux-gnu)]
         ignore line: [	compiled by GNU C version 12.4.0  GMP version 6.3.0  MPFR version 4.2.1  MPC version 1.3.1  isl version isl-0.26-GMP]
         ignore line: []
@@ -196,15 +197,15 @@ events:
         ignore line: []
         ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
         ignore line: [Compiler executable checksum: 5e6dbe08dc83c3f8b76f1e8ae1d8533c]
-        ignore line: [COLLECT_GCC_OPTIONS='--sysroot=/home/sara/rpi-sysroot' '-v' '-o' 'CMakeFiles/cmTC_2f0f5.dir/CMakeCCompilerABI.c.o' '-c' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_2f0f5.dir/']
-        ignore line: [ /usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/bin/as -v -EL -mabi=lp64 -o CMakeFiles/cmTC_2f0f5.dir/CMakeCCompilerABI.c.o /tmp/cc1GM0Ph.s]
+        ignore line: [COLLECT_GCC_OPTIONS='--sysroot=/home/sara/rpi-sysroot' '-D' '_ISOC23_SOURCE=0' '-v' '-o' 'CMakeFiles/cmTC_7fb78.dir/CMakeCCompilerABI.c.o' '-c' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_7fb78.dir/']
+        ignore line: [ /usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/bin/as -v -EL -mabi=lp64 -o CMakeFiles/cmTC_7fb78.dir/CMakeCCompilerABI.c.o /tmp/ccvcCP0M.s]
         ignore line: [GNU assembler version 2.42 (aarch64-linux-gnu) using BFD version (GNU Binutils for Ubuntu) 2.42]
         ignore line: [COMPILER_PATH=/usr/lib/gcc-cross/aarch64-linux-gnu/12/:/usr/lib/gcc-cross/aarch64-linux-gnu/12/:/usr/lib/gcc-cross/aarch64-linux-gnu/:/usr/lib/gcc-cross/aarch64-linux-gnu/12/:/usr/lib/gcc-cross/aarch64-linux-gnu/:/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/bin/]
         ignore line: [LIBRARY_PATH=/usr/lib/gcc-cross/aarch64-linux-gnu/12/:/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib/:/home/sara/rpi-sysroot/lib/aarch64-linux-gnu/:/home/sara/rpi-sysroot/lib/../lib/:/home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/:/home/sara/rpi-sysroot/usr/lib/../lib/:/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/:/home/sara/rpi-sysroot/lib/:/home/sara/rpi-sysroot/usr/lib/]
-        ignore line: [COLLECT_GCC_OPTIONS='--sysroot=/home/sara/rpi-sysroot' '-v' '-o' 'CMakeFiles/cmTC_2f0f5.dir/CMakeCCompilerABI.c.o' '-c' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_2f0f5.dir/CMakeCCompilerABI.c.']
-        ignore line: [Linking C executable cmTC_2f0f5]
-        ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_2f0f5.dir/link.txt --verbose=1]
-        ignore line: [/usr/bin/aarch64-linux-gnu-gcc-12 --sysroot=/home/sara/rpi-sysroot  -v CMakeFiles/cmTC_2f0f5.dir/CMakeCCompilerABI.c.o -o cmTC_2f0f5 ]
+        ignore line: [COLLECT_GCC_OPTIONS='--sysroot=/home/sara/rpi-sysroot' '-D' '_ISOC23_SOURCE=0' '-v' '-o' 'CMakeFiles/cmTC_7fb78.dir/CMakeCCompilerABI.c.o' '-c' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_7fb78.dir/CMakeCCompilerABI.c.']
+        ignore line: [Linking C executable cmTC_7fb78]
+        ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_7fb78.dir/link.txt --verbose=1]
+        ignore line: [/usr/bin/aarch64-linux-gnu-gcc-12 --sysroot=/home/sara/rpi-sysroot    -D_ISOC23_SOURCE=0  --sysroot=/home/sara/rpi-sysroot -v CMakeFiles/cmTC_7fb78.dir/CMakeCCompilerABI.c.o -o cmTC_7fb78 ]
         ignore line: [Using built-in specs.]
         ignore line: [COLLECT_GCC=/usr/bin/aarch64-linux-gnu-gcc-12]
         ignore line: [COLLECT_LTO_WRAPPER=/usr/lib/gcc-cross/aarch64-linux-gnu/12/lto-wrapper]
@@ -215,13 +216,13 @@ events:
         ignore line: [gcc version 12.4.0 (Ubuntu 12.4.0-2ubuntu1~24.04) ]
         ignore line: [COMPILER_PATH=/usr/lib/gcc-cross/aarch64-linux-gnu/12/:/usr/lib/gcc-cross/aarch64-linux-gnu/12/:/usr/lib/gcc-cross/aarch64-linux-gnu/:/usr/lib/gcc-cross/aarch64-linux-gnu/12/:/usr/lib/gcc-cross/aarch64-linux-gnu/:/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/bin/]
         ignore line: [LIBRARY_PATH=/usr/lib/gcc-cross/aarch64-linux-gnu/12/:/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib/:/home/sara/rpi-sysroot/lib/aarch64-linux-gnu/:/home/sara/rpi-sysroot/lib/../lib/:/home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/:/home/sara/rpi-sysroot/usr/lib/../lib/:/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/:/home/sara/rpi-sysroot/lib/:/home/sara/rpi-sysroot/usr/lib/]
-        ignore line: [COLLECT_GCC_OPTIONS='--sysroot=/home/sara/rpi-sysroot' '-v' '-o' 'cmTC_2f0f5' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'cmTC_2f0f5.']
-        link line: [ /usr/lib/gcc-cross/aarch64-linux-gnu/12/collect2 -plugin /usr/lib/gcc-cross/aarch64-linux-gnu/12/liblto_plugin.so -plugin-opt=/usr/lib/gcc-cross/aarch64-linux-gnu/12/lto-wrapper -plugin-opt=-fresolution=/tmp/cc0FaOfc.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --sysroot=/home/sara/rpi-sysroot --build-id --eh-frame-hdr --hash-style=gnu --as-needed -dynamic-linker /lib/ld-linux-aarch64.so.1 -X -EL -maarch64linux --fix-cortex-a53-843419 -pie -z now -z relro -o cmTC_2f0f5 /usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib/Scrt1.o /usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib/crti.o /usr/lib/gcc-cross/aarch64-linux-gnu/12/crtbeginS.o -L/usr/lib/gcc-cross/aarch64-linux-gnu/12 -L/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib -L/home/sara/rpi-sysroot/lib/aarch64-linux-gnu -L/home/sara/rpi-sysroot/lib/../lib -L/home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu -L/home/sara/rpi-sysroot/usr/lib/../lib -L/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib -L/home/sara/rpi-sysroot/lib -L/home/sara/rpi-sysroot/usr/lib CMakeFiles/cmTC_2f0f5.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc-cross/aarch64-linux-gnu/12/crtendS.o /usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib/crtn.o]
+        ignore line: [COLLECT_GCC_OPTIONS='--sysroot=/home/sara/rpi-sysroot' '-D' '_ISOC23_SOURCE=0' '--sysroot=/home/sara/rpi-sysroot' '-v' '-o' 'cmTC_7fb78' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'cmTC_7fb78.']
+        link line: [ /usr/lib/gcc-cross/aarch64-linux-gnu/12/collect2 -plugin /usr/lib/gcc-cross/aarch64-linux-gnu/12/liblto_plugin.so -plugin-opt=/usr/lib/gcc-cross/aarch64-linux-gnu/12/lto-wrapper -plugin-opt=-fresolution=/tmp/ccRz2h1B.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --sysroot=/home/sara/rpi-sysroot --build-id --eh-frame-hdr --hash-style=gnu --as-needed -dynamic-linker /lib/ld-linux-aarch64.so.1 -X -EL -maarch64linux --fix-cortex-a53-843419 -pie -z now -z relro -o cmTC_7fb78 /usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib/Scrt1.o /usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib/crti.o /usr/lib/gcc-cross/aarch64-linux-gnu/12/crtbeginS.o -L/usr/lib/gcc-cross/aarch64-linux-gnu/12 -L/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib -L/home/sara/rpi-sysroot/lib/aarch64-linux-gnu -L/home/sara/rpi-sysroot/lib/../lib -L/home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu -L/home/sara/rpi-sysroot/usr/lib/../lib -L/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib -L/home/sara/rpi-sysroot/lib -L/home/sara/rpi-sysroot/usr/lib CMakeFiles/cmTC_7fb78.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc-cross/aarch64-linux-gnu/12/crtendS.o /usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib/crtn.o]
           arg [/usr/lib/gcc-cross/aarch64-linux-gnu/12/collect2] ==> ignore
           arg [-plugin] ==> ignore
           arg [/usr/lib/gcc-cross/aarch64-linux-gnu/12/liblto_plugin.so] ==> ignore
           arg [-plugin-opt=/usr/lib/gcc-cross/aarch64-linux-gnu/12/lto-wrapper] ==> ignore
-          arg [-plugin-opt=-fresolution=/tmp/cc0FaOfc.res] ==> ignore
+          arg [-plugin-opt=-fresolution=/tmp/ccRz2h1B.res] ==> ignore
           arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
           arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
           arg [-plugin-opt=-pass-through=-lc] ==> ignore
@@ -242,7 +243,7 @@ events:
           arg [-znow] ==> ignore
           arg [-zrelro] ==> ignore
           arg [-o] ==> ignore
-          arg [cmTC_2f0f5] ==> ignore
+          arg [cmTC_7fb78] ==> ignore
           arg [/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib/Scrt1.o] ==> obj [/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib/Scrt1.o]
           arg [/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib/crti.o] ==> obj [/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib/crti.o]
           arg [/usr/lib/gcc-cross/aarch64-linux-gnu/12/crtbeginS.o] ==> obj [/usr/lib/gcc-cross/aarch64-linux-gnu/12/crtbeginS.o]
@@ -255,7 +256,7 @@ events:
           arg [-L/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib] ==> dir [/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib]
           arg [-L/home/sara/rpi-sysroot/lib] ==> dir [/home/sara/rpi-sysroot/lib]
           arg [-L/home/sara/rpi-sysroot/usr/lib] ==> dir [/home/sara/rpi-sysroot/usr/lib]
-          arg [CMakeFiles/cmTC_2f0f5.dir/CMakeCCompilerABI.c.o] ==> ignore
+          arg [CMakeFiles/cmTC_7fb78.dir/CMakeCCompilerABI.c.o] ==> ignore
           arg [-lgcc] ==> lib [gcc]
           arg [--push-state] ==> ignore
           arg [--as-needed] ==> ignore
@@ -292,28 +293,28 @@ events:
     backtrace:
       - "/usr/share/cmake-3.28/Modules/CMakeDetermineCompilerABI.cmake:57 (try_compile)"
       - "/usr/share/cmake-3.28/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
-      - "CMakeLists.txt:2 (project)"
+      - "CMakeLists.txt:6 (project)"
     checks:
       - "Detecting CXX compiler ABI info"
     directories:
-      source: "/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-lkzm96"
-      binary: "/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-lkzm96"
+      source: "/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-FDNq4T"
+      binary: "/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-FDNq4T"
     cmakeVariables:
-      CMAKE_CXX_FLAGS: ""
+      CMAKE_CXX_FLAGS: " -D_ISOC23_SOURCE=0"
       CMAKE_CXX_FLAGS_DEBUG: "-g"
-      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_EXE_LINKER_FLAGS: "--sysroot=/home/sara/rpi-sysroot"
       CMAKE_SYSROOT: "/home/sara/rpi-sysroot"
     buildResult:
       variable: "CMAKE_CXX_ABI_COMPILED"
       cached: true
       stdout: |
-        Change Dir: '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-lkzm96'
+        Change Dir: '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-FDNq4T'
         
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_5065f/fast
-        /usr/bin/gmake  -f CMakeFiles/cmTC_5065f.dir/build.make CMakeFiles/cmTC_5065f.dir/build
-        gmake[1]: Entering directory '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-lkzm96'
-        Building CXX object CMakeFiles/cmTC_5065f.dir/CMakeCXXCompilerABI.cpp.o
-        /usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot   -v -o CMakeFiles/cmTC_5065f.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake-3.28/Modules/CMakeCXXCompilerABI.cpp
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_e7891/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_e7891.dir/build.make CMakeFiles/cmTC_e7891.dir/build
+        gmake[1]: Entering directory '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-FDNq4T'
+        Building CXX object CMakeFiles/cmTC_e7891.dir/CMakeCXXCompilerABI.cpp.o
+        /usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot   -D_ISOC23_SOURCE=0    -v -o CMakeFiles/cmTC_e7891.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake-3.28/Modules/CMakeCXXCompilerABI.cpp
         Using built-in specs.
         COLLECT_GCC=/usr/bin/aarch64-linux-gnu-g++-12
         Target: aarch64-linux-gnu
@@ -321,8 +322,8 @@ events:
         Thread model: posix
         Supported LTO compression algorithms: zlib zstd
         gcc version 12.4.0 (Ubuntu 12.4.0-2ubuntu1~24.04) 
-        COLLECT_GCC_OPTIONS='--sysroot=/home/sara/rpi-sysroot' '-v' '-o' 'CMakeFiles/cmTC_5065f.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_5065f.dir/'
-         /usr/lib/gcc-cross/aarch64-linux-gnu/12/cc1plus -quiet -v -imultiarch aarch64-linux-gnu -isysroot /home/sara/rpi-sysroot -D_GNU_SOURCE /usr/share/cmake-3.28/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_5065f.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mlittle-endian -mabi=lp64 -version -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -o /tmp/ccQbAWPA.s
+        COLLECT_GCC_OPTIONS='--sysroot=/home/sara/rpi-sysroot' '-D' '_ISOC23_SOURCE=0' '-v' '-o' 'CMakeFiles/cmTC_e7891.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_e7891.dir/'
+         /usr/lib/gcc-cross/aarch64-linux-gnu/12/cc1plus -quiet -v -imultiarch aarch64-linux-gnu -isysroot /home/sara/rpi-sysroot -D_GNU_SOURCE -D _ISOC23_SOURCE=0 /usr/share/cmake-3.28/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_e7891.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mlittle-endian -mabi=lp64 -version -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -o /tmp/ccZZY3gl.s
         GNU C++17 (Ubuntu 12.4.0-2ubuntu1~24.04) version 12.4.0 (aarch64-linux-gnu)
         	compiled by GNU C version 12.4.0, GMP version 6.3.0, MPFR version 4.2.1, MPC version 1.3.1, isl version isl-0.26-GMP
         
@@ -344,15 +345,15 @@ events:
         
         GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
         Compiler executable checksum: b80233379ec299b7bf7024e195213626
-        COLLECT_GCC_OPTIONS='--sysroot=/home/sara/rpi-sysroot' '-v' '-o' 'CMakeFiles/cmTC_5065f.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_5065f.dir/'
-         /usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/bin/as -v -EL -mabi=lp64 -o CMakeFiles/cmTC_5065f.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccQbAWPA.s
+        COLLECT_GCC_OPTIONS='--sysroot=/home/sara/rpi-sysroot' '-D' '_ISOC23_SOURCE=0' '-v' '-o' 'CMakeFiles/cmTC_e7891.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_e7891.dir/'
+         /usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/bin/as -v -EL -mabi=lp64 -o CMakeFiles/cmTC_e7891.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccZZY3gl.s
         GNU assembler version 2.42 (aarch64-linux-gnu) using BFD version (GNU Binutils for Ubuntu) 2.42
         COMPILER_PATH=/usr/lib/gcc-cross/aarch64-linux-gnu/12/:/usr/lib/gcc-cross/aarch64-linux-gnu/12/:/usr/lib/gcc-cross/aarch64-linux-gnu/:/usr/lib/gcc-cross/aarch64-linux-gnu/12/:/usr/lib/gcc-cross/aarch64-linux-gnu/:/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/bin/
         LIBRARY_PATH=/usr/lib/gcc-cross/aarch64-linux-gnu/12/:/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib/:/home/sara/rpi-sysroot/lib/aarch64-linux-gnu/:/home/sara/rpi-sysroot/lib/../lib/:/home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/:/home/sara/rpi-sysroot/usr/lib/../lib/:/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/:/home/sara/rpi-sysroot/lib/:/home/sara/rpi-sysroot/usr/lib/
-        COLLECT_GCC_OPTIONS='--sysroot=/home/sara/rpi-sysroot' '-v' '-o' 'CMakeFiles/cmTC_5065f.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_5065f.dir/CMakeCXXCompilerABI.cpp.'
-        Linking CXX executable cmTC_5065f
-        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_5065f.dir/link.txt --verbose=1
-        /usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot  -v CMakeFiles/cmTC_5065f.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_5065f 
+        COLLECT_GCC_OPTIONS='--sysroot=/home/sara/rpi-sysroot' '-D' '_ISOC23_SOURCE=0' '-v' '-o' 'CMakeFiles/cmTC_e7891.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_e7891.dir/CMakeCXXCompilerABI.cpp.'
+        Linking CXX executable cmTC_e7891
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_e7891.dir/link.txt --verbose=1
+        /usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot  -D_ISOC23_SOURCE=0  --sysroot=/home/sara/rpi-sysroot -v CMakeFiles/cmTC_e7891.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_e7891 
         Using built-in specs.
         COLLECT_GCC=/usr/bin/aarch64-linux-gnu-g++-12
         COLLECT_LTO_WRAPPER=/usr/lib/gcc-cross/aarch64-linux-gnu/12/lto-wrapper
@@ -363,10 +364,10 @@ events:
         gcc version 12.4.0 (Ubuntu 12.4.0-2ubuntu1~24.04) 
         COMPILER_PATH=/usr/lib/gcc-cross/aarch64-linux-gnu/12/:/usr/lib/gcc-cross/aarch64-linux-gnu/12/:/usr/lib/gcc-cross/aarch64-linux-gnu/:/usr/lib/gcc-cross/aarch64-linux-gnu/12/:/usr/lib/gcc-cross/aarch64-linux-gnu/:/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/bin/
         LIBRARY_PATH=/usr/lib/gcc-cross/aarch64-linux-gnu/12/:/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib/:/home/sara/rpi-sysroot/lib/aarch64-linux-gnu/:/home/sara/rpi-sysroot/lib/../lib/:/home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/:/home/sara/rpi-sysroot/usr/lib/../lib/:/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/:/home/sara/rpi-sysroot/lib/:/home/sara/rpi-sysroot/usr/lib/
-        COLLECT_GCC_OPTIONS='--sysroot=/home/sara/rpi-sysroot' '-v' '-o' 'cmTC_5065f' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'cmTC_5065f.'
-         /usr/lib/gcc-cross/aarch64-linux-gnu/12/collect2 -plugin /usr/lib/gcc-cross/aarch64-linux-gnu/12/liblto_plugin.so -plugin-opt=/usr/lib/gcc-cross/aarch64-linux-gnu/12/lto-wrapper -plugin-opt=-fresolution=/tmp/ccCm3UZx.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --sysroot=/home/sara/rpi-sysroot --build-id --eh-frame-hdr --hash-style=gnu --as-needed -dynamic-linker /lib/ld-linux-aarch64.so.1 -X -EL -maarch64linux --fix-cortex-a53-843419 -pie -z now -z relro -o cmTC_5065f /usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib/Scrt1.o /usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib/crti.o /usr/lib/gcc-cross/aarch64-linux-gnu/12/crtbeginS.o -L/usr/lib/gcc-cross/aarch64-linux-gnu/12 -L/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib -L/home/sara/rpi-sysroot/lib/aarch64-linux-gnu -L/home/sara/rpi-sysroot/lib/../lib -L/home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu -L/home/sara/rpi-sysroot/usr/lib/../lib -L/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib -L/home/sara/rpi-sysroot/lib -L/home/sara/rpi-sysroot/usr/lib CMakeFiles/cmTC_5065f.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc-cross/aarch64-linux-gnu/12/crtendS.o /usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib/crtn.o
-        COLLECT_GCC_OPTIONS='--sysroot=/home/sara/rpi-sysroot' '-v' '-o' 'cmTC_5065f' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'cmTC_5065f.'
-        gmake[1]: Leaving directory '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-lkzm96'
+        COLLECT_GCC_OPTIONS='--sysroot=/home/sara/rpi-sysroot' '-D' '_ISOC23_SOURCE=0' '--sysroot=/home/sara/rpi-sysroot' '-v' '-o' 'cmTC_e7891' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'cmTC_e7891.'
+         /usr/lib/gcc-cross/aarch64-linux-gnu/12/collect2 -plugin /usr/lib/gcc-cross/aarch64-linux-gnu/12/liblto_plugin.so -plugin-opt=/usr/lib/gcc-cross/aarch64-linux-gnu/12/lto-wrapper -plugin-opt=-fresolution=/tmp/cc8JWxUa.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --sysroot=/home/sara/rpi-sysroot --build-id --eh-frame-hdr --hash-style=gnu --as-needed -dynamic-linker /lib/ld-linux-aarch64.so.1 -X -EL -maarch64linux --fix-cortex-a53-843419 -pie -z now -z relro -o cmTC_e7891 /usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib/Scrt1.o /usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib/crti.o /usr/lib/gcc-cross/aarch64-linux-gnu/12/crtbeginS.o -L/usr/lib/gcc-cross/aarch64-linux-gnu/12 -L/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib -L/home/sara/rpi-sysroot/lib/aarch64-linux-gnu -L/home/sara/rpi-sysroot/lib/../lib -L/home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu -L/home/sara/rpi-sysroot/usr/lib/../lib -L/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib -L/home/sara/rpi-sysroot/lib -L/home/sara/rpi-sysroot/usr/lib CMakeFiles/cmTC_e7891.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc-cross/aarch64-linux-gnu/12/crtendS.o /usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib/crtn.o
+        COLLECT_GCC_OPTIONS='--sysroot=/home/sara/rpi-sysroot' '-D' '_ISOC23_SOURCE=0' '--sysroot=/home/sara/rpi-sysroot' '-v' '-o' 'cmTC_e7891' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'cmTC_e7891.'
+        gmake[1]: Leaving directory '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-FDNq4T'
         
       exitCode: 0
   -
@@ -374,7 +375,7 @@ events:
     backtrace:
       - "/usr/share/cmake-3.28/Modules/CMakeDetermineCompilerABI.cmake:127 (message)"
       - "/usr/share/cmake-3.28/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
-      - "CMakeLists.txt:2 (project)"
+      - "CMakeLists.txt:6 (project)"
     message: |
       Parsed CXX implicit include dir info: rv=done
         found start of include info
@@ -402,17 +403,17 @@ events:
     backtrace:
       - "/usr/share/cmake-3.28/Modules/CMakeDetermineCompilerABI.cmake:159 (message)"
       - "/usr/share/cmake-3.28/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
-      - "CMakeLists.txt:2 (project)"
+      - "CMakeLists.txt:6 (project)"
     message: |
       Parsed CXX implicit link information:
         link line regex: [^( *|.*[/\\])(aarch64-linux-gnu-ld|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
-        ignore line: [Change Dir: '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-lkzm96']
+        ignore line: [Change Dir: '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-FDNq4T']
         ignore line: []
-        ignore line: [Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_5065f/fast]
-        ignore line: [/usr/bin/gmake  -f CMakeFiles/cmTC_5065f.dir/build.make CMakeFiles/cmTC_5065f.dir/build]
-        ignore line: [gmake[1]: Entering directory '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-lkzm96']
-        ignore line: [Building CXX object CMakeFiles/cmTC_5065f.dir/CMakeCXXCompilerABI.cpp.o]
-        ignore line: [/usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot   -v -o CMakeFiles/cmTC_5065f.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake-3.28/Modules/CMakeCXXCompilerABI.cpp]
+        ignore line: [Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_e7891/fast]
+        ignore line: [/usr/bin/gmake  -f CMakeFiles/cmTC_e7891.dir/build.make CMakeFiles/cmTC_e7891.dir/build]
+        ignore line: [gmake[1]: Entering directory '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-FDNq4T']
+        ignore line: [Building CXX object CMakeFiles/cmTC_e7891.dir/CMakeCXXCompilerABI.cpp.o]
+        ignore line: [/usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot   -D_ISOC23_SOURCE=0    -v -o CMakeFiles/cmTC_e7891.dir/CMakeCXXCompilerABI.cpp.o -c /usr/share/cmake-3.28/Modules/CMakeCXXCompilerABI.cpp]
         ignore line: [Using built-in specs.]
         ignore line: [COLLECT_GCC=/usr/bin/aarch64-linux-gnu-g++-12]
         ignore line: [Target: aarch64-linux-gnu]
@@ -420,8 +421,8 @@ events:
         ignore line: [Thread model: posix]
         ignore line: [Supported LTO compression algorithms: zlib zstd]
         ignore line: [gcc version 12.4.0 (Ubuntu 12.4.0-2ubuntu1~24.04) ]
-        ignore line: [COLLECT_GCC_OPTIONS='--sysroot=/home/sara/rpi-sysroot' '-v' '-o' 'CMakeFiles/cmTC_5065f.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_5065f.dir/']
-        ignore line: [ /usr/lib/gcc-cross/aarch64-linux-gnu/12/cc1plus -quiet -v -imultiarch aarch64-linux-gnu -isysroot /home/sara/rpi-sysroot -D_GNU_SOURCE /usr/share/cmake-3.28/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_5065f.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mlittle-endian -mabi=lp64 -version -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -o /tmp/ccQbAWPA.s]
+        ignore line: [COLLECT_GCC_OPTIONS='--sysroot=/home/sara/rpi-sysroot' '-D' '_ISOC23_SOURCE=0' '-v' '-o' 'CMakeFiles/cmTC_e7891.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_e7891.dir/']
+        ignore line: [ /usr/lib/gcc-cross/aarch64-linux-gnu/12/cc1plus -quiet -v -imultiarch aarch64-linux-gnu -isysroot /home/sara/rpi-sysroot -D_GNU_SOURCE -D _ISOC23_SOURCE=0 /usr/share/cmake-3.28/Modules/CMakeCXXCompilerABI.cpp -quiet -dumpdir CMakeFiles/cmTC_e7891.dir/ -dumpbase CMakeCXXCompilerABI.cpp.cpp -dumpbase-ext .cpp -mlittle-endian -mabi=lp64 -version -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -o /tmp/ccZZY3gl.s]
         ignore line: [GNU C++17 (Ubuntu 12.4.0-2ubuntu1~24.04) version 12.4.0 (aarch64-linux-gnu)]
         ignore line: [	compiled by GNU C version 12.4.0  GMP version 6.3.0  MPFR version 4.2.1  MPC version 1.3.1  isl version isl-0.26-GMP]
         ignore line: []
@@ -443,15 +444,15 @@ events:
         ignore line: []
         ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
         ignore line: [Compiler executable checksum: b80233379ec299b7bf7024e195213626]
-        ignore line: [COLLECT_GCC_OPTIONS='--sysroot=/home/sara/rpi-sysroot' '-v' '-o' 'CMakeFiles/cmTC_5065f.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_5065f.dir/']
-        ignore line: [ /usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/bin/as -v -EL -mabi=lp64 -o CMakeFiles/cmTC_5065f.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccQbAWPA.s]
+        ignore line: [COLLECT_GCC_OPTIONS='--sysroot=/home/sara/rpi-sysroot' '-D' '_ISOC23_SOURCE=0' '-v' '-o' 'CMakeFiles/cmTC_e7891.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_e7891.dir/']
+        ignore line: [ /usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/bin/as -v -EL -mabi=lp64 -o CMakeFiles/cmTC_e7891.dir/CMakeCXXCompilerABI.cpp.o /tmp/ccZZY3gl.s]
         ignore line: [GNU assembler version 2.42 (aarch64-linux-gnu) using BFD version (GNU Binutils for Ubuntu) 2.42]
         ignore line: [COMPILER_PATH=/usr/lib/gcc-cross/aarch64-linux-gnu/12/:/usr/lib/gcc-cross/aarch64-linux-gnu/12/:/usr/lib/gcc-cross/aarch64-linux-gnu/:/usr/lib/gcc-cross/aarch64-linux-gnu/12/:/usr/lib/gcc-cross/aarch64-linux-gnu/:/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/bin/]
         ignore line: [LIBRARY_PATH=/usr/lib/gcc-cross/aarch64-linux-gnu/12/:/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib/:/home/sara/rpi-sysroot/lib/aarch64-linux-gnu/:/home/sara/rpi-sysroot/lib/../lib/:/home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/:/home/sara/rpi-sysroot/usr/lib/../lib/:/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/:/home/sara/rpi-sysroot/lib/:/home/sara/rpi-sysroot/usr/lib/]
-        ignore line: [COLLECT_GCC_OPTIONS='--sysroot=/home/sara/rpi-sysroot' '-v' '-o' 'CMakeFiles/cmTC_5065f.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_5065f.dir/CMakeCXXCompilerABI.cpp.']
-        ignore line: [Linking CXX executable cmTC_5065f]
-        ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_5065f.dir/link.txt --verbose=1]
-        ignore line: [/usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot  -v CMakeFiles/cmTC_5065f.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_5065f ]
+        ignore line: [COLLECT_GCC_OPTIONS='--sysroot=/home/sara/rpi-sysroot' '-D' '_ISOC23_SOURCE=0' '-v' '-o' 'CMakeFiles/cmTC_e7891.dir/CMakeCXXCompilerABI.cpp.o' '-c' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_e7891.dir/CMakeCXXCompilerABI.cpp.']
+        ignore line: [Linking CXX executable cmTC_e7891]
+        ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_e7891.dir/link.txt --verbose=1]
+        ignore line: [/usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot  -D_ISOC23_SOURCE=0  --sysroot=/home/sara/rpi-sysroot -v CMakeFiles/cmTC_e7891.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_e7891 ]
         ignore line: [Using built-in specs.]
         ignore line: [COLLECT_GCC=/usr/bin/aarch64-linux-gnu-g++-12]
         ignore line: [COLLECT_LTO_WRAPPER=/usr/lib/gcc-cross/aarch64-linux-gnu/12/lto-wrapper]
@@ -462,13 +463,13 @@ events:
         ignore line: [gcc version 12.4.0 (Ubuntu 12.4.0-2ubuntu1~24.04) ]
         ignore line: [COMPILER_PATH=/usr/lib/gcc-cross/aarch64-linux-gnu/12/:/usr/lib/gcc-cross/aarch64-linux-gnu/12/:/usr/lib/gcc-cross/aarch64-linux-gnu/:/usr/lib/gcc-cross/aarch64-linux-gnu/12/:/usr/lib/gcc-cross/aarch64-linux-gnu/:/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/bin/]
         ignore line: [LIBRARY_PATH=/usr/lib/gcc-cross/aarch64-linux-gnu/12/:/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib/:/home/sara/rpi-sysroot/lib/aarch64-linux-gnu/:/home/sara/rpi-sysroot/lib/../lib/:/home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu/:/home/sara/rpi-sysroot/usr/lib/../lib/:/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/:/home/sara/rpi-sysroot/lib/:/home/sara/rpi-sysroot/usr/lib/]
-        ignore line: [COLLECT_GCC_OPTIONS='--sysroot=/home/sara/rpi-sysroot' '-v' '-o' 'cmTC_5065f' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'cmTC_5065f.']
-        link line: [ /usr/lib/gcc-cross/aarch64-linux-gnu/12/collect2 -plugin /usr/lib/gcc-cross/aarch64-linux-gnu/12/liblto_plugin.so -plugin-opt=/usr/lib/gcc-cross/aarch64-linux-gnu/12/lto-wrapper -plugin-opt=-fresolution=/tmp/ccCm3UZx.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --sysroot=/home/sara/rpi-sysroot --build-id --eh-frame-hdr --hash-style=gnu --as-needed -dynamic-linker /lib/ld-linux-aarch64.so.1 -X -EL -maarch64linux --fix-cortex-a53-843419 -pie -z now -z relro -o cmTC_5065f /usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib/Scrt1.o /usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib/crti.o /usr/lib/gcc-cross/aarch64-linux-gnu/12/crtbeginS.o -L/usr/lib/gcc-cross/aarch64-linux-gnu/12 -L/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib -L/home/sara/rpi-sysroot/lib/aarch64-linux-gnu -L/home/sara/rpi-sysroot/lib/../lib -L/home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu -L/home/sara/rpi-sysroot/usr/lib/../lib -L/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib -L/home/sara/rpi-sysroot/lib -L/home/sara/rpi-sysroot/usr/lib CMakeFiles/cmTC_5065f.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc-cross/aarch64-linux-gnu/12/crtendS.o /usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib/crtn.o]
+        ignore line: [COLLECT_GCC_OPTIONS='--sysroot=/home/sara/rpi-sysroot' '-D' '_ISOC23_SOURCE=0' '--sysroot=/home/sara/rpi-sysroot' '-v' '-o' 'cmTC_e7891' '-shared-libgcc' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'cmTC_e7891.']
+        link line: [ /usr/lib/gcc-cross/aarch64-linux-gnu/12/collect2 -plugin /usr/lib/gcc-cross/aarch64-linux-gnu/12/liblto_plugin.so -plugin-opt=/usr/lib/gcc-cross/aarch64-linux-gnu/12/lto-wrapper -plugin-opt=-fresolution=/tmp/cc8JWxUa.res -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lgcc --sysroot=/home/sara/rpi-sysroot --build-id --eh-frame-hdr --hash-style=gnu --as-needed -dynamic-linker /lib/ld-linux-aarch64.so.1 -X -EL -maarch64linux --fix-cortex-a53-843419 -pie -z now -z relro -o cmTC_e7891 /usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib/Scrt1.o /usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib/crti.o /usr/lib/gcc-cross/aarch64-linux-gnu/12/crtbeginS.o -L/usr/lib/gcc-cross/aarch64-linux-gnu/12 -L/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib -L/home/sara/rpi-sysroot/lib/aarch64-linux-gnu -L/home/sara/rpi-sysroot/lib/../lib -L/home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu -L/home/sara/rpi-sysroot/usr/lib/../lib -L/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib -L/home/sara/rpi-sysroot/lib -L/home/sara/rpi-sysroot/usr/lib CMakeFiles/cmTC_e7891.dir/CMakeCXXCompilerABI.cpp.o -lstdc++ -lm -lgcc_s -lgcc -lc -lgcc_s -lgcc /usr/lib/gcc-cross/aarch64-linux-gnu/12/crtendS.o /usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib/crtn.o]
           arg [/usr/lib/gcc-cross/aarch64-linux-gnu/12/collect2] ==> ignore
           arg [-plugin] ==> ignore
           arg [/usr/lib/gcc-cross/aarch64-linux-gnu/12/liblto_plugin.so] ==> ignore
           arg [-plugin-opt=/usr/lib/gcc-cross/aarch64-linux-gnu/12/lto-wrapper] ==> ignore
-          arg [-plugin-opt=-fresolution=/tmp/ccCm3UZx.res] ==> ignore
+          arg [-plugin-opt=-fresolution=/tmp/cc8JWxUa.res] ==> ignore
           arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
           arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
           arg [-plugin-opt=-pass-through=-lc] ==> ignore
@@ -489,7 +490,7 @@ events:
           arg [-znow] ==> ignore
           arg [-zrelro] ==> ignore
           arg [-o] ==> ignore
-          arg [cmTC_5065f] ==> ignore
+          arg [cmTC_e7891] ==> ignore
           arg [/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib/Scrt1.o] ==> obj [/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib/Scrt1.o]
           arg [/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib/crti.o] ==> obj [/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib/../lib/crti.o]
           arg [/usr/lib/gcc-cross/aarch64-linux-gnu/12/crtbeginS.o] ==> obj [/usr/lib/gcc-cross/aarch64-linux-gnu/12/crtbeginS.o]
@@ -502,7 +503,7 @@ events:
           arg [-L/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib] ==> dir [/usr/lib/gcc-cross/aarch64-linux-gnu/12/../../../../aarch64-linux-gnu/lib]
           arg [-L/home/sara/rpi-sysroot/lib] ==> dir [/home/sara/rpi-sysroot/lib]
           arg [-L/home/sara/rpi-sysroot/usr/lib] ==> dir [/home/sara/rpi-sysroot/usr/lib]
-          arg [CMakeFiles/cmTC_5065f.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
+          arg [CMakeFiles/cmTC_e7891.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
           arg [-lstdc++] ==> lib [stdc++]
           arg [-lm] ==> lib [m]
           arg [-lgcc_s] ==> lib [gcc_s]
@@ -530,22 +531,18 @@ events:
         implicit fwks: []
       
       
-...
-
----
-events:
   -
     kind: "try_compile-v1"
     backtrace:
       - "/usr/share/cmake-3.28/Modules/FindOpenMP.cmake:420 (try_compile)"
       - "/usr/share/cmake-3.28/Modules/FindOpenMP.cmake:560 (_OPENMP_GET_SPEC_DATE)"
-      - "CMakeLists.txt:60 (find_package)"
+      - "CMakeLists.txt:76 (find_package)"
     description: "Detecting C OpenMP version"
     directories:
-      source: "/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-aW7Xdv"
-      binary: "/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-aW7Xdv"
+      source: "/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-u1UIHp"
+      binary: "/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-u1UIHp"
     cmakeVariables:
-      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS: "   -D_ISOC23_SOURCE=0   --sysroot=/home/sara/rpi-sysroot"
       CMAKE_C_FLAGS_DEBUG: "-g"
       CMAKE_EXE_LINKER_FLAGS: "--sysroot=/home/sara/rpi-sysroot -L/home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu -L/home/sara/rpi-sysroot/lib/aarch64-linux-gnu -Wl,-rpath-link,/home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu -Wl,-rpath-link,/home/sara/rpi-sysroot/lib/aarch64-linux-gnu"
       CMAKE_SYSROOT: "/home/sara/rpi-sysroot"
@@ -553,19 +550,17 @@ events:
       variable: "OpenMP_SPECTEST_C_"
       cached: true
       stdout: |
-        Change Dir: '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-aW7Xdv'
+        Change Dir: '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-u1UIHp'
         
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_c5a1c/fast
-        gmake[1]: Entering directory '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-aW7Xdv'
-        /usr/bin/gmake  -f CMakeFiles/cmTC_c5a1c.dir/build.make CMakeFiles/cmTC_c5a1c.dir/build
-        gmake[2]: Entering directory '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-aW7Xdv'
-        Building C object CMakeFiles/cmTC_c5a1c.dir/OpenMPCheckVersion.c.o
-        /usr/bin/aarch64-linux-gnu-gcc-12 --sysroot=/home/sara/rpi-sysroot   -fopenmp -o CMakeFiles/cmTC_c5a1c.dir/OpenMPCheckVersion.c.o -c /home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-aW7Xdv/OpenMPCheckVersion.c
-        Linking C executable cmTC_c5a1c
-        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_c5a1c.dir/link.txt --verbose=1
-        /usr/bin/aarch64-linux-gnu-gcc-12 --sysroot=/home/sara/rpi-sysroot  -fopenmp --sysroot=/home/sara/rpi-sysroot -L/home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu -L/home/sara/rpi-sysroot/lib/aarch64-linux-gnu -Wl,-rpath-link,/home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu -Wl,-rpath-link,/home/sara/rpi-sysroot/lib/aarch64-linux-gnu  CMakeFiles/cmTC_c5a1c.dir/OpenMPCheckVersion.c.o -o cmTC_c5a1c 
-        gmake[2]: Leaving directory '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-aW7Xdv'
-        gmake[1]: Leaving directory '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-aW7Xdv'
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_44861/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_44861.dir/build.make CMakeFiles/cmTC_44861.dir/build
+        gmake[1]: Entering directory '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-u1UIHp'
+        Building C object CMakeFiles/cmTC_44861.dir/OpenMPCheckVersion.c.o
+        /usr/bin/aarch64-linux-gnu-gcc-12 --sysroot=/home/sara/rpi-sysroot   -D_ISOC23_SOURCE=0   --sysroot=/home/sara/rpi-sysroot -fopenmp -o CMakeFiles/cmTC_44861.dir/OpenMPCheckVersion.c.o -c /home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-u1UIHp/OpenMPCheckVersion.c
+        Linking C executable cmTC_44861
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_44861.dir/link.txt --verbose=1
+        /usr/bin/aarch64-linux-gnu-gcc-12 --sysroot=/home/sara/rpi-sysroot    -D_ISOC23_SOURCE=0   --sysroot=/home/sara/rpi-sysroot -fopenmp --sysroot=/home/sara/rpi-sysroot -L/home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu -L/home/sara/rpi-sysroot/lib/aarch64-linux-gnu -Wl,-rpath-link,/home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu -Wl,-rpath-link,/home/sara/rpi-sysroot/lib/aarch64-linux-gnu  CMakeFiles/cmTC_44861.dir/OpenMPCheckVersion.c.o -o cmTC_44861 
+        gmake[1]: Leaving directory '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-u1UIHp'
         
       exitCode: 0
   -
@@ -573,13 +568,13 @@ events:
     backtrace:
       - "/usr/share/cmake-3.28/Modules/FindOpenMP.cmake:420 (try_compile)"
       - "/usr/share/cmake-3.28/Modules/FindOpenMP.cmake:560 (_OPENMP_GET_SPEC_DATE)"
-      - "CMakeLists.txt:60 (find_package)"
+      - "CMakeLists.txt:76 (find_package)"
     description: "Detecting CXX OpenMP version"
     directories:
-      source: "/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-B29k83"
-      binary: "/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-B29k83"
+      source: "/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-maflWK"
+      binary: "/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-maflWK"
     cmakeVariables:
-      CMAKE_CXX_FLAGS: " -save-temps"
+      CMAKE_CXX_FLAGS: " -D_ISOC23_SOURCE=0 --sysroot=/home/sara/rpi-sysroot -fexceptions"
       CMAKE_CXX_FLAGS_DEBUG: "-g"
       CMAKE_EXE_LINKER_FLAGS: "--sysroot=/home/sara/rpi-sysroot -L/home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu -L/home/sara/rpi-sysroot/lib/aarch64-linux-gnu -Wl,-rpath-link,/home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu -Wl,-rpath-link,/home/sara/rpi-sysroot/lib/aarch64-linux-gnu"
       CMAKE_SYSROOT: "/home/sara/rpi-sysroot"
@@ -587,19 +582,17 @@ events:
       variable: "OpenMP_SPECTEST_CXX_"
       cached: true
       stdout: |
-        Change Dir: '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-B29k83'
+        Change Dir: '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-maflWK'
         
-        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_89ef9/fast
-        gmake[1]: Entering directory '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-B29k83'
-        /usr/bin/gmake  -f CMakeFiles/cmTC_89ef9.dir/build.make CMakeFiles/cmTC_89ef9.dir/build
-        gmake[2]: Entering directory '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-B29k83'
-        Building CXX object CMakeFiles/cmTC_89ef9.dir/OpenMPCheckVersion.cpp.o
-        /usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot   -save-temps -fopenmp -std=gnu++20 -o CMakeFiles/cmTC_89ef9.dir/OpenMPCheckVersion.cpp.o -c /home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-B29k83/OpenMPCheckVersion.cpp
-        Linking CXX executable cmTC_89ef9
-        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_89ef9.dir/link.txt --verbose=1
-        /usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot  -save-temps -fopenmp --sysroot=/home/sara/rpi-sysroot -L/home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu -L/home/sara/rpi-sysroot/lib/aarch64-linux-gnu -Wl,-rpath-link,/home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu -Wl,-rpath-link,/home/sara/rpi-sysroot/lib/aarch64-linux-gnu  CMakeFiles/cmTC_89ef9.dir/OpenMPCheckVersion.cpp.o -o cmTC_89ef9 
-        gmake[2]: Leaving directory '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-B29k83'
-        gmake[1]: Leaving directory '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-B29k83'
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_8c5f6/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_8c5f6.dir/build.make CMakeFiles/cmTC_8c5f6.dir/build
+        gmake[1]: Entering directory '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-maflWK'
+        Building CXX object CMakeFiles/cmTC_8c5f6.dir/OpenMPCheckVersion.cpp.o
+        /usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot   -D_ISOC23_SOURCE=0 --sysroot=/home/sara/rpi-sysroot -fexceptions -fopenmp -std=gnu++20 -o CMakeFiles/cmTC_8c5f6.dir/OpenMPCheckVersion.cpp.o -c /home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-maflWK/OpenMPCheckVersion.cpp
+        Linking CXX executable cmTC_8c5f6
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_8c5f6.dir/link.txt --verbose=1
+        /usr/bin/aarch64-linux-gnu-g++-12 --sysroot=/home/sara/rpi-sysroot  -D_ISOC23_SOURCE=0 --sysroot=/home/sara/rpi-sysroot -fexceptions -fopenmp --sysroot=/home/sara/rpi-sysroot -L/home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu -L/home/sara/rpi-sysroot/lib/aarch64-linux-gnu -Wl,-rpath-link,/home/sara/rpi-sysroot/usr/lib/aarch64-linux-gnu -Wl,-rpath-link,/home/sara/rpi-sysroot/lib/aarch64-linux-gnu  CMakeFiles/cmTC_8c5f6.dir/OpenMPCheckVersion.cpp.o -o cmTC_8c5f6 
+        gmake[1]: Leaving directory '/home/sara/projects/SpeedyCam/image_processor/build/CMakeFiles/CMakeScratch/TryCompile-maflWK'
         
       exitCode: 0
 ...
