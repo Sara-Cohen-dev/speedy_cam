@@ -223,12 +223,7 @@ Buffer ImageProcessor::processLuminance() {
 // White balance
 Buffer ImageProcessor::processWhiteBalance() {
 
-    cv::Mat inputMat;
-    if (mat_.channels() == 1) {
-        cv::cvtColor(mat_, inputMat, cv::COLOR_GRAY2BGR);
-    } else {
-        inputMat = mat_;
-    }
+    cv::Mat inputMat = mat_;
 
     if (!inputMat.isContinuous()) {
       inputMat = inputMat.clone();

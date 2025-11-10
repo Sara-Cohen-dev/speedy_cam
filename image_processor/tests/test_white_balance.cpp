@@ -152,7 +152,7 @@ TEST_CASE("White Balance – avg time over 10 varying frames") {
             auto t1 = clock::now();
             totalMs += std::chrono::duration_cast<std::chrono::milliseconds>(t1-t0).count();
 
-            // CHECK(out.channels == 3);
+            CHECK(out.channels == 3);
             CHECK(out.width == (roi ? roi->width : W));
             CHECK(out.height == (roi ? roi->height : H));
         }
