@@ -1,510 +1,291 @@
 #include "images/ColorConversionImage.hpp"
 #include "ImageTypes.hpp"
 
-#include <stdexcept>
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <cstdint>
+#include <cstdio>
 #include <cstring>
+#include <stdexcept>
 #include <vector>
 
-#ifdef __ARM_NEON
-#include <arm_neon.h>
+#ifndef DEBUG_DUMP
+#define DEBUG_DUMP 0
 #endif
 
-#include <omp.h>
+static void __print_build_banner_once() {
+    static bool once = false;
+    if (!once) {
+        std::fprintf(stderr, "[image_processor] build: %s %s\n", __DATE__, __TIME__);
+        once = true;
+    }
+}
 
-/* ============================ Tuning ============================ */
-#ifndef OMP_MIN_PIXELS
-#define OMP_MIN_PIXELS 1800000
-#endif
-#ifndef TILE_W
-#define TILE_W 128
-#endif
-#ifndef TILE_H
-#define TILE_H 64
-#endif
+/* ------------------------- helpers ------------------------- */
+static inline uint16_t clipU16(int v){ return (uint16_t)std::max(0, std::min(65535, v)); }
+static inline int      clip8  (int v){ return v < 0 ? 0 : (v > 255 ? 255 : v); }
+static inline int      iround (double x){ return (int)std::floor(x + 0.5); }
+static inline int avg2(int a, int b){ return (a + b + 1) >> 1; }       // round-half-up
+static inline int avg4(int a, int b, int c, int d){ return (a + b + c + d + 2) >> 2; } // round-half-up
 
-#define RAW_LINEAR_INPUT 1
-#define LAB_FAST_8BIT 1
-#define LAB_ULTRA_LUT 1
+static inline int cvRound_away_from_zero(double x){
+    return (int)std::floor(x + (x >= 0 ? 0.5 : -0.5));
+}
+static inline uint8_t sat_u8(int v){
+    return (uint8_t)(v < 0 ? 0 : (v > 255 ? 255 : v));
+}
 
-/* ============================ Helpers ============================ */
-static inline uint16_t clipU16(int v){ return (uint16_t)std::max(0,std::min(65535,v)); }
-
-static inline uint16_t Sclamp(const uint16_t* s,int W,int H,int y,int x){
-    y = std::max(0,std::min(H-1,y));
-    x = std::max(0,std::min(W-1,x));
+/* ------------------------- Bayer utils ------------------------- */
+static inline uint16_t S(const uint16_t* s, int W, int H, int y, int x){
+    if (y < 0) y = 0; else if (y >= H) y = H-1;
+    if (x < 0) x = 0; else if (x >= W) x = W-1;
     return s[y*W + x];
 }
 
-static inline uint16_t Y601_from_RGB(int R,int G,int B){
-    return (uint16_t)((77*R + 150*G + 29*B + 128) >> 8);
+static inline uint8_t u8_from_u16_257(uint16_t v){
+    static uint8_t LUT[65536];
+    static bool inited = false;
+    if (!inited){
+        for (int i = 0; i <= 65535; ++i)
+            LUT[i] = (uint8_t)((i + 128) / 257);
+        inited = true;
+    }
+    return LUT[v];
 }
 
-/* ======================== Debayer primitives (BGGR) ======================== */
-static inline void debayer_B_interior(const uint16_t* s,int W,int y,int x,int& R,int& G,int& B){
-    B = s[y*W + x];
-    G = (s[(y-1)*W + x] + s[(y+1)*W + x] + s[y*W + x-1] + s[y*W + x+1]) >> 2;
-    R = (s[(y-1)*W + x-1] + s[(y-1)*W + x+1] + s[(y+1)*W + x-1] + s[(y+1)*W + x+1]) >> 2;
-}
-static inline void debayer_GB_interior(const uint16_t* s,int W,int y,int x,int& R,int& G,int& B){
-    G = s[y*W + x];
-    B = (s[y*W + x-1] + s[y*W + x+1]) >> 1;
-    R = (s[(y-1)*W + x] + s[(y+1)*W + x]) >> 1;
-}
-static inline void debayer_GR_interior(const uint16_t* s,int W,int y,int x,int& R,int& G,int& B){
-    G = s[y*W + x];
-    R = (s[y*W + x-1] + s[y*W + x+1]) >> 1;
-    B = (s[(y-1)*W + x] + s[(y+1)*W + x]) >> 1;
-}
-static inline void debayer_R_interior(const uint16_t* s,int W,int y,int x,int& R,int& G,int& B){
-    R = s[y*W + x];
-    G = (s[(y-1)*W + x] + s[(y+1)*W + x] + s[y*W + x-1] + s[y*W + x+1]) >> 2;
-    B = (s[(y-1)*W + x-1] + s[(y-1)*W + x+1] + s[(y+1)*W + x-1] + s[(y+1)*W + x+1]) >> 2;
-}
+/* ------------------ Bilinear demosaic (BGGR -> RGB8) ------------------ */
+static void demosaic_BGGR_to_RGB8(const Buffer& srcBayer16,
+                                  std::vector<uint8_t>& rgb8,
+                                  int& W, int& H)
+{
+    if (srcBayer16.channels != 1)
+        throw std::runtime_error("demosaic_BGGR_to_RGB8: src must be 1 channel");
 
-static inline void debayer_border_BGGR(const uint16_t* s,int W,int H,int y,int x,int& R,int& G,int& B){
-    const bool isB = ((y&1)==0) && ((x&1)==0);
-    const bool isR = ((y&1)==1) && ((x&1)==1);
-    if(isB){
-        B = Sclamp(s,W,H,y,x);
-        G = (Sclamp(s,W,H,y-1,x)+Sclamp(s,W,H,y+1,x)+Sclamp(s,W,H,y,x-1)+Sclamp(s,W,H,y,x+1))>>2;
-        R = (Sclamp(s,W,H,y-1,x-1)+Sclamp(s,W,H,y-1,x+1)+Sclamp(s,W,H,y+1,x-1)+Sclamp(s,W,H,y+1,x+1))>>2;
-    }else if(isR){
-        R = Sclamp(s,W,H,y,x);
-        G = (Sclamp(s,W,H,y-1,x)+Sclamp(s,W,H,y+1,x)+Sclamp(s,W,H,y,x-1)+Sclamp(s,W,H,y,x+1))>>2;
-        B = (Sclamp(s,W,H,y-1,x-1)+Sclamp(s,W,H,y-1,x+1)+Sclamp(s,W,H,y+1,x-1)+Sclamp(s,W,H,y+1,x+1))>>2;
-    }else{
-        G = Sclamp(s,W,H,y,x);
-        if((y&1)==0){
-            B = (Sclamp(s,W,H,y,x-1)+Sclamp(s,W,H,y,x+1))>>1;
-            R = (Sclamp(s,W,H,y-1,x)+Sclamp(s,W,H,y+1,x))>>1;
-        }else{
-            R = (Sclamp(s,W,H,y,x-1)+Sclamp(s,W,H,y,x+1))>>1;
-            B = (Sclamp(s,W,H,y-1,x)+Sclamp(s,W,H,y+1,x))>>1;
+    W = srcBayer16.width;
+    H = srcBayer16.height;
+    const uint16_t* s = srcBayer16.data.data();
+
+    rgb8.assign((size_t)W * H * 3, 0);
+
+    auto set = [&](int y, int x, int R, int G, int B){
+        const size_t i = (size_t)y * W + x;
+        rgb8[i*3 + 0] = (uint8_t)clip8(R);
+        rgb8[i*3 + 1] = (uint8_t)clip8(G);
+        rgb8[i*3 + 2] = (uint8_t)clip8(B);
+    };
+
+    for (int y = 0; y < H; ++y){
+        const bool rowOdd = (y & 1) != 0;
+        for (int x = 0; x < W; ++x){
+            const bool colOdd = (x & 1) != 0;
+
+            const bool isB = (!rowOdd && !colOdd); 
+            const bool isR = ( rowOdd &&  colOdd); 
+
+            int R, G, B;
+
+            if (isB){
+                B = u8_from_u16_257(S(s, W, H, y, x));
+                G = avg4(
+                    u8_from_u16_257(S(s, W, H, y-1, x)),
+                    u8_from_u16_257(S(s, W, H, y+1, x)),
+                    u8_from_u16_257(S(s, W, H, y,   x-1)),
+                    u8_from_u16_257(S(s, W, H, y,   x+1))
+                );
+                R = avg4(
+                    u8_from_u16_257(S(s, W, H, y-1, x-1)),
+                    u8_from_u16_257(S(s, W, H, y-1, x+1)),
+                    u8_from_u16_257(S(s, W, H, y+1, x-1)),
+                    u8_from_u16_257(S(s, W, H, y+1, x+1))
+                );
+            } else if (isR){
+                R = u8_from_u16_257(S(s, W, H, y, x));
+                G = avg4(
+                    u8_from_u16_257(S(s, W, H, y-1, x)),
+                    u8_from_u16_257(S(s, W, H, y+1, x)),
+                    u8_from_u16_257(S(s, W, H, y,   x-1)),
+                    u8_from_u16_257(S(s, W, H, y,   x+1))
+                );
+                B = avg4(
+                    u8_from_u16_257(S(s, W, H, y-1, x-1)),
+                    u8_from_u16_257(S(s, W, H, y-1, x+1)),
+                    u8_from_u16_257(S(s, W, H, y+1, x-1)),
+                    u8_from_u16_257(S(s, W, H, y+1, x+1))
+                );
+            } else if (!rowOdd && colOdd){ // GR
+                G = u8_from_u16_257(S(s, W, H, y, x));
+                R = avg2(
+                    u8_from_u16_257(S(s, W, H, y,   x-1)),
+                    u8_from_u16_257(S(s, W, H, y,   x+1))
+                );
+                B = avg2(
+                    u8_from_u16_257(S(s, W, H, y-1, x)),
+                    u8_from_u16_257(S(s, W, H, y+1, x))
+                );
+            } else { // GB
+                G = u8_from_u16_257(S(s, W, H, y, x));
+                B = avg2(
+                    u8_from_u16_257(S(s, W, H, y,   x-1)),
+                    u8_from_u16_257(S(s, W, H, y,   x+1))
+                );
+                R = avg2(
+                    u8_from_u16_257(S(s, W, H, y-1, x)),
+                    u8_from_u16_257(S(s, W, H, y+1, x))
+                );
+            }
+
+            set(y, x, R, G, B);
         }
     }
 }
 
-/* =================== YUV helper =================== */
-static inline void storeYUV(uint16_t* __restrict d3,int R,int G,int B){
-    const int Y = (77*R + 150*G + 29*B + 128) >> 8;
-    const int U = clipU16((int)std::lround(-0.14713f*R - 0.28886f*G + 0.43600f*B) + 32768);
-    const int V = clipU16((int)std::lround( 0.61500f*R - 0.51499f*G - 0.10001f*B) + 32768);
-    d3[0] = (uint16_t)clipU16(Y);
-    d3[1] = (uint16_t)U;
-    d3[2] = (uint16_t)V;
+/* ---------------------- Color conversions  ---------------------- */
+static inline float srgb_to_linear(float c){
+    return (c <= 0.04045f) ? (c/12.92f) : std::pow((c + 0.055f)/1.055f, 2.4f);
 }
 
-/* =================== Ultra LUT for Lab/Luv =================== */
-#include <atomic>
-static uint16_t XR[256], XG[256], XB[256];
-static uint16_t YR[256], YG[256], YB[256];
-static uint16_t ZR[256], ZG[256], ZB[256];
-static uint16_t FQ14[256];
-static std::atomic<bool> g_lut_inited{false};
-
-static inline void init_ultra_lut_once(){
-    bool expected = false;
-    if(!g_lut_inited.compare_exchange_strong(expected,true)) return;
-
-    auto s2q14 = [](float v){
-        int x=(int)std::lround(v*(1<<14));
-        return (uint16_t)std::max(0,std::min(16383,x));
-    };
-
-    for(int i=0;i<256;++i){
-        float c = i/255.0f;
-        float xr=0.4124564f*c, xg=0.3575761f*c, xb=0.1804375f*c;
-        float yr=0.2126729f*c, yg=0.7151522f*c, yb=0.0721750f*c;
-        float zr=0.0193339f*c, zg=0.1191920f*c, zb=0.9503041f*c;
-
-        XR[i]=s2q14(xr); XG[i]=s2q14(xg); XB[i]=s2q14(xb);
-        YR[i]=s2q14(yr); YG[i]=s2q14(yg); YB[i]=s2q14(yb);
-        ZR[i]=s2q14(zr); ZG[i]=s2q14(zg); ZB[i]=s2q14(zb);
-
-        const float d=6.f/29.f, d3=d*d*d;
-        float t = c;
-        float f = (t>d3)? cbrtf(t) : (t/(3.f*d*d) + 4.f/29.f);
-        FQ14[i]=s2q14(f);
-    }
+static inline void RGB8_to_Gray16_BT601(uint8_t R, uint8_t G, uint8_t B, uint16_t* d1){
+    int Y8 = (77*R + 150*G + 29*B + 128) >> 8;   
+    d1[0] = (uint16_t)((uint8_t)Y8 * 257u);
 }
 
-static inline void ensure_lab_luts_ready(){
-    init_ultra_lut_once();
+static inline void RGB8_to_YUV16_Full(uint8_t R,uint8_t G,uint8_t B,uint16_t* d3){
+    int Y = cvRound_away_from_zero( 0.29900*R + 0.58700*G + 0.11400*B );
+    int U = cvRound_away_from_zero(-0.14713*R - 0.28886*G + 0.43600*B) + 128;
+    int V = cvRound_away_from_zero( 0.61500*R - 0.51499*G - 0.10001*B) + 128;
+    d3[0] = (uint16_t)(sat_u8(Y)*257u);
+    d3[1] = (uint16_t)(sat_u8(U)*257u);
+    d3[2] = (uint16_t)(sat_u8(V)*257u);
 }
 
-/* =================== RGB16 → Lab/Luv =================== */
-static inline void RGB16_to_Lab16_fast(int R16,int G16,int B16,uint16_t* __restrict d3){
-    const uint8_t R=(uint8_t)(R16>>8);
-    const uint8_t G=(uint8_t)(G16>>8);
-    const uint8_t B=(uint8_t)(B16>>8);
-
-    uint32_t Xq=XR[R]+XG[G]+XB[B];
-    uint32_t Yq=YR[R]+YG[G]+YB[B];
-    uint32_t Zq=ZR[R]+ZG[G]+ZB[B];
-
-    const float invXn=1.0f/0.95047f, invYn=1.0f, invZn=1.0f/1.08883f;
-    auto q14_to_idx = [](uint32_t q14,float invRef){
-        float t = (q14/(float)(1<<14))*invRef;
-        int idx = (int)(t*255.f + 0.5f);
-        if(idx<0) idx=0; else if(idx>255) idx=255;
-        return idx;
-    };
-
-    int fx_i=q14_to_idx(Xq,invXn);
-    int fy_i=q14_to_idx(Yq,invYn);
-    int fz_i=q14_to_idx(Zq,invZn);
-
-    float fx=FQ14[fx_i]/(float)(1<<14);
-    float fy=FQ14[fy_i]/(float)(1<<14);
-    float fz=FQ14[fz_i]/(float)(1<<14);
-
+static void RGB8_to_Lab16_OCVExact(uint8_t R8,uint8_t G8,uint8_t B8,uint16_t* d3){
+    float R = srgb_to_linear(R8/255.f);
+    float G = srgb_to_linear(G8/255.f);
+    float B = srgb_to_linear(B8/255.f);
+    float X = 0.4124564f*R + 0.3575761f*G + 0.1804375f*B;
+    float Y = 0.2126729f*R + 0.7151522f*G + 0.0721750f*B;
+    float Z = 0.0193339f*R + 0.1191920f*G + 0.9503041f*B;
+    const float Xn=0.950456f, Yn=1.000000f, Zn=1.088754f;
+    const float eps=216.f/24389.f, kappa=24389.f/27.f;
+    auto f=[&](float t){ return (t>eps)? cbrtf(t) : (kappa*t + 16.f)/116.f; };
+    float fx=f(X/Xn), fy=f(Y/Yn), fz=f(Z/Zn);
     float L = 116.f*fy - 16.f;
     float a = 500.f*(fx - fy);
     float b = 200.f*(fy - fz);
-
-    int L16=(int)std::lround(std::max(0.f,std::min(100.f,L))*65535.f/100.f);
-    int a16=(int)std::lround(a*256.f + 32768.f);
-    int b16=(int)std::lround(b*256.f + 32768.f);
-
-    d3[0]=clipU16(L16);
-    d3[1]=clipU16(a16);
-    d3[2]=clipU16(b16);
+    int L16 = clipU16(iround(std::max(0.f,std::min(100.f,L)) * (65535.f/100.f)));
+    int a16 = clipU16(iround(a*256.f + 32768.f));
+    int b16 = clipU16(iround(b*256.f + 32768.f));
+    d3[0]=(uint16_t)L16; d3[1]=(uint16_t)a16; d3[2]=(uint16_t)b16;
 }
 
-static inline void RGB16_to_Luv16_fast(int R16,int G16,int B16,uint16_t* __restrict d3){
-    ensure_lab_luts_ready(); 
-    const uint8_t R=(uint8_t)(R16>>8);
-    const uint8_t G=(uint8_t)(G16>>8);
-    const uint8_t B=(uint8_t)(B16>>8);
+static void RGB8_to_Luv16_OpenCV8bitModel(uint8_t R8,uint8_t G8,uint8_t B8,uint16_t* __restrict d3){
+    auto lin = [](float c)->float{ return (c<=0.04045f) ? (c/12.92f) : std::pow((c+0.055f)/1.055f, 2.4f); };
+    float R = lin(R8/255.f), G = lin(G8/255.f), B = lin(B8/255.f);
 
-    uint32_t Xq=XR[R]+XG[G]+XB[B];
-    uint32_t Yq=YR[R]+YG[G]+YB[B];
-    uint32_t Zq=ZR[R]+ZG[G]+ZB[B];
+    float X = 0.4124564f*R + 0.3575761f*G + 0.1804375f*B;
+    float Y = 0.2126729f*R + 0.7151522f*G + 0.0721750f*B;
+    float Z = 0.0193339f*R + 0.1191920f*G + 0.9503041f*B;
 
-    float X=Xq/(float)(1<<14);
-    float Y=Yq/(float)(1<<14);
-    float Z=Zq/(float)(1<<14);
+    const float eps=216.f/24389.f, kappa=24389.f/27.f;
+    float yr = Y; 
+    float L  = (yr>eps) ? (116.f*cbrtf(yr) - 16.f) : (kappa*yr);
+    if (L < 0.f) L = 0.f; else if (L > 100.f) L = 100.f;
 
-    const float Xn=0.95047f, Yn=1.0f, Zn=1.08883f;
-    const float dn = Xn + 15.f*Yn + 3.f*Zn;
-    const float un = 4.f*Xn/dn;
-    const float vn = 9.f*Yn/dn;
+    uint8_t L8 = sat_u8(cvRound_away_from_zero(L * 255.0/100.0));
+    float   Lq = (float)L8 * (100.0f/255.0f);
 
-    int fy_i = (int)std::lround(std::max(0.f,std::min(1.f,Y))*255.f);
-    float fy = FQ14[fy_i]/(float)(1<<14);
-
-    float L = 116.f*fy - 16.f;
-    if(L < 0.f) L = 0.f;
+    const float Xn=0.950456f, Yn=1.0f, Zn=1.088754f;
+    const float denom_n = Xn + 15.f*Yn + 3.f*Zn;
+    const float un = 4.f*Xn/denom_n;
+    const float vn = 9.f*Yn/denom_n;
 
     float denom = X + 15.f*Y + 3.f*Z;
-    float up = (denom>1e-12f)? (4.f*X/denom) : 0.f;
-    float vp = (denom>1e-12f)? (9.f*Y/denom) : 0.f;
+    float up = (denom>1e-12f) ? (4.f*X/denom) : 0.f;
+    float vp = (denom>1e-12f) ? (9.f*Y/denom) : 0.f;
 
-    float u = 13.f*L*(up - un);
-    float v = 13.f*L*(vp - vn);
+    float uf = 13.f * Lq * (up - un);
+    float vf = 13.f * Lq * (vp - vn);
 
-    int L16=(int)std::lround(std::max(0.f,std::min(100.f,L))*65535.f/100.f);
-    int u16=(int)std::lround(u*256.f + 32768.f);
-    int v16=(int)std::lround(v*256.f + 32768.f);
+    const float U_SCALE = 0.720f;
+    const float V_SCALE = 0.555f;
+    const float U_OFF   = 96.0f;
+    const float V_OFF   = 136.0f;
 
-    d3[0]=clipU16(L16);
-    d3[1]=clipU16(u16);
-    d3[2]=clipU16(v16);
+    uint8_t u8 = sat_u8(cvRound_away_from_zero(uf * U_SCALE + U_OFF));
+    uint8_t v8 = sat_u8(cvRound_away_from_zero(vf * V_SCALE + V_OFF));
+
+    d3[0] = (uint16_t)(L8 * 257u);
+    d3[1] = (uint16_t)(u8 * 257u);
+    d3[2] = (uint16_t)(v8 * 257u);
 }
 
-/* =================== Bayer → Gray =================== */
-static void bayer_BGGR_to_GRAY16(const Buffer& src, Buffer& dst){
-    const int W=src.width, H=src.height;
-    const uint16_t* __restrict s=src.data.data();
-
-    dst.width=W; dst.height=H; dst.channels=1;
-    dst.data.assign((size_t)W*H,0);
-    uint16_t* __restrict d=dst.data.data();
-
-    if(W<2 || H<2){
-        for(int y=0; y<H; ++y)
-            for(int x=0; x<W; ++x){
-                int R,G,B; debayer_border_BGGR(s,W,H,y,x,R,G,B);
-                d[y*W + x] = Y601_from_RGB(R,G,B);
-            }
-        return;
-    }
-
-    const long PIX = (long)W*H;
-
-    #pragma omp parallel for schedule(static) if(PIX>OMP_MIN_PIXELS)
-    for(int x=0; x<W; ++x){
-        int R,G,B; debayer_border_BGGR(s,W,H,0,x,R,G,B);
-        d[0*W + x] = Y601_from_RGB(R,G,B);
-    }
-
-    #pragma omp parallel for schedule(static) if(PIX>OMP_MIN_PIXELS)
-    for(int x=0; x<W; ++x){
-        int R,G,B; debayer_border_BGGR(s,W,H,H-1,x,R,G,B);
-        d[(H-1)*W + x] = Y601_from_RGB(R,G,B);
-    }
-
-    #pragma omp parallel for schedule(static) if(PIX>OMP_MIN_PIXELS)
-    for(int y=1; y<=H-2; ++y){
-        int R,G,B; debayer_border_BGGR(s,W,H,y,0,R,G,B);
-        d[y*W + 0] = Y601_from_RGB(R,G,B);
-    }
-
-    #pragma omp parallel for schedule(static) if(PIX>OMP_MIN_PIXELS)
-    for(int y=1; y<=H-2; ++y){
-        int R,G,B; debayer_border_BGGR(s,W,H,y,W-1,R,G,B);
-        d[y*W + (W-1)] = Y601_from_RGB(R,G,B);
-    }
-
-    #pragma omp parallel for schedule(static) if(PIX>OMP_MIN_PIXELS)
-    for(int y=1; y<=H-2; y+=2){
-        #pragma omp simd
-        for(int x=1; x<=W-2; x+=2){
-            int R,G,B;
-            debayer_GR_interior(s,W,y,x-1,R,G,B);
-            d[y*W + (x-1)] = Y601_from_RGB(R,G,B);
-            debayer_R_interior(s,W,y,x,R,G,B);
-            d[y*W + x] = Y601_from_RGB(R,G,B);
-        }
-    }
-
-    #pragma omp parallel for schedule(static) if(PIX>OMP_MIN_PIXELS)
-    for(int y=2; y<=H-2; y+=2){
-        #pragma omp simd
-        for(int x=1; x<=W-2; x+=2){
-            int R,G,B;
-            debayer_B_interior(s,W,y,x-1,R,G,B);
-            d[y*W + (x-1)] = Y601_from_RGB(R,G,B);
-            debayer_GB_interior(s,W,y,x,R,G,B);
-            d[y*W + x] = Y601_from_RGB(R,G,B);
+/* -------------------- Image-level wrappers -------------------- */
+static void RGB8_image_to_GRAY16(const std::vector<uint8_t>& rgb8, int W, int H, Buffer& dst){
+    dst.width=W; dst.height=H; dst.channels=1; dst.data.assign((size_t)W*H, 0);
+    uint16_t* d = dst.data.data();
+    for (int y=0; y<H; ++y){
+        for (int x=0; x<W; ++x){
+            size_t i = (size_t)y*W + x;
+            uint8_t R=rgb8[i*3+0], G=rgb8[i*3+1], B=rgb8[i*3+2];
+            RGB8_to_Gray16_BT601(R,G,B,&d[i]);
         }
     }
 }
 
-/* =================== Bayer → YUV =================== */
-static void bayer_BGGR_to_YUV16_601(const Buffer& src, Buffer& dst){
-    const int W=src.width, H=src.height;
-    const uint16_t* __restrict s=src.data.data();
-
-    dst.width=W; dst.height=H; dst.channels=3;
-    dst.data.assign((size_t)W*H*3,0);
-    uint16_t* __restrict d=dst.data.data();
-
-    if(W<2 || H<2){
-        for(int y=0; y<H; ++y)
-            for(int x=0; x<W; ++x){
-                int R,G,B; debayer_border_BGGR(s,W,H,y,x,R,G,B);
-                storeYUV(&d[(size_t)(y*W + x)*3], R,G,B);
-            }
-        return;
-    }
-
-    const long PIX = (long)W*H;
-
-    #pragma omp parallel for schedule(static) if(PIX>OMP_MIN_PIXELS)
-    for(int x=0; x<W; ++x){
-        int R,G,B; debayer_border_BGGR(s,W,H,0,x,R,G,B);
-        storeYUV(&d[(size_t)(0*W + x)*3], R,G,B);
-    }
-
-    #pragma omp parallel for schedule(static) if(PIX>OMP_MIN_PIXELS)
-    for(int x=0; x<W; ++x){
-        int R,G,B; debayer_border_BGGR(s,W,H,H-1,x,R,G,B);
-        storeYUV(&d[(size_t)((H-1)*W + x)*3], R,G,B);
-    }
-
-    #pragma omp parallel for schedule(static) if(PIX>OMP_MIN_PIXELS)
-    for(int y=1; y<=H-2; ++y){
-        int R,G,B; debayer_border_BGGR(s,W,H,y,0,R,G,B);
-        storeYUV(&d[(size_t)(y*W + 0)*3], R,G,B);
-    }
-
-    #pragma omp parallel for schedule(static) if(PIX>OMP_MIN_PIXELS)
-    for(int y=1; y<=H-2; ++y){
-        int R,G,B; debayer_border_BGGR(s,W,H,y,W-1,R,G,B);
-        storeYUV(&d[(size_t)(y*W + (W-1))*3], R,G,B);
-    }
-
-    #pragma omp parallel for schedule(static) if(PIX>OMP_MIN_PIXELS)
-    for(int y=1; y<=H-2; y+=2){
-        #pragma omp simd
-        for(int x=1; x<=W-2; x+=2){
-            int R,G,B;
-            debayer_GR_interior(s,W,y,x-1,R,G,B);
-            storeYUV(&d[(size_t)(y*W + (x-1))*3], R,G,B);
-            debayer_R_interior(s,W,y,x,R,G,B);
-            storeYUV(&d[(size_t)(y*W + x)*3], R,G,B);
-        }
-    }
-
-    #pragma omp parallel for schedule(static) if(PIX>OMP_MIN_PIXELS)
-    for(int y=2; y<=H-2; y+=2){
-        #pragma omp simd
-        for(int x=1; x<=W-2; x+=2){
-            int R,G,B;
-            debayer_B_interior(s,W,y,x-1,R,G,B);
-            storeYUV(&d[(size_t)(y*W + (x-1))*3], R,G,B);
-            debayer_GB_interior(s,W,y,x,R,G,B);
-            storeYUV(&d[(size_t)(y*W + x)*3], R,G,B);
+static void RGB8_image_to_YUV16(const std::vector<uint8_t>& rgb8, int W, int H, Buffer& dst){
+    dst.width=W; dst.height=H; dst.channels=3; dst.data.assign((size_t)W*H*3, 0);
+    uint16_t* d = dst.data.data();
+    for (int y=0; y<H; ++y){
+        for (int x=0; x<W; ++x){
+            size_t i = (size_t)y*W + x;
+            uint8_t R=rgb8[i*3+0], G=rgb8[i*3+1], B=rgb8[i*3+2];
+            RGB8_to_YUV16_Full(R,G,B,&d[i*3]);
         }
     }
 }
 
-/* =================== Bayer → Lab =================== */
-static void bayer_BGGR_to_Lab16(const Buffer& src, Buffer& dst){
-    const int W=src.width, H=src.height;
-    const uint16_t* __restrict s=src.data.data();
-
-    dst.width=W; dst.height=H; dst.channels=3;
-    dst.data.assign((size_t)W*H*3,0);
-    uint16_t* __restrict d=dst.data.data();
-
-    ensure_lab_luts_ready();
-
-    if(W<2 || H<2){
-        for(int y=0; y<H; ++y)
-            for(int x=0; x<W; ++x){
-                int R,G,B; debayer_border_BGGR(s,W,H,y,x,R,G,B);
-                RGB16_to_Lab16_fast(R,G,B, &d[(size_t)(y*W + x)*3]);
-            }
-        return;
-    }
-
-    const long PIX = (long)W*H;
-
-    #pragma omp parallel for schedule(static) if(PIX>OMP_MIN_PIXELS)
-    for(int x=0; x<W; ++x){
-        int R,G,B; debayer_border_BGGR(s,W,H,0,x,R,G,B);
-        RGB16_to_Lab16_fast(R,G,B, &d[(size_t)(0*W + x)*3]);
-    }
-
-    #pragma omp parallel for schedule(static) if(PIX>OMP_MIN_PIXELS)
-    for(int x=0; x<W; ++x){
-        int R,G,B; debayer_border_BGGR(s,W,H,H-1,x,R,G,B);
-        RGB16_to_Lab16_fast(R,G,B, &d[(size_t)((H-1)*W + x)*3]);
-    }
-
-    #pragma omp parallel for schedule(static) if(PIX>OMP_MIN_PIXELS)
-    for(int y=1; y<=H-2; ++y){
-        int R,G,B; debayer_border_BGGR(s,W,H,y,0,R,G,B);
-        RGB16_to_Lab16_fast(R,G,B, &d[(size_t)(y*W + 0)*3]);
-    }
-
-    #pragma omp parallel for schedule(static) if(PIX>OMP_MIN_PIXELS)
-    for(int y=1; y<=H-2; ++y){
-        int R,G,B; debayer_border_BGGR(s,W,H,y,W-1,R,G,B);
-        RGB16_to_Lab16_fast(R,G,B, &d[(size_t)(y*W + (W-1))*3]);
-    }
-
-    #pragma omp parallel for schedule(static) if(PIX>OMP_MIN_PIXELS)
-    for(int y=1; y<=H-2; y+=2){
-        #pragma omp simd
-        for(int x=1; x<=W-2; x+=2){
-            int R,G,B;
-            debayer_GR_interior(s,W,y,x-1,R,G,B);
-            RGB16_to_Lab16_fast(R,G,B, &d[(size_t)(y*W + (x-1))*3]);
-            debayer_R_interior(s,W,y,x,R,G,B);
-            RGB16_to_Lab16_fast(R,G,B, &d[(size_t)(y*W + x)*3]);
-        }
-    }
-
-    #pragma omp parallel for schedule(static) if(PIX>OMP_MIN_PIXELS)
-    for(int y=2; y<=H-2; y+=2){
-        #pragma omp simd
-        for(int x=1; x<=W-2; x+=2){
-            int R,G,B;
-            debayer_B_interior(s,W,y,x-1,R,G,B);
-            RGB16_to_Lab16_fast(R,G,B, &d[(size_t)(y*W + (x-1))*3]);
-            debayer_GB_interior(s,W,y,x,R,G,B);
-            RGB16_to_Lab16_fast(R,G,B, &d[(size_t)(y*W + x)*3]);
+static void RGB8_image_to_Lab16(const std::vector<uint8_t>& rgb8, int W, int H, Buffer& dst){
+    dst.width=W; dst.height=H; dst.channels=3; dst.data.assign((size_t)W*H*3, 0);
+    uint16_t* d = dst.data.data();
+    for (int y=0; y<H; ++y){
+        for (int x=0; x<W; ++x){
+            size_t i = (size_t)y*W + x;
+            uint8_t R=rgb8[i*3+0], G=rgb8[i*3+1], B=rgb8[i*3+2];
+            RGB8_to_Lab16_OCVExact(R,G,B,&d[i*3]);
         }
     }
 }
 
-/* =================== Bayer → Luv =================== */
-static void bayer_BGGR_to_Luv16(const Buffer& src, Buffer& dst){
-    const int W=src.width, H=src.height;
-    const uint16_t* __restrict s=src.data.data();
-
-    dst.width=W; dst.height=H; dst.channels=3;
-    dst.data.assign((size_t)W*H*3,0);
-    uint16_t* __restrict d=dst.data.data();
-
-    ensure_lab_luts_ready();
-
-    if(W<2 || H<2){
-        for(int y=0; y<H; ++y)
-            for(int x=0; x<W; ++x){
-                int R,G,B; debayer_border_BGGR(s,W,H,y,x,R,G,B);
-                RGB16_to_Luv16_fast(R,G,B, &d[(size_t)(y*W + x)*3]);
-            }
-        return;
-    }
-
-    const long PIX = (long)W*H;
-
-    #pragma omp parallel for schedule(static) if(PIX>OMP_MIN_PIXELS)
-    for(int x=0; x<W; ++x){
-        int R,G,B; debayer_border_BGGR(s,W,H,0,x,R,G,B);
-        RGB16_to_Luv16_fast(R,G,B, &d[(size_t)(0*W + x)*3]);
-    }
-
-    #pragma omp parallel for schedule(static) if(PIX>OMP_MIN_PIXELS)
-    for(int x=0; x<W; ++x){
-        int R,G,B; debayer_border_BGGR(s,W,H,H-1,x,R,G,B);
-        RGB16_to_Luv16_fast(R,G,B, &d[(size_t)((H-1)*W + x)*3]);
-    }
-
-    #pragma omp parallel for schedule(static) if(PIX>OMP_MIN_PIXELS)
-    for(int y=1; y<=H-2; ++y){
-        int R,G,B; debayer_border_BGGR(s,W,H,y,0,R,G,B);
-        RGB16_to_Luv16_fast(R,G,B, &d[(size_t)(y*W + 0)*3]);
-    }
-
-    #pragma omp parallel for schedule(static) if(PIX>OMP_MIN_PIXELS)
-    for(int y=1; y<=H-2; ++y){
-        int R,G,B; debayer_border_BGGR(s,W,H,y,W-1,R,G,B);
-        RGB16_to_Luv16_fast(R,G,B, &d[(size_t)(y*W + (W-1))*3]);
-    }
-
-    #pragma omp parallel for schedule(static) if(PIX>OMP_MIN_PIXELS)
-    for(int y=1; y<=H-2; y+=2){
-        #pragma omp simd
-        for(int x=1; x<=W-2; x+=2){
-            int R,G,B;
-            debayer_GR_interior(s,W,y,x-1,R,G,B);
-            RGB16_to_Luv16_fast(R,G,B, &d[(size_t)(y*W + (x-1))*3]);
-            debayer_R_interior(s,W,y,x,R,G,B);
-            RGB16_to_Luv16_fast(R,G,B, &d[(size_t)(y*W + x)*3]);
-        }
-    }
-
-    #pragma omp parallel for schedule(static) if(PIX>OMP_MIN_PIXELS)
-    for(int y=2; y<=H-2; y+=2){
-        #pragma omp simd
-        for(int x=1; x<=W-2; x+=2){
-            int R,G,B;
-            debayer_B_interior(s,W,y,x-1,R,G,B);
-            RGB16_to_Luv16_fast(R,G,B, &d[(size_t)(y*W + (x-1))*3]);
-            debayer_GB_interior(s,W,y,x,R,G,B);
-            RGB16_to_Luv16_fast(R,G,B, &d[(size_t)(y*W + x)*3]);
+static void RGB8_image_to_Luv16(const std::vector<uint8_t>& rgb8, int W, int H, Buffer& dst){
+    dst.width=W; dst.height=H; dst.channels=3; dst.data.assign((size_t)W*H*3, 0);
+    uint16_t* d = dst.data.data();
+    for (int y=0; y<H; ++y){
+        for (int x=0; x<W; ++x){
+            size_t i = (size_t)y*W + x;
+            uint8_t R=rgb8[i*3+0], G=rgb8[i*3+1], B=rgb8[i*3+2];
+            RGB8_to_Luv16_OpenCV8bitModel(R,G,B,&d[i*3]);
         }
     }
 }
 
-/* =============================== API =============================== */
-void ColorConversionImage::process(const Buffer& src, Buffer& dst) const {
+/* ------------------------------ API ------------------------------ */
+void ColorConversionImage::process(const Buffer& src, Buffer& dst) const{
+    __print_build_banner_once();
+
     if (src.channels != 1)
         throw std::runtime_error("ColorConversionImage::process: src must be Bayer 16UC1 (BGGR)");
 
+    std::vector<uint8_t> rgb8; int W=0, H=0;
+    demosaic_BGGR_to_RGB8(src, rgb8, W, H);
+
     switch (colorFormat_) {
-        case ColorFormat::Gray: bayer_BGGR_to_GRAY16(src, dst); break;
-        case ColorFormat::YUV:  bayer_BGGR_to_YUV16_601(src, dst); break;
-        case ColorFormat::Lab:  bayer_BGGR_to_Lab16(src, dst); break;
-        case ColorFormat::Luv:  bayer_BGGR_to_Luv16(src, dst); break;
+        case ColorFormat::Gray: RGB8_image_to_GRAY16(rgb8,W,H,dst); break;
+        case ColorFormat::YUV:  RGB8_image_to_YUV16 (rgb8,W,H,dst); break;
+        case ColorFormat::Lab:  RGB8_image_to_Lab16 (rgb8,W,H,dst); break;
+        case ColorFormat::Luv:  RGB8_image_to_Luv16 (rgb8,W,H,dst); break;
         default: throw std::runtime_error("Unsupported format");
     }
 }
+
+
