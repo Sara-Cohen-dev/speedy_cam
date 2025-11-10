@@ -18,7 +18,7 @@ Buffer ImageProcessor::process(const InputBuffer& input) {
     // Convert RAW 10-bit -> 16-bit
     // auto pixels16 = unpack10to16(input.data.data(), input.data.size(), input.width, input.height, true);
 
-    //  Create Mat
+        //  Create Mat
     int channels = 1; // default
     if (format_ == ImageFormat::WHITE_BALANCE || 
         format_ == ImageFormat::COLOR_CONVERSION || 
@@ -26,7 +26,7 @@ Buffer ImageProcessor::process(const InputBuffer& input) {
         channels = 3;
     }
 
-    cv::Mat mat(input.height, input.width, CV_MAKETYPE(CV_16U, channels), input.data.data());
+    cv::Mat mat(input.height, input.width, CV_MAKETYPE(CV_16U, channels));
     std::memcpy(mat.data, input.data.data(), input.width * input.height * sizeof(uint16_t));
     mat_ = mat;
 
