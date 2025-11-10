@@ -20,12 +20,14 @@ jobs:
       - name: Install dependencies (jq for API parsing)
         run: sudo apt-get update && sudo apt-get install -y jq
 
-      - name: Cache SYSROOT
+      - name: Restore SYSROOT from Cache
         id: cache-sysroot
         uses: actions/cache@v4
         with:
           path: $HOME/SYSROOT
-          key: ${{ runner.os }}-v1.0-${{ hashFiles('sysroot.tar.gz') }}
+          key: ${{ runner.os }}-sysroot-v1.0
+          restore-keys: |
+            ${{ runner.os }}-sysroot-v1.0-
 
       - name: Download and Extract SYSROOT (if cache missed)
         if: steps.cache-sysroot.outputs.cache-hit != 'true'
@@ -88,12 +90,14 @@ jobs:
         uses: actions/cache@v4
         with:
           path: $HOME/SYSROOT
-          key: ${{ runner.os }}-v1.0-${{ hashFiles('sysroot.tar.gz') }}
+          key: ${{ runner.os }}-sysroot-v1.0
+          restore-keys: |
+            ${{ runner.os }}-sysroot-v1.0-
 
       - name: Install QEMU for ARM64
         run: |
           sudo apt-get update
-          sudo apt-get install -y qemu-user-static binfmt-support patchelf # added patchelf
+          sudo apt-get install -y qemu-user-static binfmt-support patchelf 
 
       - name: Download build artifacts
         uses: actions/download-artifact@v4
