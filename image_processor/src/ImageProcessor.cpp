@@ -1,4 +1,5 @@
 #include "ImageProcessor.hpp"
+#include <opencv2/xphoto.hpp>
 #include <stdexcept>
 #include <cstring>
 #include <cstdint>
@@ -221,38 +222,21 @@ Buffer ImageProcessor::processLuminance() {
 
 // White balance
 Buffer ImageProcessor::processWhiteBalance() {
-    
-    // Step 1: Convert to float for ratio calculation
-    cv::Mat img32f;
-    mat_.convertTo(img32f, CV_32F);
 
-    // Step 2: Split into color channels
-    std::vector<cv::Mat> channels(3);
-    cv::split(img32f, channels);
+    cv::Mat inputMat;
+    if (mat_.channels() == 1) {
+        cv::cvtColor(mat_, inputMat, cv::COLOR_GRAY2BGR);
+    } else {
+        inputMat = mat_;
+    }
 
-    // Step 3: Compute per-channel means
-    double avgR = cv::mean(channels[2])[0];
-    double avgG = cv::mean(channels[1])[0];
-    double avgB = cv::mean(channels[0])[0];
-    double grayMean = (avgR + avgG + avgB) / 3.0;
+    if (!inputMat.isContinuous()) {
+      inputMat = inputMat.clone();
+    }
 
-    // Step 4: Compute gain factors
-    double gainR = grayMean / avgR;
-    double gainG = grayMean / avgG;
-    double gainB = grayMean / avgB;
-
-    // Step 5: Apply gain factors
-    channels[2] *= gainR;
-    channels[1] *= gainG;
-    channels[0] *= gainB;
-
-    // Step 6: Merge channels back
-    cv::merge(channels, img32f);
-
-    // Step 7: Clamp values and convert back to 16-bit
-    cv::Mat balanced16;
-    cv::min(img32f, 65535.0, img32f);
-    img32f.convertTo(balanced16, CV_16U);
+    cv::Mat balanced;
+    cv::Ptr<cv::xphoto::GrayworldWB> wb = cv::xphoto::createGrayworldWB();
+    wb->balanceWhite(inputMat, balanced);
 
     return matToBuffer(balanced16);
 }
