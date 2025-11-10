@@ -238,5 +238,5 @@ Buffer ImageProcessor::processWhiteBalance() {
     cv::Ptr<cv::xphoto::GrayworldWB> wb = cv::xphoto::createGrayworldWB();
     wb->balanceWhite(inputMat, balanced);
 
-    return matToBuffer(balanced16);
+    return matToBuffer(balanced);
 }
