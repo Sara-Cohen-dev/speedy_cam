@@ -1,5 +1,4 @@
 #include "ImageProcessor.hpp"
-#include <opencv2/xphoto.hpp>
 #include <stdexcept>
 #include <cstring>
 #include <cstdint>
