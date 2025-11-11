@@ -184,7 +184,11 @@ Buffer ImageProcessor::processWhiteBalance() {
 
     Buffer rgbBuffer = processDeBayer(debayerAlgorithm);
     cv::Mat rgb(rgbBuffer.height, rgbBuffer.width, CV_16UC3, rgbBuffer.data.data());
-    cv::Mat inputMat = rgb.clone();
+    cv::Mat inputMat = rgb;
+
+    if(inputMat.isContinuous() == false) {
+        inputMat = inputMat.clone();
+    }
     
     cv::Mat balanced;
     cv::Ptr<cv::xphoto::GrayworldWB> wb = cv::xphoto::createGrayworldWB();
