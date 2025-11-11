@@ -113,7 +113,7 @@ static void demosaic_BGGR_to_RGB8(const Buffer& srcBayer16,
                     u8_from_u16_257(S(s, W, H, y+1, x-1)),
                     u8_from_u16_257(S(s, W, H, y+1, x+1))
                 );
-            } else if (!rowOdd && colOdd){ // GR
+            } else if (!rowOdd && colOdd){
                 G = u8_from_u16_257(S(s, W, H, y, x));
                 R = avg2(
                     u8_from_u16_257(S(s, W, H, y,   x-1)),
@@ -123,7 +123,7 @@ static void demosaic_BGGR_to_RGB8(const Buffer& srcBayer16,
                     u8_from_u16_257(S(s, W, H, y-1, x)),
                     u8_from_u16_257(S(s, W, H, y+1, x))
                 );
-            } else { // GB
+            } else { 
                 G = u8_from_u16_257(S(s, W, H, y, x));
                 B = avg2(
                     u8_from_u16_257(S(s, W, H, y,   x-1)),
