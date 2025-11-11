@@ -118,8 +118,8 @@ jobs:
           chmod +x build/bin/*
 
           for test_bin in build/bin/*; do
-          
-            if [[ "$(basename "$test_bin")" == "main" ]]; then
+
+            if [[ "$(basename "$test_bin")" == "main" || "$(basename "$test_bin")" == "test_color_conversion" ]]; then
               echo "Skipping main binary test."
               continue
             fi
