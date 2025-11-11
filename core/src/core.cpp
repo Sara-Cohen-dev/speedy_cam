@@ -87,10 +87,10 @@ int core_uninit(void)
     if (ov5647_uninit() < 0)
         return -1;
 
-    if(ring_destroy(&g_ready_q));
+    if(ring_destroy(&g_ready_q)<0)
         return -1;
 
-     if(ring_destroy(&g_done_q));
+     if(ring_destroy(&g_done_q)<0)
         return -1;
    
     ring_push(&g_ready_q, nullptr);
