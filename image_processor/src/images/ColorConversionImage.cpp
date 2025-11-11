@@ -1,3 +1,5 @@
+
+
 #include "images/ColorConversionImage.hpp"
 #include "ImageTypes.hpp"
 
@@ -26,116 +28,119 @@ static void __print_build_banner_once() {
 static inline uint16_t clipU16(int v){ return (uint16_t)std::max(0, std::min(65535, v)); }
 static inline int      clip8  (int v){ return v < 0 ? 0 : (v > 255 ? 255 : v); }
 static inline int      iround (double x){ return (int)std::floor(x + 0.5); }
-static inline int avg2(int a, int b){ return (a + b + 1) >> 1; }       // round-half-up
-static inline int avg4(int a, int b, int c, int d){ return (a + b + c + d + 2) >> 2; } // round-half-up
 
-static inline int cvRound_away_from_zero(double x){
+static inline int      cvRound_away_from_zero(double x){
     return (int)std::floor(x + (x >= 0 ? 0.5 : -0.5));
 }
-static inline uint8_t sat_u8(int v){
+static inline uint8_t  sat_u8(int v){
     return (uint8_t)(v < 0 ? 0 : (v > 255 ? 255 : v));
 }
 
-/* ------------------------- Bayer utils ------------------------- */
-static inline uint16_t S(const uint16_t* s, int W, int H, int y, int x){
-    if (y < 0) y = 0; else if (y >= H) y = H-1;
-    if (x < 0) x = 0; else if (x >= W) x = W-1;
-    return s[y*W + x];
-}
+static void convert16u_to_8u_with_padding(const uint16_t* src, int W, int H,
+                                          std::vector<uint8_t>& outPad,
+                                          int& padW, int& padH)
+{
+    padW = W + 2; padH = H + 2;
+    outPad.assign((size_t)padW * padH, 0);
 
-static inline uint8_t u8_from_u16_257(uint16_t v){
-    static uint8_t LUT[65536];
-    static bool inited = false;
-    if (!inited){
-        for (int i = 0; i <= 65535; ++i)
-            LUT[i] = (uint8_t)((i + 128) / 257);
-        inited = true;
+    for (int y = 0; y < H; ++y) {
+        uint8_t*       drow = &outPad[(size_t)(y+1)*padW + 1];
+        const uint16_t* srow = src + (size_t)y*W;
+        for (int x = 0; x < W; ++x) {
+            drow[x] = (uint8_t)((srow[x] + 128) / 257); 
+        }
     }
-    return LUT[v];
+
+    std::memcpy(&outPad[0*padW + 1],               &outPad[1*padW + 1],               (size_t)W);
+    std::memcpy(&outPad[(padH-1)*padW + 1],        &outPad[(padH-2)*padW + 1],        (size_t)W);
+
+    for (int y = 0; y < padH; ++y) {
+        outPad[(size_t)y*padW + 0]      = outPad[(size_t)y*padW + 1];
+        outPad[(size_t)y*padW + padW-1] = outPad[(size_t)y*padW + padW-2];
+    }
 }
 
-/* ------------------ Bilinear demosaic (BGGR -> RGB8) ------------------ */
-static void demosaic_BGGR_to_RGB8(const Buffer& srcBayer16,
-                                  std::vector<uint8_t>& rgb8,
-                                  int& W, int& H)
+/* ------------------ (BGGR -> RGB8)------------------ */
+static void demosaic_BGGR_to_RGB8_fast_nobranch(const Buffer& srcBayer16,
+                                                std::vector<uint8_t>& rgb8,
+                                                int& W, int& H)
 {
     if (srcBayer16.channels != 1)
-        throw std::runtime_error("demosaic_BGGR_to_RGB8: src must be 1 channel");
+        throw std::runtime_error("demosaic_BGGR_to_RGB8_fast_nobranch: src must be 1 channel");
 
     W = srcBayer16.width;
     H = srcBayer16.height;
-    const uint16_t* s = srcBayer16.data.data();
+    const uint16_t* s16 = srcBayer16.data.data();
+
+    int padW=0, padH=0;
+    std::vector<uint8_t> u8pad;
+    convert16u_to_8u_with_padding(s16, W, H, u8pad, padW, padH);
 
     rgb8.assign((size_t)W * H * 3, 0);
 
-    auto set = [&](int y, int x, int R, int G, int B){
-        const size_t i = (size_t)y * W + x;
-        rgb8[i*3 + 0] = (uint8_t)clip8(R);
-        rgb8[i*3 + 1] = (uint8_t)clip8(G);
-        rgb8[i*3 + 2] = (uint8_t)clip8(B);
-    };
+    auto P = [&](int y, int x)->uint8_t { return u8pad[(size_t)y*padW + x]; };
 
-    for (int y = 0; y < H; ++y){
-        const bool rowOdd = (y & 1) != 0;
-        for (int x = 0; x < W; ++x){
-            const bool colOdd = (x & 1) != 0;
+    #pragma omp parallel for schedule(static)
+    for (int y = 1; y <= H; y += 2) {
+        const int ym = y-1, yp = y+1;
+        const size_t base = (size_t)(y-1)*W*3;
+        for (int x = 1; x <= W; x += 2) {
+            const int xm = x-1, xp = x+1;
+            const size_t i = base + ((size_t)(x-1)*3);
 
-            const bool isB = (!rowOdd && !colOdd); 
-            const bool isR = ( rowOdd &&  colOdd); 
+            uint8_t B = P(y,x);
+            uint8_t G = (uint8_t)((P(ym,x) + P(yp,x) + P(y,xm) + P(y,xp) + 2) >> 2);
+            uint8_t R = (uint8_t)((P(ym,xm) + P(ym,xp) + P(yp,xm) + P(yp,xp) + 2) >> 2);
 
-            int R, G, B;
+            rgb8[i+0] = R; rgb8[i+1] = G; rgb8[i+2] = B;
+        }
+    }
 
-            if (isB){
-                B = u8_from_u16_257(S(s, W, H, y, x));
-                G = avg4(
-                    u8_from_u16_257(S(s, W, H, y-1, x)),
-                    u8_from_u16_257(S(s, W, H, y+1, x)),
-                    u8_from_u16_257(S(s, W, H, y,   x-1)),
-                    u8_from_u16_257(S(s, W, H, y,   x+1))
-                );
-                R = avg4(
-                    u8_from_u16_257(S(s, W, H, y-1, x-1)),
-                    u8_from_u16_257(S(s, W, H, y-1, x+1)),
-                    u8_from_u16_257(S(s, W, H, y+1, x-1)),
-                    u8_from_u16_257(S(s, W, H, y+1, x+1))
-                );
-            } else if (isR){
-                R = u8_from_u16_257(S(s, W, H, y, x));
-                G = avg4(
-                    u8_from_u16_257(S(s, W, H, y-1, x)),
-                    u8_from_u16_257(S(s, W, H, y+1, x)),
-                    u8_from_u16_257(S(s, W, H, y,   x-1)),
-                    u8_from_u16_257(S(s, W, H, y,   x+1))
-                );
-                B = avg4(
-                    u8_from_u16_257(S(s, W, H, y-1, x-1)),
-                    u8_from_u16_257(S(s, W, H, y-1, x+1)),
-                    u8_from_u16_257(S(s, W, H, y+1, x-1)),
-                    u8_from_u16_257(S(s, W, H, y+1, x+1))
-                );
-            } else if (!rowOdd && colOdd){
-                G = u8_from_u16_257(S(s, W, H, y, x));
-                R = avg2(
-                    u8_from_u16_257(S(s, W, H, y,   x-1)),
-                    u8_from_u16_257(S(s, W, H, y,   x+1))
-                );
-                B = avg2(
-                    u8_from_u16_257(S(s, W, H, y-1, x)),
-                    u8_from_u16_257(S(s, W, H, y+1, x))
-                );
-            } else { 
-                G = u8_from_u16_257(S(s, W, H, y, x));
-                B = avg2(
-                    u8_from_u16_257(S(s, W, H, y,   x-1)),
-                    u8_from_u16_257(S(s, W, H, y,   x+1))
-                );
-                R = avg2(
-                    u8_from_u16_257(S(s, W, H, y-1, x)),
-                    u8_from_u16_257(S(s, W, H, y+1, x))
-                );
-            }
+    #pragma omp parallel for schedule(static)
+    for (int y = 2; y <= H; y += 2) {
+        const int ym = y-1, yp = y+1;
+        const size_t base = (size_t)(y-1)*W*3;
+        for (int x = 2; x <= W; x += 2) {
+            const int xm = x-1, xp = x+1;
+            const size_t i = base + ((size_t)(x-1)*3);
 
-            set(y, x, R, G, B);
+            uint8_t R = P(y,x);
+            uint8_t G = (uint8_t)((P(ym,x) + P(yp,x) + P(y,xm) + P(y,xp) + 2) >> 2);
+            uint8_t B = (uint8_t)((P(ym,xm) + P(ym,xp) + P(yp,xm) + P(yp,xp) + 2) >> 2);
+
+            rgb8[i+0] = R; rgb8[i+1] = G; rgb8[i+2] = B;
+        }
+    }
+
+    #pragma omp parallel for schedule(static)
+    for (int y = 1; y <= H; y += 2) {
+        const int ym = y-1, yp = y+1;
+        const size_t base = (size_t)(y-1)*W*3;
+        for (int x = 2; x <= W; x += 2) {
+            const int xm = x-1, xp = x+1;
+            const size_t i = base + ((size_t)(x-1)*3);
+
+            uint8_t G = P(y,x);
+            uint8_t R = (uint8_t)((P(y,xm) + P(y,xp) + 1) >> 1);
+            uint8_t B = (uint8_t)((P(ym,x) + P(yp,x) + 1) >> 1);
+
+            rgb8[i+0] = R; rgb8[i+1] = G; rgb8[i+2] = B;
+        }
+    }
+
+    #pragma omp parallel for schedule(static)
+    for (int y = 2; y <= H; y += 2) {
+        const int ym = y-1, yp = y+1;
+        const size_t base = (size_t)(y-1)*W*3;
+        for (int x = 1; x <= W; x += 2) {
+            const int xm = x-1, xp = x+1;
+            const size_t i = base + ((size_t)(x-1)*3);
+
+            uint8_t G = P(y,x);
+            uint8_t B = (uint8_t)((P(y,xm) + P(y,xp) + 1) >> 1);
+            uint8_t R = (uint8_t)((P(ym,x) + P(yp,x) + 1) >> 1);
+
+            rgb8[i+0] = R; rgb8[i+1] = G; rgb8[i+2] = B;
         }
     }
 }
@@ -277,7 +282,7 @@ void ColorConversionImage::process(const Buffer& src, Buffer& dst) const{
         throw std::runtime_error("ColorConversionImage::process: src must be Bayer 16UC1 (BGGR)");
 
     std::vector<uint8_t> rgb8; int W=0, H=0;
-    demosaic_BGGR_to_RGB8(src, rgb8, W, H);
+    demosaic_BGGR_to_RGB8_fast_nobranch(src, rgb8, W, H);
 
     switch (colorFormat_) {
         case ColorFormat::Gray: RGB8_image_to_GRAY16(rgb8,W,H,dst); break;
@@ -287,5 +292,3 @@ void ColorConversionImage::process(const Buffer& src, Buffer& dst) const{
         default: throw std::runtime_error("Unsupported format");
     }
 }
-
-
