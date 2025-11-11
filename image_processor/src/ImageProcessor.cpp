@@ -15,15 +15,7 @@ Buffer ImageProcessor::process(const InputBuffer& input) {
         throw std::runtime_error("Invalid input buffer!");
     }
 
-    //  Create Mat
-    int channels = 1; 
-    if (format_ == ImageFormat::WHITE_BALANCE ||
-        format_ == ImageFormat::COLOR_CONVERSION || 
-        format_ == ImageFormat::LUMINANCE_EXTRACTION) {
-        channels = 3;
-    }
-
-    cv::Mat mat(input.height, input.width, CV_MAKETYPE(CV_16U, channels));
+    cv::Mat mat(input.height, input.width, input.channels);
     std::memcpy(mat.data, input.data.data(), input.width * input.height * sizeof(uint16_t));
     mat_ = mat;
 
@@ -122,59 +114,78 @@ Buffer ImageProcessor::processSingleChannel(ColorChannel channel) {
 
 // Color conversion
 Buffer ImageProcessor::processColorConversion(ColorFormat fmt) {
-    cv::Mat temp, tmp8U;
+    cv::Mat temp16;       
+    cv::Mat tempBGR;   
 
     switch(fmt) {
-        case ColorFormat::YUV: {
-            cv::cvtColor(mat_, temp, cv::COLOR_RGB2YUV);
+
+        case ColorFormat::YUV:{
+            cv::demosaicing(mat_, tempBGR, cv::COLOR_BayerBG2BGR);
+            cv::cvtColor(tempBGR, temp16, cv::COLOR_BGR2YUV);
             break;
         }
-
+        
         case ColorFormat::Gray: {
-            cv::cvtColor(mat_, temp, cv::COLOR_RGB2GRAY);
-            temp.convertTo(temp, CV_16U);  
+            cv::demosaicing(mat_, temp16, cv::COLOR_BayerBG2GRAY);
+            temp16.convertTo(temp16, CV_16U); 
             break;
         }
 
         case ColorFormat::Luv: {
-            mat_.convertTo(tmp8U, CV_8U, 1.0 / 256.0); 
-            cv::cvtColor(tmp8U, temp, cv::COLOR_RGB2Luv);
+            cv::demosaicing(mat_, tempBGR, cv::COLOR_BayerBG2BGR);
+            tempBGR.convertTo(tempBGR, CV_8U, 1.0 / 65535.0);
+            cv::cvtColor(tempBGR, temp16, cv::COLOR_BGR2Luv);
             break;
         }
 
         case ColorFormat::Lab: {
-            mat_.convertTo(tmp8U, CV_8U, 1.0 / 256.0); 
-            cv::cvtColor(tmp8U, temp, cv::COLOR_RGB2Lab);
+            cv::demosaicing(mat_, tempBGR, cv::COLOR_BayerBG2BGR);
+            tempBGR.convertTo(tempBGR, CV_8U, 1.0 / 65535.0);
+            cv::cvtColor(tempBGR, temp16, cv::COLOR_BGR2Lab);
             break;
         }
 
         case ColorFormat::BGR:
         default: {
-            cv::cvtColor(mat_, temp, cv::COLOR_RGB2BGR);
+            cv::demosaicing(mat_, temp16, cv::COLOR_BayerBG2BGR);
+            temp16.convertTo(temp16, CV_16U);
             break;
         }
     }
 
-    return matToBuffer(temp);
+    return matToBuffer(temp16);
 }
 
 // Luminance extraction
 Buffer ImageProcessor::processLuminance() {
-    cv::Mat gray;
-    cv::cvtColor(mat_, gray, cv::COLOR_RGB2GRAY);  
-    gray.convertTo(gray, CV_16U); 
-    return matToBuffer(gray);
+    // Demosaic the raw Bayer image to 16-bit BGR
+    cv::Mat bgr(mat_.size(), CV_16UC3);
+    cv::demosaicing(mat_, bgr, cv::COLOR_BayerBG2BGR);
+
+    // Convert BGR to 8-bit float for Lab conversion (scale 0..1)
+    bgr.convertTo(bgr, CV_8U, 1.0 / 65535.0); 
+
+    // Convert BGR image to Lab color space
+    cv::Mat lab;
+    cv::cvtColor(bgr, lab, cv::COLOR_BGR2Lab);
+
+    // Extract the L (lightness / luminance) channel from Lab
+    cv::Mat lum;
+    cv::extractChannel(lab, lum, 0); // channel 0 = L
+
+    // Convert Luminance back to 16-bit unsigned if needed
+    lum.convertTo(lum, CV_16UC1, 65535.0);
+
+    return matToBuffer(lum);
 }
 
 // White balance
 Buffer ImageProcessor::processWhiteBalance() {
 
-    cv::Mat inputMat = mat_;
-
-    if (!inputMat.isContinuous()) {
-      inputMat = inputMat.clone();
-    }
-
+    Buffer rgbBuffer = processDeBayer(debayerAlgorithm);
+    cv::Mat rgb(rgbBuffer.height, rgbBuffer.width, CV_16UC3, rgbBuffer.data.data());
+    cv::Mat inputMat = rgb.clone();
+    
     cv::Mat balanced;
     cv::Ptr<cv::xphoto::GrayworldWB> wb = cv::xphoto::createGrayworldWB();
     wb->balanceWhite(inputMat, balanced);

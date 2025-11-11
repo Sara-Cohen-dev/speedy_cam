@@ -13,7 +13,7 @@ TEST_CASE("Luminance Extraction - 10 frames average processing time (with and wi
     std::vector<std::vector<uint16_t>> frames(numFrames);
 
     for(int i=0;i<numFrames;++i)
-        frames[i] = create16bitRGBPattern(width, height, 512+i);
+        frames[i] = create16bitBayerBGGR(width, height, 512+i);
 
     ROI roi{796, 1000, 472, 944};
 
@@ -21,7 +21,7 @@ TEST_CASE("Luminance Extraction - 10 frames average processing time (with and wi
         ImageProcessor proc(ImageFormat::LUMINANCE_EXTRACTION, ImageParams{.roi = r});
         long long totalMs = 0;
         for(int i=0;i<numFrames;++i){
-            InputBuffer input{frames[i], width, height, 3};
+            InputBuffer input{frames[i], width, height, 1};
             auto t0 = std::chrono::high_resolution_clock::now();
             Buffer out = proc.process(input);
             auto t1 = std::chrono::high_resolution_clock::now();
@@ -41,7 +41,7 @@ TEST_CASE("Luminance Extraction - 10 frames average processing time (with and wi
 
 // TEST_CASE("Luminance Extraction (5MP Bayer image with ROI)") {
 //     const int width = 2592, height = 1944;
-//     auto bayer = create16bitRGBPattern(width, height, 127);
+//     auto bayer = create16bitBayerBGGR(width, height, 127);
 //     InputBuffer input{bayer, width, height, 1};
 //     ROI roi{796, 1000, 472, 944};
 
@@ -61,7 +61,7 @@ TEST_CASE("Luminance Extraction - 10 frames average processing time (with and wi
 
 // TEST_CASE("Luminance Extraction (5MP Bayer image, no ROI)") {
 //     const int width = 2592, height = 1944;
-//     auto bayer = create16bitRGBPattern(width, height, 127);
+//     auto bayer = create16bitBayerBGGR(width, height, 127);
 //     InputBuffer input{bayer, width, height, 1};
 
 //     ImageProcessor proc(ImageFormat::LUMINANCE_EXTRACTION);
@@ -80,7 +80,7 @@ TEST_CASE("Luminance Extraction - 10 frames average processing time (with and wi
 
 // TEST_CASE("Luminance Extraction (1000x1000, ROI covering all)") {
 //     const int width = 1000, height = 1000;
-//     auto bayer = create16bitRGBPattern(width, height, 127);
+//     auto bayer = create16bitBayerBGGR(width, height, 127);
 //     InputBuffer input{bayer, width, height, 1};
 
 //     ROI roi{0, 0, width, height};
@@ -99,7 +99,7 @@ TEST_CASE("Luminance Extraction - 10 frames average processing time (with and wi
 // }
 
 // TEST_CASE("Luminance Extraction: Bayer BGGR to L channel small 2x2") {
-//     auto bayer = create16bitRGBPattern(2, 2, 10);
+//     auto bayer = create16bitBayerBGGR(2, 2, 10);
 //     InputBuffer input{bayer, 2, 2, 1};
 
 //     ImageProcessor proc(ImageFormat::LUMINANCE_EXTRACTION);

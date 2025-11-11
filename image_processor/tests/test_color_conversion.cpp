@@ -12,7 +12,7 @@
 TEST_CASE("Color Conversion - 10 frames average processing time (with and without ROI)") {
     const int width = 2592, height = 1944, numFrames = 10;
     std::vector<std::vector<uint16_t>> frames(numFrames);
-    for(int i=0;i<numFrames;++i) frames[i] = create16bitRGBPattern(width, height, 512+i);
+    for(int i=0;i<numFrames;++i) frames[i] = create16bitBayerBGGR(width, height, 512+i);
 
     ROI roi{796, 1000, 472, 944};
 
@@ -20,7 +20,7 @@ TEST_CASE("Color Conversion - 10 frames average processing time (with and withou
         ImageProcessor proc(ImageFormat::COLOR_CONVERSION, ImageParams{.roi = r});
         long long totalUs = 0;
         for(int i=0;i<numFrames;++i){
-            InputBuffer input{frames[i], width, height, 3};
+            InputBuffer input{frames[i], width, height, 1};
             auto t0 = std::chrono::high_resolution_clock::now();
             Buffer out = proc.process(input);  
             auto t1 = std::chrono::high_resolution_clock::now();
@@ -42,7 +42,7 @@ TEST_CASE("Color Conversion - 10 frames average processing time (with and withou
 TEST_CASE("Color Conversion – avg time over 10 varying frames (with & without ROI)") {
     const int width = 2592, height = 1944, numFrames = 10;
     std::vector<std::vector<uint16_t>> frames(numFrames);
-    for(int i=0;i<numFrames;++i) frames[i] = create16bitRGBPattern(width, height, 512+i);
+    for(int i=0;i<numFrames;++i) frames[i] = create16bitBayerBGGR(width, height, 512+i);
 
     ROI roi{796, 1000, 472, 944};
 
@@ -50,7 +50,7 @@ TEST_CASE("Color Conversion – avg time over 10 varying frames (with & without 
         ImageProcessor proc(ImageFormat::COLOR_CONVERSION, ImageParams{.roi = r});
         long long totalUs = 0;
         for(int i=0;i<numFrames;++i){
-            InputBuffer input{frames[i], width, height, 3};
+            InputBuffer input{frames[i], width, height, 1};
             auto t0 = std::chrono::high_resolution_clock::now();
             Buffer out = proc.process(input);
             auto t1 = std::chrono::high_resolution_clock::now();
@@ -72,7 +72,7 @@ TEST_CASE("Color Conversion – avg time over 10 varying frames (with & without 
 TEST_CASE("Color Conversion - benchmark for all color formats (with and without ROI)") {
     const int width = 2592, height = 1944, numFrames = 10;
     std::vector<std::vector<uint16_t>> frames(numFrames);
-    for(int i=0;i<numFrames;++i) frames[i] = create16bitRGBPattern(width, height, 512+i);
+    for(int i=0;i<numFrames;++i) frames[i] = create16bitBayerBGGR(width, height, 512+i);
 
     ROI roi{796, 1000, 472, 944};
 
@@ -85,7 +85,7 @@ TEST_CASE("Color Conversion - benchmark for all color formats (with and without 
         ImageProcessor proc(ImageFormat::COLOR_CONVERSION, params);
 
         for(int i=0;i<numFrames;++i){
-            InputBuffer input{frames[i], width, height, 3};
+            InputBuffer input{frames[i], width, height, 1};
 
             auto t0 = std::chrono::high_resolution_clock::now();
             Buffer out= proc.process(input);
@@ -116,12 +116,12 @@ TEST_CASE("Color Conversion - benchmark for all color formats (with and without 
 
 TEST_CASE("Color Conversion - single run for each color format (with and without ROI)") {
     const int width = 2592, height = 1944;
-    auto frame = create16bitRGBPattern(width, height, 512);
+    auto frame = create16bitBayerBGGR(width, height, 512);
 
     ROI roi{796, 1000, 472, 944};
 
     auto runOnce = [&](std::optional<ROI> r, ColorFormat format){
-        InputBuffer input{frame, width, height, 3};
+        InputBuffer input{frame, width, height, 1};
 
         ImageParams params;
         params.colorFormat = format;

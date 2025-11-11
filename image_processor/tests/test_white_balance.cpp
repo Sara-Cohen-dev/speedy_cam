@@ -13,7 +13,7 @@ TEST_CASE("White Balance – avg time over 10 varying frames") {
     const int W = 2592, H = 1944, N = 10;
     std::vector<std::vector<uint16_t>> frames(N);
     for(int i=0; i<N; ++i)
-        frames[i] = create16bitRGBPattern(W, H, 512 + i);
+        frames[i] = create16bitBayerBGGR(W, H, 512 + i);
 
     ROI roi{796,1000,472,944};
     auto bench = [&](std::optional<ROI> roi){
@@ -21,7 +21,7 @@ TEST_CASE("White Balance – avg time over 10 varying frames") {
         using clock = std::chrono::high_resolution_clock;
         long long totalMs = 0;
         for(int i=0; i<N; ++i){
-            InputBuffer in{frames[i], W, H, 3};
+            InputBuffer in{frames[i], W, H, 1};
             auto t0 = clock::now();
             Buffer out = p.process(in);
             auto t1 = clock::now();
@@ -43,7 +43,7 @@ TEST_CASE("White Balance – avg time over 10 varying frames") {
 // // 5MP image with ROI
 // TEST_CASE("White Balance - 5MP Bayer image (2592x1944) with ROI") {
 //     const int width = 2592, height = 1944;
-//     auto bayer = create16bitRGBPattern(width, height, 512);
+//     auto bayer = create16bitBayerBGGR(width, height, 512);
 //     InputBuffer input{bayer, width, height, 3};
 
 //     ROI roi{796, 472, 1000, 1000};
@@ -65,7 +65,7 @@ TEST_CASE("White Balance – avg time over 10 varying frames") {
 // // 5MP image no ROI
 // TEST_CASE("White Balance - 5MP Bayer image (2592x1944) no ROI") {
 //     const int width = 2592, height = 1944;
-//     auto bayer = create16bitRGBPattern(width, height, 512);
+//     auto bayer = create16bitBayerBGGR(width, height, 512);
 //     InputBuffer input{bayer, width, height, 3};
 
 //     ImageProcessor proc(ImageFormat::WHITE_BALANCE);
@@ -86,7 +86,7 @@ TEST_CASE("White Balance – avg time over 10 varying frames") {
 // // 1000x1000 image no ROI
 // TEST_CASE("White Balance - 1000x1000 Bayer image (no ROI)") {
 //     const int width = 1000, height = 1000;
-//     auto bayer = create16bitRGBPattern(width, height, 512);
+//     auto bayer = create16bitBayerBGGR(width, height, 512);
 //     InputBuffer input{bayer, width, height, 3};
 
 //     ImageProcessor proc(ImageFormat::WHITE_BALANCE);
@@ -107,7 +107,7 @@ TEST_CASE("White Balance – avg time over 10 varying frames") {
 // // 1000x1000 image ROI=all
 // TEST_CASE("White Balance - 1000x1000 Bayer image (ROI=all)") {
 //     const int width = 1000, height = 1000;
-//     auto bayer = create16bitRGBPattern(width, height, 512);
+//     auto bayer = create16bitBayerBGGR(width, height, 512);
 //     InputBuffer input{bayer, width, height, 3};
 
 //     ROI roi{0, 0, width, height};
@@ -131,7 +131,7 @@ TEST_CASE("White Balance – avg time over 10 varying frames") {
 //     const int width = 2592, height = 1944, channels = 3;
 //     const int numFrames = 10;
 
-//     auto bayer = create16bitRGBPattern(width, height, 512);
+//     auto bayer = create16bitBayerBGGR(width, height, 512);
 //     InputBuffer input{bayer, width, height, channels};
 
 //     ROI roi{796, 1000, 472, 944};
