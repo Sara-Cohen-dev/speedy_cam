@@ -10,9 +10,9 @@ extern "C"
 
     typedef struct v4l2cam_buffer
     {
-        unsigned int id;
         void *start;
         size_t length;
+        unsigned int id;
         struct timeval timestapm;
     } v4l2cam_buffer_t;
 

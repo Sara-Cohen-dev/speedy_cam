@@ -370,5 +370,6 @@ int uninit()
     ctx.streaming = 0;
     memset(ctx.dev_name, 0, sizeof(ctx.dev_name));
     CLEAR(ctx.fmt);
+    id=0;
     return 0;
 }
