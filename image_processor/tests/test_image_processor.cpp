@@ -28,7 +28,7 @@ TEST_CASE("ROI correct size and bounds") {
 }
 
 TEST_CASE("Process with custom color format") {
-    auto bayer = create16bitBayerBGGR(4, 4);
+    auto bayer = create16bitBayerBGGR(4, 4, 512);
     InputBuffer input { bayer, 4, 4, 1 };
 
     ImageProcessor processor(ImageFormat::RAW_BAYER);

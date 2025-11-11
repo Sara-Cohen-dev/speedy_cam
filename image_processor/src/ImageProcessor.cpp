@@ -97,18 +97,14 @@ Buffer ImageProcessor::processDeBayer(DeBayerAlgorithm algo) {
 // Single channel extraction
 Buffer ImageProcessor::processSingleChannel(ColorChannel channel) {
     CV_Assert(mat_.channels() == 1);
-
-    cv::Mat mask(mat_.size(), CV_8UC1, cv::Scalar(0));
-    for (int y = 0; y < mat_.rows; ++y)
-     for (int x = 0; x < mat_.cols; ++x)
-        if ((channel == ColorChannel::RED   && y % 2 == 1 && x % 2 == 1) ||
-            (channel == ColorChannel::GREEN && ((y % 2 == 0 && x % 2 == 1) || (y % 2 == 1 && x % 2 == 0))) ||
-            (channel == ColorChannel::BLUE  && y % 2 == 0 && x % 2 == 0))
-            mask.at<uint8_t>(y, x) = 255;
-
+    cv::Mat bgr(mat_.size(), CV_16UC3);
+    cv::demosaicing(mat_, bgr, cv::COLOR_BayerBG2BGR);
+    // Map ColorChannel to BGR index: B=0, G=1, R=2
+    int idx = (channel == ColorChannel::BLUE) ? 0 :
+              (channel == ColorChannel::GREEN) ? 1 : 2;
+    // Extract single channel
     cv::Mat outMat;
-    mat_.copyTo(outMat, mask);
-
+    cv::extractChannel(bgr, outMat, idx);
     return matToBuffer(outMat);
 }
 
@@ -184,15 +180,10 @@ Buffer ImageProcessor::processWhiteBalance() {
 
     Buffer rgbBuffer = processDeBayer(debayerAlgorithm);
     cv::Mat rgb(rgbBuffer.height, rgbBuffer.width, CV_16UC3, rgbBuffer.data.data());
-    cv::Mat inputMat = rgb;
-
-    if(inputMat.isContinuous() == false) {
-        inputMat = inputMat.clone();
-    }
     
     cv::Mat balanced;
     cv::Ptr<cv::xphoto::GrayworldWB> wb = cv::xphoto::createGrayworldWB();
-    wb->balanceWhite(inputMat, balanced);
+    wb->balanceWhite(rgb, balanced);
 
     return matToBuffer(balanced);
 }
