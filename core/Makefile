@@ -35,9 +35,6 @@ INCLUDES := $(shell find $(PWD)/includes -type d | sed 's/^/-I/')
 INCLUDES += -I/home/sara/rpi-sysroot/usr/include/opencv4
 INCLUDES += -I/home/sara/projects/SpeedyCam/core/tests/doctest
 
-
-
-
 # ===== Local libs  =====
 LIB_DIR := $(PWD)/libs
 LIBS    := $(OPENCV_LIBS)
@@ -60,21 +57,9 @@ ifneq ($(wildcard $(LIB_DIR)/libunicam.so*),)
   
 endif
 
-
-# TEST_BIN := core_test
-# TEST_SRC := tests/core_test.cpp
-
-# $(TEST_BIN): $(TEST_SRC)
-# 	$(CXX) $(CXXFLAGS) $(INCLUDES) $(TEST_SRC) -o $(TEST_BIN) $(LDFLAGS) $(LIBS)
-# # ===== Targets =====
-# SRC_DIR  := $(PWD)/src
-# SRCS += $(SRC_DIR)/core.cpp
-# OBJS     := $(patsubst $(SRC_DIR)/%.cpp, %.o, $(SRCS))
-
-
 # ===== Targets =====
 SRC_DIR  := $(PWD)/src
-SRCS     := $(wildcard $(SRC_DIR)/*.cpp)   # כל קובצי ה־cpp שבתיקייה src
+SRCS     := $(wildcard $(SRC_DIR)/*.cpp)   
 OBJS     := $(patsubst $(SRC_DIR)/%.cpp, %.o, $(SRCS))
 
 TEST_BIN := core_test
@@ -87,18 +72,30 @@ $(TEST_BIN): $(TEST_SRC) $(SRCS)
 	@$(CXX) -dumpmachine | grep -q "aarch64" || \
 		(echo "❌ ERROR: wrong compiler ($(CXX)) — not aarch64!"; exit 1)
 	$(CXX) $(CXXFLAGS) $(INCLUDES) $^ -o $@ $(LDFLAGS) $(LIBS)
-	
+
+LIB_TARGET := $(LIB_DIR)/libcore.so
+
+$(LIB_TARGET): $(OBJS)
+	@echo "[BUILD] Building shared library $@"
+	$(CXX) -shared -fPIC $(CXXFLAGS) $(LDFLAGS) -o $@ $^ $(LIBS)
+
+lib: $(LIB_TARGET)
+	@echo "✅ Built $(LIB_TARGET)"
+
 
 
 # ---- מצב בדיקה (MOCK) ----
 $(UNIT_BIN): $(OBJS)
 	$(CXX) -o $@ $^ $(LDFLAGS) $(LIBS)
 
-%.o: %.cpp
+%.o: $(SRC_DIR)/%.cpp
 	$(CXX) $(CXXFLAGS) $(INCLUDES) -c $< -o $@
 
+
+
 core_main: $(SRCS) tests/main.cpp
-	$(CXX) $(CXXFLAGS) $(INCLUDES) $^ -o $@ $(LDFLAGS) $(LIBS)
+	$(CXX) $(CXXFLAGS) -DCORE_MAIN_MODE $(INCLUDES) $^ -o $@ $(LDFLAGS) $(LIBS)
+
 
 test: $(TEST_BIN)
 	./$(TEST_BIN)
@@ -107,7 +104,7 @@ run: $(UNIT_BIN)
 	./$(UNIT_BIN)
 
 clean:
-	rm -f $(UNIT_BIN) core_main $(OBJS) frame.png
+	rm -f $(UNIT_BIN) core_main $(OBJS) frame.png $(LIB_TARGET)
 
 
 

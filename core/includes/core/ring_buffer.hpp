@@ -28,6 +28,9 @@ struct Ring
 
  void drain_done_queue(Ring *q);
 
+ bool ring_is_empty(Ring *q);
+
+
 
 
 

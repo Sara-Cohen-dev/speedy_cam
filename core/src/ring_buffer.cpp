@@ -55,7 +55,7 @@ v4l2cam_buffer_t *ring_pop(Ring *q)
 {
     const unsigned cap = (unsigned)(sizeof(q->data) / sizeof(q->data[0]));
 
-    if((&q->items)<0)
+    if(sem_wait(&q->items)<0)
         return nullptr;
 
     unsigned t = q->tail.load(std::memory_order_relaxed);
@@ -94,9 +94,17 @@ void drain_done_queue(Ring *q)
         {
             int rc = requeue(buf);
             if (rc < 0)
-                std::cout << "requeu";
+                std::cout << "error in the requeue";
             char *raw_back = reinterpret_cast<char *>(buf) - EXTRA_BYTES;
             delete[] raw_back;
         }
     }
+}
+
+
+bool ring_is_empty(Ring *q)
+{
+    int value = 0;
+    sem_getvalue(&q->items, &value);
+    return value == 0;
 }
