@@ -15,7 +15,7 @@ Buffer ImageProcessor::process(const InputBuffer& input) {
         throw std::runtime_error("Invalid input buffer!");
     }
 
-    cv::Mat mat(input.height, input.width, input.channels);
+    cv::Mat mat(input.height, input.width, CV_16UC1);
     std::memcpy(mat.data, input.data.data(), input.width * input.height * sizeof(uint16_t));
     mat_ = mat;
 
