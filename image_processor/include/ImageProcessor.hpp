@@ -28,12 +28,6 @@ private:
     DeBayerAlgorithm debayerAlgorithm = DeBayerAlgorithm::Fast;
     ColorChannel channel = ColorChannel::GREEN;
 
-    std::vector<uint16_t> unpack10to16(const uint8_t* in,
-                                       size_t lenBytes,
-                                       int width,
-                                       int height,
-                                       bool scaleToFull16bit);
-
     cv::Mat applyROI();
 
     Buffer matToBuffer(const cv::Mat& mat);
