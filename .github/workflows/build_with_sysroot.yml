@@ -124,9 +124,6 @@ jobs:
               continue
             fi
 
-            file $test_bin
-            ldd $test_bin           # דרך ARM64 native או cross
-            LD_DEBUG=libs qemu-aarch64-static -L $HOME/SYSROOT $test_bin
             qemu-aarch64-static -L $HOME/SYSROOT \
                 -E LD_LIBRARY_PATH=/usr/local/lib:/usr/lib/aarch64-linux-gnu:/lib/aarch64-linux-gnu \
                 "$test_bin" --report
