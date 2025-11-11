@@ -1,7 +1,6 @@
 
 .vscode
 core/core_main
-*.o
 
 # Build directories
 /build/
