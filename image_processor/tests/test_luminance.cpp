@@ -10,8 +10,8 @@
 
 TEST_CASE("Luminance Extraction (5MP Bayer image with ROI)") {
     const int width = 2592, height = 1944;
-    auto bayer = create10bitBayerBuffer(width, height, 127);
-    InputBuffer input{bayer, width, height, 1};
+    auto bayer = create16bitBayerBGGR(width, height, 127);
+    Buffer input{bayer, width, height, 1};
 
     ImageProcessor proc(ImageFormat::LUMINANCE_EXTRACTION, ImageParams{.roi = roi});
 
@@ -29,8 +29,8 @@ TEST_CASE("Luminance Extraction (5MP Bayer image with ROI)") {
 
 TEST_CASE("Luminance Extraction (5MP Bayer image, no ROI)") {
     const int width = 2592, height = 1944;
-    auto bayer = create10bitBayerBuffer(width, height, 127);
-    InputBuffer input{bayer, width, height, 1};
+    auto bayer = create16bitBayerBGGR(width, height, 127);
+    Buffer input{bayer, width, height, 1};
 
     ImageProcessor proc(ImageFormat::LUMINANCE_EXTRACTION);
 
@@ -48,8 +48,8 @@ TEST_CASE("Luminance Extraction (5MP Bayer image, no ROI)") {
 
 TEST_CASE("Luminance Extraction (1000x1000, ROI covering all)") {
     const int width = 1000, height = 1000;
-    auto bayer = create10bitBayerBuffer(width, height, 127);
-    InputBuffer input{bayer, width, height, 1};
+    auto bayer = create16bitBayerBGGR(width, height, 127);
+    Buffer input{bayer, width, height, 1};
 
     ROI roi{0, 0, width, height};
     ImageProcessor proc(ImageFormat::LUMINANCE_EXTRACTION, ImageParams{.roi = roi});
@@ -67,8 +67,8 @@ TEST_CASE("Luminance Extraction (1000x1000, ROI covering all)") {
 }
 
 TEST_CASE("Luminance Extraction: Bayer BGGR to L channel small 2x2") {
-    auto bayer = create10bitBayerBuffer(2, 2, 10);
-    InputBuffer input{bayer, 2, 2, 1};
+    auto bayer = create16bitBayerBGGR(2, 2, 10);
+    Buffer input{bayer, 2, 2, 1};
 
     ImageProcessor proc(ImageFormat::LUMINANCE_EXTRACTION);
 

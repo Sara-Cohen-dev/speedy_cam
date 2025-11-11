@@ -16,7 +16,7 @@ class ImageProcessor {
 public:
     ImageProcessor(ImageFormat format, ImageParams params=ImageParams());
 
-    Buffer process(const InputBuffer& input);
+    Buffer process(const Buffer& input);
 
     void setFormat(ImageFormat format,ImageParams params=ImageParams());
 
@@ -27,6 +27,5 @@ private:
     Buffer buffer_;
 
     void applyROI();
-    std::vector<uint16_t> unpack10to16(const uint8_t* in, size_t lenBytes, int width, int height, bool scaleToFull16bit);
 
 };

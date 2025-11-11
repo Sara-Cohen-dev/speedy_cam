@@ -6,8 +6,8 @@
 #include <vector>
 
 TEST_CASE("Invalid buffer") {
-    std::vector<InputType> rawData; 
-    InputBuffer input { rawData, 4, 4, 1 };
+    std::vector<uint16_t> rawData; 
+    Buffer input { rawData, 4, 4, 1 };
 
     ImageProcessor processor(ImageFormat::RAW_BAYER); // No ROI
     CHECK_THROWS_AS(processor.process(input), std::runtime_error);
@@ -15,8 +15,8 @@ TEST_CASE("Invalid buffer") {
 
 TEST_CASE("ROI correct size and bounds") {
     int width = 100, height = 100, channels = 1;
-    std::vector<InputType> data(width * height * channels, 0);
-    InputBuffer img{data, width, height, channels};
+    std::vector<uint16_t> data(width * height * channels, 0);
+    Buffer img{data, width, height, channels};
 
     ROI roi{10,10,40,40};
     ImageProcessor processor(ImageFormat::RAW_BAYER, ImageParams{.roi = roi}); 
@@ -28,8 +28,8 @@ TEST_CASE("ROI correct size and bounds") {
 }
 
 TEST_CASE("Process with custom color format") {
-    auto bayer = create10bitBayerBuffer(4, 4);
-    InputBuffer input { bayer, 4, 4, 1 };
+    auto bayer = create16bitBayerBGGR(4, 4);
+    Buffer input { bayer, 4, 4, 1 };
 
     ImageProcessor processor(ImageFormat::RAW_BAYER);
     Buffer out = processor.process(input);
@@ -41,8 +41,8 @@ TEST_CASE("Process with custom color format") {
 
 TEST_CASE("Process with Advanced deBayerAlgorithm") {
     const int width = 8, height = 8;
-    auto bayer = create10bitBayerBuffer(width, height, 512);
-    InputBuffer input { bayer, width, height, 1 };
+    auto bayer = create16bitBayerBGGR(width, height, 512);
+    Buffer input { bayer, width, height, 1 };
 
     ImageProcessor processor(ImageFormat::RGB_DEBAYER, ImageParams{.algo = DeBayerAlgorithm::Advanced});
     Buffer out = processor.process(input);
@@ -52,17 +52,7 @@ TEST_CASE("Process with Advanced deBayerAlgorithm") {
     CHECK(out.channels == 3);
 }
 
-TEST_CASE("10-bit to 16-bit scaling sanity check") {
-    std::vector<uint8_t> packed = {0, 128, 1, 2}; 
-    InputBuffer input{packed, 4, 1, 1};
-    ImageProcessor proc(ImageFormat::RAW_BAYER);
-    Buffer out = proc.process(input);
 
-    for(auto v : out.data){
-        CHECK(v >= 0);
-        CHECK(v <= 65535);
-    }
-}
 
 
 
