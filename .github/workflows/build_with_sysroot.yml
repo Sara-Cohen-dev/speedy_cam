@@ -1,42 +1,33 @@
-name: Build SpeedyCam with SYSROOT
+name: Build and Test SpeedyCam on ARM64
 
 on:
   push:
-    branches: [ "main" ]
+    branches:
+      - main
+      - feature/core
   pull_request:
-    branches: [ "main" ]
+    branches:
+      - main
+      - feature/core
   workflow_dispatch:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64] 
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Download SYSROOT from Release (authenticated)
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Use existing SYSROOT
         run: |
-          mkdir -p $HOME/SYSROOT
-          echo "Downloading SYSROOT..."
-    
-          ASSET_URL=$(curl -s -H "Authorization: token $GH_TOKEN" \
-            https://api.github.com/repos/KamaTechOrg/SpeedyCam/releases/tags/v1.0 \
-            | jq -r '.assets[] | select(.name=="sysroot.tar.gz") | .url')
-
-          curl -L -H "Authorization: token $GH_TOKEN" \
-               -H "Accept: application/octet-stream" \
-               "$ASSET_URL" -o $HOME/SYSROOT/sysroot.tar.gz
-
-          echo "Extracting SYSROOT..."
-          tar -xzf $HOME/SYSROOT/sysroot.tar.gz -C $HOME/SYSROOT --strip-components=1
-
-      - name: Install cross-compilers
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y gcc-12-aarch64-linux-gnu g++-12-aarch64-linux-gnu cmake make
+         SYSROOT_DIR=$HOME/SYSROOT
+         if [ ! -d "$SYSROOT_DIR" ]; then
+          echo "ERROR: SYSROOT not found at $SYSROOT_DIR"
+         exit 1
+         else
+          echo "Using existing SYSROOT at $SYSROOT_DIR"
+         fi
 
       - name: Configure CMake
         run: |
@@ -48,10 +39,61 @@ jobs:
       - name: Build Project
         run: cmake --build build -j$(nproc)
 
-      - name: Upload build artifacts
+      - name: Upload Binaries and Libraries (For Test)
+        id: upload
         uses: actions/upload-artifact@v4
         with:
-          name: arm64-binaries
+          name: arm64-binaries-for-test
           path: |
             bin/*
             lib/*
+
+      - name: Upload Libraries Only (For Distribution)
+        uses: actions/upload-artifact@v4
+        with:
+          name: arm64-libs-for-release
+          path: lib/
+
+  test:
+    needs: build
+    runs-on: [self-hosted, Linux, X64]  
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use existing SYSROOT
+        run: |
+         SYSROOT_DIR=$HOME/SYSROOT
+         if [ ! -d "$SYSROOT_DIR" ]; then
+          echo "ERROR: SYSROOT not found at $SYSROOT_DIR"
+         exit 1
+         else
+          echo "Using existing SYSROOT at $SYSROOT_DIR"
+         fi
+
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: arm64-binaries-for-test
+          path: build/
+
+      - name: Stage project libraries into SYSROOT 
+        run: |
+          TARGET_LIB_PATH=$HOME/SYSROOT/usr/local/lib
+          mkdir -p "$TARGET_LIB_PATH"
+          echo "Copying project libraries from build/lib to $TARGET_LIB_PATH"
+          cp build/lib/* "$TARGET_LIB_PATH"
+
+      - name: Run tests
+        run: |
+          chmod +x build/bin/*
+          for test_bin in build/bin/*; do
+            if [[ "$(basename "$test_bin")" == "main" ]]; then
+              echo "Skipping main binary test."
+              continue
+            fi
+            echo "Running test: $test_bin"
+            qemu-aarch64-static -L $HOME/SYSROOT \
+                -E LD_LIBRARY_PATH=/usr/local/lib:/usr/lib/aarch64-linux-gnu:/lib/aarch64-linux-gnu \
+                "$test_bin" --report
+          done
