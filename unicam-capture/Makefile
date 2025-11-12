@@ -10,7 +10,7 @@ ARCH ?= local
 # -----------------------------------------------------
 ifeq ($(ARCH),pi)
     CROSS = aarch64-linux-gnu-
-    SYSROOT = $(PWD)/raspi-sysroot
+    SYSROOT = /home/sara/rpi-sysroot
     CC = $(CROSS)gcc
     LIBDIR = $(SYSROOT)/usr/lib/aarch64-linux-gnu
     INCLUDEDIR = $(SYSROOT)/usr/include
@@ -23,8 +23,8 @@ endif
 # -----------------------------------------------------
 # Flags
 # -----------------------------------------------------
-CFLAGS = -Wall -Wextra -g -fPIC -I. -I$(INCLUDEDIR)
-LDFLAGS = -L$(LIBDIR) -Wl,-rpath-link,$(LIBDIR) -lv4l2 -lv4lconvert
+CFLAGS = -Wall -Wextra -g -fPIC -I. -I$(INCLUDEDIR) --sysroot=$(SYSROOT)
+LDFLAGS = -L$(LIBDIR) -Wl,-rpath-link,$(LIBDIR) --sysroot=$(SYSROOT) -lv4l2 -lv4lconvert
 
 # -----------------------------------------------------
 # Sources
