@@ -36,7 +36,7 @@ INCLUDES += -I/home/sara/rpi-sysroot/usr/include/opencv4
 INCLUDES += -I/home/sara/projects/SpeedyCam/core/tests/doctest
 
 # ===== Local libs  =====
-LIB_DIR := $(PWD)/..lib
+LIB_DIR := $(PWD)/../lib
 LIBS    := $(OPENCV_LIBS)
 
 
