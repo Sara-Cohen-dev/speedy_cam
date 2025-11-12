@@ -20,14 +20,14 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Use existing SYSROOT
-       run: |
-        SYSROOT_DIR=$HOME/SYSROOT
-        if [ ! -d "$SYSROOT_DIR" ]; then
-         echo "ERROR: SYSROOT not found at $SYSROOT_DIR"
-        exit 1
-        else
-         echo "Using existing SYSROOT at $SYSROOT_DIR"
-        fi
+        run: |
+         SYSROOT_DIR=$HOME/SYSROOT
+         if [ ! -d "$SYSROOT_DIR" ]; then
+          echo "ERROR: SYSROOT not found at $SYSROOT_DIR"
+         exit 1
+         else
+          echo "Using existing SYSROOT at $SYSROOT_DIR"
+         fi
 
 
       # - name: Download SYSROOT from Release (authenticated)
