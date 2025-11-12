@@ -12,7 +12,7 @@ template<ColorChannel C>
 void benchmarkSingleChannelLargeROI(const std::string& name, ROI roi) {
     const int width = 2592, height = 1944, channels = 1; 
     const int N = 10; 
-    auto data = create10bitBayerBuffer(width, height, 128);
+    auto data = create16bitBayerBGGR(width, height, 128);
     InputBuffer img{data, width, height, channels};
     ImageProcessor processor(ImageFormat::SINGLE_CHANNEL, ImageParams{.channel = C, .roi = roi});
 
