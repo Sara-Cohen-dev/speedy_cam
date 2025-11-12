@@ -1,0 +1,57 @@
+name: Build SpeedyCam with SYSROOT
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download SYSROOT from Release (authenticated)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p $HOME/SYSROOT
+          echo "Downloading SYSROOT..."
+    
+          ASSET_URL=$(curl -s -H "Authorization: token $GH_TOKEN" \
+            https://api.github.com/repos/KamaTechOrg/SpeedyCam/releases/tags/v1.0 \
+            | jq -r '.assets[] | select(.name=="sysroot.tar.gz") | .url')
+
+          curl -L -H "Authorization: token $GH_TOKEN" \
+               -H "Accept: application/octet-stream" \
+               "$ASSET_URL" -o $HOME/SYSROOT/sysroot.tar.gz
+
+          echo "Extracting SYSROOT..."
+          tar -xzf $HOME/SYSROOT/sysroot.tar.gz -C $HOME/SYSROOT --strip-components=1
+
+      - name: Install cross-compilers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-12-aarch64-linux-gnu g++-12-aarch64-linux-gnu cmake make
+
+      - name: Configure CMake
+        run: |
+          cmake -B build -S . \
+            -DCMAKE_TOOLCHAIN_FILE=toolchain.cmake \
+            -DCMAKE_SYSROOT=$HOME/SYSROOT \
+            -DOpenCV_DIR=$HOME/SYSROOT/usr/lib/aarch64-linux-gnu/cmake/opencv4
+
+      - name: Build Project
+        run: cmake --build build -j$(nproc)
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: arm64-binaries
+          path: |
+            bin/*
+            lib/*
