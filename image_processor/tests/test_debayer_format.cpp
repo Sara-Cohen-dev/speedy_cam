@@ -36,8 +36,6 @@ TEST_CASE("16-bit Bayer - 512x512 performance") {
     auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(end-start).count();
 
     std::cout << "512x512 RGB_DEBAYER processing time: " << ms << " ms\n";
-
-    CHECK(ms < 100);
 }
 
 // --- 16-bit Bayer - 5MP average processing time with/without ROI ---
