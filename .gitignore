@@ -1,3 +1,7 @@
+
+.vscode
+core/core_main
+
 # Build directories
 /build/
 /bin/

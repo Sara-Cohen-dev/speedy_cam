@@ -9,12 +9,8 @@ set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 # include path
 include_directories(include)
 
-# Output directories
-set(LIBRARY_OUTPUT_PATH ${CMAKE_SOURCE_DIR}/lib)
-set(EXECUTABLE_OUTPUT_PATH ${CMAKE_SOURCE_DIR}/bin)
-
 # shared library
-add_library(speedycam SHARED
+add_library(monitor SHARED
     src/StatsAggregator.cpp
     src/Logger.cpp
     src/MonitorInterface.cpp
@@ -26,7 +22,7 @@ file(GLOB TEST_SOURCES "tests/*.cpp")
 foreach(TEST_SRC ${TEST_SOURCES})
     get_filename_component(TEST_NAME ${TEST_SRC} NAME_WE)
     add_executable(${TEST_NAME} ${TEST_SRC})
-    target_link_libraries(${TEST_NAME} PRIVATE speedycam pthread)
+    target_link_libraries(${TEST_NAME} PRIVATE monitor pthread)
     add_test(NAME ${TEST_NAME} COMMAND ${TEST_NAME})
 endforeach()
 

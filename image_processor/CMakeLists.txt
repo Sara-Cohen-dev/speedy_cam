@@ -27,18 +27,17 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # --- Output directories ---
-set(LIBRARY_OUTPUT_PATH ${CMAKE_SOURCE_DIR}/lib)
-set(EXECUTABLE_OUTPUT_PATH ${CMAKE_SOURCE_DIR}/bin)
+# set(LIBRARY_OUTPUT_PATH ${CMAKE_SOURCE_DIR}/lib)
+# set(EXECUTABLE_OUTPUT_PATH ${CMAKE_SOURCE_DIR}/bin)
 
 # --- OpenCV from SYSROOT ---
 set(OpenCV_DIR "$ENV{HOME}/SYSROOT/usr/lib/aarch64-linux-gnu/cmake/opencv4")
-find_package(OpenCV REQUIRED core imgproc imgcodecs highgui)
+find_package(OpenCV REQUIRED core imgproc imgcodecs highgui xphoto)
 
 # --- Extra libraries (full paths to avoid NOTFOUND) ---
 set(TBB_LIB      "${CMAKE_SYSROOT}/usr/lib/aarch64-linux-gnu/libtbb.so.12")
 set(BLAS_LIB     "${CMAKE_SYSROOT}/usr/lib/aarch64-linux-gnu/libblas.so.3")
 set(LAPACK_LIB   "${CMAKE_SYSROOT}/usr/lib/aarch64-linux-gnu/liblapack.so.3")
-# set(ARMADILLO_LIB "${CMAKE_SYSROOT}/lib/libarmadillo.so.11")
 set(ARPACK_LIB    "${CMAKE_SYSROOT}/usr/lib/aarch64-linux-gnu/libarpack.so.2")
 set(Z_LIB        "${CMAKE_SYSROOT}/usr/lib/aarch64-linux-gnu/libz.so.1")
 set(GL_LIB       "${CMAKE_SYSROOT}/usr/lib/aarch64-linux-gnu/libGL.so")

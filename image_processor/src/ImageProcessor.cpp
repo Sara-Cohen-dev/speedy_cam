@@ -1,4 +1,5 @@
 #include "ImageProcessor.hpp"
+#include <opencv2/xphoto.hpp>
 #include <stdexcept>
 #include <cstring>
 #include <cstdint>
@@ -14,12 +15,8 @@ Buffer ImageProcessor::process(const InputBuffer& input) {
         throw std::runtime_error("Invalid input buffer!");
     }
 
-    // Convert RAW 10-bit -> 16-bit
-    auto pixels16 = unpack10to16(input.data.data(), input.data.size(), input.width, input.height, true);
-
-    //  Create Mat
     cv::Mat mat(input.height, input.width, CV_16UC1);
-    std::memcpy(mat.data, pixels16.data(), input.width * input.height * sizeof(uint16_t));
+    std::memcpy(mat.data, input.data.data(), input.width * input.height * sizeof(uint16_t));
     mat_ = mat;
 
     //  Apply ROI
@@ -65,43 +62,6 @@ cv::Mat ImageProcessor::applyROI() {
     return mat_(rect);
 }
 
-// 10-bit -> 16-bit unpack
-std::vector<uint16_t> ImageProcessor::unpack10to16(
-    const uint8_t* in,
-    size_t lenBytes,
-    int width,
-    int height,
-    bool scaleToFull16bit)
-{
-    size_t pixelCount = width * height;
-    std::vector<uint16_t> out(pixelCount, 0);
-
-    auto scale10to16 = [](uint16_t val) -> uint16_t {
-        return static_cast<uint16_t>((static_cast<uint32_t>(val) * 65535u + 511) / 1023u);
-    };
-
-    size_t inPos = 0;
-    size_t outPos = 0;
-
-    while (outPos < pixelCount && inPos < lenBytes) {
-        uint32_t buf = 0;
-        int bytesLeft = std::min<size_t>(4, lenBytes - inPos);
-        for (int i = 0; i < bytesLeft; ++i) {
-            buf |= static_cast<uint32_t>(in[inPos + i]) << (8 * i);
-        }
-
-        for (int shift = 0; shift + 10 <= bytesLeft * 8 && outPos < pixelCount; shift += 10) {
-            uint16_t pix = static_cast<uint16_t>((buf >> shift) & 0x3FF);
-            if (scaleToFull16bit) pix = scale10to16(pix);
-            out[outPos++] = pix;
-        }
-
-        inPos += bytesLeft;
-    }
-
-    return out;
-}
-
 // Mat → Buffer
 Buffer ImageProcessor::matToBuffer(const cv::Mat& mat) {
     CV_Assert(mat.isContinuous());
@@ -137,18 +97,14 @@ Buffer ImageProcessor::processDeBayer(DeBayerAlgorithm algo) {
 // Single channel extraction
 Buffer ImageProcessor::processSingleChannel(ColorChannel channel) {
     CV_Assert(mat_.channels() == 1);
-
-    cv::Mat mask(mat_.size(), CV_8UC1, cv::Scalar(0));
-    for (int y = 0; y < mat_.rows; ++y)
-     for (int x = 0; x < mat_.cols; ++x)
-        if ((channel == ColorChannel::RED   && y % 2 == 1 && x % 2 == 1) ||
-            (channel == ColorChannel::GREEN && ((y % 2 == 0 && x % 2 == 1) || (y % 2 == 1 && x % 2 == 0))) ||
-            (channel == ColorChannel::BLUE  && y % 2 == 0 && x % 2 == 0))
-            mask.at<uint8_t>(y, x) = 255;
-
+    cv::Mat bgr(mat_.size(), CV_16UC3);
+    cv::demosaicing(mat_, bgr, cv::COLOR_BayerBG2BGR);
+    // Map ColorChannel to BGR index: B=0, G=1, R=2
+    int idx = (channel == ColorChannel::BLUE) ? 0 :
+              (channel == ColorChannel::GREEN) ? 1 : 2;
+    // Extract single channel
     cv::Mat outMat;
-    mat_.copyTo(outMat, mask);
-
+    cv::extractChannel(bgr, outMat, idx);
     return matToBuffer(outMat);
 }
 
@@ -221,38 +177,13 @@ Buffer ImageProcessor::processLuminance() {
 
 // White balance
 Buffer ImageProcessor::processWhiteBalance() {
+
+    Buffer rgbBuffer = processDeBayer(debayerAlgorithm);
+    cv::Mat rgb(rgbBuffer.height, rgbBuffer.width, CV_16UC3, rgbBuffer.data.data());
     
-    // Step 1: Convert to float for ratio calculation
-    cv::Mat img32f;
-    mat_.convertTo(img32f, CV_32F);
+    cv::Mat balanced;
+    cv::Ptr<cv::xphoto::GrayworldWB> wb = cv::xphoto::createGrayworldWB();
+    wb->balanceWhite(rgb, balanced);
 
-    // Step 2: Split into color channels
-    std::vector<cv::Mat> channels(3);
-    cv::split(img32f, channels);
-
-    // Step 3: Compute per-channel means
-    double avgR = cv::mean(channels[2])[0];
-    double avgG = cv::mean(channels[1])[0];
-    double avgB = cv::mean(channels[0])[0];
-    double grayMean = (avgR + avgG + avgB) / 3.0;
-
-    // Step 4: Compute gain factors
-    double gainR = grayMean / avgR;
-    double gainG = grayMean / avgG;
-    double gainB = grayMean / avgB;
-
-    // Step 5: Apply gain factors
-    channels[2] *= gainR;
-    channels[1] *= gainG;
-    channels[0] *= gainB;
-
-    // Step 6: Merge channels back
-    cv::merge(channels, img32f);
-
-    // Step 7: Clamp values and convert back to 16-bit
-    cv::Mat balanced16;
-    cv::min(img32f, 65535.0, img32f);
-    img32f.convertTo(balanced16, CV_16U);
-
-    return matToBuffer(balanced16);
+    return matToBuffer(balanced);
 }
