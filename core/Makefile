@@ -36,12 +36,12 @@ INCLUDES += -I/home/sara/rpi-sysroot/usr/include/opencv4
 INCLUDES += -I/home/sara/projects/SpeedyCam/core/tests/doctest
 
 # ===== Local libs  =====
-LIB_DIR := $(PWD)/libs
+LIB_DIR := $(PWD)/..lib
 LIBS    := $(OPENCV_LIBS)
 
 
 ifeq ($(wildcard $(LIB_DIR)/libimage_processor.so*),)
-  $(error לא נמצא $(LIB_DIR)/libimage_processor.so — העבירי את ה-.so ל־libs)
+  $(error $(LIB_DIR)/libimage_processor.so not found — move the .so to libs)
 else
   LIBS += -L$(LIB_DIR) -Wl,-rpath,$(LIB_DIR) -limage_processor
 endif
@@ -70,7 +70,7 @@ TEST_SRC := tests/core_test.cpp
 $(TEST_BIN): $(TEST_SRC) $(SRCS)
 	@echo "[CROSS] Compiling for aarch64 with sysroot $(SYSROOT)"
 	@$(CXX) -dumpmachine | grep -q "aarch64" || \
-		(echo "❌ ERROR: wrong compiler ($(CXX)) — not aarch64!"; exit 1)
+		(echo " ERROR: wrong compiler ($(CXX)) — not aarch64!"; exit 1)
 	$(CXX) $(CXXFLAGS) $(INCLUDES) $^ -o $@ $(LDFLAGS) $(LIBS)
 
 LIB_TARGET := $(LIB_DIR)/libcore.so
@@ -80,11 +80,11 @@ $(LIB_TARGET): $(OBJS)
 	$(CXX) -shared -fPIC $(CXXFLAGS) $(LDFLAGS) -o $@ $^ $(LIBS)
 
 lib: $(LIB_TARGET)
-	@echo "✅ Built $(LIB_TARGET)"
+	@echo " Built $(LIB_TARGET)"
 
 
 
-# ---- מצב בדיקה (MOCK) ----
+# ----(MOCK) ----
 $(UNIT_BIN): $(OBJS)
 	$(CXX) -o $@ $^ $(LDFLAGS) $(LIBS)
 
