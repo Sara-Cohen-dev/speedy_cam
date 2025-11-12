@@ -13,8 +13,7 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
-
+    runs-on: [self-hosted, Linux, X64] 
 
     steps:
       - name: Checkout repository
@@ -34,16 +33,19 @@ jobs:
                "$ASSET_URL" -o $HOME/SYSROOT/sysroot.tar.gz
           echo "Extracting SYSROOT..."
           tar -xzf $HOME/SYSROOT/sysroot.tar.gz -C $HOME/SYSROOT --strip-components=1
+
       - name: Install cross-compilers
         run: |
           sudo apt-get update
           sudo apt-get install -y gcc-12-aarch64-linux-gnu g++-12-aarch64-linux-gnu cmake make
+
       - name: Configure CMake
         run: |
           cmake -B build -S . \
             -DCMAKE_TOOLCHAIN_FILE=toolchain.cmake \
             -DCMAKE_SYSROOT=$HOME/SYSROOT \
             -DOpenCV_DIR=$HOME/SYSROOT/usr/lib/aarch64-linux-gnu/cmake/opencv4
+
       - name: Build Project
         run: cmake --build build -j$(nproc)
 
@@ -55,21 +57,20 @@ jobs:
           path: |
             bin/*
             lib/*
+
       - name: Upload Libraries Only (For Distribution)
         uses: actions/upload-artifact@v4
         with:
           name: arm64-libs-for-release
           path: lib/
 
-
   test:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64]   # <-- גם כאן שונה ל-runner המקומי
 
     steps:
       - uses: actions/checkout@v4
 
-      # --- Download SYSROOT again for the test job ---
       - name: Download SYSROOT for Testing
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -84,35 +85,33 @@ jobs:
                "$ASSET_URL" -o $HOME/SYSROOT/sysroot.tar.gz
           echo "Extracting SYSROOT..."
           tar -xzf $HOME/SYSROOT/sysroot.tar.gz -C $HOME/SYSROOT --strip-components=1
+
       - name: Install QEMU for ARM64
         run: |
           sudo apt-get update
-          sudo apt-get install -y qemu-user-static binfmt-support patchelf # added patchelf
+          sudo apt-get install -y qemu-user-static binfmt-support patchelf
+
       - name: Download build artifacts
         uses: actions/download-artifact@v4
         with:
           name: arm64-binaries-for-test
-          path: build/ 
+          path: build/
 
       - name: Stage project libraries into SYSROOT 
         run: |
           TARGET_LIB_PATH=$HOME/SYSROOT/usr/local/lib
           mkdir -p "$TARGET_LIB_PATH"
           echo "Copying project libraries from build/lib to $TARGET_LIB_PATH"
-          
-          # Copy the compiled libraries from the downloaded artifact
           cp build/lib/* "$TARGET_LIB_PATH"
-  
+
       - name: Run tests
         run: |
           chmod +x build/bin/*
           for test_bin in build/bin/*; do
-          
             if [[ "$(basename "$test_bin")" == "main" ]]; then
               echo "Skipping main binary test."
               continue
             fi
-            
             echo "Running test: $test_bin"
             qemu-aarch64-static -L $HOME/SYSROOT \
                 -E LD_LIBRARY_PATH=/usr/local/lib:/usr/lib/aarch64-linux-gnu:/lib/aarch64-linux-gnu \
