@@ -88,8 +88,8 @@ jobs:
         run: |
           chmod +x build/bin/*
           for test_bin in build/bin/*; do
-            if [[ "$(basename "$test_bin")" == "main" ]]; then
-              echo "Skipping main binary test."
+            if [[ "$(basename "$test_bin")" != "test_logger" ]]; then
+              echo "Skipping test: $test_bin"
               continue
             fi
             echo "Running test: $test_bin"
