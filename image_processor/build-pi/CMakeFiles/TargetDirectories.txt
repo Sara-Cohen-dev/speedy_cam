@@ -1,0 +1,11 @@
+/mnt/c/Users/user1/Desktop/בוטקמפ2025/ALGO/SpeedyCam/image_processor/build-pi/CMakeFiles/image_processor.dir
+/mnt/c/Users/user1/Desktop/בוטקמפ2025/ALGO/SpeedyCam/image_processor/build-pi/CMakeFiles/test_color_conversion.dir
+/mnt/c/Users/user1/Desktop/בוטקמפ2025/ALGO/SpeedyCam/image_processor/build-pi/CMakeFiles/test_debayer_format.dir
+/mnt/c/Users/user1/Desktop/בוטקמפ2025/ALGO/SpeedyCam/image_processor/build-pi/CMakeFiles/test_full_pipeline.dir
+/mnt/c/Users/user1/Desktop/בוטקמפ2025/ALGO/SpeedyCam/image_processor/build-pi/CMakeFiles/test_image_processor.dir
+/mnt/c/Users/user1/Desktop/בוטקמפ2025/ALGO/SpeedyCam/image_processor/build-pi/CMakeFiles/test_luminance.dir
+/mnt/c/Users/user1/Desktop/בוטקמפ2025/ALGO/SpeedyCam/image_processor/build-pi/CMakeFiles/test_raw.dir
+/mnt/c/Users/user1/Desktop/בוטקמפ2025/ALGO/SpeedyCam/image_processor/build-pi/CMakeFiles/test_single_channel.dir
+/mnt/c/Users/user1/Desktop/בוטקמפ2025/ALGO/SpeedyCam/image_processor/build-pi/CMakeFiles/test_white_balance.dir
+/mnt/c/Users/user1/Desktop/בוטקמפ2025/ALGO/SpeedyCam/image_processor/build-pi/CMakeFiles/edit_cache.dir
+/mnt/c/Users/user1/Desktop/בוטקמפ2025/ALGO/SpeedyCam/image_processor/build-pi/CMakeFiles/rebuild_cache.dir
