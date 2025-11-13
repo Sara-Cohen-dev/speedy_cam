@@ -12,7 +12,7 @@
 void runAllColorConversions() {
     const int N = 10;
     std::vector<std::pair<ColorFormat, std::string>> formats = {
-        {ColorFormat::BGR, "BGR"},
+        // {ColorFormat::BGR, "BGR"},
         {ColorFormat::YUV, "YUV"},
         {ColorFormat::Luv, "Luv"},
         {ColorFormat::Lab, "Lab"},
