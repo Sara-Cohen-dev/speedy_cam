@@ -9,11 +9,11 @@ TEST_CASE("Full 10-bit RAW -> DeBayer -> ROI pipeline without OpenCV") {
     size_t width = 64;
     size_t height = 128;
 
-    // Create a 10-bit Bayer buffer (packed)
-    auto rawData = create10bitBayerBuffer(static_cast<int>(width), static_cast<int>(height));
+    // Create a 16-bit Bayer buffer (packed)
+    auto rawData = create16bitBayerBGGR(static_cast<int>(width), static_cast<int>(height));
 
-    // Wrap raw buffer in InputBuffer struct
-    InputBuffer input { rawData, static_cast<int>(width), static_cast<int>(height), 1 };
+    // Wrap raw buffer in Buffer struct
+    Buffer input { rawData, static_cast<int>(width), static_cast<int>(height), 1 };
 
     // Step 1: DeBayer the full image (no ROI)
     ImageProcessor processor(ImageFormat::RGB_DEBAYER); // expects RAW input
