@@ -2,13 +2,11 @@
 #include "doctest.h"
 #include <iostream>
 #include <chrono>
+#include <algorithm>
+#include <fstream>
 #include "images/RGBDebayerImage.hpp"
 #include "ImageTypes.hpp"
 #include "testUtils.hpp"
-
-
-#include <fstream>
-#include "stb_image_write.h"  
 #define STB_IMAGE_WRITE_IMPLEMENTATION
 #include "stb_image_write.h"
 
@@ -28,14 +26,11 @@ Buffer loadRawFrame(const std::string& filename, int width, int height) {
     return buf;
 }
 
-
-
 void saveAsPng(const Buffer& buf, const std::string& filename) {
     if (buf.channels != 3) {
         throw std::runtime_error("Expected RGB image");
     }
 
-    // הפוך מ-16 ביט ל-8 ביט (נניח שאת רוצה לראות תמונה)
     std::vector<uint8_t> img8(buf.width * buf.height * 3);
     uint16_t maxVal = *std::max_element(buf.data.begin(), buf.data.end());
     for (size_t i = 0; i < img8.size(); ++i) {
@@ -46,15 +41,12 @@ void saveAsPng(const Buffer& buf, const std::string& filename) {
     stbi_write_png(filename.c_str(), buf.width, buf.height, 3, img8.data(), buf.width * 3);
 }
 
-
-
 // DeBayer Timing Test
 void runDebayerTiming(const Buffer& input, DeBayerAlgorithm algo, const std::string& name) {
     Buffer dst;
     RGBDebayerImage debayer(algo);
 
     long long totalMs = 0;
-    // const int N = 10;
 
     for (int i = 0; i < N; ++i) {
         auto t0 = std::chrono::high_resolution_clock::now();
@@ -67,9 +59,9 @@ void runDebayerTiming(const Buffer& input, DeBayerAlgorithm algo, const std::str
     std::cout << "[" << name << "] average processing time over " << N
               << " runs: " << avgMs << " ms" << std::endl;
 
-    // CHECK(dst.width == input.width);
-    // CHECK(dst.height == input.height);
-    // CHECK(dst.channels == 3);
+    CHECK(dst.width == input.width);
+    CHECK(dst.height == input.height);
+    CHECK(dst.channels == 3);
 }
 
 TEST_CASE("RGBDebayerImage::process FAST and ADVANCED on full image and ROI") {
@@ -88,7 +80,7 @@ TEST_CASE("RGBDebayerImage::process FAST and ADVANCED on full image and ROI") {
     runDebayerTiming(cropped, DeBayerAlgorithm::Advanced, "ADVANCED (ROI)");
 
 
-    std::cout << "debayer_output png\n";
+    std::cout << "debayer output png\n";
     Buffer src = loadRawFrame("frame.raw", 2592, 1944);
     Buffer dst1;
     Buffer dst2;

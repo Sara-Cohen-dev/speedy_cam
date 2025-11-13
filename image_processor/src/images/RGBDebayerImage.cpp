@@ -158,8 +158,6 @@ void RGBDebayerImage::processFast(const Buffer& src, Buffer& dst) const {
 
         // Pass 2: odd columns
         {
-            // int x = 2; // start from odd 
-            // x = 1 + ((1 ^ (1)) ? 0 : 1); // פשוט נכריח odd:
             int x = 1; // odd
 #if defined(__ARM_NEON) || defined(__ARM_NEON__)
             for (; x+7 < W-1; x += 8) {
