@@ -1,8 +1,11 @@
 #include <unistd.h>
 #include "threads.hpp"
-#include <opencv2/xphoto/white_balance.hpp>
 #include <fstream>
 #include <iomanip>
+#include <iostream>
+#include <cstring>
+
+
 
 CoreConfig g_cfg;
 std::atomic<bool> g_running{false};
@@ -66,7 +69,7 @@ void *process_thread_fn(void *)
         if (!buf)
             continue;
 
-        InputBuffer in;
+        Buffer in;
         in.width = (int)modes[g_cfg.mode].width;
         in.height = (int)modes[g_cfg.mode].height;
         in.channels = 1;
@@ -88,15 +91,15 @@ void *process_thread_fn(void *)
                   << diff_ms
                   << " ms" << std::endl;
 
-#ifdef CORE_MAIN_MODE
+// #ifdef CORE_MAIN_MODE
 
-        cv::Mat raw161(in.height, in.width, CV_16UC3, output.data.data());
-        cv::Mat color81;
-        raw161.convertTo(color81, CV_8UC3, 255.0 / 1023.0);
+//         cv::Mat raw161(in.height, in.width, CV_16UC3, output.data.data());
+//         cv::Mat color81;
+//         raw161.convertTo(color81, CV_8UC3, 255.0 / 1023.0);
 
-        cv::imwrite("frame11.png", color81);
+//         cv::imwrite("frame11.png", color81);
 
-#endif
+// #endif
 
         ring_push(&g_done_q, buf);
     }

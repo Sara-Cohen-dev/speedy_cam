@@ -1,8 +1,9 @@
 #pragma once
 
-#include <optional>
 #include <cstdint>
 #include <vector>
+#include <optional>
+
 
 enum class DeBayerAlgorithm {
     Fast,
@@ -54,10 +55,10 @@ struct ImageParams {
     std::optional<ROI> roi = std::nullopt;
 };
 
-// Types
-using InputType  = uint16_t;
-using OutputType = uint16_t;
+// // Types
+// using InputType  = uint16_t;
+// using OutputType = uint16_t;
 
-// Buffers
-using InputBuffer  = ImageBuffer<InputType>;
-using Buffer = ImageBuffer<OutputType>;
+// // Buffers
+// using InputBuffer  = ImageBuffer<InputType>;
+using Buffer = ImageBuffer<uint16_t>;

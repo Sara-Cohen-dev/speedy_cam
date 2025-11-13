@@ -2,7 +2,7 @@
 
 #include <thread>
 #include <atomic>
-#include "image_processor.hpp"
+#include "ImageProcessor.hpp"
 #include "ring_buffer.hpp"
 struct CoreConfig
 {

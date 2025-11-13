@@ -2,13 +2,16 @@
 #include <stdio.h>
 #include <pthread.h>
 #include "core.hpp"
-#include "image_processor.hpp"
+#include "ImageProcessor.hpp"
 #include "ov5647_config.h"
 #include "ov5647.h"
 #include "unicam_capture.h"
 #include "threads.hpp"
 #include "ring_buffer.hpp"
 #include <unistd.h>
+#include <iostream>
+
+
 
 static pthread_t g_cap_thread, g_proc_thread;
 
