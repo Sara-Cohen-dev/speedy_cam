@@ -131,6 +131,7 @@ Buffer ImageProcessor::processColorConversion(ColorFormat fmt) {
             cv::demosaicing(mat_, tempBGR, cv::COLOR_BayerBG2BGR);
             tempBGR.convertTo(tempBGR, CV_8U, 1.0 / 65535.0);
             cv::cvtColor(tempBGR, temp16, cv::COLOR_BGR2Luv);
+            temp16.convertTo(temp16, CV_16U, 65535.0);
             break;
         }
 
@@ -138,6 +139,7 @@ Buffer ImageProcessor::processColorConversion(ColorFormat fmt) {
             cv::demosaicing(mat_, tempBGR, cv::COLOR_BayerBG2BGR);
             tempBGR.convertTo(tempBGR, CV_8U, 1.0 / 65535.0);
             cv::cvtColor(tempBGR, temp16, cv::COLOR_BGR2Lab);
+            temp16.convertTo(temp16, CV_16U, 65535.0);
             break;
         }
 
