@@ -41,6 +41,8 @@ int core_init(ImageFormat format, ov5647_mode_t resolution)
 
     ring_init(&g_ready_q);
     ring_init(&g_done_q);
+
+    g_monitor = new SpeedyCamMonitor("logs/speedycam.log", "logs/monitor.log");
     return 0;
 }
 
@@ -68,6 +70,9 @@ int core_start(void)
         uninit();
         return -1;
     }
+
+    g_monitor->startMonitoring();
+
 
     return 0;
 }
@@ -110,6 +115,8 @@ int core_stop(void)
         uninit();
         return -1;
     }
+
+    g_monitor->stopMonitoring();
     return 0;
 }
 
@@ -119,6 +126,8 @@ int core_uninit(void)
 
     delete g_processor;
     g_processor = nullptr;
+    delete g_monitor;
+    g_monitor = nullptr;
 
     if (uninit() < 0)
         return -1;

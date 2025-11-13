@@ -1,9 +1,9 @@
-
 #pragma once
 #include <stdint.h>
 #include <linux/videodev2.h>
 #include "ov5647_config.h"
 #include "ImageTypes.hpp"
+#include "SpeedyCamMonitor.hpp"
 
 
 // ---------------- Core API ----------------
@@ -14,3 +14,5 @@ int core_start(void);
 int core_stop(void);
 
 int core_uninit(void);
+
+extern SpeedyCamMonitor* g_monitor;

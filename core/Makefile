@@ -1,7 +1,7 @@
 # ===== Toolchain =====
 ARCH        ?= aarch64
 CROSS_COMPILE ?= $(ARCH)-linux-gnu
-SYSROOT     ?= /home/sara/rpi-sysroot
+SYSROOT     ?= /home/sersara/SYSROOT
 PKG_CONFIG := PKG_CONFIG_SYSROOT_DIR=$(SYSROOT) PKG_CONFIG_LIBDIR=$(SYSROOT)/usr/lib/aarch64-linux-gnu/pkgconfig:$(SYSROOT)/usr/share/pkgconfig pkg-config
 
 
@@ -32,8 +32,10 @@ OPENCV_LIBS   := $(shell pkg-config --libs   opencv4 2>/dev/null || pkg-config -
 # # ===== Includes =====
 # INCLUDES := -Iimageproc -Iincludes -I. $(OPENCV_CFLAGS)
 INCLUDES := $(shell find $(PWD)/includes -type d | sed 's/^/-I/')
-INCLUDES += -I/home/sara/rpi-sysroot/usr/include/opencv4
+INCLUDES += -I/home/sersara/SYSROOT/usr/include/opencv4
 INCLUDES += -I/home/sara/projects/SpeedyCam/core/tests/doctest
+INCLUDES += -I$(PWD)/includes/monitor
+
 
 # ===== Local libs  =====
 LIB_DIR := $(PWD)/../lib
@@ -54,8 +56,12 @@ endif
 
 ifneq ($(wildcard $(LIB_DIR)/libunicam.so*),)
   LIBS += -L$(LIB_DIR) -Wl,-rpath,$(LIB_DIR) -lunicam
-  
 endif
+
+ifneq ($(wildcard $(LIB_DIR)/libmonitor.so*),)
+  LIBS += -L$(LIB_DIR) -Wl,-rpath,$(LIB_DIR) -lmonitor
+endif
+
 
 # ===== Targets =====
 SRC_DIR  := $(PWD)/src

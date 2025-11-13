@@ -3,6 +3,7 @@
 #include <opencv2/xphoto/white_balance.hpp>
 #include <fstream>
 #include <iomanip>
+#include "SpeedyCamMonitor.hpp"
 
 CoreConfig g_cfg;
 std::atomic<bool> g_running{false};
@@ -73,7 +74,13 @@ void *process_thread_fn(void *)
         in.data.resize(buf->length);
 
         std::memcpy(in.data.data(), buf->start, buf->length);
+
+        if (g_monitor)
+            g_monitor->startProcess(buf->id);
         Buffer output = g_processor->process(in);
+
+        if (g_monitor)
+            g_monitor->stopProcess(buf->id);
 
         struct timespec t_end_mono;
         clock_gettime(CLOCK_MONOTONIC, &t_end_mono);
