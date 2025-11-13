@@ -1,12 +1,14 @@
 
 
 .vscode
-core/core_main
 
 # Build directories
 /build/
 /bin/
 /lib/
+
+bin/
+build/
 
 # CMake files
 CMakeCache.txt
