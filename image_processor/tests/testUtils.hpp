@@ -1,49 +1,69 @@
-#pragma once
-#include <vector>
-#include <cstdint>
-#include <cmath>
-#include <algorithm>
-
-inline std::vector<uint16_t> create16bitRGBPattern(int width, int height, uint16_t baseValue = 512) {
-    size_t numPixels = width * height * 3;
-    std::vector<uint16_t> buffer(numPixels);
-
-    for (int y = 0; y < height; ++y) {
-        for (int x = 0; x < width; ++x) {
-            size_t idx = (y * width + x) * 3;
-
-            float r = baseValue + 50.0f * std::sin(float(x) / 50.0f);
-            float g = baseValue + 50.0f * std::cos(float(y) / 60.0f);
-            float b = baseValue + 50.0f * std::sin(float(x + y) / 70.0f);
-
-            buffer[idx + 0] = static_cast<uint16_t>(std::clamp(r, 0.0f, 65535.0f));
-            buffer[idx + 1] = static_cast<uint16_t>(std::clamp(g, 0.0f, 65535.0f));
-            buffer[idx + 2] = static_cast<uint16_t>(std::clamp(b, 0.0f, 65535.0f));
-        }
-    }
-
-    return buffer;
-}
+// #pragma once
+// #include <vector>
+// #include <cstdint>
+// #include <cmath>
+// #include <algorithm>
 
 
-inline std::vector<uint16_t> create16bitBayerBGGR(int width, int height, uint16_t baseValue = 512) {
-    std::vector<uint16_t> buffer(width * height);
 
-    // scale 10-bit -> 16-bit
-    auto scale10to16 = [](uint16_t val10) {
-        return static_cast<uint16_t>((val10 * 65535u + 511) / 1023u);
-    };
+// const int WIDTH = 2592;
+// const int HEIGHT = 1944;
+// const int N = 10;
 
-    for (int y = 0; y < height; ++y) {
-        for (int x = 0; x < width; ++x) {
-            uint16_t val10;
+// Buffer createTestBuffer() {
+//     Buffer buf;
+//     buf.width = WIDTH;
+//     buf.height = HEIGHT;
+//     buf.channels = 1;
+//     buf.data.resize(WIDTH * HEIGHT);
 
-            float pattern = baseValue + 50.0f * std::sin(x / 50.0f) * std::cos(y / 50.0f);
-            val10 = static_cast<uint16_t>(std::clamp(pattern, 0.0f, 1023.0f));
+//     for (int y = 0; y < HEIGHT; ++y) {
+//         for (int x = 0; x < WIDTH; ++x) {
+//             buf.data[y * WIDTH + x] = static_cast<uint16_t>((x + y) % 1024 * 65535 / 1023);
+//         }
+//     }
+//     return buf;
+// }
 
-            buffer[y * width + x] = scale10to16(val10);
-        }
-    }
+// Buffer extractROI(const Buffer& src, const ROI& roi) {
 
-    return buffer;
-}
+//     Buffer dst;
+//     dst.width = roi.width;
+//     dst.height = roi.height;
+//     dst.channels = src.channels;
+//     dst.data.resize(dst.width * dst.height);
+    
+//     for (int y = 0; y < roi.height; ++y) {
+//         const uint16_t* srcRow = src.data.data() + (roi.top + y) * src.width + roi.left;
+//         uint16_t* dstRow = dst.data.data() + y * dst.width;
+//         std::copy(srcRow, srcRow + roi.width, dstRow);
+//     }
+
+//     return dst;
+// }
+
+// inline std::vector<uint16_t> create16bitBayerBGGR(int width, int height, uint16_t baseValue = 512) {
+//     std::vector<uint16_t> buffer(width * height);
+
+//     // scale 10-bit -> 16-bit
+//     auto scale10to16 = [](uint16_t val10) {
+//         return static_cast<uint16_t>((val10 * 65535u + 511) / 1023u);
+//     };
+
+//     for (int y = 0; y < height; ++y) {
+//         for (int x = 0; x < width; ++x) {
+//             uint16_t val10;
+
+//             float pattern = baseValue + 50.0f * std::sin(x / 50.0f) * std::cos(y / 50.0f);
+//             val10 = static_cast<uint16_t>(std::clamp(pattern, 0.0f, 1023.0f));
+
+//             buffer[y * width + x] = scale10to16(val10);
+//         }
+//     }
+
+//     return buffer;
+// }
+
+// ROI roi{796, 1000, 472, 944};
+
+

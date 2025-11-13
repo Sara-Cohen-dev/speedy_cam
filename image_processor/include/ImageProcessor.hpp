@@ -1,41 +1,31 @@
 #pragma once
-#include <optional>
-#include <opencv2/opencv.hpp>
+#include <memory>
+#include <vector>
 #include "ImageTypes.hpp"
+#include "Image.hpp"
+#include "images/RawBayerImage.hpp"
+#include "images/RGBDebayerImage.hpp"
+#include "images/SingleChannelImage.hpp"
+#include "images/ColorConversionImage.hpp"
+#include "images/LuminanceExtractionImage.hpp"
+#include "images/DebayerWhiteBalance.hpp"
+
+
 
 class ImageProcessor {
 public:
-    ImageProcessor(ImageFormat format, ImageParams params = ImageParams())
-        : format_(format) {
-        colorFormat = params.colorFormat;
-        debayerAlgorithm = params.algo;
-        channel = params.channel;
-        roi_ = params.roi;
-    }
+    ImageProcessor(ImageFormat format, ImageParams params=ImageParams());
 
+    Buffer process(const Buffer& input);
 
-    Buffer process(const InputBuffer& input);
-
-    void setFormat(ImageFormat format,ImageParams params=ImageParams()) {
-        format_ = format;
-    }
+    void setFormat(ImageFormat format,ImageParams params=ImageParams());
 
 private:
+    std::unique_ptr<Image> img_;
     ImageFormat format_;
     std::optional<ROI> roi_;
-    cv::Mat mat_;
-    ColorFormat colorFormat = ColorFormat::BGR;
-    DeBayerAlgorithm debayerAlgorithm = DeBayerAlgorithm::Fast;
-    ColorChannel channel = ColorChannel::GREEN;
+    Buffer buffer_;
 
-    cv::Mat applyROI();
+    void applyROI();
 
-    Buffer matToBuffer(const cv::Mat& mat);
-
-    Buffer processRAW();
-    Buffer processDeBayer(DeBayerAlgorithm algo);
-    Buffer processSingleChannel(ColorChannel channel);
-    Buffer processColorConversion(ColorFormat format);
-    Buffer processLuminance();
-    Buffer processWhiteBalance();
 };
