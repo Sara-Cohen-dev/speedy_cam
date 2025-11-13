@@ -4,11 +4,9 @@ on:
   push:
     branches:
       - main
-      - feature/core
   pull_request:
     branches:
       - main
-      - feature/core
   workflow_dispatch:
 
 jobs:
