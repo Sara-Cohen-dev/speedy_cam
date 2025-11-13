@@ -4,9 +4,9 @@
 
 
 
-class DebayerWhiteBalance : public Image {
+class RGBImage : public Image {
 public:
-    explicit DebayerWhiteBalance() {}
+    explicit RGBImage() {}
 
     // Override the base process method
     void process(const Buffer& src, Buffer& dst ) const override;

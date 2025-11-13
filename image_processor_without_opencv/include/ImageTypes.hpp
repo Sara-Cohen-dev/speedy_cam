@@ -29,8 +29,7 @@ enum class ImageFormat {
     RGB_DEBAYER,
     SINGLE_CHANNEL,
     COLOR_CONVERSION,
-    LUMINANCE_EXTRACTION,
-    WHITE_BALANCE
+    LUMINANCE_EXTRACTION
 };
 
 template <typename T>

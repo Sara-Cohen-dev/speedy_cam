@@ -10,7 +10,7 @@
 #include <cstring>
 #include <algorithm>
 #include <cstdint>
-#include "images/RGBDebayerImage.hpp"
+#include "images/DebayerImage.hpp"
 #include "ImageTypes.hpp"
 #ifdef _OPENMP
   #include <omp.h>
@@ -19,7 +19,7 @@
   #include <arm_neon.h>
 #endif
 
-void RGBDebayerImage::process(const Buffer& src, Buffer& dst)const {
+void DebayerImage::process(const Buffer& src, Buffer& dst)const {
     if (algo_ == DeBayerAlgorithm::Fast) {
         processFast(src, dst);
     } else if (algo_ == DeBayerAlgorithm::Advanced) {
@@ -27,7 +27,7 @@ void RGBDebayerImage::process(const Buffer& src, Buffer& dst)const {
     }
 }
 
-void RGBDebayerImage::processFast(const Buffer& src, Buffer& dst) const {
+void DebayerImage::processFast(const Buffer& src, Buffer& dst) const {
     const int W = src.width;
     const int H = src.height;
 
@@ -100,6 +100,7 @@ void RGBDebayerImage::processFast(const Buffer& src, Buffer& dst) const {
         {
             int x = 1;
 #if defined(__ARM_NEON) || defined(__ARM_NEON__)
+            //  std::cout << "NEON Fast Debayering Enabled" << std::endl;
             // Vectorized block processing (8 pixels per batch)
             for (; x+7 < W-1; x += 8) {
                 uint16x8_t center = vld1q_u16(row_0 + x);
@@ -227,7 +228,7 @@ static inline uint16_t absdiff_u16(uint16_t a, uint16_t b) {
     return (a > b) ? (a - b) : (b - a);
 }
 
-void RGBDebayerImage::processAdvanced(const Buffer& src, Buffer& dst) const {
+void DebayerImage::processAdvanced(const Buffer& src, Buffer& dst) const {
     constexpr int K = 3;
     const int W = src.width;
     const int H = src.height;

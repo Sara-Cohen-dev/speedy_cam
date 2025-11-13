@@ -2,7 +2,7 @@
 #include "Image.hpp"
 #include "ImageTypes.hpp"
 
-class RGBDebayerImage : public Image {
+class DebayerImage : public Image {
 private:
   DeBayerAlgorithm algo_;
 
@@ -10,7 +10,7 @@ private:
   void processAdvanced(const Buffer& src, Buffer& dst) const;
 
 public:
-    explicit RGBDebayerImage(DeBayerAlgorithm algo): algo_(algo) {}
+    explicit DebayerImage(DeBayerAlgorithm algo): algo_(algo) {}
 
     // Override the base process method
     void process(const Buffer& src, Buffer& dst)const  override;

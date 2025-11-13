@@ -6,7 +6,7 @@
 #include <vector>
 #include <algorithm>
 #include "ImageTypes.hpp"
-#include "images/RGBDebayerImage.hpp"
+#include "images/DebayerImage.hpp"
 #include "images/GammaCorrectionImage.hpp"
 
 #define STB_IMAGE_WRITE_IMPLEMENTATION
@@ -45,7 +45,7 @@ TEST_CASE("GammaCorrectionImage applied after Debayer") {
 
     Buffer raw = loadRawFrame("frame.raw", 2592, 1944);
 
-    RGBDebayerImage debayer(DeBayerAlgorithm::Advanced);
+    DebayerImage debayer(DeBayerAlgorithm::Advanced);
     Buffer rgb;
     auto t0 = std::chrono::high_resolution_clock::now();
     debayer.process(raw, rgb);

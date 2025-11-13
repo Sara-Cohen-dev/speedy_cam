@@ -17,17 +17,14 @@ void ImageProcessor::setFormat(ImageFormat format,ImageParams params)
         case ImageFormat::RAW_BAYER:         
             img_ = std::make_unique<RawBayerImage>(); 
             break;
-        case ImageFormat::RGB_DEBAYER:      
-            img_ = std::make_unique<RGBDebayerImage>(params.algo); 
+        case ImageFormat::RGB_DEBAYER:               
+            img_ = std::make_unique<RGBImage>(); 
             break;
         case ImageFormat::SINGLE_CHANNEL:   
             img_ = std::make_unique<SingleChannelImage>(params.channel); 
             break;
         case ImageFormat::COLOR_CONVERSION: 
             img_ = std::make_unique<ColorConversionImage>(params.colorFormat); 
-            break;
-        case ImageFormat::WHITE_BALANCE:    
-            img_ = std::make_unique<DebayerWhiteBalance>(); 
             break;
         case ImageFormat::LUMINANCE_EXTRACTION: 
             img_ = std::make_unique<LuminanceExtractionImage>(); 

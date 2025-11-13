@@ -4,10 +4,9 @@
 #include "ImageTypes.hpp"
 #include "Image.hpp"
 #include "images/RawBayerImage.hpp"
-#include "images/RGBDebayerImage.hpp"
 #include "images/SingleChannelImage.hpp"
 #include "images/ColorConversionImage.hpp"
-#include "images/DebayerWhiteBalance.hpp"
+#include "images/RGBImage.hpp"
 #include "images/LuminanceExtractionImage.hpp"
 
 

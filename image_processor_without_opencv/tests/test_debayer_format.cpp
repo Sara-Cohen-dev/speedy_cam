@@ -4,7 +4,7 @@
 #include <chrono>
 #include <algorithm>
 #include <fstream>
-#include "images/RGBDebayerImage.hpp"
+#include "images/DebayerImage.hpp"
 #include "ImageTypes.hpp"
 #include "testUtils.hpp"
 #define STB_IMAGE_WRITE_IMPLEMENTATION
@@ -44,7 +44,7 @@ void saveAsPng(const Buffer& buf, const std::string& filename) {
 // DeBayer Timing Test
 void runDebayerTiming(const Buffer& input, DeBayerAlgorithm algo, const std::string& name) {
     Buffer dst;
-    RGBDebayerImage debayer(algo);
+    DebayerImage debayer(algo);
 
     long long totalMs = 0;
 
@@ -64,7 +64,7 @@ void runDebayerTiming(const Buffer& input, DeBayerAlgorithm algo, const std::str
     CHECK(dst.channels == 3);
 }
 
-TEST_CASE("RGBDebayerImage::process FAST and ADVANCED on full image and ROI") {
+TEST_CASE("DebayerImage::process FAST and ADVANCED on full image and ROI") {
     Buffer full = createTestBuffer(); // Full image
     // ROI roi{796, 1000, 472, 944};
     Buffer cropped = extractROI(full, roi); // ROI region
@@ -84,9 +84,9 @@ TEST_CASE("RGBDebayerImage::process FAST and ADVANCED on full image and ROI") {
     Buffer src = loadRawFrame("frame.raw", 2592, 1944);
     Buffer dst1;
     Buffer dst2;
-    RGBDebayerImage debayer1(DeBayerAlgorithm::Fast);
+    DebayerImage debayer1(DeBayerAlgorithm::Fast);
     debayer1.process(src, dst1);
-    RGBDebayerImage debayer2(DeBayerAlgorithm::Advanced);
+    DebayerImage debayer2(DeBayerAlgorithm::Advanced);
     debayer2.process(src, dst2);
 
 
