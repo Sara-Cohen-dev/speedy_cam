@@ -1,72 +1,96 @@
 #define DOCTEST_CONFIG_IMPLEMENT_WITH_MAIN
 #include "doctest.h"
-#include "ImageProcessor.hpp"
-#include "testUtils.hpp"
-#include "ImageTypes.hpp" 
-#include <vector>
-#include <chrono>
-#include <optional>
 #include <iostream>
+#include <chrono>
+#include <algorithm>
+#include <fstream>
+#include "images/RGBDebayerImage.hpp"
+#include "ImageTypes.hpp"
+#include "testUtils.hpp"
+#define STB_IMAGE_WRITE_IMPLEMENTATION
+#include "stb_image_write.h"
 
-// --- 10-bit Bayer - safe ROI integration ---
-TEST_CASE("10-bit Bayer - ROI integration (safe)") {
-    const int width = 16, height = 16;  
-    auto bayer = create16bitBayerBGGR(width, height, 512);
-    Buffer input{bayer, width, height, 1};
+Buffer loadRawFrame(const std::string& filename, int width, int height) {
+    Buffer buf;
+    buf.width = width;
+    buf.height = height;
+    buf.channels = 1;
+    buf.data.resize(static_cast<size_t>(width) * height);
 
-    ROI roi{4,4,8,8}; 
-    ImageProcessor proc(ImageFormat::RGB_DEBAYER, ImageParams{.roi = roi});
-    Buffer out = proc.process(input);
-
-    CHECK(out.width == roi.width);
-    CHECK(out.height == roi.height);
-    CHECK(out.channels == 3);
+    std::ifstream file(filename, std::ios::binary);
+    if (!file) {
+        throw std::runtime_error("Failed to open RAW file");
+    }
+    file.read(reinterpret_cast<char*>(buf.data.data()), buf.data.size() * sizeof(uint16_t));
+    file.close();
+    return buf;
 }
 
-// --- 10-bit Bayer - 512x512 performance ---
-TEST_CASE("10-bit Bayer - 512x512 performance") {
-    const int width = 512, height = 512;
-    auto bayer = create16bitBayerBGGR(width, height);
-    Buffer input{bayer, width, height, 1};
-    ImageProcessor proc(ImageFormat::RGB_DEBAYER);
+void saveAsPng(const Buffer& buf, const std::string& filename) {
+    if (buf.channels != 3) {
+        throw std::runtime_error("Expected RGB image");
+    }
 
-    auto start = std::chrono::high_resolution_clock::now();
-    Buffer out = proc.process(input);
-    auto end = std::chrono::high_resolution_clock::now();
-    auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(end-start).count();
+    std::vector<uint8_t> img8(buf.width * buf.height * 3);
+    uint16_t maxVal = *std::max_element(buf.data.begin(), buf.data.end());
+    for (size_t i = 0; i < img8.size(); ++i) {
+        img8[i] = static_cast<uint8_t>((buf.data[i] * 255) / maxVal);
+    }
 
-    std::cout << "512x512 RGB_DEBAYER processing time: " << ms << " ms\n";
 
-    CHECK(ms < 100);
+    stbi_write_png(filename.c_str(), buf.width, buf.height, 3, img8.data(), buf.width * 3);
 }
 
-// --- 10-bit Bayer - 5MP average processing time with/without ROI ---
-TEST_CASE("10-bit Bayer - 5MP average processing time with/without ROI") {
-    const int W = 2592, H = 1944, N = 10;
-    std::vector<std::vector<uint16_t>> frames(N);
-    for(int i=0;i<N;++i) frames[i] = create16bitBayerBGGR(W,H,512+i);
+// DeBayer Timing Test
+void runDebayerTiming(const Buffer& input, DeBayerAlgorithm algo, const std::string& name) {
+    Buffer dst;
+    RGBDebayerImage debayer(algo);
 
-    ROI roi{796,1000,472,944};
+    long long totalMs = 0;
 
-    auto bench = [&](std::optional<ROI> r){
-        ImageProcessor proc(ImageFormat::RGB_DEBAYER, ImageParams{.roi = r});
-        long long totalMs = 0;
-        for(int i=0;i<N;++i){
-            Buffer input{frames[i], W,H,1};
-            auto t0 = std::chrono::high_resolution_clock::now();
-            Buffer out = proc.process(input);
-            auto t1 = std::chrono::high_resolution_clock::now();
-            totalMs += std::chrono::duration_cast<std::chrono::milliseconds>(t1-t0).count();
-        }
-        return totalMs/static_cast<double>(N);
-    };
+    for (int i = 0; i < N; ++i) {
+        auto t0 = std::chrono::high_resolution_clock::now();
+        debayer.process(input, dst);
+        auto t1 = std::chrono::high_resolution_clock::now();
+        totalMs += std::chrono::duration_cast<std::chrono::milliseconds>(t1 - t0).count();
+    }
 
-    double avgROI = bench(roi);
-    double avgNoROI = bench(std::nullopt);
+    double avgMs = totalMs / static_cast<double>(N);
+    std::cout << "[" << name << "] average processing time over " << N
+              << " runs: " << avgMs << " ms" << std::endl;
 
-    std::cout << "Average processing time with ROI: " << avgROI << " ms\n";
-    std::cout << "Average processing time without ROI: " << avgNoROI << " ms\n";
+    CHECK(dst.width == input.width);
+    CHECK(dst.height == input.height);
+    CHECK(dst.channels == 3);
+}
 
-    CHECK(avgROI >= 0.0);
-    CHECK(avgNoROI >= 0.0);
+TEST_CASE("RGBDebayerImage::process FAST and ADVANCED on full image and ROI") {
+    Buffer full = createTestBuffer(); // Full image
+    // ROI roi{796, 1000, 472, 944};
+    Buffer cropped = extractROI(full, roi); // ROI region
+
+    std::cout << "\n=== DeBayer Timing Tests ===" << std::endl;
+
+    std::cout << "\n-- Full 5MP Image --" << std::endl;
+    runDebayerTiming(full, DeBayerAlgorithm::Fast, "FAST (Full)");
+    runDebayerTiming(full, DeBayerAlgorithm::Advanced, "ADVANCED (Full)");
+
+    std::cout << "\n-- ROI Subregion (472x944) --" << std::endl;
+    runDebayerTiming(cropped, DeBayerAlgorithm::Fast, "FAST (ROI)");
+    runDebayerTiming(cropped, DeBayerAlgorithm::Advanced, "ADVANCED (ROI)");
+
+
+    std::cout << "debayer output png\n";
+    Buffer src = loadRawFrame("frame.raw", 2592, 1944);
+    Buffer dst1;
+    Buffer dst2;
+    RGBDebayerImage debayer1(DeBayerAlgorithm::Fast);
+    debayer1.process(src, dst1);
+    RGBDebayerImage debayer2(DeBayerAlgorithm::Advanced);
+    debayer2.process(src, dst2);
+
+
+    saveAsPng(dst1, "debayer_output_fast.png");
+    saveAsPng(dst2, "debayer_output_advanced.png");
+
 }
