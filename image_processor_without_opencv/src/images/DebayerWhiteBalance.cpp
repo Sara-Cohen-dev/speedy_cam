@@ -1,5 +1,5 @@
 #include "DebayerWhiteBalance.hpp"
-#include "GrayWorldWB.hpp"
+#include "white_balance/GrayWorldWB.hpp"
 #include "RGBDebayerImage.hpp"
 #include "ImageTypes.hpp"
 

@@ -8,7 +8,7 @@
 #include <iostream>
 #include <omp.h>
 #include <cstring>
-#include "GrayWorldWB.hpp"
+#include "white_balance/GrayWorldWB.hpp"
 
 
 using namespace std;

@@ -7,7 +7,7 @@
 #include "images/RGBDebayerImage.hpp"
 #include "images/SingleChannelImage.hpp"
 #include "images/ColorConversionImage.hpp"
-#include "images/WhiteBalanceImage.hpp"
+#include "images/DebayerWhiteBalance.hpp"
 #include "images/LuminanceExtractionImage.hpp"
 
 
