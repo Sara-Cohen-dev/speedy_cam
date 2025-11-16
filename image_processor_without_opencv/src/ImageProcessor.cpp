@@ -33,24 +33,18 @@ void ImageProcessor::setFormat(ImageFormat format,ImageParams params)
     }
 }
 
-Buffer ImageProcessor::process(const Buffer& input) {
-    if (input.data.empty() || input.width <= 0 || input.height <= 0)
+void ImageProcessor::process(Buffer& src,Buffer &dst) {
+    if (src.data.empty() || src.width <= 0 || src.height <= 0)
         throw std::runtime_error("Invalid input buffer!");
+        
+    applyROI(src);
 
-    buffer_.data = std::move(input.data);
-    buffer_.width = input.width;
-    buffer_.height = input.height;
-    buffer_.channels=input.channels;
-
-    // Apply ROI
-    applyROI();
-
-    Buffer dstBuffer;
-    img_->process(buffer_,dstBuffer);
-    return dstBuffer;
+    Buffer tmp = src;      
+    applyROI(tmp);           
+    img_->process(tmp, dst); 
 }
 
-void ImageProcessor::applyROI() {
+void ImageProcessor::applyROI(Buffer& buffer_) {
     if (!roi_) return;
 
     ROI r = *roi_;

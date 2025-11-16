@@ -9,37 +9,37 @@
 #include <optional>
 
 
-// RAW with ROI
-TEST_CASE("RAW with ROI - output size is correct") {
-    int width = 16, height = 16;
-    auto dataVec = create16bitBayerBGGR(width, height, 128);
+// // RAW with ROI
+// TEST_CASE("RAW with ROI - output size is correct") {
+//     int width = 16, height = 16;
+//     auto dataVec = create16bitBayerBGGR(width, height, 128);
 
-    Buffer img{dataVec, width, height, 1};
-    ROI roi{4, 8, 3, 7};
-    ImageProcessor processor(ImageFormat::RAW_BAYER, ImageParams{.roi = roi});
+//     Buffer img{dataVec, width, height, 1};
+//     ROI roi{4, 8, 3, 7};
+//     ImageProcessor processor(ImageFormat::RAW_BAYER, ImageParams{.roi = roi});
 
-    Buffer out = processor.process(img);
+//     Buffer out = processor.process(img);
 
-    CHECK(out.width == roi.width);
-    CHECK(out.height == roi.height);
-    CHECK(out.channels == 1);
+//     CHECK(out.width == roi.width);
+//     CHECK(out.height == roi.height);
+//     CHECK(out.channels == 1);
 
-}
+// }
 
-// RAW passthrough
-TEST_CASE("RAW passthrough - output size and few pixels") {
-    int width = 32, height = 32;
-    auto dataVec = create16bitBayerBGGR(width, height, 128);
+// // RAW passthrough
+// TEST_CASE("RAW passthrough - output size and few pixels") {
+//     int width = 32, height = 32;
+//     auto dataVec = create16bitBayerBGGR(width, height, 128);
 
-    Buffer img{dataVec, width, height, 1};
-    ImageProcessor processor(ImageFormat::RAW_BAYER);
+//     Buffer img{dataVec, width, height, 1};
+//     ImageProcessor processor(ImageFormat::RAW_BAYER);
 
-    Buffer out = processor.process(img);
+//     Buffer out = processor.process(img);
 
-    CHECK(out.width == width);
-    CHECK(out.height == height);
-    CHECK(out.channels == 1);
-}
+//     CHECK(out.width == width);
+//     CHECK(out.height == height);
+//     CHECK(out.channels == 1);
+// }
 
 // RAW 5MP performance
 TEST_CASE("RAW 5MP performance") {

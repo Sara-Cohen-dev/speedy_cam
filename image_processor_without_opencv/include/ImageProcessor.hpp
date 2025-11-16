@@ -15,7 +15,7 @@ class ImageProcessor {
 public:
     ImageProcessor(ImageFormat format, ImageParams params=ImageParams());
 
-    Buffer process(const Buffer& input);
+    void process(Buffer& src, Buffer& dst);
 
     void setFormat(ImageFormat format,ImageParams params=ImageParams());
 
@@ -23,8 +23,7 @@ private:
     std::unique_ptr<Image> img_;
     ImageFormat format_;
     std::optional<ROI> roi_;
-    Buffer buffer_;
 
-    void applyROI();
+    void applyROI(Buffer& buffer_);
 
 };

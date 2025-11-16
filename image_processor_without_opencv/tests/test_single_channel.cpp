@@ -8,33 +8,33 @@
 #include <iostream>
 #include <optional>
 
-template<ColorChannel C>
-void benchmarkSingleChannelLargeROI(const std::string& name, ROI roi) {
-    const int width = 2592, height = 1944, channels = 1; 
-    const int N = 10; 
-    auto data = create16bitBayerBGGR(width, height, 128);
-    Buffer img{data, width, height, channels};
-    ImageProcessor processor(ImageFormat::SINGLE_CHANNEL, ImageParams{.channel = C, .roi = roi});
+// template<ColorChannel C>
+// void benchmarkSingleChannelLargeROI(const std::string& name, ROI roi) {
+//     const int width = 2592, height = 1944, channels = 1; 
+//     const int N = 10; 
+//     auto data = create16bitBayerBGGR(width, height, 128);
+//     Buffer img{data, width, height, channels};
+//     ImageProcessor processor(ImageFormat::SINGLE_CHANNEL, ImageParams{.channel = C, .roi = roi});
 
-    long long totalMs = 0;
-    Buffer out;
-    for(int i=0; i<N; ++i){
-        auto t0 = std::chrono::high_resolution_clock::now();
-        out = processor.process(img);
-        auto t1 = std::chrono::high_resolution_clock::now();
-        totalMs += std::chrono::duration_cast<std::chrono::milliseconds>(t1-t0).count();
-    }
+//     long long totalMs = 0;
+//     Buffer out;
+//     for(int i=0; i<N; ++i){
+//         auto t0 = std::chrono::high_resolution_clock::now();
+//         out = processor.process(img);
+//         auto t1 = std::chrono::high_resolution_clock::now();
+//         totalMs += std::chrono::duration_cast<std::chrono::milliseconds>(t1-t0).count();
+//     }
 
-    double avgMs = totalMs / static_cast<double>(N);
-    std::cout << name << " average processing time over " << N << " runs (ROI "
-              << roi.left << "," << roi.top << " - " << roi.width << "x" << roi.height << "): "
-              << avgMs << " ms\n";
+//     double avgMs = totalMs / static_cast<double>(N);
+//     std::cout << name << " average processing time over " << N << " runs (ROI "
+//               << roi.left << "," << roi.top << " - " << roi.width << "x" << roi.height << "): "
+//               << avgMs << " ms\n";
 
 
-    CHECK(out.width == roi.width);
-    CHECK(out.height == roi.height);
-    CHECK(out.channels == channels);
-}
+//     CHECK(out.width == roi.width);
+//     CHECK(out.height == roi.height);
+//     CHECK(out.channels == channels);
+// }
 
 // TEST_CASE("Single Channel RED (5MP) with ROI benchmark") {
 //     ROI roi{500, 500, 1000, 1000}; 

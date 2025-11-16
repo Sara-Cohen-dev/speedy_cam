@@ -17,12 +17,14 @@ TEST_CASE("Full 10-bit RAW -> DeBayer -> ROI pipeline without OpenCV") {
 
     // Step 1: DeBayer the full image (no ROI)
     ImageProcessor processor(ImageFormat::RGB_DEBAYER); // expects RAW input
-    Buffer debayered = processor.process(input);  // RAW -> RGB (16-bit)
+    Buffer debayered;
+    processor.process(input, debayered);  // RAW -> RGB (16-bit)
 
     // Step 2: Apply ROI
     ROI roi = {0, 0, static_cast<int>(width / 2), static_cast<int>(height)};
     ImageProcessor roiProcessor(ImageFormat::RGB_DEBAYER, ImageParams{.roi = roi});
-    Buffer output = roiProcessor.process(input);  // DeBayer with ROI
+    Buffer output;
+    roiProcessor.process(input, output);  // DeBayer with ROI
 
     // Checks dimensions
     CHECK(static_cast<size_t>(output.width) == width / 2);

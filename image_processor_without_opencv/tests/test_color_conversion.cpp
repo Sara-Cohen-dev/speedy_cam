@@ -52,7 +52,6 @@ void runAllColorConversions() {
         totalFull += std::chrono::duration_cast<std::chrono::milliseconds>(t1 - t0).count();
 
         // ROI
-
        srcROI = extractROI(src, roi);
 
         t0 = std::chrono::high_resolution_clock::now();
